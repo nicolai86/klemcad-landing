@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>KlemCAD: Control Panel ECAD Checked to CSA and UL 508A</title>
+  <meta name="description" content="Design industrial control panels that pass CSA C22.2 No. 14/286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890 the first time. One-time perpetual license on macOS, Windows, and Linux, plus a free single-cabinet browser builder.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klemcad.com/">
+  <meta property="og:title" content="KlemCAD: Control Panel ECAD Checked to CSA and UL 508A">
+  <meta property="og:description" content="Pass inspection on the first try, cut bench wiring time, and own your software forever. Native apps for macOS, Windows, and Linux, plus a free browser builder for single-cabinet projects.">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="KlemCAD: Control Panel ECAD Checked to CSA and UL 508A">
+  <meta name="twitter:description" content="One-time license control panel ECAD with live SCCR, thermal, duct-fill, and wiring checks. Free single-cabinet builder in your browser.">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "KlemCAD",
+        "url": "https://klemcad.com/",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "Electrical CAD for Industrial Control Panels",
+        "operatingSystem": "macOS, Windows, Linux, WebAssembly (Browser)",
+        "description": "Industrial control panel ECAD software that verifies CSA C22.2 No. 14/286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890 rules live while generating shop-floor wire lists, printer labels, 1:1 CNC cutout DXFs, and inspector-ready PDF packages.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Maker Browser Edition (Single Cabinet)",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free in-browser single-cabinet control panel builder running locally via WebAssembly with no account and no server uploads."
+          },
+          {
+            "@type": "Offer",
+            "name": "Desktop Pro Perpetual License",
+            "availability": "https://schema.org/PreOrder",
+            "description": "One-time purchase with a lifetime license and 1 year of free upgrades for macOS, Windows, and Linux. Final price announced at v1.0 launch."
+          }
+        ],
+        "featureList": [
+          "Live CSA C22.2 No. 14/286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890 compliance checks",
+          "SCCR weakest-link trace, enclosure thermal load budget, and wire ampacity sizing",
+          "3D cabinet layout, duct-fill checks, bend-radius checks, and door interference checks",
+          "Multi-level terminal strips with comb-jumper checks and point-to-point wire chaining",
+          "1:1 CNC backplate and door cutout DXFs, label exports for Brady, Phoenix Contact, and Weidmüller",
+          "Wire processing exports for Komax, Schleuniger, and Rittal Perforex NC",
+          "AutomationML and Rockwell L5X PLC synchronization",
+          "Inspector-ready multi-page vector PDF workbooks and bilingual English/French output"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the one-time perpetual license work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You buy KlemCAD once and own the version you purchase forever. Every desktop license includes 1 year of free upgrades and new rule updates. After that year, your software keeps working offline with no lockout and no forced subscription. Renew upgrades only when a new release saves your shop time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my .ecad project files offline and Git-friendly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every job saves to plain, local .ecad files on your own drive or shop network share. Your customer schematics never leave your building unless you send them. Because the files are structured text, you can back them up normally or track revisions in Git without proprietary cloud vaults."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which electrical standards does KlemCAD check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "KlemCAD checks North American and export control panel standards as you draw: CSA C22.2 No. 14, CSA C22.2 No. 286, UL 508A, NFPA 79, CEC/NEC wire ampacity rules, and IEC 60890 enclosure thermal calculations. Missing catalog ratings such as watt loss or SCCR are flagged clearly instead of silently guessed as zero."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the in-browser single-cabinet builder really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The browser builder is free for individual makers, hobbyists, and CNC builders laying out a single enclosure. Our core design engine compiles directly to WebAssembly, so every electrical check, thermal estimate, and export runs straight on your own CPU with no login, no server bill, and no file uploads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which operating systems and shop machines are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desktop KlemCAD runs natively on macOS (Apple Silicon and Intel), Windows, and Linux. Exports connect directly to common panel-shop tools: Brady, Phoenix Contact, and Weidmüller label printers, Komax and Schleuniger wire processors, Rittal Perforex NC centers, Phoenix PROJECT complete, Rittal RiTherm, and standard CNC plasma, laser, or punch machines via 1:1 DXF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="#top" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#pillars">Why KlemCAD</a></li>
+          <li><a href="#wasm-builder">Free Builder</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#previews">Previews</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a class="nav-cta" href="#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="main-content">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="pill pill-ok">CSA C22.2 No. 14/286 · UL 508A · IEC 60890</span>
+            <span class="pill pill-info">macOS · Windows · Linux · Browser</span>
+          </div>
+
+          <h1 id="main-content" tabindex="-1">Pass panel inspection on the first try. Own your ECAD forever.</h1>
+
+          <p class="hero-sub">
+            KlemCAD checks SCCR, enclosure heat, wire gauge, duct fill, and door clearance as you lay out your cabinet. Then it outputs cut lists, printer labels, 1:1 CNC cutout DXFs, and inspector PDFs straight from one local project file. No annual lock-in.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#wasm-builder">Free Single-Cabinet Builder</a>
+            <a class="btn btn-secondary" href="#pricing">See Lifetime License</a>
+          </div>
+
+          <ul class="trust-list">
+            <li>
+              <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+              <span>One-time buy + 1 year free upgrades</span>
+            </li>
+            <li>
+              <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+              <span>100% offline local <code>.ecad</code> files</span>
+            </li>
+            <li>
+              <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+              <span>English &amp; French out of the box</span>
+            </li>
+            <li>
+              <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+              <span>Zero cloud vault or forced seat rental</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="blueprint-frame">
+          <div class="blueprint-chrome">
+            <strong>CAB-01 Main Control Subpanel</strong>
+            <span class="blueprint-tag">Schematic Preview</span>
+          </div>
+          <div class="blueprint-canvas">
+            <svg role="img" viewBox="0 0 640 400" width="640" height="400" aria-labelledby="hero-svg-title hero-svg-desc">
+              <title id="hero-svg-title">Illustrative control panel backplate schematic preview</title>
+              <desc id="hero-svg-desc">Vector schematic showing a 2-rail DIN enclosure with main disconnect, circuit breakers, PLC rack, VFD with airflow keep-out zone, slotted wire ducts, and bottom terminal strip. Not a captured software screenshot.</desc>
+
+              <!-- Backplate border -->
+              <rect x="28" y="20" width="584" height="360" rx="6" fill="#0d1729" stroke="#475f85" stroke-width="2"/>
+              <text x="44" y="42" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">BACKPLATE 800 x 600 mm · NEMA 12 · 1:1 DXF READY</text>
+
+              <!-- Wire Ducts -->
+              <rect x="52" y="60" width="536" height="24" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
+              <rect x="52" y="182" width="536" height="24" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
+              <rect x="52" y="328" width="536" height="24" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
+              <rect x="52" y="84" width="22" height="244" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
+              <rect x="566" y="84" width="22" height="244" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
+              <text x="276" y="76" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">DUCT D1 · 34% FILL</text>
+              <text x="276" y="198" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">DUCT D2 · 28% FILL</text>
+
+              <!-- DIN Rail 1 -->
+              <rect x="86" y="124" width="468" height="12" fill="#1e2f4a" stroke="#38bdf8" stroke-width="1"/>
+              <!-- Main Disconnect -->
+              <rect x="98" y="96" width="84" height="72" rx="3" fill="#1a2639" stroke="#f5a524" stroke-width="2"/>
+              <text x="140" y="125" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="11" font-weight="700">CB1</text>
+              <text x="140" y="142" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="10">60A 65kA</text>
+              <!-- Branch Breakers -->
+              <rect x="196" y="102" width="38" height="60" rx="2" fill="#1a2639" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="215" y="136" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">CB2</text>
+              <rect x="240" y="102" width="38" height="60" rx="2" fill="#1a2639" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="259" y="136" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">CB3</text>
+              <!-- 24VDC PSU -->
+              <rect x="294" y="96" width="76" height="72" rx="3" fill="#1a2639" stroke="#34d399" stroke-width="1.5"/>
+              <text x="332" y="126" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PS1</text>
+              <text x="332" y="142" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="9">24VDC 10A</text>
+              <!-- Safety Relay -->
+              <rect x="386" y="102" width="44" height="60" rx="2" fill="#2a1f12" stroke="#f5a524" stroke-width="1.5"/>
+              <text x="408" y="136" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="10">KSR</text>
+              <!-- Contactors -->
+              <rect x="444" y="100" width="48" height="64" rx="2" fill="#1a2639" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="468" y="136" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">KM1</text>
+              <rect x="498" y="100" width="48" height="64" rx="2" fill="#1a2639" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="522" y="136" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">KM2</text>
+
+              <!-- VFD with Airflow Keep-Out Zone -->
+              <rect x="86" y="214" width="128" height="106" rx="3" fill="none" stroke="#f87171" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <rect x="100" y="228" width="100" height="78" rx="3" fill="#1d2438" stroke="#38bdf8" stroke-width="2"/>
+              <text x="150" y="262" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="12" font-weight="700">VFD1</text>
+              <text x="150" y="279" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9">7.5 HP · 142 W</text>
+              <text x="150" y="224" text-anchor="middle" fill="#f87171" font-family="ui-monospace, monospace" font-size="8">AIRFLOW CLEAR OK</text>
+
+              <!-- DIN Rail 2: PLC + Terminal Strip -->
+              <rect x="232" y="256" width="322" height="12" fill="#1e2f4a" stroke="#38bdf8" stroke-width="1"/>
+              <!-- PLC Rack -->
+              <rect x="240" y="226" width="144" height="72" rx="3" fill="#152338" stroke="#38bdf8" stroke-width="1.8"/>
+              <line x1="276" y1="226" x2="276" y2="298" stroke="#334766"/>
+              <line x1="312" y1="226" x2="312" y2="298" stroke="#334766"/>
+              <line x1="348" y1="226" x2="348" y2="298" stroke="#334766"/>
+              <text x="312" y="266" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="10" font-weight="700">PLC · DI · DO · AI</text>
+              <!-- Terminal Strip X1 -->
+              <g>
+                <rect x="404" y="236" width="16" height="52" fill="#1c2738" stroke="#94a3b8"/>
+                <rect x="422" y="236" width="16" height="52" fill="#1c2738" stroke="#94a3b8"/>
+                <rect x="440" y="236" width="16" height="52" fill="#1c2738" stroke="#94a3b8"/>
+                <rect x="458" y="236" width="16" height="52" fill="#1c2738" stroke="#94a3b8"/>
+                <rect x="476" y="236" width="16" height="52" fill="#2a2110" stroke="#f5a524"/>
+                <rect x="494" y="236" width="16" height="52" fill="#2a2110" stroke="#f5a524"/>
+                <rect x="512" y="236" width="16" height="52" fill="#142b23" stroke="#34d399"/>
+                <rect x="530" y="236" width="16" height="52" fill="#142b23" stroke="#34d399"/>
+              </g>
+              <text x="475" y="308" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">X1 TERMINAL STRIP + PE</text>
+
+              <!-- Routed Power & Control Wire Hints -->
+              <path d="M140 96 V72 H332 V96" fill="none" stroke="#f5a524" stroke-width="2"/>
+              <path d="M140 168 V194 H150 V228" fill="none" stroke="#f5a524" stroke-width="2"/>
+              <path d="M332 168 V194 H312 V226" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+              <path d="M350 298 V340 H448 V288" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+              <path d="M200 267 H232" fill="none" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+          <div class="blueprint-telemetry">
+            <div>
+              <span>SCCR Rating</span>
+              <strong>65 kA PASS</strong>
+            </div>
+            <div>
+              <span>Thermal Margin</span>
+              <strong>+8.4 °C OK</strong>
+            </div>
+            <div>
+              <span>Max Duct Fill</span>
+              <strong class="amber">34% / 40%</strong>
+            </div>
+            <div>
+              <span>Wiring Errors</span>
+              <strong class="cyan">0 BLOCKERS</strong>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pillars" class="section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Built for independent shops &amp; solo builders</span>
+          <h2 id="pillars-heading">Three reasons teams leave rented ECAD behind.</h2>
+          <p>No surprise renewal invoices. No slow cloud desktop. No locking hobbyists out of proper electrical checks.</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card pillar-featured">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            </span>
+            <h3>One-time purchase. Own it forever.</h3>
+            <p>Pay once for a lifetime license with 1 year of free upgrades included. After year one, your software keeps running offline with zero lockout. Skip the $2,000 to $10,000 per seat annual renewals legacy vendors demand.</p>
+            <div class="pillar-meta">Perpetual fallback · Zero forced subscriptions</div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-icon cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </span>
+            <h3>Native speed on every OS.</h3>
+            <p>Install natively on macOS (Apple Silicon and Intel), Windows, or Linux. Jobs open instantly offline and save to plain, Git-friendly <code>.ecad</code> files on your own drive or shop share. Customer drawings never leave your building.</p>
+            <div class="pillar-meta">macOS · Windows · Linux · 100% offline</div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-icon emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <h3>Free in-browser single-cabinet builder.</h3>
+            <p>Wiring a CNC router, shop dust collector, or home automation cabinet? Build one enclosure right in your browser for free. Zero login, zero server upload, and full electrical checks running on your own computer.</p>
+            <div class="pillar-meta">Free forever · No account · Zero uploads</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wasm-builder" class="section section-alt" aria-labelledby="wasm-heading">
+      <div class="container">
+        <div class="wasm-panel">
+          <div class="wasm-copy">
+            <span class="eyebrow">Free for makers, hobbyists &amp; CNC builders</span>
+            <h2 id="wasm-heading">A real single-cabinet ECAD tool right in your browser. Free.</h2>
+            <p>
+              If you are wiring your own CNC mill or plasma table, you should not have to pay thousands a year or guess wire gauges on paper. KlemCAD gives every single-cabinet builder real breaker, thermal, duct-fill, and wiring checks right at <code>klemcad.com</code>.
+            </p>
+            <p>
+              <strong>Why we can offer this free with zero login:</strong> KlemCAD's pure Rust engineering engine compiles directly to <strong>WebAssembly</strong>. That means the exact same checking math runs locally inside your browser tab instead of on expensive cloud servers. No backend bills for us, no waiting in queues, and your wiring diagram stays private on your own machine.
+            </p>
+
+            <ul class="wasm-points">
+              <li>
+                <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>1 full enclosure:</strong> DIN rails, wire ducts, PSU, VFDs, relays, PLC, and terminals.</span>
+              </li>
+              <li>
+                <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Real checks as you place parts:</strong> wire sizing, voltage drop, heat rise, duct fill, and shorts.</span>
+              </li>
+              <li>
+                <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Build-ready outputs:</strong> PDF schematic, BOM, wire cut list, and backplate cutout DXF.</span>
+              </li>
+              <li>
+                <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Easy upgrade path:</strong> open your exact <code>.ecad</code> file later in Desktop Pro for multi-cabinet shop jobs.</span>
+              </li>
+            </ul>
+
+            <span class="pill pill-accent">Browser build launching with v1.0</span>
+          </div>
+
+          <aside class="wasm-spec-box" aria-label="Browser builder flow">
+            <h3>How the free browser builder works</h3>
+            <ol class="pipeline">
+              <li>
+                <strong>1. Open klemcad.com</strong>
+                <span>Zero signup</span>
+              </li>
+              <li>
+                <strong>2. Runs in WebAssembly</strong>
+                <span>Local CPU only</span>
+              </li>
+              <li>
+                <strong>3. Verify CSA / UL / heat</strong>
+                <span>Instant feedback</span>
+              </li>
+              <li>
+                <strong>4. Save local .ecad + DXF</strong>
+                <span>Yours to keep</span>
+              </li>
+            </ol>
+            <p class="price-note">
+              Need multi-door cabinets, PLC I/O sync, Komax/Schleuniger machine files, or tablet bench mode? Move the same project straight into KlemCAD Desktop Pro when you outgrow one enclosure.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-deferred" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Full v1.0 capability set</span>
+          <h2 id="features-heading">Everything your panel shop needs from schematic to FAT sign-off.</h2>
+          <p>Start with two or three past jobs to verify reports and shop exports. No risky rip-and-replace required.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card-wrap feature-card-wide">
+            <article class="feature-card feature-split">
+              <div>
+                <span class="feature-kicker">01 · Compliance &amp; Checks</span>
+                <h3>Catch inspection failures before you drill a single hole.</h3>
+                <p>Built for shops shipping both Canadian and US skids plus export machinery. Checks run live against CSA C22.2 No. 14 and No. 286, UL 508A, NFPA 79, CEC/NEC wire ampacity, and IEC 60890 thermal rules.</p>
+              </div>
+              <ul class="feature-list">
+                <li><strong>SCCR weakest-link trace:</strong> instantly highlights which feeder, breaker, or starter pulls your panel rating down.</li>
+                <li><strong>Thermal load budget (W / BTU):</strong> flags hot spots and sizes fans or A/C units before enclosure metal gets ordered.</li>
+                <li><strong>Auto wire-gauge sizing:</strong> checks ampacity and real routed-length voltage drop, not guessed estimates.</li>
+                <li><strong>Missing data flagged openly:</strong> blank watt-loss, SCCR, or wire OD fields show clear warnings instead of silently passing as zero.</li>
+                <li><strong>Airflow and electrical checks:</strong> catches shorted nets, floating pins, and blocked VFD keep-out zones automatically.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="feature-card-wrap">
+            <article class="feature-card">
+              <span class="feature-kicker">02 · 3D Layout &amp; Routing</span>
+              <h3>Know it fits with the door closed.</h3>
+              <p>Fast 3D cabinet view (WebGPU with automatic WebGL2 fallback) lets designers and buyers spot clearance problems early.</p>
+              <ul class="feature-list">
+                <li><strong>2D circle-packed duct fill:</strong> checks real wire bundle cross-section and minimum bend radius inside every duct.</li>
+                <li><strong>Closed-door clash checks:</strong> flags operator pushbuttons, HMIs, or handles hitting internal parts.</li>
+                <li><strong>Multi-cabinet EMI separation:</strong> routes noisy VFD power away from 24 VDC and analog sensor runs across enclosures.</li>
+                <li><strong>Drag-and-drop DIN rail layout:</strong> Ctrl+Drag rearrangement, auto-placement starting points with manual overrides, and step-by-step Undo/Redo timeline.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="feature-card-wrap">
+            <article class="feature-card">
+              <span class="feature-kicker">03 · Bench &amp; Fabrication</span>
+              <h3>Hand wiremen clean lists, not guesswork.</h3>
+              <p>Go straight from approved layout to your printers, cutters, and shop tablets with zero manual retyping in Excel.</p>
+              <ul class="feature-list">
+                <li><strong>Terminal strip engine:</strong> multi-level, fused, and PE terminals with automatic comb-jumper checks and daisy-chain wire routing.</li>
+                <li><strong>1:1 CNC cutout DXFs:</strong> backplate and door hole patterns ready for your plasma, laser, mill, or punch press.</li>
+                <li><strong>Label &amp; wire-machine exports:</strong> Brady, Phoenix Contact, and Weidmüller label formats, Komax/Schleuniger WPCS, and Rittal Perforex NC.</li>
+                <li><strong>Ecosystem bridges &amp; harness drawings:</strong> Phoenix PROJECT complete, Rittal RiTherm, multi-conductor cables, and 1:1 nailboard drawings.</li>
+                <li><strong>Tablet Wireman Bench Mode:</strong> big-target touch checklist at <code>/bench</code> so wiremen tap each wire complete right on the panel stand.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="feature-card-wrap">
+            <article class="feature-card">
+              <span class="feature-kicker">04 · Schematics &amp; PLC Sync</span>
+              <h3>Fast multi-sheet drawings with zero modal clutter.</h3>
+              <p>Draw clean schematics the way controls engineers think, without digging through nested legacy popups.</p>
+              <ul class="feature-list">
+                <li><strong>ANSI B 11x17 ladders &amp; IEC grids:</strong> switch cleanly between North American ladder rungs and IEC grid sheets.</li>
+                <li><strong>Searchable Sheets and Groups tree:</strong> collapsible outline keeps 50-sheet systems fast to navigate.</li>
+                <li><strong>Live relay coil/contact mirroring:</strong> automatic cross-references and contact overload warnings as you edit.</li>
+                <li><strong>Reusable circuit macros:</strong> drop proven motor-starter or E-stop variants across jobs in seconds.</li>
+                <li><strong>Two-way PLC sync:</strong> exchange I/O tags via AutomationML (<code>.aml</code>) and Rockwell (<code>.L5X</code>) with TIA Portal, Studio 5000, and TwinCAT.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="feature-card-wrap">
+            <article class="feature-card">
+              <span class="feature-kicker">05 · PDFs, Parts &amp; Bilingual Docs</span>
+              <h3>Inspector-ready packages in English and French.</h3>
+              <p>Deliver clean drawing books and keep your shop component library under your own control.</p>
+              <ul class="feature-list">
+                <li><strong>Hyperlinked vector PDF books:</strong> clickable cross-references, BOM, terminal plans, SCCR sheets, and thermal reports in one export.</li>
+                <li><strong>Production safety gate:</strong> blocks final shop-release exports when blocking errors exist (drafts watermark clearly if forced).</li>
+                <li><strong>Open vendor catalogs (<code>.ecad_cat</code>):</strong> import eCl@ss, EDZ, or manufacturer STEP + PDF datasheets instead of retyping 400 parts.</li>
+                <li><strong>Bilingual EN / FR built in:</strong> switch the workspace and export drawings with multi-language technical dictionaries for Quebec and export jobs.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="previews" class="section section-alt section-deferred" aria-labelledby="previews-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Workspace previews</span>
+          <h2 id="previews-heading">Designed for calm eyes at the desk and gloves on the bench.</h2>
+          <p>These schematic previews illustrate the three core views. Automated live captures from our end-to-end test suite will drop into these slots before v1.0 launch.</p>
+        </div>
+
+        <div class="preview-grid">
+          <figure class="preview-card">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Studio 2D / 3D Split</strong>
+                <span class="blueprint-tag">E2E Capture Soon</span>
+              </div>
+              <div class="blueprint-canvas">
+                <!-- E2E_SCREENSHOT_SLOT: studio-split-2d-3d -->
+                <svg role="img" viewBox="0 0 480 300" width="480" height="300" aria-label="Schematic preview of synchronized 2D ladder schematic and 3D enclosure split view">
+                  <rect x="12" y="12" width="222" height="276" rx="4" fill="#0d1729" stroke="#334766" stroke-width="1.5"/>
+                  <text x="24" y="34" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10">SHEET 04 · 2D LADDER</text>
+                  <line x1="36" y1="54" x2="36" y2="262" stroke="#f5a524" stroke-width="2"/>
+                  <line x1="210" y1="54" x2="210" y2="262" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="36" y1="90" x2="210" y2="90" stroke="#e2e8f0" stroke-width="1.5"/>
+                  <rect x="84" y="81" width="24" height="18" fill="#0d1729" stroke="#38bdf8"/>
+                  <circle cx="164" cy="90" r="11" fill="#0d1729" stroke="#34d399" stroke-width="1.5"/>
+                  <text x="164" y="94" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="8">KM1</text>
+                  <line x1="36" y1="145" x2="210" y2="145" stroke="#e2e8f0" stroke-width="1.5"/>
+                  <circle cx="164" cy="145" r="11" fill="#0d1729" stroke="#f5a524" stroke-width="1.5"/>
+                  <text x="164" y="149" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="8">CR1</text>
+                  <line x1="36" y1="205" x2="210" y2="205" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                  <rect x="246" y="12" width="222" height="276" rx="4" fill="#0d1729" stroke="#334766" stroke-width="1.5"/>
+                  <text x="258" y="34" fill="#34d399" font-family="ui-monospace, monospace" font-size="10">3D CABINET TWIN</text>
+                  <polygon points="282,78 416,58 446,78 446,246 312,266 282,246" fill="#132036" stroke="#475f85" stroke-width="1.8"/>
+                  <polygon points="282,78 312,98 312,266 282,246" fill="#0f1b2e" stroke="#475f85" stroke-width="1.5"/>
+                  <line x1="312" y1="98" x2="446" y2="78" stroke="#475f85" stroke-width="1.5"/>
+                  <rect x="330" y="114" width="38" height="44" rx="2" fill="#1f2d44" stroke="#f5a524" stroke-width="1.5"/>
+                  <rect x="376" y="110" width="46" height="44" rx="2" fill="#1f2d44" stroke="#38bdf8" stroke-width="1.5"/>
+                  <rect x="330" y="176" width="92" height="46" rx="2" fill="#1f2d44" stroke="#34d399" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Studio 2D / 3D Split View</strong>
+              <span>Click a coil, contact, or wire in the schematic and see it light up inside the cabinet immediately.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="preview-card">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Multi-Cabinet EMI X-Ray</strong>
+                <span class="blueprint-tag">E2E Capture Soon</span>
+              </div>
+              <div class="blueprint-canvas">
+                <!-- E2E_SCREENSHOT_SLOT: multi-cabinet-emi-xray -->
+                <svg role="img" viewBox="0 0 480 300" width="480" height="300" aria-label="Schematic preview of two linked cabinets with segregated power and signal raceways">
+                  <rect x="20" y="34" width="176" height="232" rx="5" fill="#0d1729" stroke="#f5a524" stroke-width="1.8"/>
+                  <text x="108" y="58" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="10">CAB-A · VFD POWER</text>
+                  <rect x="44" y="82" width="128" height="58" rx="3" fill="#1e2235" stroke="#f5a524" stroke-width="1.5"/>
+                  <text x="108" y="115" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="10">480V DRIVES</text>
+                  <rect x="44" y="172" width="128" height="58" rx="3" fill="#1a2639" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <text x="108" y="205" text-anchor="middle" fill="#f87171" font-family="ui-monospace, monospace" font-size="10">EMI ZONE</text>
+
+                  <rect x="284" y="34" width="176" height="232" rx="5" fill="#0d1729" stroke="#38bdf8" stroke-width="1.8"/>
+                  <text x="372" y="58" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10">CAB-B · PLC / I/O</text>
+                  <rect x="308" y="82" width="128" height="58" rx="3" fill="#152338" stroke="#38bdf8" stroke-width="1.5"/>
+                  <text x="372" y="115" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="10">ANALOG + ETH</text>
+                  <rect x="308" y="172" width="128" height="58" rx="3" fill="#152a24" stroke="#34d399" stroke-width="1.5"/>
+                  <text x="372" y="205" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="10">24VDC BUS</text>
+
+                  <!-- Segregated Conduit Bridges -->
+                  <path d="M196 105 H284" stroke="#f5a524" stroke-width="5"/>
+                  <text x="240" y="95" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="8">PWR TRUNK</text>
+                  <path d="M196 198 H284" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>
+                  <text x="240" y="218" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="8">SHLD DATA</text>
+                </svg>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Multi-Cabinet EMI X-Ray</strong>
+              <span>Keep noisy VFD feeders separated from low-voltage PLC and analog trunks across multi-bay skids.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="preview-card">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Wireman Bench Mode (/bench)</strong>
+                <span class="blueprint-tag">E2E Capture Soon</span>
+              </div>
+              <div class="blueprint-canvas">
+                <!-- E2E_SCREENSHOT_SLOT: wireman-bench-mode -->
+                <svg role="img" viewBox="0 0 480 300" width="480" height="300" aria-label="Schematic preview of tablet wireman bench checklist screen">
+                  <rect x="28" y="20" width="424" height="260" rx="12" fill="#0d1729" stroke="#475f85" stroke-width="2"/>
+                  <rect x="44" y="38" width="392" height="34" rx="4" fill="#17243a"/>
+                  <text x="58" y="60" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="11" font-weight="700">BENCH · CAB-01 · 42 / 58 WIRES DONE</text>
+
+                  <rect x="44" y="88" width="392" height="46" rx="5" fill="#142b23" stroke="#34d399" stroke-width="1.5"/>
+                  <text x="62" y="116" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">[OK] W104 · #14 BLK · CB1:2 → VFD1:L1</text>
+
+                  <rect x="44" y="148" width="392" height="54" rx="5" fill="#2a2110" stroke="#f5a524" stroke-width="2"/>
+                  <text x="62" y="172" fill="#f5a524" font-family="ui-monospace, monospace" font-size="12" font-weight="700">NEXT: W217 · #18 BLU · 640 mm CUT</text>
+                  <text x="62" y="191" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">PS1:+24 → X1:12 · Ferrule 18AWG · D1 → D2</text>
+
+                  <rect x="44" y="216" width="392" height="46" rx="5" fill="#151f30" stroke="#334766" stroke-width="1.5"/>
+                  <text x="62" y="244" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">[  ] W218 · #18 WHT/BLU · PS1:0V → X1:13</text>
+                </svg>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Tablet Wireman Bench Mode</strong>
+              <span>Big touch targets show wire number, gauge, ferrule, cut length, and duct path right on the panel stand.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section-deferred" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Simple perpetual licensing</span>
+          <h2 id="pricing-heading">Buy it once. Never rent access to your own drawings.</h2>
+          <p>Legacy panel suites lock teams into $2,000 to $10,000 per seat every year. KlemCAD sells perpetual licenses you keep forever, with a free browser edition for single-cabinet builders.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="price-tier">Maker Browser</span>
+            <div class="price-figure">$0 forever</div>
+            <p class="price-note">For individual makers, hobbyists, and CNC builders working on one cabinet.</p>
+            <ul class="price-features">
+              <li><span>+</span><span>Runs in your browser via WebAssembly</span></li>
+              <li><span>+</span><span>1 full control enclosure</span></li>
+              <li><span>+</span><span>Live wire, thermal, duct &amp; short checks</span></li>
+              <li><span>+</span><span>PDF schematic, BOM &amp; DXF cutout export</span></li>
+              <li><span>+</span><span>No login, no server uploads</span></li>
+            </ul>
+            <a class="btn btn-secondary" href="#wasm-builder">How Browser Mode Works</a>
+          </article>
+
+          <article class="price-card price-recommended">
+            <span class="price-tier">Desktop Pro</span>
+            <div class="price-figure">One-time license</div>
+            <p class="price-note">Lifetime license + 1 year free upgrades. Final GA price published at v1.0 launch.</p>
+            <ul class="price-features">
+              <li><span>+</span><span>Native macOS, Windows, and Linux apps</span></li>
+              <li><span>+</span><span>Unlimited multi-cabinet projects &amp; sheets</span></li>
+              <li><span>+</span><span>CSA, UL 508A, NFPA 79, CEC/NEC &amp; IEC 60890</span></li>
+              <li><span>+</span><span>Brady, Phoenix, Weidmüller &amp; Komax/Perforex</span></li>
+              <li><span>+</span><span>AutomationML / L5X PLC sync + EN/FR packs</span></li>
+            </ul>
+            <a class="btn btn-primary" href="#early-access">Get Launch Pricing Notice</a>
+          </article>
+
+          <article class="price-card">
+            <span class="price-tier">Shop Team</span>
+            <div class="price-figure">Per-seat perpetual</div>
+            <p class="price-note">Volume one-time seats for 5+ designers and wiremen sharing local libraries.</p>
+            <ul class="price-features">
+              <li><span>+</span><span>Everything in Desktop Pro</span></li>
+              <li><span>+</span><span>Shared Git / network <code>.ecad_cat</code> library</span></li>
+              <li><span>+</span><span>Unlimited tablet Wireman Bench views</span></li>
+              <li><span>+</span><span>Priority onboarding for top vendor parts</span></li>
+              <li><span>+</span><span>Perpetual fallback on every seat you buy</span></li>
+            </ul>
+            <a class="btn btn-secondary" href="#early-access">Ask About Shop Pilots</a>
+          </article>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+          <table class="cmp-table">
+            <caption id="compare-caption">KlemCAD vs. typical legacy ECAD licensing</caption>
+            <thead>
+              <tr>
+                <th scope="col">What matters to your shop</th>
+                <th scope="col">KlemCAD Maker (WASM)</th>
+                <th scope="col" class="col-highlight">KlemCAD Desktop Pro</th>
+                <th scope="col">Legacy ECAD Suites</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cost model</th>
+                <td>Free forever</td>
+                <td class="col-highlight">One-time buy + 1 yr upgrades</td>
+                <td>$2,000 to $10,000 / seat / year</td>
+              </tr>
+              <tr>
+                <th scope="row">If you stop paying</th>
+                <td>Still free</td>
+                <td class="col-highlight">Keeps running offline forever</td>
+                <td>Software locks out</td>
+              </tr>
+              <tr>
+                <th scope="row">Operating systems</th>
+                <td>Any modern browser</td>
+                <td class="col-highlight">macOS, Windows, Linux</td>
+                <td>Windows only (often heavy VM)</td>
+              </tr>
+              <tr>
+                <th scope="row">Enclosures per job</th>
+                <td>1 cabinet</td>
+                <td class="col-highlight">Unlimited multi-cabinet</td>
+                <td>Often extra paid modules</td>
+              </tr>
+              <tr>
+                <th scope="row">Project file format</th>
+                <td>Local <code>.ecad</code> text</td>
+                <td class="col-highlight">Local <code>.ecad</code> (Git-friendly)</td>
+                <td>Binary / SQL vault lock-in</td>
+              </tr>
+              <tr>
+                <th scope="row">Shop-floor wire exports</th>
+                <td>CSV cut list &amp; DXF</td>
+                <td class="col-highlight">Brady, Phoenix, Komax, Perforex</td>
+                <td>Paid add-on licenses</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt section-deferred" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Straight answers</span>
+          <h2 id="faq-heading">Frequently asked questions</h2>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary>How does the one-time perpetual license work?</summary>
+            <div class="faq-body">
+              <p>You buy KlemCAD once and own the version you purchase forever. Every desktop license includes 1 year of free upgrades and new rule updates.</p>
+              <p>After that year, your software keeps working offline with no lockout and no forced subscription. You only pay for another upgrade year when new features save your shop real time.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Are my .ecad project files offline and Git-friendly?</summary>
+            <div class="faq-body">
+              <p>Yes. Every job saves to plain, local <code>.ecad</code> files on your own drive or shop network share. Your customer schematics never leave your building unless you send them.</p>
+              <p>Because the files are structured text, you can back them up normally or track revisions in Git without proprietary cloud vaults or database servers.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Which electrical standards does KlemCAD check?</summary>
+            <div class="faq-body">
+              <p>KlemCAD checks CSA C22.2 No. 14, CSA C22.2 No. 286, UL 508A, NFPA 79, CEC/NEC wire ampacity rules, and IEC 60890 enclosure thermal calculations as you draw.</p>
+              <p>Missing catalog ratings such as watt loss, SCCR, or wire OD are flagged clearly instead of silently assumed to be zero. Always confirm final certification with your AHJ or certifying body.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Is the in-browser single-cabinet builder really free?</summary>
+            <div class="faq-body">
+              <p>Yes. The browser builder is free for individual makers, hobbyists, and CNC builders laying out a single enclosure.</p>
+              <p>Because our pure Rust checking engine compiles directly to WebAssembly, the app runs straight on your own CPU with no login, no server bill, and no file uploads.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Which operating systems and shop machines are supported?</summary>
+            <div class="faq-body">
+              <p>Desktop KlemCAD runs natively on macOS (Apple Silicon and Intel), Windows, and Linux.</p>
+              <p>Exports support Brady, Phoenix Contact, and Weidmüller label printers, Komax and Schleuniger wire processors, Rittal Perforex NC centers, Phoenix PROJECT complete, Rittal RiTherm, and standard CNC plasma, laser, mill, or punch machines via 1:1 DXF.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="early-access" class="section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <span class="eyebrow">Coming in v1.0</span>
+            <h2 id="cta-heading">Want to test KlemCAD on two past panel builds?</h2>
+            <p>
+              We work directly with independent CSA and UL 508A panel shops to dial in component libraries, label formats, and CNC cutout DXFs on real jobs before v1.0 release. No rip-and-replace required.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mailto:hello@klemcad.com?subject=KlemCAD%20v1.0%20Pilot%20%2F%20Updates">Email hello@klemcad.com</a>
+            <a class="btn btn-secondary" href="#features">Review v1.0 Scope</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="#top" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="#pillars">Why KlemCAD</a></li>
+            <li><a href="#wasm-builder">Free Builder</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="mailto:hello@klemcad.com">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p>Third-party brand names (AutoCAD Electrical, EPLAN, Brady, Phoenix Contact, Weidmüller, Rittal, Komax, Schleuniger, Rockwell Automation, Siemens) belong to their respective owners and are used solely to describe format compatibility.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
