@@ -23,9 +23,9 @@
   <meta name="twitter:title" content="KlemCAD: Control Panel ECAD Checked to CSA and UL 508A">
   <meta name="twitter:description" content="One-time license control panel ECAD with live SCCR, thermal, duct-fill, and wiring checks. Free single-cabinet builder in your browser.">
 
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="site.js?v=3" defer></script>
-  <script src="checkout.js?v=1" defer></script>
+  <script src="checkout.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -608,7 +608,7 @@
               <li><span>+</span><span>1:1 CNC DXF cutouts, BOM, wire lists &amp; PDF exports</span></li>
               <li><span>+</span><span>Upgrade to Pro Shop later for the $400 difference</span></li>
             </ul>
-            <a class="btn btn-secondary" href="#early-access" data-checkout-sku="maker">Get Maker License ($99)</a>
+            <a class="btn btn-secondary" href="#early-access" data-checkout-sku="maker" data-checkout-test-label="Test Maker Checkout ($99)">Get Launch Notice</a>
           </article>
 
           <article class="price-card price-recommended">
@@ -622,7 +622,7 @@
               <li><span>+</span><span>Brady, Phoenix, Weidmüller, Komax, Perforex &amp; nailboard</span></li>
               <li><span>+</span><span>Unlimited tablet Wireman Bench views + EN/FR PDF packs</span></li>
             </ul>
-            <a class="btn btn-primary" href="#early-access" data-checkout-sku="pro">Get Pro Shop License ($499)</a>
+            <a class="btn btn-primary" href="#early-access" data-checkout-sku="pro" data-checkout-test-label="Test Pro Shop Checkout ($499)">Get Launch Notice</a>
           </article>
 
           <article class="price-card">
@@ -640,7 +640,7 @@
           </article>
         </div>
 
-        <div class="pricing-subactions">
+        <div id="pricing-checkout-subactions" class="pricing-subactions" hidden>
           <span>Already own a KlemCAD license?</span>
           <a href="#early-access" data-checkout-sku="upgrade_pro">Upgrade Maker to Pro Shop ($400)</a>
           <a href="#early-access" data-checkout-sku="renew_pro">Extend Upgrades +6 Months ($49 Maker / $299 Pro Shop)</a>

@@ -1432,7 +1432,7 @@
   }
 
   /* License Checkout & Claim Modal (<dialog>) */
-  .pricing-subactions {
+  .pricing-subactions:not([hidden]) {
     margin-block: -1.5rem 2.25rem;
     font-size: var(--text-sm);
     color: var(--muted);
@@ -1534,7 +1534,7 @@
     gap: 1rem;
   }
 
-  .lic-tabs {
+  .lic-tabs:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
@@ -1593,7 +1593,7 @@
     gap: 0.9rem;
   }
 
-  .lic-field {
+  .lic-field:not([hidden]) {
     display: grid;
     gap: 0.35rem;
   }

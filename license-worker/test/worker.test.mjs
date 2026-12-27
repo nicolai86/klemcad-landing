@@ -849,19 +849,18 @@ test('public/checkout.js ?stripe_env=test swaps worker origin, preserves return 
   const helpers = globalThis.__KLEMCAD_CHECKOUT_HELPERS__;
   assert.ok(helpers, 'checkout.js helpers exported');
 
-  // Default -> production worker
+  // Default -> production worker, public checkout hidden while licensing is pre-launch
+  const defaultEnv = helpers.resolveLicenseEnv('');
   assert.deepEqual(
-    { isTest: helpers.resolveLicenseEnv('').isTest, apiBase: helpers.resolveLicenseEnv('').apiBase },
-    { isTest: false, apiBase: 'https://license.klemcad.com' }
+    { isTest: defaultEnv.isTest, checkoutEnabled: defaultEnv.checkoutEnabled, apiBase: defaultEnv.apiBase },
+    { isTest: false, checkoutEnabled: false, apiBase: 'https://license.klemcad.com' }
   );
 
-  // ?stripe_env=test -> Cloudflare test worker
+  // ?stripe_env=test -> Cloudflare test worker, test checkout enabled
+  const testEnv = helpers.resolveLicenseEnv('?stripe_env=test');
   assert.deepEqual(
-    {
-      isTest: helpers.resolveLicenseEnv('?stripe_env=test').isTest,
-      apiBase: helpers.resolveLicenseEnv('?stripe_env=test').apiBase,
-    },
-    { isTest: true, apiBase: 'https://license-test.klemcad.com' }
+    { isTest: testEnv.isTest, checkoutEnabled: testEnv.checkoutEnabled, apiBase: testEnv.apiBase },
+    { isTest: true, checkoutEnabled: true, apiBase: 'https://license-test.klemcad.com' }
   );
 
   // Checkout return URLs preserve ?stripe_env=test

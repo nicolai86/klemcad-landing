@@ -5,17 +5,21 @@
 (() => {
   const PROD_API_BASE = 'https://license.klemcad.com';
   const TEST_API_BASE = 'https://license-test.klemcad.com';
+  // Keep public live checkout hidden until desktop licensing (M6d) ships.
+  // Passing ?stripe_env=test still enables end-to-end test checkout against license-test.klemcad.com.
+  const CHECKOUT_LIVE_ENABLED = false;
 
   function resolveLicenseEnv(search, overrideBase) {
     const params = new URLSearchParams(search || '');
     const isTest = (params.get('stripe_env') || '').trim().toLowerCase() === 'test';
+    const checkoutEnabled = CHECKOUT_LIVE_ENABLED || isTest;
     const apiBase =
       typeof overrideBase === 'string' && overrideBase.trim()
         ? overrideBase.trim().replace(/\/+$/, '')
         : isTest
           ? TEST_API_BASE
           : PROD_API_BASE;
-    return { isTest, apiBase, params };
+    return { isTest, checkoutEnabled, apiBase, params };
   }
 
   function buildCheckoutUrls(origin, pathname, isTest) {
@@ -62,10 +66,15 @@
 
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  const { isTest: isTestStripeEnv, apiBase: LICENSE_API_BASE } = resolveLicenseEnv(
-    window.location.search,
-    window.KLEMCAD_LICENSE_API_BASE
-  );
+  const {
+    isTest: isTestStripeEnv,
+    checkoutEnabled,
+    apiBase: LICENSE_API_BASE,
+  } = resolveLicenseEnv(window.location.search, window.KLEMCAD_LICENSE_API_BASE);
+
+  // When public checkout is hidden and ?stripe_env=test is not active, leave pricing
+  // buttons as plain anchor links to #early-access and do not expose any checkout UI.
+  if (!checkoutEnabled) return;
 
   const PLANS = {
     maker: {
@@ -134,6 +143,7 @@
   const modalTitle = document.getElementById('lic-modal-title');
   const testBanner = document.getElementById('lic-test-banner');
   const pageTestBanner = document.getElementById('stripe-test-mode-banner');
+  const subactionsBar = document.getElementById('pricing-checkout-subactions');
   const checkoutView = document.getElementById('lic-checkout-view');
   const claimView = document.getElementById('lic-claim-view');
   const closeBtn = document.getElementById('lic-modal-close');
@@ -149,9 +159,14 @@
   const submitBtn = document.getElementById('lic-submit-btn');
   const renewSubtoggle = document.getElementById('lic-renew-subtoggle');
 
+  if (subactionsBar) subactionsBar.hidden = false;
+
   if (isTestStripeEnv) {
     if (testBanner) testBanner.hidden = false;
     if (pageTestBanner) pageTestBanner.hidden = false;
+    for (const trigger of document.querySelectorAll('[data-checkout-test-label]')) {
+      trigger.textContent = trigger.getAttribute('data-checkout-test-label');
+    }
   }
 
   function escapeHtml(str) {
