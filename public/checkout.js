@@ -5,9 +5,9 @@
 (() => {
   const PROD_API_BASE = 'https://license.klemcad.com';
   const TEST_API_BASE = 'https://license-test.klemcad.com';
-  // Keep public live checkout hidden until desktop licensing (M6d) ships.
-  // Passing ?stripe_env=test still enables end-to-end test checkout against license-test.klemcad.com.
-  const CHECKOUT_LIVE_ENABLED = false;
+  // Live Stripe Checkout against https://license.klemcad.com is enabled.
+  // Passing ?stripe_env=test routes to https://license-test.klemcad.com for isolated test payments.
+  const CHECKOUT_LIVE_ENABLED = true;
 
   function resolveLicenseEnv(search, overrideBase) {
     const params = new URLSearchParams(search || '');

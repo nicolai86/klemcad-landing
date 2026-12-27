@@ -884,11 +884,11 @@ test('public/checkout.js ?stripe_env=test swaps worker origin, preserves return 
   const helpers = globalThis.__KLEMCAD_CHECKOUT_HELPERS__;
   assert.ok(helpers, 'checkout.js helpers exported');
 
-  // Default -> production worker, public checkout hidden while licensing is pre-launch
+  // Default -> production worker, live public checkout enabled
   const defaultEnv = helpers.resolveLicenseEnv('');
   assert.deepEqual(
     { isTest: defaultEnv.isTest, checkoutEnabled: defaultEnv.checkoutEnabled, apiBase: defaultEnv.apiBase },
-    { isTest: false, checkoutEnabled: false, apiBase: 'https://license.klemcad.com' }
+    { isTest: false, checkoutEnabled: true, apiBase: 'https://license.klemcad.com' }
   );
 
   // ?stripe_env=test -> Cloudflare test worker, test checkout enabled
