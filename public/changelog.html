@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Changelog: v0.2.0 to v0.9.0 Release History | KlemCAD</title>
+  <meta name="description" content="Six months of public KlemCAD updates from v0.2.0 to the v0.9.0 release candidate: CSA C22.2 No. 14/286 and UL 508A checks, 2D/3D cabinet layout, CNC DXF exports, terminal strips, multi-sheet schematics, PLC sync, and shop-floor fixes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/changelog.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <style>
+    @layer components {
+      .cl-series-head {
+        display: grid;
+        gap: 0.25rem;
+        padding-block-end: 0.5rem;
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .cl-list-wrap {
+        display: grid;
+        gap: 1.1rem;
+      }
+
+      .cl-release {
+        display: grid;
+        gap: 0.8rem;
+        padding: 1.25rem 1.35rem;
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        scroll-margin-block-start: 5.25rem;
+      }
+
+      .cl-release-head {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .cl-release-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--muted);
+      }
+
+      .cl-version {
+        font-weight: 800;
+        font-size: var(--text-sm);
+        color: var(--ink);
+        padding: 0.14rem 0.55rem;
+        border-radius: var(--radius-sm);
+        background-color: var(--surface-alt);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .cl-release h3 {
+        font-size: var(--text-h3);
+        margin: 0;
+      }
+
+      .cl-summary {
+        color: var(--muted);
+        font-size: var(--text-sm);
+        max-inline-size: 68ch;
+      }
+
+      .cl-list {
+        list-style: none;
+        display: grid;
+        gap: 0.55rem;
+        padding-block-start: 0.65rem;
+        border-block-start: 1px solid var(--border-subtle);
+        font-size: var(--text-sm);
+        line-height: 1.55;
+      }
+
+      .cl-list li {
+        max-inline-size: 72ch;
+      }
+
+      .cl-tag {
+        display: inline-block;
+        min-inline-size: 4.3rem;
+        text-align: center;
+        margin-inline-end: 0.45rem;
+        padding: 0.08rem 0.42rem;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border: 1px solid transparent;
+        vertical-align: baseline;
+      }
+
+      .cl-tag.is-added {
+        background-color: var(--ok-soft);
+        border-color: var(--ok);
+        color: var(--ok);
+      }
+
+      .cl-tag.is-fixed {
+        background-color: var(--info-soft);
+        border-color: var(--info);
+        color: var(--info);
+      }
+
+      .cl-tag.is-changed {
+        background-color: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent-hover);
+      }
+
+      .cl-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.35rem 1.5rem;
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-inline-start: 4px solid var(--accent);
+        border-radius: var(--radius-md);
+      }
+
+      .cl-cta p {
+        color: var(--muted);
+        font-size: var(--text-sm);
+        max-inline-size: 54ch;
+      }
+
+      @media (forced-colors: active) {
+        .cl-release,
+        .cl-version,
+        .cl-tag,
+        .cl-cta {
+          border: 1px solid CanvasText;
+        }
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "KlemCAD",
+      "item": "https://klemcad.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Changelog",
+      "item": "https://klemcad.com/changelog.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#previews">Previews</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/tutorial/">Tutorials</a></li>
+          <li><a href="/changelog.html" aria-current="page" class="target-current">Changelog</a></li>
+          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Changelog</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Release History</span>
+        <h1>Six months of KlemCAD updates, bench fix by bench fix.</h1>
+        <p class="lead">
+          Every feature, standard check, export format, and real-world shop fix shipped from v0.2.0 through the v0.9.0 release candidate for v1.0.
+        </p>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-live">Latest: v0.9.0 (v1.0 RC)</span>
+          <span class="tut-badge is-std">38 Releases</span>
+          <span class="tut-badge">Jun 29 to Dec 26, 2026</span>
+          <span class="tut-badge">CSA C22.2 No. 14/286 &amp; UL 508A</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Release series navigation">
+        <div class="tut-sidebar-title">Release series</div>
+        <ul class="tut-toc-list">
+          <li><a href="#v0-9">v0.9.x · v1.0 Release Candidate</a></li>
+          <li><a href="#v0-8">v0.8.x · Macros, PLC Sync &amp; Licenses</a></li>
+          <li><a href="#v0-7">v0.7.x · Schematic Drafting &amp; Live 3D</a></li>
+          <li><a href="#v0-6">v0.6.x · Auto-Place, BMEcat &amp; Schematics</a></li>
+          <li><a href="#v0-5">v0.5.x · Terminals, Wire Sizing &amp; PDFs</a></li>
+          <li><a href="#v0-4">v0.4.x · 2D/3D Layout, DXF &amp; Bench Mode</a></li>
+          <li><a href="#v0-3">v0.3.x · Catalog, CSV Import &amp; History</a></li>
+          <li><a href="#v0-2">v0.2.x · Core Checks &amp; Initial Release</a></li>
+        </ul>
+        <ul class="tut-lesson-nav">
+          <li><a href="/">Home</a></li>
+          <li><a href="/tutorial/">Step-by-Step Tutorials</a></li>
+          <li><a href="/#early-access">Request v1.0 Updates</a></li>
+        </ul>
+      </aside>
+
+      <article class="tut-article">
+        <section id="v0-9" class="tut-section" tabindex="-1">
+          <div class="cl-series-head">
+            <span class="eyebrow">v0.9.x</span>
+            <h2>v1.0 Release Candidate</h2>
+          </div>
+          <div class="cl-list-wrap">
+          <article id="v0-9-0" class="cl-release" aria-labelledby="v0-9-0-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.9.0</span>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span class="tut-badge is-live">v1.0 RC</span>
+              </div>
+              <h3 id="v0-9-0-title">Keyboard chords, guided part replacement, and v1.0 release candidate</h3>
+              <p class="cl-summary">Speed up daily drafting with two-stroke shortcuts, swap components without breaking wire maps, and polish the desktop launcher for shop-floor use.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Two-stroke keyboard chords and Which-Key HUD:</strong> Added power-user shortcut chords with a live on-screen Which-Key hint strip and a <code>?</code> shortcut guide so common layout, schematic, and export commands stay on the keyboard.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Atomic guided part replacement:</strong> Swap a component part number across wires, terminal strips, PLC channels, backplate placement, and schematic symbols in one undoable step. Smart pin reassignment maps equivalent terminals automatically (such as <code>L1/L2/L3</code> to <code>R/S/T</code> and <code>U/V/W</code> to <code>T1/T2/T3</code>) and prevents swap cycles.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-changed">Changed</span> <strong>Single-binary desktop launcher polish:</strong> Tightened startup readiness checks, automatic restart recovery, and clean exit teardown for the <code>klemcad</code> desktop launcher across macOS, Windows, and Linux.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Bench mode checkoff persistence:</strong> Fixed rare missed tablet checkoff refresh when switching between two open panel sheets during rapid wiring sign-off.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Draft watermark alignment in French PDFs:</strong> Centered the localized DRAFT review banner cleanly on 11x17 landscape sheets when exporting with open errors.</li>
+              </ul>
+          </article>
+          <article id="v0-9-0-beta-1" class="cl-release" aria-labelledby="v0-9-0-beta-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.9.0-beta.1</span>
+                <time datetime="2026-12-22">Dec 22, 2026</time>
+                <span class="tut-badge is-planned">Beta</span>
+              </div>
+              <h3 id="v0-9-0-beta-1-title">Cross-platform desktop launcher and signed release pipeline</h3>
+              <p class="cl-summary">First v1.0 beta package bringing single-binary installs for macOS, Windows, and Linux with clean process shutdown.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Single-binary <code>klemcad</code> desktop launcher:</strong> Shipped a single local launcher for macOS (Apple Silicon), Windows (x64), and Linux (x64) that opens your browser to the local workspace and stops all background processes cleanly on exit or forced termination.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Signed release packaging:</strong> Added manual release builds with macOS Developer ID notarization, Windows Authenticode signing, smoke checks, and SHA-256 checksum manifests.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Port collision fallback on restart:</strong> Ensured relaunching KlemCAD after an unexpected close picks a clean local port without leaving stray background helpers running.</li>
+              </ul>
+          </article>
+          </div>
+        </section>
+        <section id="v0-8" class="tut-section" tabindex="-1">
+          <div class="cl-series-head">
+            <span class="eyebrow">v0.8.x</span>
+            <h2>Macros, PLC Sync &amp; Licenses</h2>
+          </div>
+          <div class="cl-list-wrap">
+          <article id="v0-8-2" class="cl-release" aria-labelledby="v0-8-2-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.8.2</span>
+                <time datetime="2026-12-17">Dec 17, 2026</time>
+                
+              </div>
+              <h3 id="v0-8-2-title">TIA Portal and Studio 5000 PLC sync, plus open-source notices</h3>
+              <p class="cl-summary">Preview and sync I/O tags directly against Siemens TIA Portal and Rockwell Studio 5000 files, and inspect third-party licenses in-app.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Bidirectional TIA Portal and Studio 5000 sync:</strong> Added side-by-side diff preview and tag sync for Siemens TIA Portal AutomationML (<code>.aml</code>) and Rockwell Studio 5000 (<code>.L5X</code>) files so electrical drawings and PLC programs stay aligned.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>About and Open-Source Licenses viewer:</strong> Added a built-in About dialog listing version details and permissive third-party open-source license notices.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>L5X alias tags with missing direction attribute:</strong> Handled Rockwell Studio 5000 <code>.L5X</code> alias tags that omit an explicit direction field instead of skipping the channel during import.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>PLC channel comment trimming:</strong> Trimmed trailing spreadsheet spaces when re-importing edited PLC tag descriptions from <code>.aml</code> exports.</li>
+              </ul>
+          </article>
+          <article id="v0-8-1" class="cl-release" aria-labelledby="v0-8-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.8.1</span>
+                <time datetime="2026-12-11">Dec 11, 2026</time>
+                
+              </div>
+              <h3 id="v0-8-1-title">Split PLC I/O blocks and inline I/O matrix editor</h3>
+              <p class="cl-summary">Spread large PLC racks across multiple schematic sheets cleanly and edit channel descriptions in one table.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Multi-sheet split PLC I/O blocks:</strong> Split high-density PLC modules across readable schematic sheets while keeping power, rack slot, and channel metadata tied together.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Inline PLC I/O matrix editor:</strong> Edit tag names, descriptions, wire labels, and terminal references across an entire card directly in a tabular sheet editor.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Multi-net distribution strip clamp guard:</strong> Fixed repeated parametric macro stamps from double-assigning the same power distribution clamp across separate branch nets.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>PLC power block subtitle on 24VDC CPU sheets:</strong> Corrected the subtitle printed under 24VDC CPU power header blocks on IEC 61082 multi-sheet exports.</li>
+              </ul>
+          </article>
+          <article id="v0-8-0" class="cl-release" aria-labelledby="v0-8-0-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.8.0</span>
+                <time datetime="2026-12-08">Dec 8, 2026</time>
+                <span class="tut-badge is-planned">Major</span>
+              </div>
+              <h3 id="v0-8-0-title">Parametric circuit macros with motor-size variants</h3>
+              <p class="cl-summary">Stamp repeatable motor starters, VFD feeders, power supplies, and safety relays once and resize parts automatically by motor rating.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Parametric circuit macros:</strong> Added reusable circuit macros with rule-based motor-size variants (<code>2.2 kW</code>, <code>5.5 kW</code>, and <code>7.5 kW</code>) that automatically swap breaker, contactor, overload, and cable ratings on placement.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Built-in starter macro pack:</strong> Included ready-to-use 480V VFD feeder, 24VDC control PSU, and dual-channel safety E-stop relay macros.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Shared-bus clamp protection:</strong> Guarded shared power and neutral bus terminals during macro insertion so existing clamps are never overwritten silently.</li>
+              </ul>
+          </article>
+          </div>
+        </section>
+        <section id="v0-7" class="tut-section" tabindex="-1">
+          <div class="cl-series-head">
+            <span class="eyebrow">v0.7.x</span>
+            <h2>Schematic Drafting &amp; Live 3D</h2>
+          </div>
+          <div class="cl-list-wrap">
+          <article id="v0-7-4" class="cl-release" aria-labelledby="v0-7-4-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.7.4</span>
+                <time datetime="2026-12-02">Dec 2, 2026</time>
+                
+              </div>
+              <h3 id="v0-7-4-title">Live 60 fps 3D spline wire updates while dragging parts</h3>
+              <p class="cl-summary">See wire lengths, duct paths, and bend-radius warnings update live as you slide hardware along a DIN rail.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Live 3D wire routing on drag:</strong> Moving breakers, relays, or drives along DIN rails now refreshes 3D spline wire routes at 60 fps with instant bend-radius and duct-fill feedback.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Service loop snap on quick door moves:</strong> Prevented door-mounted pushbutton harnesses from flashing flat during rapid drag updates before settling onto their hinge loop.</li>
+              </ul>
+          </article>
+          <article id="v0-7-3" class="cl-release" aria-labelledby="v0-7-3-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.7.3</span>
+                <time datetime="2026-11-26">Nov 26, 2026</time>
+                
+              </div>
+              <h3 id="v0-7-3-title">Revision cloud and short wire-slide drafting fixes</h3>
+              <p class="cl-summary">Cleaner annotation spacing on crowded corners and steadier orthogonal wire segments.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Revision cloud badge overlap:</strong> Repositioned revision triangle badges cleanly outside tight corner boxes so callout numbers stay legible on printed 11x17 sheets.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Wire slide diagonalizing short L-bends:</strong> Fixed orthogonal midpoint sliding collapsing short L-bend stubs into diagonal segments when dragged within one grid step of a pin.</li>
+              </ul>
+          </article>
+          <article id="v0-7-2" class="cl-release" aria-labelledby="v0-7-2-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.7.2</span>
+                <time datetime="2026-11-23">Nov 23, 2026</time>
+                
+              </div>
+              <h3 id="v0-7-2-title">Wire midpoint sliding and schematic engineering annotations</h3>
+              <p class="cl-summary">Mark up field boundaries, callouts, and revisions directly on the drawing and carry them into Vector PDF packages.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Orthogonal wire midpoint sliding:</strong> Drag any straight horizontal or vertical wire segment to clear nearby symbols and text while preserving crisp 90-degree corners.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Engineering annotations exported to PDF:</strong> Added schematic text notes, <code>+FIELD</code> dashed boundary boxes, leader callouts, and revision clouds that render directly into Vector PDF output.</li>
+              </ul>
+          </article>
+          <article id="v0-7-1" class="cl-release" aria-labelledby="v0-7-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.7.1</span>
+                <time datetime="2026-11-17">Nov 17, 2026</time>
+                
+              </div>
+              <h3 id="v0-7-1-title">Cross-sheet paste cleanup and group move spacing</h3>
+              <p class="cl-summary">Fixes discovered during heavy multi-sheet schematic drafting.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Stale source group IDs on cross-sheet paste:</strong> Pasted assemblies now receive fresh target-sheet group IDs so ungrouping or moving a copy never pulls symbols on the original sheet.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Corner wire spacing during group drag:</strong> Kept parallel orthogonal wires evenly spaced at 1 grid step when dragging multi-part motor branches together.</li>
+              </ul>
+          </article>
+          <article id="v0-7-0" class="cl-release" aria-labelledby="v0-7-0-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.7.0</span>
+                <time datetime="2026-11-13">Nov 13, 2026</time>
+                <span class="tut-badge is-planned">Major</span>
+              </div>
+              <h3 id="v0-7-0-title">Schematic multi-select, grouping, alignment, and cross-sheet copy</h3>
+              <p class="cl-summary">Move entire control circuits across sheets in one motion instead of nudging individual symbols one at a time.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Marquee multi-select and rigid drag:</strong> Box-select multiple symbols and attached wire stubs to move complete circuits together with live orthogonal wire rubber-banding.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Group wrap and ungroup (<code>G</code> / <code>Shift+G</code>):</strong> Bundle related starters or valve circuits into reusable groups that stay locked together during edits.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Align, distribute, and cross-sheet copy/paste:</strong> Added even horizontal/vertical alignment, spacing distribution, and copy/paste across schematic sheets with automatic tag deduplication.</li>
+              </ul>
+          </article>
+          </div>
+        </section>
+        <section id="v0-6" class="tut-section" tabindex="-1">
+          <div class="cl-series-head">
+            <span class="eyebrow">v0.6.x</span>
+            <h2>Auto-Place, BMEcat &amp; Schematics</h2>
+          </div>
+          <div class="cl-list-wrap">
+          <article id="v0-6-4" class="cl-release" aria-labelledby="v0-6-4-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.6.4</span>
+                <time datetime="2026-11-10">Nov 10, 2026</time>
+                
+              </div>
+              <h3 id="v0-6-4-title">Form-C relay cross-reference and PDF off-page arrow fixes</h3>
+              <p class="cl-summary">Tighter accuracy on multi-pole relay tables and landscape sheet borders.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Form-C relay shared common pin cross-referencing:</strong> Fixed contact mirror tables so changeover relays list shared common terminals accurately across normally open and normally closed contact columns.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Off-page arrow gap on 11x17 landscape PDFs:</strong> Aligned clickable source and destination arrow stubs flush with ANSI B sheet border margins.</li>
+              </ul>
+          </article>
+          <article id="v0-6-3" class="cl-release" aria-labelledby="v0-6-3-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.6.3</span>
+                <time datetime="2026-11-04">Nov 4, 2026</time>
+                
+              </div>
+              <h3 id="v0-6-3-title">Multi-sheet ANSI B and IEC 61082 schematics</h3>
+              <p class="cl-summary">Draw clean ladder rungs and metric grid schematics with live coil contact cross-references and clickable PDF jumps.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Multi-sheet schematic editor:</strong> Added ANSI B (11x17) ladder rung sheets and IEC 61082-1 grid sheets organized by functional group.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Live coil contact cross-references:</strong> Relay coils and contactor symbols display live contact locations across every sheet automatically.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Clickable PDF off-page arrows:</strong> Source and destination wire arrows link directly between pages inside exported Vector PDF drawing sets.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Automatic rung and IEC 81346 renumbering:</strong> One-click renumbering updates line numbers, device tags, and cross-references consistently across the project.</li>
+              </ul>
+          </article>
+          <article id="v0-6-2" class="cl-release" aria-labelledby="v0-6-2-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.6.2</span>
+                <time datetime="2026-10-29">Oct 29, 2026</time>
+                
+              </div>
+              <h3 id="v0-6-2-title">Instant project-wide search (<code>Ctrl+K</code>) and French catalog fix</h3>
+              <p class="cl-summary">Jump straight to any wire, terminal, tag, sheet, or warning in large multi-cabinet builds.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Instant project-wide search (<code>Ctrl+K</code>):</strong> Full-text search jumps across device tags, manufacturer part numbers, wire labels, terminal strips, schematic sheets, and compliance warnings without leaving your active view.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>French sidebar category labels on catalog reload:</strong> Reloading a custom or vendor catalog while in French mode now keeps all sidebar component categories translated properly.</li>
+              </ul>
+          </article>
+          <article id="v0-6-1" class="cl-release" aria-labelledby="v0-6-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.6.1</span>
+                <time datetime="2026-10-26">Oct 26, 2026</time>
+                
+              </div>
+              <h3 id="v0-6-1-title">BMEcat 2005 and ECLASS 14.0 vendor catalog import/export</h3>
+              <p class="cl-summary">Bring standard vendor part packages straight into your local library without retyping dimensions or electrical ratings.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>BMEcat 2005 and ECLASS 14.0 support:</strong> Added import and export for vendor <code>.edz</code> and <code>.xml</code> catalog packages, mapping part dimensions, mounting types, watt loss, and SCCR ratings when present.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Missing rating warnings on sparse vendor files:</strong> Flagged vendor parts missing thermal watt loss or short-circuit ratings clearly instead of defaulting them to zero.</li>
+              </ul>
+          </article>
+          <article id="v0-6-0" class="cl-release" aria-labelledby="v0-6-0-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.6.0</span>
+                <time datetime="2026-10-21">Oct 21, 2026</time>
+                <span class="tut-badge is-planned">Major</span>
+              </div>
+              <h3 id="v0-6-0-title">Thermal-aware automatic component placement with locks</h3>
+              <p class="cl-summary">Let KlemCAD suggest balanced DIN-rail layouts while pinning heavy drives and field disconnects exactly where you want them.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Thermal-aware auto-placement:</strong> Added deterministic backplate placement that balances heat-producing drives, transformers, and power supplies across open rail space to reduce hot spots.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Exact-pin and DIN-rail locks:</strong> Lock individual components to an exact coordinate or specific DIN rail so re-running auto-placement never shuffles fixed shop layouts.</li>
+              </ul>
+          </article>
+          </div>
+        </section>
+        <section id="v0-5" class="tut-section" tabindex="-1">
+          <div class="cl-series-head">
+            <span class="eyebrow">v0.5.x</span>
+            <h2>Terminals, Wire Sizing &amp; PDFs</h2>
+          </div>
+          <div class="cl-list-wrap">
+          <article id="v0-5-6" class="cl-release" aria-labelledby="v0-5-6-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.5.6</span>
+                <time datetime="2026-10-15">Oct 15, 2026</time>
+                
+              </div>
+              <h3 id="v0-5-6-title">Inspector-ready Vector PDF 1.7 drawing packages</h3>
+              <p class="cl-summary">Bundle panel layouts, wire schedules, SCCR traces, and thermal worksheets into one clean PDF packet for CSA and UL review.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Vector PDF 1.7 drawing package export:</strong> Generates crisp print-ready PDFs combining backplate and door layouts, terminal plans, wire schedules, BOM tables, SCCR weakest-link worksheets, and IEC 60890 thermal budgets.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Error-gated production exports:</strong> Blocks final production exports while blocking errors remain open, with an explicit watermarked DRAFT override for early engineering review.</li>
+              </ul>
+          </article>
+          <article id="v0-5-5" class="cl-release" aria-labelledby="v0-5-5-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.5.5</span>
+                <time datetime="2026-10-11">Oct 11, 2026</time>
+                
+              </div>
+              <h3 id="v0-5-5-title">480V motor branch wire floor and locked gauge markers</h3>
+              <p class="cl-summary">Stricter default checks on high-voltage motor feeders and clearer BOM visibility for manual wire overrides.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-changed">Changed</span> <strong>Locked gauge indicators:</strong> Displayed a clear lock indicator next to manually pinned wire gauges in cut lists and wire schedules.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>14 AWG power floor check on 480V motor branches:</strong> Fixed automatic sizing recommending undersized control conductors on low-current 480V motor branches by enforcing the 14 AWG power floor check.</li>
+              </ul>
+          </article>
+          <article id="v0-5-4" class="cl-release" aria-labelledby="v0-5-4-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.5.4</span>
+                <time datetime="2026-10-05">Oct 5, 2026</time>
+                
+              </div>
+              <h3 id="v0-5-4-title">Automatic wire sizing from ampacity, voltage drop, and OCPD</h3>
+              <p class="cl-summary">Calculate compliant conductor gauges straight from load current, run length, and upstream breaker protection.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Automatic wire sizing engine:</strong> Sizes conductors against CEC/NEC ampacity tables, a 3% voltage drop target, and upstream overcurrent protective device floors.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Manual wire gauge locks:</strong> Override any calculated conductor size with a larger shop-standard stock gauge without losing future recalculations on other nets.</li>
+              </ul>
+          </article>
+          <article id="v0-5-3" class="cl-release" aria-labelledby="v0-5-3-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.5.3</span>
+                <time datetime="2026-10-01">Oct 1, 2026</time>
+                
+              </div>
+              <h3 id="v0-5-3-title">Inter-panel pull direction fix and EMI warning polish</h3>
+              <p class="cl-summary">Clearer wiring direction for field crews pulling cable between main and remote cabinets.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-changed">Changed</span> <strong>EMI conduit separation notes:</strong> Clarified warning messages when shielded 24VDC analog cables share a conduit with unshielded VFD output leads.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Inter-panel pull direction reversal:</strong> Fixed origin and destination labels reversing on secondary cabinet pull schedules when conduits originated from the main enclosure.</li>
+              </ul>
+          </article>
+          <article id="v0-5-2" class="cl-release" aria-labelledby="v0-5-2-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.5.2</span>
+                <time datetime="2026-09-25">Sep 25, 2026</time>
+                
+              </div>
+              <h3 id="v0-5-2-title">Multi-enclosure layouts, EMI conduits, and pull schedules</h3>
+              <p class="cl-summary">Coordinate main power cabinets, remote operator stations, and field junction boxes in a single project.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Multi-enclosure project support:</strong> Manage multiple cabinets and field boxes in one file with independent sizing, thermal budgets, and backplate views.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>EMI conduit isolation checks:</strong> Flag mixed power and low-voltage signal routing across interconnect conduits between enclosures.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Inter-panel pull schedules:</strong> Export cable pull lists showing source cabinet, destination cabinet, conduit tag, wire bundle, and estimated length.</li>
+              </ul>
+          </article>
+          <article id="v0-5-1" class="cl-release" aria-labelledby="v0-5-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.5.1</span>
+                <time datetime="2026-09-21">Sep 21, 2026</time>
+                
+              </div>
+              <h3 id="v0-5-1-title">NFPA 79 / CSA wire color presets and UT 4-PE jumper fix</h3>
+              <p class="cl-summary">Verify color rules automatically across AC power, 24VDC control, neutral, and ground circuits.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>NFPA 79 and CSA wire color presets:</strong> Switch between North American NFPA 79 / UL 508A and CSA C22.2 No. 286 insulation color presets with automatic mismatch checks.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Terminal jumper bridge clamp count on UT 4-PE:</strong> Fixed comb-jumper clamp counting on 2-level <code>UT 4-PE</code> ground terminal blocks so end-clamp and bridge BOM totals match the rail layout.</li>
+              </ul>
+          </article>
+          <article id="v0-5-0" class="cl-release" aria-labelledby="v0-5-0-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.5.0</span>
+                <time datetime="2026-09-16">Sep 16, 2026</time>
+                <span class="tut-badge is-planned">Major</span>
+              </div>
+              <h3 id="v0-5-0-title">Multi-level terminal strip editor and printer label exports</h3>
+              <p class="cl-summary">Lay out internal vs. field wiring cleanly and send terminal and wire tags straight to shop label printers.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Multi-level terminal strip editor:</strong> Separate internal panel wiring from external field terminals across single-, double-, and triple-level blocks with comb jumpers, end plates, and end clamps.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Label printer exports:</strong> Added formatted marker exports for Brady, Phoenix Contact, and Weidmüller label printers.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Terminal strip sort stability:</strong> Kept numeric terminal indices sorted naturally (<code>X1:1</code>, <code>X1:2</code>, ..., <code>X1:10</code>) across schedule views and CSV exports.</li>
+              </ul>
+          </article>
+          </div>
+        </section>
+        <section id="v0-4" class="tut-section" tabindex="-1">
+          <div class="cl-series-head">
+            <span class="eyebrow">v0.4.x</span>
+            <h2>2D/3D Layout, DXF &amp; Bench Mode</h2>
+          </div>
+          <div class="cl-list-wrap">
+          <article id="v0-4-6" class="cl-release" aria-labelledby="v0-4-6-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.4.6</span>
+                <time datetime="2026-09-11">Sep 11, 2026</time>
+                
+              </div>
+              <h3 id="v0-4-6-title">Brady wire label length and multi-monitor 3D camera fixes</h3>
+              <p class="cl-summary">Cleaner printed sleeves for dense terminal blocks and steadier 3D framing across dual-display workstations.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Brady wire label truncation:</strong> Fixed label exports cutting off trailing characters on long multi-level terminal destination names.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>3D camera zoom reset on monitor resize:</strong> Prevented dragging the app window between a laptop screen and an external 4K shop monitor from resetting your active cabinet zoom angle.</li>
+              </ul>
+          </article>
+          <article id="v0-4-5" class="cl-release" aria-labelledby="v0-4-5-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.4.5</span>
+                <time datetime="2026-09-08">Sep 8, 2026</time>
+                
+              </div>
+              <h3 id="v0-4-5-title">Tablet Wireman Bench Mode with live checkoff sync</h3>
+              <p class="cl-summary">Hand a tablet to the wireman on the bench so cut lists, highlights, and finished-wire checkoffs stay in sync with engineering.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Wireman Bench Mode:</strong> Added a touch-friendly tablet view pairing wire cut steps with a live backplate wire-highlight mini-map.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Real-time checkoff sync:</strong> Completed wires update immediately across open bench tablets and engineering monitors without manual page reloads.</li>
+              </ul>
+          </article>
+          <article id="v0-4-4" class="cl-release" aria-labelledby="v0-4-4-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.4.4</span>
+                <time datetime="2026-09-02">Sep 2, 2026</time>
+                
+              </div>
+              <h3 id="v0-4-4-title">3D X-Ray lenses for thermal, duct fill, and SCCR</h3>
+              <p class="cl-summary">Spot hot drives, overcrowded ducts, and fault-current bottlenecks right on the 3D cabinet model.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>3D X-Ray inspection lenses:</strong> Toggle live cabinet overlays for thermal watt-loss concentration, wire duct fill percentage, and SCCR weakest-link fault path.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Hardware-accelerated WebGPU with WebGL2 fallback:</strong> Renders large cabinets smoothly on modern shop laptops while falling back automatically to WebGL2 on older workstations.</li>
+              </ul>
+          </article>
+          <article id="v0-4-3" class="cl-release" aria-labelledby="v0-4-3-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.4.3</span>
+                <time datetime="2026-08-29">Aug 29, 2026</time>
+                
+              </div>
+              <h3 id="v0-4-3-title">3D wire spline routing and bend-radius verification</h3>
+              <p class="cl-summary">Estimate realistic cut lengths inside wire ducts and flag tight bends before pulling cable.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>3D wire spline routing:</strong> Routes conductors through backplate wire ducts with ferrule breakouts and door-hinge service loops for accurate cut lengths.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Minimum bend radius checks:</strong> Flags heavy power conductors and shielded cables forced past manufacturer minimum bend radii at duct corners or terminal entries.</li>
+              </ul>
+          </article>
+          <article id="v0-4-2" class="cl-release" aria-labelledby="v0-4-2-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.4.2</span>
+                <time datetime="2026-08-24">Aug 24, 2026</time>
+                
+              </div>
+              <h3 id="v0-4-2-title">1:1 CNC cutout DXF R12 exports</h3>
+              <p class="cl-summary">Send backplates and doors straight to your plasma, laser, mill, or punch press with mounting holes already centered.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>1:1 CNC cutout DXF R12 export:</strong> Exports shop-ready flat DXF R12 drawings separating door cutouts, DIN rail mounting drill centers, and wire duct mounting holes onto clean layers.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Metric and inch hole tolerance note:</strong> Included explicit scale units and sheet origin markers in exported DXF headers so CAM software imports at exact 1:1 size.</li>
+              </ul>
+          </article>
+          <article id="v0-4-1" class="cl-release" aria-labelledby="v0-4-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.4.1</span>
+                <time datetime="2026-08-21">Aug 21, 2026</time>
+                
+              </div>
+              <h3 id="v0-4-1-title">Rotated HMI bezel clearance and DIN rail profile switching</h3>
+              <p class="cl-summary">Tighter door cutout validation and faster rail profile swaps on crowded backplates.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-changed">Changed</span> <strong>Quick DIN rail switching:</strong> Switch individual rails between <code>TS35x7.5</code>, <code>TS35x15</code>, and <code>G32</code> directly from the backplate editor with live depth re-checks.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>HMI door bezel clearance on 90-degree cutouts:</strong> Fixed bounding checks ignoring asymmetric gasket and bezel overhang when HMI panels are rotated 90 degrees on narrow cabinet doors.</li>
+              </ul>
+          </article>
+          <article id="v0-4-0" class="cl-release" aria-labelledby="v0-4-0-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.4.0</span>
+                <time datetime="2026-08-15">Aug 15, 2026</time>
+                <span class="tut-badge is-planned">Major</span>
+              </div>
+              <h3 id="v0-4-0-title">True-scale 2D backplate, door cutouts, and door-close checks</h3>
+              <p class="cl-summary">Catch tall VFDs and deep circuit breakers colliding with door-mounted HMIs before drilling a single hole.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>True-scale 2D backplate and door editor:</strong> Lay out enclosures, DIN rails, wire ducts, door disconnects, pushbuttons, and HMIs at real millimeter and inch dimensions.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Door-close interference checks:</strong> Verifies closed-door depth clearance between tall backplate devices (VFDs, transformers, breakers) and rear bodies of door-mounted switches and screens.</li>
+              </ul>
+          </article>
+          </div>
+        </section>
+        <section id="v0-3" class="tut-section" tabindex="-1">
+          <div class="cl-series-head">
+            <span class="eyebrow">v0.3.x</span>
+            <h2>Catalog, CSV Import &amp; History</h2>
+          </div>
+          <div class="cl-list-wrap">
+          <article id="v0-3-4" class="cl-release" aria-labelledby="v0-3-4-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.3.4</span>
+                <time datetime="2026-08-10">Aug 10, 2026</time>
+                
+              </div>
+              <h3 id="v0-3-4-title">Unplaced tray scroll fix and French timeline labels</h3>
+              <p class="cl-summary">Small quality-of-life fixes while editing large component trays.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Unplaced device tray scroll jump:</strong> Fixed deleting a device from the unplaced parts tray jumping the scroll position back to the top on long bills of materials.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>French edit-history descriptions:</strong> Translated newly recorded layout and wiring step labels cleanly when working in French mode.</li>
+              </ul>
+          </article>
+          <article id="v0-3-3" class="cl-release" aria-labelledby="v0-3-3-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.3.3</span>
+                <time datetime="2026-08-05">Aug 5, 2026</time>
+                
+              </div>
+              <h3 id="v0-3-3-title">Parametric undo/redo edit timeline with rollback</h3>
+              <p class="cl-summary">Experiment with rail layouts or wire changes safely, step backward, or temporarily suppress an edit without losing later work.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Parametric edit timeline:</strong> Every layout, catalog, and wiring change records into an undoable history bar with direct rollback and step suppression so you can test alternatives without branching duplicate files.</li>
+              </ul>
+          </article>
+          <article id="v0-3-2" class="cl-release" aria-labelledby="v0-3-2-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.3.2</span>
+                <time datetime="2026-07-30">Jul 30, 2026</time>
+                
+              </div>
+              <h3 id="v0-3-2-title">Windows CRLF and quoted CSV import fix</h3>
+              <p class="cl-summary">Reliable BOM imports straight from Excel exports on Windows shop PCs.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>BOM CSV trailing CRLF and quoted descriptions:</strong> Fixed sidecar CSV import stumbling on Windows CRLF line endings and part descriptions containing quoted commas (such as <code>24VDC, 10A, DIN Rail</code>).</li>
+              </ul>
+          </article>
+          <article id="v0-3-1" class="cl-release" aria-labelledby="v0-3-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.3.1</span>
+                <time datetime="2026-07-24">Jul 24, 2026</time>
+                
+              </div>
+              <h3 id="v0-3-1-title">BOM and Wire List CSV sidecar import</h3>
+              <p class="cl-summary">Run KlemCAD electrical and thermal checks on an existing AutoCAD Electrical, EPLAN, or Excel build in minutes.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>BOM and From/To wire CSV import:</strong> Import existing bills of materials and wire lists directly into a new project without redrawing schematics first.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Panel vs. field device separation:</strong> Marks external field sensors, motors, and remote solenoids separately from panel-mounted hardware so enclosure heat load stays accurate.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Catalog filter reset on clear:</strong> Clearing the part search box now restores the full filtered manufacturer and category list immediately.</li>
+              </ul>
+          </article>
+          <article id="v0-3-0" class="cl-release" aria-labelledby="v0-3-0-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.3.0</span>
+                <time datetime="2026-07-18">Jul 18, 2026</time>
+                <span class="tut-badge is-planned">Major</span>
+              </div>
+              <h3 id="v0-3-0-title">Starter industrial catalog (150+ parts), part builder, and CSV import</h3>
+              <p class="cl-summary">Start laying out North American cabinets right away, add custom parts in under two minutes, or import your shop spreadsheet library.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Starter industrial catalog:</strong> Bundled 150+ common control panel components from Phoenix Contact, Allen-Bradley, Siemens, ABB, Rittal, and Panduit.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>2-minute custom part builder:</strong> Create custom breakers, relays, VFDs, terminals, or enclosures with exact dimensions, pin names, watt loss, and SCCR ratings right inside the app.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Bulk CSV part import:</strong> Import spreadsheet part libraries with dimensions, terminal names, watt loss, and SCCR values, flagging duplicate part numbers before save.</li>
+              </ul>
+          </article>
+          </div>
+        </section>
+        <section id="v0-2" class="tut-section" tabindex="-1">
+          <div class="cl-series-head">
+            <span class="eyebrow">v0.2.x</span>
+            <h2>Core Checks &amp; Initial Release</h2>
+          </div>
+          <div class="cl-list-wrap">
+          <article id="v0-2-3" class="cl-release" aria-labelledby="v0-2-3-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.2.3</span>
+                <time datetime="2026-07-13">Jul 13, 2026</time>
+                
+              </div>
+              <h3 id="v0-2-3-title">Wall-mounted NEMA 12 thermal area fix and SCCR clarity</h3>
+              <p class="cl-summary">More accurate cooling math for sealed wall-mount enclosures and easier reading of limiting fault ratings.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-changed">Changed</span> <strong>SCCR weakest-link trace display:</strong> Highlighted the exact upstream breaker, fuse, or branch component limiting overall panel short-circuit current rating.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Thermal surface area on wall-mounted NEMA 12 cabinets:</strong> Excluded the flat rear mounting face from effective heat-dissipation surface area per IEC 60890 wall-mount installation rules.</li>
+              </ul>
+          </article>
+          <article id="v0-2-2" class="cl-release" aria-labelledby="v0-2-2-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.2.2</span>
+                <time datetime="2026-07-07">Jul 7, 2026</time>
+                
+              </div>
+              <h3 id="v0-2-2-title">French decimal CSV fix and clearer missing-rating flags</h3>
+              <p class="cl-summary">Better spreadsheet compatibility for Quebec and European shops exporting BOMs in French mode.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>French decimal comma formatting in BOM exports:</strong> Quoted numeric cells containing French decimal commas cleanly so Excel and LibreOffice Calc never split watt-loss or wire-length values across extra columns.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Missing SCCR warning text:</strong> Tightened EN/FR diagnostic messages when a part lacks published short-circuit withstand data.</li>
+              </ul>
+          </article>
+          <article id="v0-2-1" class="cl-release" aria-labelledby="v0-2-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.2.1</span>
+                <time datetime="2026-07-03">Jul 3, 2026</time>
+                
+              </div>
+              <h3 id="v0-2-1-title">Deep DIN rail rounding fix and hinge margin check</h3>
+              <p class="cl-summary">First patch tightening physical spacing checks based on early bench layout tests.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>DIN rail spacing rounding on 35x15 mm deep rails:</strong> Fixed sub-millimeter clearance rounding errors when stacking tall starters and fuse blocks on <code>TS35x15</code> deep DIN rails.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Door-hinge side margin warning:</strong> Flagged side-entry wire ducts placed too close to enclosure door hinges where cable harnesses flex during opening.</li>
+              </ul>
+          </article>
+          <article id="v0-2-0" class="cl-release" aria-labelledby="v0-2-0-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.2.0</span>
+                <time datetime="2026-06-29">Jun 29, 2026</time>
+                <span class="tut-badge is-live">Initial Release</span>
+              </div>
+              <h3 id="v0-2-0-title">Initial public release: CSA/UL 508A checks, 3D collisions, and EN/FR workspace</h3>
+              <p class="cl-summary">First KlemCAD release for independent control panel shops needing fast offline electrical, spacing, SCCR, and thermal checks.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>CSA C22.2 No. 14 / No. 286 and UL 508A rule checking:</strong> Live electrical verification flagging missing ratings, invalid connections, and code clearance issues as you design.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>3D enclosure and DIN rail collision checks:</strong> Detects overlapping components, backplate edge overhangs, and insufficient spacing inside industrial cabinets.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Wire duct fill calculation:</strong> Computes live cross-sectional fill percentages from conductor outer diameters so shop techs never overstuff slotted duct.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>SCCR weakest-link audit:</strong> Traces upstream protective devices and branch components to determine overall panel short-circuit current rating.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>IEC 60890 thermal budget:</strong> Sums component watt losses against effective enclosure surface area to estimate internal temperature rise.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>BOM and wire list CSV exports:</strong> Generates clean bills of materials and From/To wire lists directly from the active project file.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Bilingual EN/FR workspace:</strong> Full English and French interface built for Canadian and North American control panel shops.</li>
+              </ul>
+          </article>
+          </div>
+        </section>
+
+        <div class="cl-cta">
+          <div>
+            <strong>Test v0.9.0 on a real past panel build</strong>
+            <p>We work directly with independent CSA and UL 508A shops to verify labels, CNC cutouts, and rule checks ahead of v1.0.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/#early-access">Get v1.0 Updates</a>
+            <a class="btn btn-secondary" href="/tutorial/">Read Tutorials</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/changelog.html" aria-current="page">Changelog</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:hello@klemcad.com">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>&copy; 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
