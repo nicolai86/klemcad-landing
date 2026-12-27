@@ -1,0 +1,308 @@
+// KlemCAD desktop download funnel controller (/download/thank-you.html).
+// Zero dependencies, zero trackers, zero external or S3 URLs.
+// Always resolves downloads to strict same-origin /releases/<tag>/<filename> paths.
+(() => {
+  const MANIFEST_URL = '/releases/latest.json';
+  const AUTO_DOWNLOAD_DELAY_MS = 600;
+  const TAG_RE = /^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$/;
+  const FILENAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+
+  const OS_INFO = {
+    macos: {
+      label: 'macOS Apple Silicon (.dmg)',
+      shortLabel: 'macOS',
+      buttonLabel: 'Download for macOS',
+      stepsHeading: 'Install on macOS in 3 steps',
+      steps: [
+        ['Open the downloaded ', '.dmg', ' disk image file.'],
+        ['Drag ', 'KlemCAD.app', ' into your ', 'Applications', ' folder.'],
+        ['Launch KlemCAD from ', 'Applications', '. It opens your local workspace in your browser with zero cloud uploads.'],
+      ],
+    },
+    windows: {
+      label: 'Windows x64 (.zip)',
+      shortLabel: 'Windows',
+      buttonLabel: 'Download for Windows',
+      stepsHeading: 'Install on Windows in 3 steps',
+      steps: [
+        ['Right-click the downloaded ', '.zip', ' archive and select Extract All.'],
+        ['Open the extracted folder and double-click ', 'klemcad.exe', '.'],
+        ['Work locally in your browser tab. Close the KlemCAD launcher when done to stop all background helpers cleanly.'],
+      ],
+    },
+    linux: {
+      label: 'Linux x64 (.zip)',
+      shortLabel: 'Linux',
+      buttonLabel: 'Download for Linux',
+      stepsHeading: 'Install on Linux in 3 steps',
+      steps: [
+        ['Extract the downloaded ', '.zip', ' archive (for example: ', 'unzip KlemCAD-*.zip', ').'],
+        ['Open the extracted folder and run ', './klemcad', '.'],
+        ['Work locally in your browser tab. Press ', 'Ctrl+C', ' or close the launcher to stop all background helpers cleanly.'],
+      ],
+    },
+  };
+
+  function normalizeOs(raw) {
+    if (typeof raw !== 'string') return null;
+    const key = raw.trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(OS_INFO, key) ? key : null;
+  }
+
+  function isValidTag(tag) {
+    return typeof tag === 'string' && TAG_RE.test(tag);
+  }
+
+  function isValidFilename(name) {
+    if (typeof name !== 'string' || !FILENAME_RE.test(name)) return false;
+    if (name.includes('/') || name.includes('\\') || name.includes('..')) return false;
+    return true;
+  }
+
+  function buildReleasePath(tag, filename) {
+    if (!isValidTag(tag) || !isValidFilename(filename)) return null;
+    return `/releases/${tag}/${filename}`;
+  }
+
+  function formatSizeMB(bytes) {
+    if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return '';
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function resolveReleaseDownload(manifest, targetOs) {
+    const os = normalizeOs(targetOs);
+    if (!os) return null;
+    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) return null;
+
+    const tag = typeof manifest.tag_name === 'string' ? manifest.tag_name.trim() : '';
+    if (!isValidTag(tag)) return null;
+
+    const assets = Array.isArray(manifest.assets) ? manifest.assets : [];
+    const match = assets.find((asset) => {
+      if (!asset || typeof asset !== 'object') return false;
+      const assetOs = normalizeOs(asset.os);
+      const assetName = typeof asset.name === 'string' ? asset.name.trim() : '';
+      return assetOs === os && assetName !== 'SHA256SUMS.txt' && isValidFilename(assetName);
+    });
+
+    if (!match) return null;
+
+    const filename = match.name.trim();
+    const downloadPath = buildReleasePath(tag, filename);
+    const checksumsPath = buildReleasePath(tag, 'SHA256SUMS.txt');
+    if (!downloadPath || !checksumsPath) return null;
+
+    const sizeBytes =
+      typeof match.size === 'number' && Number.isFinite(match.size) && match.size > 0
+        ? match.size
+        : null;
+
+    return {
+      os,
+      tag,
+      name:
+        typeof manifest.name === 'string' && manifest.name.trim()
+          ? manifest.name.trim()
+          : `KlemCAD ${tag}`,
+      filename,
+      arch: typeof match.arch === 'string' ? match.arch.trim() : '',
+      sizeBytes,
+      sizeLabel: formatSizeMB(sizeBytes),
+      downloadPath,
+      checksumsPath,
+      prerelease: Boolean(manifest.prerelease),
+    };
+  }
+
+  // Export pure helpers for Node unit tests when loaded outside the browser.
+  if (typeof globalThis !== 'undefined') {
+    globalThis.__KLEMCAD_DOWNLOAD_HELPERS__ = {
+      MANIFEST_URL,
+      AUTO_DOWNLOAD_DELAY_MS,
+      OS_INFO,
+      normalizeOs,
+      isValidTag,
+      isValidFilename,
+      buildReleasePath,
+      formatSizeMB,
+      resolveReleaseDownload,
+    };
+  }
+
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  const chooserSection = document.getElementById('dl-chooser');
+  const activeSection = document.getElementById('dl-active');
+  const leadEl = document.getElementById('ty-lead');
+  const osBadge = document.getElementById('dl-os-badge');
+  const versionBadge = document.getElementById('dl-version-badge');
+  const sizeBadge = document.getElementById('dl-size-badge');
+  const activeHeading = document.getElementById('dl-active-heading');
+  const loadingEl = document.getElementById('dl-loading');
+  const readyEl = document.getElementById('dl-ready');
+  const readyTitle = document.getElementById('dl-ready-title');
+  const fileMeta = document.getElementById('dl-file-meta');
+  const manualLink = document.getElementById('dl-manual-link');
+  const shaLink = document.getElementById('dl-sha-link');
+  const errorEl = document.getElementById('dl-error');
+  const errorDetail = document.getElementById('dl-error-detail');
+  const retryBtn = document.getElementById('dl-retry-btn');
+  const stepsHeading = document.getElementById('dl-steps-heading');
+  const stepsList = document.getElementById('dl-steps-list');
+
+  if (!chooserSection || !activeSection) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const selectedOs = normalizeOs(params.get('os'));
+
+  if (!selectedOs) {
+    chooserSection.hidden = false;
+    activeSection.hidden = true;
+    document.title = 'Download KlemCAD Desktop | macOS, Windows, Linux';
+    return;
+  }
+
+  const osMeta = OS_INFO[selectedOs];
+  chooserSection.hidden = true;
+  activeSection.hidden = false;
+  document.title = `Downloading KlemCAD for ${osMeta.shortLabel} | KlemCAD`;
+
+  if (leadEl) {
+    leadEl.textContent = `Thanks for trying KlemCAD on ${osMeta.shortLabel}. Your download is hosted on klemcad.com and includes a 30-day Pro Shop trial.`;
+  }
+  if (osBadge) osBadge.textContent = osMeta.label;
+  if (activeHeading) activeHeading.textContent = `Preparing KlemCAD for ${osMeta.shortLabel}`;
+  if (stepsHeading) stepsHeading.textContent = osMeta.stepsHeading;
+
+  if (stepsList) {
+    stepsList.textContent = '';
+    for (const parts of osMeta.steps) {
+      const li = document.createElement('li');
+      parts.forEach((segment, idx) => {
+        if (idx % 2 === 1) {
+          const code = document.createElement('code');
+          code.textContent = segment;
+          li.appendChild(code);
+        } else if (segment) {
+          li.appendChild(document.createTextNode(segment));
+        }
+      });
+      stepsList.appendChild(li);
+    }
+  }
+
+  for (const link of document.querySelectorAll('#dl-switch-links a[data-os]')) {
+    if (link.getAttribute('data-os') === selectedOs) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+
+  let autoTriggered = false;
+  let timerId = 0;
+
+  function triggerSameOriginDownload(downloadPath, filename) {
+    if (autoTriggered || !downloadPath || !downloadPath.startsWith('/releases/')) return;
+    autoTriggered = true;
+    const anchor = document.createElement('a');
+    anchor.href = downloadPath;
+    anchor.setAttribute('download', filename);
+    anchor.hidden = true;
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+  }
+
+  function showError(message) {
+    if (loadingEl) loadingEl.hidden = true;
+    if (readyEl) readyEl.hidden = true;
+    if (errorEl) errorEl.hidden = false;
+    if (activeHeading) activeHeading.textContent = `Could not start ${osMeta.shortLabel} download`;
+    if (errorDetail) {
+      errorDetail.textContent = `${message} Check the changelog for release status or email contact@klemcad.com for help.`;
+    }
+  }
+
+  async function loadLatestRelease() {
+    if (timerId) {
+      window.clearTimeout(timerId);
+      timerId = 0;
+    }
+    if (loadingEl) loadingEl.hidden = false;
+    if (readyEl) readyEl.hidden = true;
+    if (errorEl) errorEl.hidden = true;
+    if (activeHeading) activeHeading.textContent = `Preparing KlemCAD for ${osMeta.shortLabel}`;
+
+    try {
+      const response = await fetch(MANIFEST_URL, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) {
+        throw new Error(`Release manifest returned HTTP ${response.status}.`);
+      }
+
+      const manifest = await response.json();
+      const info = resolveReleaseDownload(manifest, selectedOs);
+      if (!info) {
+        throw new Error(`No valid ${osMeta.shortLabel} package was found in the latest release manifest.`);
+      }
+
+      if (versionBadge) {
+        versionBadge.textContent = info.name;
+        versionBadge.hidden = false;
+      }
+      if (sizeBadge) {
+        if (info.sizeLabel) {
+          sizeBadge.textContent = info.sizeLabel;
+          sizeBadge.hidden = false;
+        } else {
+          sizeBadge.hidden = true;
+        }
+      }
+      if (activeHeading) {
+        activeHeading.textContent = `Downloading ${info.name} for ${osMeta.shortLabel}`;
+      }
+      if (readyTitle) {
+        readyTitle.textContent = `${info.name} is ready (${osMeta.shortLabel}).`;
+      }
+      if (fileMeta) {
+        const metaParts = [info.filename];
+        if (info.sizeLabel) metaParts.push(info.sizeLabel);
+        metaParts.push(info.downloadPath);
+        fileMeta.textContent = metaParts.join(' · ');
+      }
+      if (manualLink) {
+        manualLink.href = info.downloadPath;
+        manualLink.setAttribute('download', info.filename);
+        manualLink.textContent = info.sizeLabel
+          ? `${osMeta.buttonLabel} (${info.sizeLabel})`
+          : osMeta.buttonLabel;
+      }
+      if (shaLink) {
+        shaLink.href = info.checksumsPath;
+        shaLink.textContent = 'SHA256SUMS.txt';
+      }
+
+      if (loadingEl) loadingEl.hidden = true;
+      if (readyEl) readyEl.hidden = false;
+
+      timerId = window.setTimeout(() => {
+        triggerSameOriginDownload(info.downloadPath, info.filename);
+      }, AUTO_DOWNLOAD_DELAY_MS);
+    } catch (err) {
+      const msg = err && typeof err.message === 'string' && err.message ? err.message : 'Unable to reach release manifest.';
+      showError(msg);
+    }
+  }
+
+  if (retryBtn) {
+    retryBtn.addEventListener('click', () => {
+      autoTriggered = false;
+      loadLatestRelease();
+    });
+  }
+
+  loadLatestRelease();
+})();

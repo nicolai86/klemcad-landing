@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Download KlemCAD Desktop | macOS, Windows, Linux</title>
+  <meta name="description" content="Download KlemCAD Desktop for macOS Apple Silicon, Windows x64, or Linux x64. Includes a 30-day Pro Shop trial and offline SHA-256 checksums.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://klemcad.com/download/thank-you.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <script src="/site.js?v=3" defer></script>
+  <script src="/download/thank-you.js?v=1" defer></script>
+
+  <style>
+    @layer components {
+      .ty-hero {
+        padding-block: clamp(2.5rem, 1.8rem + 2.5vw, 4rem) clamp(3rem, 2rem + 3vw, 5rem);
+      }
+
+      .ty-wrap {
+        display: grid;
+        gap: 1.75rem;
+        max-inline-size: 62rem;
+        margin-inline: auto;
+      }
+
+      .ty-head {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .ty-head h1 {
+        font-size: clamp(1.9rem, 1.35rem + 2vw, 2.85rem);
+        letter-spacing: -0.025em;
+      }
+
+      .ty-lead {
+        color: var(--muted);
+        font-size: var(--text-lg);
+        max-inline-size: 60ch;
+      }
+
+      .ty-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: clamp(1.35rem, 1rem + 1.5vw, 2rem);
+        display: grid;
+        gap: 1.15rem;
+      }
+
+      .ty-card[hidden],
+      .ty-panel[hidden],
+      .ty-status[hidden] {
+        display: none;
+      }
+
+      .ty-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .ty-progress-wrap {
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .ty-progress-wrap label {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .ty-progress {
+        inline-size: min(22rem, 100%);
+        block-size: 0.5rem;
+      }
+
+      .ty-status {
+        padding: 0.9rem 1.05rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--surface-alt);
+        display: grid;
+        gap: 0.35rem;
+        font-size: var(--text-sm);
+      }
+
+      .ty-status.is-ok {
+        border-color: var(--ok);
+        background-color: var(--ok-soft);
+        color: var(--ink);
+      }
+
+      .ty-status.is-warn {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+        color: var(--ink);
+      }
+
+      .ty-status strong {
+        font-size: 1rem;
+      }
+
+      .ty-file-meta {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--muted);
+        word-break: break-word;
+      }
+
+      .ty-steps {
+        padding-inline-start: 1.35rem;
+        display: grid;
+        gap: 0.6rem;
+        font-size: var(--text-sm);
+        color: var(--muted);
+      }
+
+      .ty-steps li strong {
+        color: var(--ink);
+      }
+
+      .ty-steps code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        padding: 0.08rem 0.32rem;
+        border-radius: 4px;
+        background-color: var(--surface-alt);
+        color: var(--ink);
+      }
+
+      .ty-trial-box {
+        border-inline-start: 4px solid var(--accent);
+        background-color: var(--surface-alt);
+        border-radius: var(--radius-md);
+        padding: 1.1rem 1.25rem;
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .ty-trial-box h2 {
+        font-size: var(--text-h3);
+      }
+
+      .ty-trial-box p {
+        font-size: var(--text-sm);
+        color: var(--muted);
+        max-inline-size: 64ch;
+      }
+
+      .ty-switch-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem 0.85rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--border-subtle);
+        font-size: var(--text-sm);
+      }
+
+      .ty-switch-label {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .ty-switch-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+      }
+
+      .ty-switch-links a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.25rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--surface);
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: var(--text-xs);
+      }
+
+      .ty-switch-links a:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .ty-switch-links a[aria-current="page"] {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+        color: var(--ink);
+      }
+
+      .ty-verify-note {
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        background-color: var(--surface);
+        display: grid;
+        gap: 0.45rem;
+        font-size: var(--text-sm);
+      }
+
+      .ty-verify-note h2 {
+        font-size: 1rem;
+      }
+
+      .ty-verify-note p {
+        color: var(--muted);
+      }
+
+      .ty-verify-note code {
+        font-family: var(--font-mono);
+        font-size: 0.85em;
+        padding: 0.08rem 0.32rem;
+        border-radius: 4px;
+        background-color: var(--surface-alt);
+        color: var(--ink);
+      }
+
+      @media (forced-colors: active) {
+        .ty-card,
+        .ty-status,
+        .ty-trial-box,
+        .ty-switch-links a,
+        .ty-verify-note {
+          border: 1px solid CanvasText;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/live-editor/">Live Editor</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/tutorial/">Tutorials</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a class="nav-cta" href="/#pricing">See Pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ty-hero">
+    <div class="container ty-wrap">
+      <div class="ty-head">
+        <div class="ty-meta-row">
+          <span class="pill pill-ok">30-Day Pro Shop Trial</span>
+          <span class="pill pill-info">100% Offline Local Files</span>
+        </div>
+        <h1 id="main-content" tabindex="-1">Download KlemCAD Desktop</h1>
+        <p id="ty-lead" class="ty-lead">
+          Pick your operating system below to start the download. Pre-1.0 desktop builds run fully offline and include a 30-day Pro Shop trial.
+        </p>
+      </div>
+
+      <section id="dl-chooser" class="ty-card" aria-labelledby="dl-chooser-heading">
+        <h2 id="dl-chooser-heading">Choose your platform</h2>
+        <div class="dl-os-grid">
+          <a class="dl-os-card" href="/download/thank-you.html?os=macos">
+            <span class="dl-os-tag">macOS · arm64</span>
+            <strong>macOS Apple Silicon</strong>
+            <span class="dl-os-sub">Signed &amp; notarized <code>.dmg</code> disk image</span>
+            <span class="btn btn-primary dl-os-btn">Download for macOS</span>
+          </a>
+
+          <a class="dl-os-card" href="/download/thank-you.html?os=windows">
+            <span class="dl-os-tag">Windows · x64</span>
+            <strong>Windows x64</strong>
+            <span class="dl-os-sub">Portable <code>.zip</code> with signed <code>klemcad.exe</code></span>
+            <span class="btn btn-primary dl-os-btn">Download for Windows</span>
+          </a>
+
+          <a class="dl-os-card" href="/download/thank-you.html?os=linux">
+            <span class="dl-os-tag">Linux · x64</span>
+            <strong>Linux x64</strong>
+            <span class="dl-os-sub">Portable <code>.zip</code> archive with <code>./klemcad</code></span>
+            <span class="btn btn-primary dl-os-btn">Download for Linux</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="dl-active" class="ty-card" aria-labelledby="dl-active-heading" hidden>
+        <div class="ty-meta-row">
+          <span id="dl-os-badge" class="pill pill-info">Platform</span>
+          <span id="dl-version-badge" class="pill pill-ok" hidden>KlemCAD</span>
+          <span id="dl-size-badge" class="pill" hidden>Size</span>
+        </div>
+
+        <h2 id="dl-active-heading">Preparing your download</h2>
+
+        <div id="dl-loading" class="ty-progress-wrap">
+          <label for="dl-progress-bar">Looking up the latest signed KlemCAD release...</label>
+          <progress id="dl-progress-bar" class="ty-progress"></progress>
+        </div>
+
+        <div id="dl-ready" class="ty-panel" hidden>
+          <div class="ty-status is-ok" role="status" aria-live="polite">
+            <strong id="dl-ready-title">Your download will start in a moment.</strong>
+            <span id="dl-ready-note">If your browser does not start automatically, click the download button below.</span>
+            <span id="dl-file-meta" class="ty-file-meta"></span>
+          </div>
+
+          <div class="btn-row" style="margin-block-start: 1rem;">
+            <a id="dl-manual-link" class="btn btn-primary" href="/download/thank-you.html" download>Download KlemCAD</a>
+            <a id="dl-sha-link" class="btn btn-secondary" href="/changelog.html">SHA256SUMS.txt</a>
+            <a class="btn btn-secondary" href="/changelog.html">Release Notes</a>
+          </div>
+        </div>
+
+        <div id="dl-error" class="ty-panel" hidden>
+          <div class="ty-status is-warn" role="alert">
+            <strong>We could not load the latest release details right now.</strong>
+            <span id="dl-error-detail">Check the changelog for release status or email contact@klemcad.com for help.</span>
+          </div>
+
+          <div class="btn-row" style="margin-block-start: 1rem;">
+            <button type="button" id="dl-retry-btn" class="btn btn-primary">Try Again</button>
+            <a class="btn btn-secondary" href="/changelog.html">Open Changelog</a>
+            <a class="btn btn-secondary" href="mailto:contact@klemcad.com?subject=KlemCAD%20Desktop%20Download%20Help">Email contact@klemcad.com</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 id="dl-steps-heading" style="margin-block-end: 0.65rem;">Install in 3 steps</h3>
+          <ol id="dl-steps-list" class="ty-steps">
+            <li>Open the downloaded package once it finishes.</li>
+            <li>Follow your operating system instructions to extract or drag the app.</li>
+            <li>Launch KlemCAD to open your local workspace in your browser.</li>
+          </ol>
+        </div>
+
+        <div class="ty-trial-box">
+          <h2>30-day Pro Shop trial included</h2>
+          <p>
+            Every pre-1.0 desktop download ships with a 30-day Pro Shop trial so you can test multi-sheet schematics, 3D routing, DXF cutouts, and PDF packages on real panel builds. After 30 days the trial expires cleanly. Paste any purchased <code>klemcad.lic</code> key in the top-right license badge anytime to unlock forever offline (Founding Launch: <strong>$49 USD Maker</strong>, reg. $99 at v1.0, up to 60 components; <strong>$399 USD Pro Shop</strong>, reg. $499 at v1.0, unlimited).
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/#buy-pro">Buy Pro Shop ($399 USD)</a>
+            <a class="btn btn-secondary" href="/#buy-maker">Buy Maker ($49 USD)</a>
+            <a class="btn btn-secondary" href="/live-editor/">Try Browser Editor (48 Parts Free)</a>
+          </div>
+        </div>
+
+        <div class="ty-switch-bar">
+          <span class="ty-switch-label">Need another platform?</span>
+          <ul class="ty-switch-links" id="dl-switch-links">
+            <li><a href="/download/thank-you.html?os=macos" data-os="macos">macOS Apple Silicon (.dmg)</a></li>
+            <li><a href="/download/thank-you.html?os=windows" data-os="windows">Windows x64 (.zip)</a></li>
+            <li><a href="/download/thank-you.html?os=linux" data-os="linux">Linux x64 (.zip)</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ty-verify-note" aria-labelledby="verify-heading">
+        <h2 id="verify-heading">Verify your download (SHA-256)</h2>
+        <p>
+          Compare your downloaded file against <code>SHA256SUMS.txt</code> from the same release before installing on shop computers:
+          <code>shasum -a 256 KlemCAD-*.dmg</code> on macOS,
+          <code>Get-FileHash KlemCAD-*.zip -Algorithm SHA256</code> on Windows PowerShell, or
+          <code>sha256sum KlemCAD-*.zip</code> on Linux.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/live-editor/">Live Editor</a></li>
+            <li><a href="/download/thank-you.html" aria-current="page">Download</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/terms/">Terms &amp; EULA</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:contact@klemcad.com">contact@klemcad.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>&copy; 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks provide engineering design verification and pre-inspection checks only and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p class="footer-origin">Made with love in Canada.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

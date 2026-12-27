@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D industrial control panel layout viewport">
 
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script src="site.js?v=3" defer></script>
   <script src="checkout.js?v=9" defer></script>
 
@@ -203,6 +203,7 @@
 
           <div class="btn-row">
             <a class="btn btn-primary" href="/live-editor/">Try Live Editor Free</a>
+            <a class="btn btn-secondary" href="/download/thank-you.html">Download Desktop</a>
             <a class="btn btn-secondary" href="#pricing">See Lifetime License</a>
           </div>
 
@@ -538,6 +539,41 @@
       </div>
     </section>
 
+    <section id="download" class="section" aria-labelledby="download-heading" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Desktop App · 30-Day Pro Shop Trial</span>
+          <h2 id="download-heading">Install KlemCAD locally on macOS, Windows, or Linux.</h2>
+          <p>Pre-1.0 desktop downloads include a 30-day Pro Shop trial (hard expiry after 30 days) with offline <code>.ecad</code> files and zero cloud uploads. Paste any purchased Maker ($49 USD Founding Launch, reg. $99 at v1.0) or Pro Shop ($399 USD Founding Launch, reg. $499 at v1.0) <code>klemcad.lic</code> key anytime to unlock forever.</p>
+        </div>
+
+        <div class="dl-os-grid">
+          <a class="dl-os-card" href="/download/thank-you.html?os=macos">
+            <span class="dl-os-tag">macOS · arm64</span>
+            <strong>macOS Apple Silicon</strong>
+            <span class="dl-os-sub">Signed &amp; notarized <code>.dmg</code> disk image</span>
+            <span class="btn btn-primary dl-os-btn">Download for macOS</span>
+          </a>
+
+          <a class="dl-os-card" href="/download/thank-you.html?os=windows">
+            <span class="dl-os-tag">Windows · x64</span>
+            <strong>Windows x64</strong>
+            <span class="dl-os-sub">Portable <code>.zip</code> with signed <code>klemcad.exe</code></span>
+            <span class="btn btn-primary dl-os-btn">Download for Windows</span>
+          </a>
+
+          <a class="dl-os-card" href="/download/thank-you.html?os=linux">
+            <span class="dl-os-tag">Linux · x64</span>
+            <strong>Linux x64</strong>
+            <span class="dl-os-sub">Portable <code>.zip</code> archive with <code>./klemcad</code></span>
+            <span class="btn btn-primary dl-os-btn">Download for Linux</span>
+          </a>
+        </div>
+
+        <p class="dl-meta-note">Every download page includes <code>SHA256SUMS.txt</code> and 3-step install instructions. See what changed in the <a href="/changelog.html">Changelog</a>.</p>
+      </div>
+    </section>
+
     <section id="pricing" class="section section-deferred" aria-labelledby="pricing-heading" tabindex="-1">
       <div class="container">
         <div class="section-head">
@@ -764,6 +800,7 @@
           <ul class="footer-links">
             <li><a href="#pillars">Why KlemCAD</a></li>
             <li><a href="/live-editor/">Live Editor</a></li>
+            <li><a href="/download/thank-you.html">Download</a></li>
             <li><a href="#wasm-builder">Free Builder</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#pricing">Pricing</a></li>
@@ -889,6 +926,15 @@
             <li><strong>Activate offline:</strong> Place <code>klemcad.lic</code> next to the KlemCAD executable, in <code>%APPDATA%\KlemCAD\</code> (Windows) or <code>~/.config/KlemCAD/</code> (macOS/Linux), or paste the token into KlemCAD's License dialog.</li>
             <li><strong>Keep running offline forever:</strong> Zero phone-home checks and zero account login required.</li>
           </ol>
+
+          <div class="lic-dl-box">
+            <strong>Download KlemCAD Desktop</strong>
+            <div class="btn-row">
+              <a class="btn btn-secondary" href="/download/thank-you.html?os=macos">macOS (.dmg)</a>
+              <a class="btn btn-secondary" href="/download/thank-you.html?os=windows">Windows (.zip)</a>
+              <a class="btn btn-secondary" href="/download/thank-you.html?os=linux">Linux (.zip)</a>
+            </div>
+          </div>
         </div>
 
         <div id="lic-claim-error" class="lic-status is-warn" hidden></div>

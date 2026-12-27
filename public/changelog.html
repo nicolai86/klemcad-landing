@@ -233,7 +233,7 @@
         <div class="tut-meta-row">
           <span class="tut-badge is-live">Latest: v0.9.0 (v1.0 RC)</span>
           <span class="tut-badge is-std">38 Releases</span>
-          <span class="tut-badge">Jun 29 to Dec 26, 2026</span>
+          <span class="tut-badge">Jun 29 to Dec 27, 2026</span>
           <span class="tut-badge">CSA C22.2 No. 14/286 &amp; UL 508A</span>
         </div>
       </div>
@@ -270,20 +270,33 @@
             <header class="cl-release-head">
               <div class="cl-release-meta">
                 <span class="cl-version">v0.9.0</span>
-                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span class="tut-badge is-live">v1.0 RC</span>
               </div>
-              <h3 id="v0-9-0-title">Keyboard chords, guided part replacement, and v1.0 release candidate</h3>
-              <p class="cl-summary">Speed up daily drafting with two-stroke shortcuts, swap components without breaking wire maps, and polish the desktop launcher for shop-floor use.</p>
+              <h3 id="v0-9-0-title">Schematic DXF export, drive safety, FAT commissioning, 30-day Pro trial, and v1.0 RC</h3>
+              <p class="cl-summary">Export 1:1 AutoCAD R12 schematics, run drive-safety and FAT commissioning checks, test pre-1.0 desktop builds with a 30-day Pro Shop trial, and get 60 components on Maker Desktop.</p>
+              <div class="btn-row" style="margin-block-start: 0.45rem;">
+                <a class="btn btn-primary" href="/download/thank-you.html?os=macos">macOS Apple Silicon (.dmg)</a>
+                <a class="btn btn-secondary" href="/download/thank-you.html?os=windows">Windows x64 (.zip)</a>
+                <a class="btn btn-secondary" href="/download/thank-you.html?os=linux">Linux x64 (.zip)</a>
+              </div>
             </header>
               <ul class="cl-list">
-                <li><span class="cl-tag is-added">Added</span> <strong>Two-stroke keyboard chords and Which-Key HUD:</strong> Added power-user shortcut chords with a live on-screen Which-Key hint strip and a <code>?</code> shortcut guide so common layout, schematic, and export commands stay on the keyboard.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>Atomic guided part replacement:</strong> Swap a component part number across wires, terminal strips, PLC channels, backplate placement, and schematic symbols in one undoable step. Smart pin reassignment maps equivalent terminals automatically (such as <code>L1/L2/L3</code> to <code>R/S/T</code> and <code>U/V/W</code> to <code>T1/T2/T3</code>) and prevents swap cycles.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Layered 1:1 ASCII DXF R12 schematic export:</strong> Export multi-sheet or auto-generated electrical schematics to 1:1 metric AutoCAD R12 (<code>.dxf</code>) with 14 semantic layers, rotated symbols, full coil-contact cross-reference tables, French-accent ASCII transliteration, and Pro MCP export support (73 tools total).</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Drive safety, ISO 13849-1:2023 Auto-PL, FAT bench &amp; 1:1 connector pinout stickers:</strong> Added electrical drive-safety checks, VDMA 66413 XML library import, interactive Star-Ground and Megger FAT walkthrough with USB foot-pedal capture and signed bilingual FAT Certificate PDF, 1:1 printable external and mirrored internal connector stickers, IEEE 1584/519 power-quality and UL RU CoA reporting, NECA/MTM-1 labor quoting, and offline QR service HTML.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Ductless wire looms, door hinge flex, 3D tool access, creepage &amp; STEP wires:</strong> Added tie-mount zip-tie cable looms, cyclic door-hinge wire flex analysis, 3D screwdriver/wrench tool-access checks, creepage/clearance checks, design-margin sensitivity analysis, and 3D wire geometry inside exported STEP assemblies.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Internal self-checks, red About badge &amp; sanitized diagnostics zip:</strong> Added 12 internal geometry, routing, layout, and topology self-checks, live bypassed-OCPD and PSU primary-to-secondary short checks, an Engine Integrity card in the About dialog, and a one-click sanitized diagnostics <code>.zip</code> support bundle.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Pre-1.0 30-day Pro Shop trial license:</strong> Pre-1.0 desktop downloads include an offline-signed 30-day Pro Shop trial with hard expiry after 30 days and instant activation for purchased Maker ($49 USD Founding Launch) and Pro Shop ($399 USD Founding Launch) licenses.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Two-stroke keyboard chords and Which-Key HUD:</strong> Added power-user shortcut chords (such as <code>E D</code> for schematic DXF) with a live on-screen Which-Key hint strip and a <code>?</code> shortcut guide.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Atomic guided part replacement:</strong> Swap a component part number across wires, terminal strips, PLC channels, backplate placement, and schematic symbols in one undoable step.</li>
               </ul>
               <ul class="cl-list">
+                <li><span class="cl-tag is-changed">Changed</span> <strong>Maker Desktop device limit raised (29 to 60):</strong> Raised the Maker Desktop tier limit to 60 components so projects built in the 48-part free browser Live Editor always have headroom when upgrading.</li>
+                <li><span class="cl-tag is-changed">Changed</span> <strong>Auto-schematic routing polish:</strong> Added a no-route-below-component rule so synthesized schematic traces stay easier to read.</li>
                 <li><span class="cl-tag is-changed">Changed</span> <strong>Single-binary desktop launcher polish:</strong> Tightened startup readiness checks, automatic restart recovery, and clean exit teardown for the <code>klemcad</code> desktop launcher across macOS, Windows, and Linux.</li>
               </ul>
               <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Design verification disclaimers:</strong> Clarified bilingual Design Verification Aid notices across PDF covers, the About dialog, and offline service exports.</li>
                 <li><span class="cl-tag is-fixed">Fixed</span> <strong>Bench mode checkoff persistence:</strong> Fixed rare missed tablet checkoff refresh when switching between two open panel sheets during rapid wiring sign-off.</li>
                 <li><span class="cl-tag is-fixed">Fixed</span> <strong>Draft watermark alignment in French PDFs:</strong> Centered the localized DRAFT review banner cleanly on 11x17 landscape sheets when exporting with open errors.</li>
               </ul>
@@ -952,7 +965,7 @@
             <p>We work directly with independent CSA and UL 508A shops to verify labels, CNC cutouts, and rule checks ahead of v1.0.</p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="/#early-access">Get v1.0 Updates</a>
+            <a class="btn btn-primary" href="/download/thank-you.html">Download Desktop (30-Day Pro Trial)</a>
             <a class="btn btn-secondary" href="/tutorial/">Read Tutorials</a>
           </div>
         </div>
