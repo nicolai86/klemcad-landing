@@ -94,7 +94,7 @@
       action: 'buy',
       priceLabel: '$399 USD',
       title: 'KlemCAD Pro Shop Perpetual License (Founding Launch)',
-      desc: 'Founding Launch pricing ($100 off the $499 v1.0 price). Unlimited multi-cabinet projects, sheets, and parts + Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, AI / MCP automation (72 tools), and 6 months of free upgrades.',
+      desc: 'Founding Launch pricing ($100 off the $499 v1.0 price). Unlimited multi-cabinet projects, sheets, and parts + Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, AI / MCP automation (73 tools), and 6 months of free upgrades.',
       cta: 'Continue to Stripe Checkout ($399 USD)',
       stampTier: 'Pro Shop',
       needsExisting: false,

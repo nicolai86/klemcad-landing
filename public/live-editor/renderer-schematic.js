@@ -608,7 +608,8 @@
       // 1. Top/bottom horizontal power and return rails
       drawPowerRails(c, sch, tx, ty, v, baseWireW, printMode, netVolts);
 
-      // 2. Compact shielded cable ellipses
+      // 2. Compact IEC 60617 cable shield rings anchored to longest wire segment
+      const clamp = (val, lo, hi) => Math.max(lo, Math.min(hi, val));
       const cableGroups = new Map();
       for (const w of wires) {
         if (!w.cable_id || !w.points || w.points.length < 2) continue;
@@ -617,32 +618,68 @@
       }
       const shieldBonds = new Map();
       for (const cs of sch.cable_shields || []) shieldBonds.set(cs.cable_id, cs.pe_tag);
+      const selNetSet = !printMode ? getSelectedNetSet() : null;
       for (const [cid, cwires] of cableGroups.entries()) {
-        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        let bestLen = 0, bestDx = 0, bestDy = 0, bestMidX = 0, bestMidY = 0;
         for (const w of cwires) {
-          const p0 = w.points[0], p1 = w.points[w.points.length - 1];
-          const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
-          minX = Math.min(minX, mx); maxX = Math.max(maxX, mx);
-          minY = Math.min(minY, my); maxY = Math.max(maxY, my);
+          const pts = w.points;
+          for (let i = 1; i < pts.length; i++) {
+            const dx = pts[i][0] - pts[i - 1][0];
+            const dy = pts[i][1] - pts[i - 1][1];
+            const segLen = Math.abs(dx) + Math.abs(dy);
+            if (segLen > bestLen) {
+              bestLen = segLen;
+              bestDx = dx;
+              bestDy = dy;
+              bestMidX = (pts[i - 1][0] + pts[i][0]) / 2;
+              bestMidY = (pts[i - 1][1] + pts[i][1]) / 2;
+            }
+          }
         }
-        if (maxX - minX > 45 || maxY - minY > 120) continue;
-        const cx = tx((minX + maxX) / 2), cy = ty((minY + maxY) / 2);
-        const rx = Math.max(8, ((maxX - minX) / 2) * v.scale + 6);
-        const ry = Math.max(12, ((maxY - minY) / 2) * v.scale + 6);
+        if (bestLen < 0.5) continue;
+        const isHoriz = Math.abs(bestDx) >= Math.abs(bestDy);
+        const cx = tx(bestMidX), cy = ty(bestMidY);
+        const rx = isHoriz ? clamp(2.4 * v.scale, 4, 7) : clamp(5.0 * v.scale, 8, 14);
+        const ry = isHoriz ? clamp(5.0 * v.scale, 8, 14) : clamp(2.4 * v.scale, 4, 7);
+        const wireSel = !hasSel || (selNetSet
+          ? cwires.some((w) => selNetSet.has(String(w.net)) || (selected.id && w.id === selected.id))
+          : cwires.some((w) => isWireHighlighted(w)));
         c.save();
+        c.globalAlpha = wireSel ? 1 : 0.18;
         c.strokeStyle = printMode ? "#047857" : "#34d399";
-        c.lineWidth = 1.3; c.setLineDash([4, 3]);
+        c.lineWidth = 1.25; c.setLineDash([3, 2]);
         c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.stroke();
-        c.font = "700 " + Math.max(4.5, Math.min(10.5, 2.0 * v.scale)).toFixed(1) + "px ui-monospace, monospace";
+        c.setLineDash([]);
+        c.font = "700 " + clamp(2.1 * v.scale, 7.0, 10.0).toFixed(1) + "px ui-monospace, monospace";
         c.fillStyle = printMode ? "#047857" : "#34d399";
-        c.textAlign = "center";
-        c.fillText(cid, cx, cy - ry - Math.max(2.5, 1.4 * v.scale));
-        const peTag = shieldBonds.get(cid);
-        if (peTag && symMap.has(peTag)) {
-          const pe = symMap.get(peTag);
-          c.strokeStyle = printMode ? "rgba(4,120,87,0.35)" : "rgba(52,211,153,0.35)";
-          c.lineWidth = 0.9; c.setLineDash([3, 4]);
-          c.beginPath(); c.moveTo(cx, cy - ry); c.lineTo(tx(pe.x), ty(pe.y)); c.stroke();
+        if (isHoriz) {
+          c.textAlign = "center";
+          c.textBaseline = "bottom";
+          c.fillText(cid, cx, cy - ry - 4);
+        } else {
+          c.textAlign = "left";
+          c.textBaseline = "middle";
+          c.fillText(cid, cx + rx + 4, cy);
+        }
+        if (shieldBonds.has(cid)) {
+          const stub = clamp(2.2 * v.scale, 6, 10);
+          c.lineWidth = 1.1;
+          c.beginPath();
+          let gx, gy;
+          if (isHoriz) {
+            gx = cx; gy = cy + ry + stub;
+            c.moveTo(cx, cy + ry);
+            c.lineTo(gx, gy);
+          } else {
+            gx = cx - rx - stub; gy = cy + 3;
+            c.moveTo(cx - rx, cy);
+            c.lineTo(gx, cy);
+            c.lineTo(gx, gy);
+          }
+          c.moveTo(gx - 4.5, gy); c.lineTo(gx + 4.5, gy);
+          c.moveTo(gx - 2.8, gy + 2.4); c.lineTo(gx + 2.8, gy + 2.4);
+          c.moveTo(gx - 1.2, gy + 4.8); c.lineTo(gx + 1.2, gy + 4.8);
+          c.stroke();
         }
         c.restore();
       }
