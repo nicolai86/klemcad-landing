@@ -6,7 +6,7 @@ description: "How a single 5 kA or unverified power-circuit component drags an e
 category: "CSA & UL 508A"
 standards: "CSA C22.2 No. 286, CSA C22.2 No. 14, UL 508A Supplement SB"
 reading_time: "7 min read"
-author: "KlemCAD Engineering"
+author: "Raphael Randschau"
 explainer_image: "/images/blog/weakest-link-sccr-explainer.jpg"
 explainer_alt: "Technical circuit tree diagram showing a 65 kA main feeder supplying three branch circuits where one unverified 5 kA auxiliary component drags the overall control panel SCCR nameplate down to 5 kA, alongside a protected branch showing upstream current-limiting protection."
 explainer_title: "Weakest-Link SCCR Propagation in a Control Panel"

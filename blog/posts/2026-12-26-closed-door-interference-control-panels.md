@@ -6,7 +6,7 @@ description: "An HMI bezel or deep selector switch colliding with a VFD or wire 
 category: "Layout & CNC"
 standards: "CSA C22.2 No. 14 / No. 286, UL 508A, NEMA 12 / 4X"
 reading_time: "6 min read"
-author: "KlemCAD Engineering"
+author: "Raphael Randschau"
 explainer_image: "/images/blog/closed-door-interference-explainer.jpg"
 explainer_alt: "Technical side cross-section diagram of a NEMA 12 industrial control cabinet showing a door-mounted HMI and selector switch protruding inward along the Z-axis and colliding with a tall backplate-mounted VFD and its front airflow keep-out zone when the door is closed."
 explainer_title: "Closed-Door Z-Depth & Airflow Clearance Cross-Section"

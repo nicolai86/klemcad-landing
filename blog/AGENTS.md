@@ -35,8 +35,9 @@ Every blog post MUST end with a specific, meaningful call-to-action linking dire
 - Use `https://klemcad.com/#buy-pro` for individual Pro Shop seats ($499 one-time), `https://klemcad.com/#buy-team` for 5+ seat shop teams ($1,999 one-time, 1 year updates + phone support), and `https://klemcad.com/#buy-maker` for single-cabinet maker/CNC builds ($99 one-time).
 - Never reuse generic boilerplate CTA copy across posts.
 
-## 5. Future-Dated Publishing & Verification
+## 5. Future-Dated Publishing, Author & Verification
 
+- Set `author: "Raphael Randschau"` in frontmatter for every blog post (also the default in `scripts/build-blog.py`).
 - Store source posts as Markdown files in `blog/posts/YYYY-MM-DD-<slug>.md` with `date: YYYY-MM-DD`.
 - Never manually hand-edit generated files in `public/blog/`; always regenerate via `python3 scripts/build-blog.py --verify`.
 - Posts dated in the future (`date > today UTC`) or marked `draft: true` are automatically excluded from `public/blog/`, `public/blog/feed.xml`, and `public/sitemap.xml` until the daily scheduled GitHub Pages workflow publishes them on their release date.

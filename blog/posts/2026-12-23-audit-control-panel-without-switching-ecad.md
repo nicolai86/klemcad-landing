@@ -6,7 +6,7 @@ description: "Test KlemCAD as a zero-risk sidecar on a past job: drop in your ex
 category: "Shop Workflow"
 standards: "CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, IEC 60890"
 reading_time: "6 min read"
-author: "KlemCAD Engineering"
+author: "Raphael Randschau"
 explainer_image: "/images/blog/sidecar-panel-audit-explainer.jpg"
 explainer_alt: "Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a cleanroom panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list."
 explainer_title: "Sidecar Panel Audit Flow (CSV to Shop Outputs)"

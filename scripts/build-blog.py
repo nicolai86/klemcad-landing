@@ -176,7 +176,7 @@ def load_post(path: Path) -> Post:
         category=meta["category"],
         standards=standards,
         reading_time=meta.get("reading_time", "6 min read"),
-        author=meta.get("author", "KlemCAD Engineering"),
+        author=meta.get("author", "Raphael Randschau"),
         explainer_image=meta["explainer_image"],
         explainer_alt=meta["explainer_alt"],
         explainer_title=meta.get("explainer_title", "Engineering Explainer Diagram"),
@@ -709,7 +709,7 @@ def render_post_page(
                     "description": post.description,
                     "datePublished": post.date.isoformat(),
                     "dateModified": post.updated.isoformat(),
-                    "author": {"@type": "Organization", "name": post.author, "url": f"{SITE_URL}/"},
+                    "author": {"@type": "Person", "name": post.author, "url": f"{SITE_URL}/"},
                     "publisher": {"@type": "Organization", "name": "KlemCAD", "url": f"{SITE_URL}/"},
                     "image": explainer_abs,
                     "mainEntityOfPage": canonical,
@@ -778,6 +778,7 @@ def render_post_page(
         <p class="lead">{html.escape(post.description)}</p>
 
         <div class="blog-meta-bar">
+          <span class="blog-date">By {html.escape(post.author)}</span>
           <time class="blog-date" datetime="{post.date.isoformat()}">Published {format_human_date(post.date)}</time>
           <span class="tut-badge is-live">Cleanroom ECAD</span>
           {standards_badges}

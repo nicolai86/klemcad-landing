@@ -6,7 +6,7 @@ description: "Why small panel shops skip expensive per-station wiring add-on lic
 category: "Bench Ergonomics"
 standards: "CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79"
 reading_time: "6 min read"
-author: "KlemCAD Engineering"
+author: "Raphael Randschau"
 explainer_image: "/images/blog/tablet-bench-mode-explainer.jpg"
 explainer_alt: "Split technical comparison diagram showing a chaotic highlighted paper wire list and hand-measured wire spool on the left versus a clean shop tablet Bench Mode screen on the right displaying gauge/color wire batches, exact millimeter cut lengths, ferrule specs, highlighted cabinet duct path, and live wire checkoffs."
 explainer_title: "Highlighted Paper Lists vs. Shop Tablet Bench Mode"
