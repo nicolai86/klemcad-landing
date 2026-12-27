@@ -46,7 +46,7 @@
 
   <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -83,7 +83,7 @@
       "inLanguage": "en",
       "articleSection": "Bench Ergonomics",
       "keywords": "CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, control panel wiring tablet, EPLAN Smart Wiring alternative, wireman bench mode, panel shop wire cut list, Brady Phoenix Weidmuller wire labels",
-      "wordCount": 949,
+      "wordCount": 1237,
       "isAccessibleForFree": true,
       "datePublished": "2026-12-27T13:00:00Z",
       "dateModified": "2026-12-27T13:00:00Z",
@@ -179,7 +179,7 @@
           <li><a href="/tutorial/">Tutorials</a></li>
           <li><a href="/blog/" aria-current="page" class="target-current">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
-          <li><a class="nav-cta" href="https://klemcad.com/#buy-pro">Buy Lifetime License</a></li>
+          <li><a class="nav-cta" href="https://klemcad.com/#pricing">See Pricing</a></li>
         </ul>
       </nav>
     </div>
@@ -201,9 +201,9 @@
         <p class="lead">Replace highlighted paper wire lists and costly shop-floor add-ons with KlemCAD&#x27;s read-only /bench tablet view: 3D cut lengths, ferrules, and live checkoffs.</p>
 
         <div class="blog-meta-bar">
-          <span class="blog-date">By Raphael Randschau</span>
+          <span class="blog-date">By <a href="/impressum/#operator">Raphael Randschau</a></span>
           <time class="blog-date" datetime="2026-12-27">Published December 27, 2026</time>
-          <span class="tut-badge is-live">Cleanroom ECAD</span>
+          <span class="tut-badge is-live">Standalone Local-First ECAD</span>
           <span class="tut-badge is-std">CSA C22.2 No. 14 / No. 286</span>
           <span class="tut-badge is-std">UL 508A</span>
           <span class="tut-badge is-std">NFPA 79</span>
@@ -216,9 +216,10 @@
         <div class="tut-sidebar-title">On this page</div>
         <ul class="tut-toc-list">
           <li><a href="#where-bench-hours-actually-disappear">Where bench hours actually disappear</a></li>
-          <li><a href="#how-klemcad-s-bench-mode-fixes-the-bench-for-0-per-station">How KlemCAD&#x27;s `/bench` mode fixes the bench for $0 per station</a></li>
+          <li><a href="#the-payback-math-for-a-4-table-panel-shop">The payback math for a 4-table panel shop</a></li>
+          <li><a href="#how-klemcad-s-bench-mode-fixes-the-bench-for-0-per-station">How KlemCAD&#x27;s /bench mode fixes the bench for $0 per station</a></li>
           <li><a href="#printer-ready-labels-without-retyping-spreadsheets">Printer-ready labels without retyping spreadsheets</a></li>
-          <li><a href="#offline-and-cleanroom-on-your-own-shop-lan">Offline and cleanroom on your own shop LAN</a></li>
+          <li><a href="#try-bench-on-day-1-without-switching-ecad-software">Try /bench on Day 1 without switching ECAD software</a></li>
           <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
         </ul>
 
@@ -232,8 +233,9 @@
 
         <div class="blog-side-cta">
           <strong>Own KlemCAD forever</strong>
-          <p>Perpetual offline ECAD from $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
+          <p>Perpetual offline ECAD: $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
           <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Shop Team or Pro Shop</a>
+          <a class="btn btn-secondary" href="/samples/klemcad-sample-brady-labels.csv" download>Download Sample Brady Labels CSV</a>
         </div>
       </aside>
 
@@ -267,11 +269,17 @@
 
           <p>When you time a real cabinet build from stripped backplate to FAT power-up, wire termination is rarely slowed down by turning a screwdriver. The real time sinks happen before the wire ever hits a terminal clamp:</p>
 
-          <ul><li><strong>Switching spools constantly:</strong> Working through a sheet-by-sheet schematic forces the wireman to jump back and forth between 14 AWG red, 18 AWG blue, 12 AWG black, and 16 AWG green/yellow over and over.</li><li><strong>Cutting long &quot;just to be safe&quot;:</strong> Without accurate 3D routed cut lengths, wiremen add 150 to 250 mm of extra slack to every lead, wasting copper and stuffing wire ducts past the 40% shop-floor fill target (or even the 50% NFPA 79 Section 13.5.2 limit).</li><li><strong>Hunting down From/To pins across sheets:</strong> Tracing an off-page signal from Sheet 2 to Sheet 5 just to verify which side of <code>TB_CTRL</code> a wire lands on costs minutes per lead and causes missed terminations.</li><li><strong>Double-counting comb jumpers:</strong> Spreadsheet wire lists often mix physical wires with terminal-block jumper bars, confusing prep work and leaving extra cut leads sitting on the bench.</li><li><strong>Two wiremen sharing one big cabinet:</strong> On larger multi-rail enclosures, paper checklists make it easy for two builders on opposite shifts or opposite bays to duplicate or skip a wire.</li></ul>
+          <ul><li><strong>Switching spools constantly:</strong> Working through a sheet-by-sheet schematic forces the wireman to jump back and forth between 14 AWG red, 18 AWG blue, 12 AWG black, and 16 AWG green/yellow over and over.</li><li><strong>Cutting long &quot;just to be safe&quot;:</strong> Without accurate 3D routed cut lengths, wiremen add 150 to 250 mm of extra slack to every lead, wasting copper and stuffing wire ducts past the 40% shop-floor fill target (or even the 50% raceway and wireway fill limit in NFPA 79 Section 13.5.2, 2021 and 2024 editions).</li><li><strong>Hunting down From/To pins across sheets:</strong> Tracing an off-page signal from Sheet 2 to Sheet 5 just to verify which side of <code>TB_CTRL</code> a wire lands on costs minutes per lead and causes missed terminations.</li><li><strong>Double-counting comb jumpers:</strong> Spreadsheet wire lists often mix physical wires with terminal-block jumper bars, confusing prep work and leaving extra cut leads sitting on the bench.</li><li><strong>Two wiremen sharing one big cabinet:</strong> On larger multi-rail enclosures, paper checklists make it easy for two builders on opposite shifts or opposite bays to duplicate or skip a wire.</li></ul>
+
+          <h2 id="the-payback-math-for-a-4-table-panel-shop">The payback math for a 4-table panel shop</h2>
+
+          <p>Do the quick bench math on a typical 40-to-60-device control cabinet. If grouping wire prep by gauge and color and cutting from verified millimeter schedules saves just <strong>2 to 3 hours per panel</strong> at an <strong>$85 to $100/hr</strong> loaded shop labor rate, that is <strong>$170 to $300 saved on every single build</strong>.</p>
+
+          <p>At that rate, <strong>KlemCAD Pro Shop ($499 one-time) pays for itself in 2 to 3 cabinets</strong>, before counting the recurring per-station add-on fees you avoid across four build benches. For larger shops with five or more controls engineers, <strong>Shop Team ($1,999 one-time)</strong> covers 5+ engineering seats, unlimited <code>/bench</code> tablets, 1 full year of upgrades, and direct phone support.</p>
 
           <h2 id="how-klemcad-s-bench-mode-fixes-the-bench-for-0-per-station">How KlemCAD&#x27;s <code>/bench</code> mode fixes the bench for $0 per station</h2>
 
-          <p>KlemCAD includes a built-in <strong>Wireman Bench Mode (<code>/bench</code>)</strong> that opens in any browser on a cheap shop tablet, laptop, or benchtop monitor over your local shop network, with <strong>zero extra seat fees</strong> and <strong>zero cloud uploads</strong>.</p>
+          <p>KlemCAD includes a built-in <strong>Wireman Bench Mode (<code>/bench</code>)</strong> that works on any shop tablet with zero IT friction: <strong>start KlemCAD on your engineering PC, open the local <code>/bench</code> URL on any iPad, Chromebook, or $120 Android tablet on shop Wi-Fi, and you are live</strong> with zero per-station license fees, zero cloud accounts, and zero firewall headaches.</p>
 
           <p>Because <code>/bench</code> is strictly <strong>Read-Only Shop</strong> mode, wiremen can tap wires, collapse or expand gauge/color groups, and check off completed runs all day without any risk of accidentally moving a DIN rail or editing a schematic symbol.</p>
 
@@ -296,19 +304,21 @@
 
           <p>Here is what changes on the bench immediately:</p>
 
-          <ol><li><strong>Batch by gauge, insulation, and color.</strong> Wires are grouped automatically so a wireman can pick up the 18 AWG blue spool once, cut and ferrule the entire 24VDC control batch in one pass, print matching labels, and land them straight into the cabinet.</li><li><strong>Real 3D routed cut lengths, not Manhattan guesses.</strong> KlemCAD&#x27;s cleanroom 3D wire router calculates real terminal-to-duct finger-slot exits, smooth corner bends, and duct lane packing so every cut length reflects the actual path inside the enclosure, while catching tight bend radii (<code>DUCT-005</code>) before build day.</li><li><strong>Tap any wire to highlight its path.</strong> Clicking or tapping a wire row highlights its exact <code>From Pin -&gt; Duct Path -&gt; To Pin</code> directly on the embedded backplate mini-map, eliminating sheet-flipping during wiring.</li><li><strong>Live checkoffs synced across the bench.</strong> When one wireman checks off a landed wire on a tablet, the local KlemCAD server updates progress live for every other station viewing that panel. No stale paper binders and no browser-only lost checkboxes.</li><li><strong>Comb jumpers stay out of the cut list.</strong> Terminal block bridge bars (like Phoenix Contact <code>FBS</code> comb jumpers) sit in the center bridge shaft, so KlemCAD rolls them onto the BOM with your end clamps and end plates without ever polluting the wire cut list or consuming a wire clamp.</li></ol>
+          <ol><li><strong>Batch by gauge, insulation, and color.</strong> Wires are grouped automatically so a wireman can pick up the 18 AWG blue spool once, cut and ferrule the entire 24VDC control batch in one pass, print matching labels, and land them straight into the cabinet.</li><li><strong>Real 3D routed cut lengths with physical allowances (not short guesses).</strong> Every lead wireman right away asks: <em>what about strip length, ferrule collar clearance, terminal Z-entry height, and door-hinge loops?</em> KlemCAD&#x27;s standalone 3D wire router measures the actual 3D arc from each terminal clamp&#x27;s exact <code>(X, Y, Z)</code> entry vector, adds a straight ferrule exit stub (<code>8 to 12 mm</code> by gauge) into the <code>12.5 mm</code> duct finger slot, packs wires into outer and inner corner lanes inside the duct, and automatically adds per-end strip allowances (<code>strip_from</code> + <code>strip_to</code> from explicit ferrule specs or <code>10 / 12 / 16 mm</code> gauge defaults flagged for your shop crimpers), a <strong>120 mm door-hinge flexing loop</strong> (with stricter <code>10x OD</code> flexing bend-radius checks) on any wire crossing to the door, and inter-panel conduit allowances on multi-cabinet jobs. Tight bend radii (<code>DUCT-005</code>) are flagged before anyone picks up a spool.</li><li><strong>Tap any wire to highlight its path.</strong> Clicking or tapping a wire row highlights its exact <code>From Pin -&gt; Duct Path -&gt; To Pin</code> directly on the embedded backplate mini-map, eliminating sheet-flipping during wiring.</li><li><strong>Live checkoffs synced across the bench.</strong> When one wireman checks off a landed wire on a tablet, the local KlemCAD server updates progress live for every other station viewing that panel. No stale paper binders and no browser-only lost checkboxes.</li><li><strong>Comb jumpers stay out of the cut list.</strong> Terminal block bridge bars (like Phoenix Contact <code>FBS</code> comb jumpers) sit in the center bridge shaft, so KlemCAD rolls them onto the BOM with your end clamps and end plates without ever polluting the wire cut list or consuming a wire clamp.</li></ol>
 
           <h2 id="printer-ready-labels-without-retyping-spreadsheets">Printer-ready labels without retyping spreadsheets</h2>
 
           <p>Cut lists are only half the job on the bench. Re-keying wire tags into label printer software is where typos happen (<code>W104</code> printed as <code>W140</code>).</p>
 
-          <p>From the main export bar, KlemCAD exports cleanroom CSV files formatted directly for <strong>Brady</strong>, <strong>Phoenix Contact</strong>, and <strong>Weidmüller</strong> label printers, sorted wire cut lists (by Wire ID, Gauge &amp; Color, or Terminal Strip), and Phoenix Contact PROJECT complete terminal-rail handoff files. Right inside <code>/bench</code>, one-click <strong>Download Labels CSV</strong> and <strong>Download Cut List CSV</strong> buttons stay pinned in the top bar for the bench wireman.</p>
+          <p>From the main export bar, KlemCAD exports zero-dependency CSV files formatted directly for <strong>Brady</strong>, <strong>Phoenix Contact</strong>, and <strong>Weidmüller</strong> label printers, sorted wire cut lists (by Wire ID, Gauge &amp; Color, or Terminal Strip), and Phoenix Contact PROJECT complete terminal-rail handoff files. Right inside <code>/bench</code>, one-click <strong>Download Labels CSV</strong> and <strong>Download Cut List CSV</strong> buttons stay pinned in the top bar for the bench wireman.</p>
 
-          <div class="table-wrap"><table><thead><tr><th>Bench task</th><th>Paper + Excel workflow</th><th>KlemCAD <code>/bench</code> workflow</th></tr></thead><tbody><tr><td><strong>Extra shop-floor seat cost</strong></td><td>$0 (paper) or quote-based per-station annual add-on licenses</td><td><strong>$0 per station</strong> over local shop network</td></tr><tr><td><strong>Wire cut lengths</strong></td><td>Hand-measured or rough Manhattan estimate</td><td><strong>Exact 3D duct-routed length (mm)</strong></td></tr><tr><td><strong>Wire batching</strong></td><td>Manual highlighters by schematic sheet</td><td><strong>Auto-grouped by gauge, insulation, and color</strong></td></tr><tr><td><strong>Multi-wireman handoff</strong></td><td>Paper binder notes</td><td><strong>Live server-synced checkoffs</strong></td></tr><tr><td><strong>Label printer prep</strong></td><td>Manual re-entry or brittle macros</td><td><strong>Direct Brady, Phoenix, and Weidmüller CSVs</strong></td></tr></tbody></table></div>
+          <p>Want to test-import real KlemCAD files into your shop printer software right now? Download a real <a href="/samples/klemcad-sample-brady-labels.csv">sample Brady label CSV</a>, <a href="/samples/klemcad-sample-phoenix-labels.csv">sample Phoenix Contact CSV</a>, or <a href="/samples/klemcad-sample-wire-cut-list.csv">millimeter wire cut list CSV</a> exported straight from KlemCAD.</p>
 
-          <h2 id="offline-and-cleanroom-on-your-own-shop-lan">Offline and cleanroom on your own shop LAN</h2>
+          <div class="table-wrap"><table><thead><tr><th>Bench task</th><th>Paper + Excel workflow</th><th>KlemCAD <code>/bench</code> workflow</th></tr></thead><tbody><tr><td><strong>Extra shop-floor seat cost</strong></td><td>$0 (paper) or quote-based per-station annual add-on licenses</td><td><strong>$0 per station</strong> over local shop network</td></tr><tr><td><strong>Wire cut lengths</strong></td><td>Hand-measured or rough Manhattan estimate</td><td><strong>3D duct-routed length + strip &amp; door-hinge allowances (mm)</strong></td></tr><tr><td><strong>Wire batching</strong></td><td>Manual highlighters by schematic sheet</td><td><strong>Auto-grouped by gauge, insulation, and color</strong></td></tr><tr><td><strong>Multi-wireman handoff</strong></td><td>Paper binder notes</td><td><strong>Live server-synced checkoffs</strong></td></tr><tr><td><strong>Label printer prep</strong></td><td>Manual re-entry or brittle macros</td><td><strong>Direct Brady, Phoenix, and Weidmüller CSVs</strong></td></tr></tbody></table></div>
 
-          <p>Panel shops often run air-gapped or local-only networks for customer confidentiality. KlemCAD is a ground-up <strong>cleanroom implementation</strong> that runs locally on macOS, Windows, and Linux with plain local <code>.ecad</code> files. Opening <code>/bench</code> on a shop tablet talks only to your local machine on the shop LAN, with zero internet connection, zero cloud account, and zero per-seat subscription tax. Walk through terminal strips and <code>/bench</code> step by step in <a href="/tutorial/04-terminals-and-bench-mode/">Lesson 04: Terminals &amp; Bench Mode</a>, or read how to bring an existing job straight into <code>/bench</code> with the <a href="/blog/audit-control-panel-without-switching-ecad/">sidecar CSV workflow</a>.</p>
+          <h2 id="try-bench-on-day-1-without-switching-ecad-software">Try <code>/bench</code> on Day 1 without switching ECAD software</h2>
+
+          <p>You do not need to redraw your shop schematics to put <code>/bench</code> on a wiring table. Export your BOM CSV and From/To wire list from an existing AutoCAD Electrical or EPLAN job, drop parts onto the rails in KlemCAD (follow the <a href="/blog/audit-control-panel-without-switching-ecad/">sidecar CSV workflow</a> and <a href="/tutorial/04-terminals-and-bench-mode/">Lesson 04: Terminals &amp; Bench Mode</a>), and open <code>/bench</code> on a shop tablet the same afternoon. Everything runs locally on macOS, Windows, and Linux over your own shop LAN, with zero internet dependency and zero per-seat subscription tax.</p>
 
           <blockquote class="is-check"><p><strong>Takeaway:</strong> You do not need an enterprise software suite to run a digital wiring bench. Give your wiremen grouped gauge/color batches, accurate millimeter cut lengths, a highlighted wire path mini-map, and direct printer labels on any tablet you already own.</p></blockquote>
         </div>
@@ -337,13 +347,24 @@
           </div>
         </section>
 
+        <aside class="blog-author-box" aria-label="About the author">
+          <div class="blog-author-avatar" aria-hidden="true">RR</div>
+          <div class="blog-author-meta">
+            <strong>Written by <a href="/impressum/#operator">Raphael Randschau</a> · Founder &amp; Developer of KlemCAD (British Columbia, Canada)</strong>
+            <p>Building standalone, offline industrial control panel ECAD directly with North American CSA C22.2 No. 14/286 and UL 508A shops. Send a sample BOM or question anytime to <a href="mailto:contact@klemcad.com">contact@klemcad.com</a>.</p>
+          </div>
+        </aside>
+
         <section class="blog-cta-box" aria-label="Next steps">
           <h2>Put Wireman Bench Mode on every build table for $0 per station</h2>
           <p>KlemCAD Pro Shop ($499 one-time) and Shop Team ($1,999 for 5+ seats with 1 year of updates and phone support) both include unlimited read-only /bench tablet stations on your local shop network, plus Brady, Phoenix Contact, and Weidmüller label exports.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Shop Team or Pro Shop</a>
-            <a class="btn btn-secondary" href="/tutorial/04-terminals-and-bench-mode/">Walkthrough: Terminal Strips &amp; Bench Mode</a>
+            <a class="btn btn-secondary" href="/samples/klemcad-sample-brady-labels.csv" download>Download Sample Brady Labels CSV</a>
           </div>
+          <p class="blog-cta-sub">
+            Want to see the exact workflow first? <a href="/tutorial/04-terminals-and-bench-mode/">Walkthrough: Terminal Strips &amp; Bench Mode</a> or try the <a href="/#wasm-builder">free single-cabinet browser builder</a>.
+          </p>
         </section>
 
         <nav class="tut-pager" aria-label="Article pagination">
@@ -376,7 +397,7 @@
             <span>Klem<span class="logo-cad">CAD</span></span>
           </a>
           <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
-            Cleanroom, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+            Standalone, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
           </p>
         </div>
 

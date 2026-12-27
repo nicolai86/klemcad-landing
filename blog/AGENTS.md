@@ -2,12 +2,11 @@
 
 These rules apply permanently to every agent and contributor creating, editing, or reviewing blog content under `blog/`, `scripts/build-blog.py`, or `public/blog/`. All root rules in [../AGENTS.md](../AGENTS.md) also apply.
 
-## 1. Cleanroom Implementation Emphasis
+## 1. Original, Standalone Implementation Framing
 
-Every blog post that discusses KlemCAD's software, checks, file formats, or standards calculations MUST clearly reflect and emphasize that **everything in KlemCAD is a cleanroom implementation**:
+KlemCAD is a ground-up cleanroom implementation built from first principles and published engineering standards (CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, IEC 60890), with zero reverse-engineering, zero copied vendor databases, and zero copyleft dependencies.
 
-- Built from scratch from first principles and published engineering standards (CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, IEC 60890), with zero reverse-engineering of legacy ECAD software, zero copied proprietary vendor libraries or databases, and zero copyleft dependencies.
-- File compatibility with industry tools and shop printers (BOM and Wire List CSVs, 1:1 DXF R12 cutouts, Brady / Phoenix Contact / Weidmüller label exports, Phoenix PROJECT complete, Rittal RiTherm, eCl@ss, AutomationML, L5X) is cleanroom interoperability built against open or documented formats.
+- **Avoid the word "cleanroom" in customer-facing headlines, badges, and body copy.** In industrial automation, "cleanroom" signals ISO-classified pharma or semiconductor facilities. Use buyer-centric phrasing instead: *"native, standalone (no AutoCAD runtime required)"*, *"built from scratch for local shop LANs"*, or *"zero-dependency"*. Keep the word *"cleanroom"* strictly in the legal/trademark footer and internal engineering docs.
 - Never imply KlemCAD wraps, forks, decompiles, or embeds proprietary legacy CAD engines.
 
 ## 2. Mandatory Explainer Image on Every Post
@@ -31,7 +30,7 @@ Only set `neon_reviewed: true` in the post's frontmatter after the `Gemini Neon 
 
 Every blog post MUST end with a specific, meaningful call-to-action linking directly to `https://klemcad.com/#buy-pro`, `https://klemcad.com/#buy-team`, `https://klemcad.com/#buy-maker`, or `https://klemcad.com/#pricing` (configured via frontmatter fields `cta_heading`, `cta_body`, `cta_button`, and `cta_url`):
 
-- Tie the CTA directly to the exact pain point solved in that post (for example, auditing an existing BOM/wire list, generating traceable SCCR workbooks, catching closed-door clashes before cutting steel, or running `$0/station` tablet Bench Mode).
+- Tie the CTA directly to the exact pain point solved in that post (for example, auditing an existing BOM/wire list, generating traceable SCCR workbooks, catching closed-door clashes before cutting steel, or running `$0/station` tablet Bench Mode), include a brief Day-1 low-friction adoption transition (no full schematic rewrite required), and pair the buy button with a real downloadable KlemCAD sample output (`sample_url` / `sample_label` from `public/samples/`) whenever applicable.
 - Use `https://klemcad.com/#buy-pro` for individual Pro Shop seats ($499 one-time), `https://klemcad.com/#buy-team` for 5+ seat shop teams ($1,999 one-time, 1 year updates + phone support), and `https://klemcad.com/#buy-maker` for single-cabinet maker/CNC builds ($99 one-time).
 - Never reuse generic boilerplate CTA copy across posts.
 

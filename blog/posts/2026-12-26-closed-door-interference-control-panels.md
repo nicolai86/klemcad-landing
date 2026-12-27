@@ -21,6 +21,8 @@ screenshot_caption: "**Caught before the punch press runs:** KlemCAD computes th
 screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "5. Tutorial 02: Door Cutouts & Closed-Door Interference (PHYS-006)" :: fixtures/m2-layout-dxf/door_interference.ecad'
 related_tutorial: "/tutorial/02-layout-and-door-cutouts/"
 related_tutorial_title: "Walkthrough: Backplate Layout & 1:1 Door DXFs"
+sample_url: "/samples/klemcad-sample-door-cutouts.dxf"
+sample_label: "Download Real 1:1 Door Cutout DXF"
 cta_heading: "Catch your next door crash before the laser or punch press starts"
 cta_body: "One saved NEMA 4X stainless door pays for KlemCAD Pro Shop ($499 one-time, $99 Maker for single-cabinet builds, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support). Check closed-door 3D clearances live and export 1:1 CNC DXF R12 cutouts straight from placed parts."
 cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
@@ -28,7 +30,7 @@ cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "How deep do door-mounted HMIs and 22 mm selector switches typically protrude inside a control cabinet?"
 faq_1_a: "A 10-inch HMI with rear Ethernet and 24V power connectors commonly protrudes 60 to 85 mm behind the inside door face, and a 22 mm selector switch or E-stop with stacked contact blocks often reaches 55 to 75 mm."
 faq_2_q: "What DXF format and layers does KlemCAD export for CNC lasers, plasma tables, and turret punches?"
-faq_2_a: "KlemCAD exports cleanroom 1:1 millimeter ASCII DXF R12 (AC1009) files separated into PANEL_OUTLINE, CUTOUT_PROFILE (lines, arcs, and circles), DRILL_CENTERS, KEEPOUT_ZONES (bezel clearance envelopes), ETCH_LABELS, and DRAFT_WATERMARK on unverified drafts."
+faq_2_a: "KlemCAD exports standalone, zero-dependency 1:1 millimeter ASCII DXF R12 (AC1009) files separated into PANEL_OUTLINE, CUTOUT_PROFILE (lines, arcs, and circles with zero splines), DRILL_CENTERS, KEEPOUT_ZONES (bezel clearance envelopes), ETCH_LABELS, and DRAFT_WATERMARK on unverified drafts."
 faq_3_q: "Does KlemCAD check door devices against VFD airflow keep-out zones?"
 faq_3_a: "Yes. Alongside direct closed-door physical collisions (PHYS-006), KlemCAD checks door-mounted rear protrusions against VFD, power supply, and transformer airflow keep-out envelopes (PHYS-003)."
 draft: false
@@ -58,7 +60,7 @@ Mixing up those two frames by hand during DXF prep flips an HMI or disconnect ha
 
 ## Checking the closed door in 3D before cutting steel
 
-KlemCAD is a **cleanroom ECAD implementation** built from first principles, so every placed device carries its exact physical dimensions, mounting surface, and internal door protrusion in one unified model.
+KlemCAD is a **native, standalone ECAD app (no AutoCAD runtime required)** built from scratch, so every placed device carries its exact physical dimensions, mounting surface, and internal door protrusion in one unified model.
 
 When you place an HMI, pilot light, or selector switch on the door, KlemCAD calculates its exact closed-door internal volume from the inside face of the door back toward the subpanel and checks four rules automatically:
 
@@ -66,8 +68,18 @@ When you place an HMI, pilot light, or selector switch on the door, KlemCAD calc
 | --- | --- | --- |
 | **`PHYS-006`** | Door-mounted internal protrusion vs. backplate devices, wire ducts, and DIN rails. | Catches physical door-closing collisions before any cutout is machined. |
 | **`PHYS-001`** | Door-device vs. door-device overlap across each device's modeled body and rear protrusion envelope. | Stops pilot devices and HMI bezels from interfering with each other on the door face. |
-| **`PHYS-002`** | Door 2D bounds and total depth vs. enclosure internal depth. | Ensures deep hardware never exceeds cabinet depth or encroaches on gasket flanges. |
+| **`PHYS-002`** | Door 2D surface bounds and modeled rear depth vs. enclosure internal depth. | Ensures deep hardware never exceeds cabinet depth or lands outside the door boundary. |
 | **`PHYS-003`** | Door protrusion encroaching into VFD, PSU, or transformer airflow keep-out zones. | Protects thermal margins and manufacturer UL/CSA spacing requirements. |
+
+One practical boundary to keep in mind: `PHYS-002`, `PHYS-003`, and `PHYS-006` check every modeled device, DIN rail, wire duct, and airflow keep-out zone automatically, but door stiffener channels, print pockets, and rotary disconnect shafts are only checked if you include them in your part clearances or keep-out margins. When entering a custom HMI or selector switch, include the plugged-in Ethernet/24V cable clearance or stacked contact block depth in its rear protrusion value.
+
+## Where do Z-depths and cutout profiles come from?
+
+A common objection to automated 3D layout checks is library data entry: nobody wants to spend an afternoon drawing CAD blocks before checking a single door. KlemCAD keeps setup fast in three ways:
+
+- **Built-in starter library:** Common Phoenix Contact, Eaton, Allen-Bradley, and Siemens components plus standard enclosures, DIN rails, and slotted wire ducts ship ready to drop onto a rail.
+- **Offline vendor package import:** Import manufacturer eCl@ss XML and `.edz` archives directly on your local machine without waiting on a cloud portal.
+- **Under-2-minute Part Builder:** For a custom HMI, pushbutton, or drive not in the starter pack, enter overall width/height/depth, internal door protrusion, and cutout shape (circle, rectangle with corner radius, or polygon) once in the local Part Builder and reuse it across every future job.
 
 [[SCREENSHOT]]
 
@@ -77,14 +89,21 @@ In many shops, cutouts are drawn manually as separate CAD rectangles and circles
 
 In KlemCAD, device cutouts are **derived directly from the placed device and its catalog cutout profile**. Move the HMI in 2D or 3D, and its cutout aperture, corner radii, and mounting bolt holes move with it automatically.
 
-When the layout passes with zero clearance errors, export **1:1 ASCII DXF R12** files straight from KlemCAD (generated by a cleanroom, zero-dependency DXF writer built for universal compatibility with laser, plasma, waterjet, turret punch, and CNC mill controllers):
+When the layout passes with zero clearance errors, export **1:1 metric ASCII DXF R12 (`AC1009`)** files straight from KlemCAD (generated by a native, zero-dependency DXF writer built specifically for laser, plasma, waterjet, turret punch, and CNC mill controllers):
 
+- **Zero splines and zero degenerate segments:** Every aperture uses pure `LINE`, `ARC`, and `CIRCLE` closed contours at 1:1 millimeter scale (`$MEASUREMENT = 1`), with zero-length segments stripped automatically so CAM nesting software imports cleanly on the first load.
 - **`PANEL_OUTLINE`:** Exact enclosure door or backplate boundary at 1:1 millimeter scale.
 - **`CUTOUT_PROFILE`:** Closed contour profiles (lines, arcs, and circles) for rectangular, circular, polygonal, and rounded-corner apertures plus mounting holes.
 - **`DRILL_CENTERS`:** Exact center points and crosshairs for punch or drill cycles.
 - **`KEEPOUT_ZONES`:** Bezel clearance envelopes around panel cutouts.
 - **`ETCH_LABELS`:** Clean device tags ready for laser etching or fabrication reference.
 
-If an unresolved `PHYS-006` door collision or unplaced part remains, KlemCAD blocks production DXF export by default. You can still pull a review copy by explicitly allowing an unverified draft, which places a clear `DRAFT_WATERMARK` layer across the DXF so nobody loads an unapproved file onto the CNC bed by accident. For the full hands-on sequence, follow [Lesson 02: Layout & Door DXFs](/tutorial/02-layout-and-door-cutouts/), or see how shops run these checks on existing jobs via the [sidecar CSV audit workflow](/blog/audit-control-panel-without-switching-ecad/).
+Want to inspect the actual CAD output before paying anything? [Download a real 1:1 KlemCAD Door Cutout DXF](/samples/klemcad-sample-door-cutouts.dxf) (exported from a zero-error NEMA 12 build with a rounded-corner HMI aperture and 22.5 mm pushbutton) and open it directly in AutoCAD, LibreCAD, Fusion, or your shop nesting software.
 
-> **Check:** Before sending any enclosure door to the laser or punch, verify three numbers together: `enclosure_internal_depth`, `subpanel_standoff + rail + tallest_backplate_device`, and `door_device_internal_protrusion` (including plugged-in cables and stacked contact blocks). Let the layout check prove the gap in 3D instead of eyeballing two flat drawings.
+If an unresolved `PHYS-006` door collision or unplaced part remains, KlemCAD blocks production DXF export by default. You can still pull a review copy by explicitly allowing an unverified draft, which places a clear `DRAFT_WATERMARK` layer across the DXF so nobody loads an unapproved file onto the CNC bed by accident.
+
+## How to test door checks on Day 1 without redrawing schematics
+
+You do not need to abandon AutoCAD Electrical or EPLAN to catch door crashes. Export your BOM CSV and From/To wire list from one tight cabinet, drop your backplate and door hardware onto the enclosure in KlemCAD (see [Lesson 02: Layout & Door DXFs](/tutorial/02-layout-and-door-cutouts/) and the [sidecar CSV audit workflow](/blog/audit-control-panel-without-switching-ecad/)), and export verified 1:1 DXFs before the steel hits the punch press.
+
+> **Check:** Before sending any enclosure door to the laser or punch, verify one simple clearance rule: **Enclosure internal depth must exceed Subpanel standoff + DIN rail height + tallest backplate device depth + door device rear depth (including plugged-in cables and stacked contact blocks).** Let the 3D clearance check prove the gap instead of eyeballing two flat drawings.

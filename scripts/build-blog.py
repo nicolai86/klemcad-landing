@@ -89,6 +89,8 @@ class Post:
     screenshot_source: str
     related_tutorial: str
     related_tutorial_title: str
+    sample_url: str
+    sample_label: str
     cta_heading: str
     cta_body: str
     cta_button: str
@@ -215,6 +217,8 @@ def load_post(path: Path) -> Post:
         screenshot_source=meta.get("screenshot_source", ""),
         related_tutorial=meta.get("related_tutorial", "/tutorial/"),
         related_tutorial_title=meta.get("related_tutorial_title", "Browse all KlemCAD tutorials"),
+        sample_url=meta.get("sample_url", ""),
+        sample_label=meta.get("sample_label", ""),
         cta_heading=meta["cta_heading"],
         cta_body=meta["cta_body"],
         cta_button=meta["cta_button"],
@@ -468,7 +472,7 @@ def render_header(active_blog: bool = True) -> str:
           <li><a href="/tutorial/">Tutorials</a></li>
           <li><a href="/blog/"{blog_attr}>Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
-          <li><a class="nav-cta" href="https://klemcad.com/#buy-pro">Buy Lifetime License</a></li>
+          <li><a class="nav-cta" href="https://klemcad.com/#pricing">See Pricing</a></li>
         </ul>
       </nav>
     </div>
@@ -485,7 +489,7 @@ def render_footer() -> str:
             <span>Klem<span class="logo-cad">CAD</span></span>
           </a>
           <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
-            Cleanroom, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+            Standalone, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
           </p>
         </div>
 
@@ -608,7 +612,7 @@ def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
                     "name": "KlemCAD Control Panel Engineering Blog",
                     "url": f"{SITE_URL}/blog/",
                     "inLanguage": "en",
-                    "description": "Shop-floor articles on CSA C22.2 No. 14/286, UL 508A, NFPA 79, SCCR audits, closed-door clearance, CNC cutouts, and cleanroom control panel ECAD.",
+                    "description": "Shop-floor articles on CSA C22.2 No. 14/286, UL 508A, NFPA 79, SCCR audits, closed-door clearance, CNC cutouts, and standalone control panel ECAD.",
                     "publisher": {
                         "@type": "Organization",
                         "name": "KlemCAD",
@@ -661,7 +665,7 @@ def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
 
   <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -696,8 +700,8 @@ def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
           <a class="blog-rss-pill" href="/blog/feed.xml">RSS Feed</a>
         </div>
 
-        <p class="blog-cleanroom-note">
-          <strong>Cleanroom engineering, from first principles:</strong> KlemCAD is a ground-up cleanroom implementation built directly from published electrical standards and open file formats, with zero reverse-engineering, zero copied vendor databases, and zero copyleft code.
+        <p class="blog-standalone-note">
+          <strong>Native, standalone engineering (no AutoCAD runtime or cloud vault required):</strong> KlemCAD is built from scratch around published CSA, UL 508A, NFPA 79, and IEC 60890 standards and open file formats, so every job stays local on your own drive or shop network.
         </p>
       </div>
     </section>
@@ -741,8 +745,11 @@ def render_post_page(
     if post.faqs:
         toc_entries.append(("frequently-asked-questions", "Frequently asked questions"))
 
+    def strip_md_code(label: str) -> str:
+        return re.sub(r"`([^`]*)`", r"\1", label)
+
     toc_items = "\n          ".join(
-        f'<li><a href="#{hid}">{html.escape(title)}</a></li>' for hid, title in toc_entries
+        f'<li><a href="#{hid}">{html.escape(strip_md_code(title))}</a></li>' for hid, title in toc_entries
     )
 
     recent_items = "\n          ".join(
@@ -915,7 +922,7 @@ def render_post_page(
 
   <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -943,9 +950,9 @@ def render_post_page(
         <p class="lead">{html.escape(post.description)}</p>
 
         <div class="blog-meta-bar">
-          <span class="blog-date">By {html.escape(post.author)}</span>
+          <span class="blog-date">By <a href="/impressum/#operator">{html.escape(post.author)}</a></span>
           <time class="blog-date" datetime="{post.date.isoformat()}">Published {format_human_date(post.date)}</time>
-          <span class="tut-badge is-live">Cleanroom ECAD</span>
+          <span class="tut-badge is-live">Standalone Local-First ECAD</span>
           {standards_badges}
         </div>
       </div>
@@ -965,8 +972,9 @@ def render_post_page(
 
         <div class="blog-side-cta">
           <strong>Own KlemCAD forever</strong>
-          <p>Perpetual offline ECAD from $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
+          <p>Perpetual offline ECAD: $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
           <a class="btn btn-primary" href="{html.escape(post.cta_url, quote=True)}">{html.escape(post.cta_button)}</a>
+          {f'<a class="btn btn-secondary" href="{html.escape(post.sample_url, quote=True)}" download>{html.escape(post.sample_label)}</a>' if post.sample_url and post.sample_label else ''}
         </div>
       </aside>
 
@@ -993,13 +1001,24 @@ def render_post_page(
 
 {faq_html}
 
+        <aside class="blog-author-box" aria-label="About the author">
+          <div class="blog-author-avatar" aria-hidden="true">RR</div>
+          <div class="blog-author-meta">
+            <strong>Written by <a href="/impressum/#operator">{html.escape(post.author)}</a> · Founder &amp; Developer of KlemCAD (British Columbia, Canada)</strong>
+            <p>Building standalone, offline industrial control panel ECAD directly with North American CSA C22.2 No. 14/286 and UL 508A shops. Send a sample BOM or question anytime to <a href="mailto:contact@klemcad.com">contact@klemcad.com</a>.</p>
+          </div>
+        </aside>
+
         <section class="blog-cta-box" aria-label="Next steps">
           <h2>{html.escape(post.cta_heading)}</h2>
           <p>{render_inline(post.cta_body)}</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="{html.escape(post.cta_url, quote=True)}">{html.escape(post.cta_button)}</a>
-            <a class="btn btn-secondary" href="{html.escape(post.related_tutorial, quote=True)}">{html.escape(post.related_tutorial_title)}</a>
+            {f'<a class="btn btn-secondary" href="{html.escape(post.sample_url, quote=True)}" download>{html.escape(post.sample_label)}</a>' if post.sample_url and post.sample_label else f'<a class="btn btn-secondary" href="{html.escape(post.related_tutorial, quote=True)}">{html.escape(post.related_tutorial_title)}</a>'}
           </div>
+          <p class="blog-cta-sub">
+            Want to see the exact workflow first? <a href="{html.escape(post.related_tutorial, quote=True)}">{html.escape(post.related_tutorial_title)}</a> or try the <a href="/#wasm-builder">free single-cabinet browser builder</a>.
+          </p>
         </section>
 
         <nav class="tut-pager" aria-label="Article pagination">
@@ -1124,6 +1143,10 @@ def verify_outputs(posts: list[Post]) -> list[str]:
             shot_rel = post.screenshot_image.lstrip("/")
             if not (PUBLIC_DIR / shot_rel).exists():
                 errors.append(f"{post.source_path}: screenshot_image not found at public/{shot_rel}")
+        if post.sample_url:
+            samp_rel = post.sample_url.lstrip("/")
+            if not (PUBLIC_DIR / samp_rel).exists():
+                errors.append(f"{post.source_path}: sample_url file not found at public/{samp_rel}")
 
     generated_files = sorted(BLOG_OUT_DIR.rglob("*.html")) + [BLOG_OUT_DIR / "feed.xml"]
     for path in generated_files:

@@ -46,7 +46,7 @@
 
   <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -83,7 +83,7 @@
       "inLanguage": "en",
       "articleSection": "CSA & UL 508A",
       "keywords": "CSA C22.2 No. 286, CSA C22.2 No. 14, UL 508A Supplement SB, UL 508A SCCR calculation, CSA C22.2 No. 286 SCCR, Table SB4.1 default SCCR, SB4.3.1 transformer, control panel nameplate SCCR",
-      "wordCount": 1138,
+      "wordCount": 1220,
       "isAccessibleForFree": true,
       "datePublished": "2026-12-24T13:00:00Z",
       "dateModified": "2026-12-24T13:00:00Z",
@@ -179,7 +179,7 @@
           <li><a href="/tutorial/">Tutorials</a></li>
           <li><a href="/blog/" aria-current="page" class="target-current">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
-          <li><a class="nav-cta" href="https://klemcad.com/#buy-pro">Buy Lifetime License</a></li>
+          <li><a class="nav-cta" href="https://klemcad.com/#pricing">See Pricing</a></li>
         </ul>
       </nav>
     </div>
@@ -201,9 +201,9 @@
         <p class="lead">See how one 5 kA or unverified power component caps a 65 kA panel nameplate under UL 508A Supplement SB and CSA C22.2 No. 286, and how to fix it early.</p>
 
         <div class="blog-meta-bar">
-          <span class="blog-date">By Raphael Randschau</span>
+          <span class="blog-date">By <a href="/impressum/#operator">Raphael Randschau</a></span>
           <time class="blog-date" datetime="2026-12-24">Published December 24, 2026</time>
-          <span class="tut-badge is-live">Cleanroom ECAD</span>
+          <span class="tut-badge is-live">Standalone Local-First ECAD</span>
           <span class="tut-badge is-std">CSA C22.2 No. 286</span>
           <span class="tut-badge is-std">CSA C22.2 No. 14</span>
           <span class="tut-badge is-std">UL 508A Supplement SB</span>
@@ -220,6 +220,7 @@
           <li><a href="#raising-a-weak-branch-without-redesigning-the-whole-cabinet">Raising a weak branch without redesigning the whole cabinet</a></li>
           <li><a href="#why-fail-closed-software-matters-for-sccr-math">Why fail-closed software matters for SCCR math</a></li>
           <li><a href="#walk-into-inspection-with-the-trace-in-hand">Walk into inspection with the trace in hand</a></li>
+          <li><a href="#try-it-on-one-job-without-switching-your-schematic-tool">Try it on one job without switching your schematic tool</a></li>
           <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
         </ul>
 
@@ -233,8 +234,9 @@
 
         <div class="blog-side-cta">
           <strong>Own KlemCAD forever</strong>
-          <p>Perpetual offline ECAD from $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
+          <p>Perpetual offline ECAD: $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
           <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Pro Shop ($499 one-time)</a>
+          <a class="btn btn-secondary" href="/samples/klemcad-sample-inspector-package.pdf" download>Download Real Sample Inspector PDF</a>
         </div>
       </aside>
 
@@ -288,7 +290,7 @@
 
           <p>Many legacy drafting tools ignore SCCR altogether (see how KlemCAD stacks up in <a href="/compare/autocad-electrical/">KlemCAD vs. AutoCAD Electrical</a> and <a href="/compare/skycad-electrical/">KlemCAD vs. SkyCAD Electrical</a>) or let you type a nameplate rating into a title block with zero connection to the BOM. Even worse, spreadsheet calculators often skip rows with blank ratings, quietly turning an unverified 5 kA part into an invisible pass. If you want to test SCCR tracing on a finished job before switching drafting software, start with the <a href="/blog/audit-control-panel-without-switching-ecad/">BOM and wire list sidecar audit workflow</a>.</p>
 
-          <p>KlemCAD is built as a <strong>cleanroom implementation</strong> from published electrical standards (with zero reverse-engineered legacy tools or copied vendor databases) and enforces a strict fail-closed rule:</p>
+          <p>KlemCAD is built from scratch as a <strong>native, standalone desktop tool (no AutoCAD runtime or vendor cloud portal required)</strong> around published electrical standards and enforces a strict fail-closed rule:</p>
 
           <ul><li>Every unverified component without a confirmed datasheet SCCR raises <code>SCCR-001</code> instead of silently passing.</li><li>Any panel-internal power-circuit device that is not connected into the feeder hierarchy is flagged as an orphaned power device (<code>SCCR-001</code>) so late BOM additions never bypass the calculation.</li><li>Core UL 508A Table SB4.1 reference defaults carry explicit standard and clause citations, while any custom or unverified table rows stay clearly tagged until verified by an engineer.</li></ul>
 
@@ -313,7 +315,11 @@
 
           <h2 id="walk-into-inspection-with-the-trace-in-hand">Walk into inspection with the trace in hand</h2>
 
-          <p>When your panel is ready for FAT, CSA SPE-1000 field evaluation, or UL 508A shop inspection, KlemCAD includes the full <strong>SCCR Weakest-Link Trace</strong> and <strong>Panel Nameplate Data Summary</strong> directly inside the multi-page Vector PDF package (in English or French; see <a href="/tutorial/07-pdf-packages-and-safety-gate/">Lesson 07: PDF Packages &amp; Safety Gate</a>). Every single component in the power circuit is accounted for, the weakest link is called out clearly, and any missing nameplate entry prints as <code>UNSPECIFIED / ENGINEER TO VERIFY</code> instead of a silent guess.</p>
+          <p>When your panel is ready for FAT, CSA SPE-1000 field evaluation, or UL 508A shop inspection, KlemCAD includes the full <strong>SCCR Weakest-Link Trace</strong> and <strong>Panel Nameplate Data Summary</strong> directly inside the multi-page Vector PDF package (in English or French; see <a href="/tutorial/07-pdf-packages-and-safety-gate/">Lesson 07: PDF Packages &amp; Safety Gate</a> or <a href="/samples/klemcad-sample-inspector-package.pdf">download a real sample inspector PDF</a>). Every single component in the power circuit is accounted for, the weakest link is called out clearly, and any missing nameplate entry prints as <code>UNSPECIFIED / ENGINEER TO VERIFY</code> instead of a silent guess.</p>
+
+          <h2 id="try-it-on-one-job-without-switching-your-schematic-tool">Try it on one job without switching your schematic tool</h2>
+
+          <p>You do not need to migrate your existing AutoCAD Electrical or EPLAN templates to run a fail-closed SCCR trace. Export your BOM CSV and From/To Wire List CSV from a recent cabinet, load them into KlemCAD in 15 minutes, verify any flagged ratings against datasheets, and export the full inspector PDF workbook to compare against your hand calculations.</p>
 
           <blockquote class="is-check"><p><strong>Takeaway:</strong> Never wait for a customer spec sheet or field inspector to expose a 5 kA bottleneck. Trace every power-circuit device back to the main feeder while the panel is still in design, and lock production prints behind a zero-error release gate.</p></blockquote>
         </div>
@@ -342,13 +348,24 @@
           </div>
         </section>
 
+        <aside class="blog-author-box" aria-label="About the author">
+          <div class="blog-author-avatar" aria-hidden="true">RR</div>
+          <div class="blog-author-meta">
+            <strong>Written by <a href="/impressum/#operator">Raphael Randschau</a> · Founder &amp; Developer of KlemCAD (British Columbia, Canada)</strong>
+            <p>Building standalone, offline industrial control panel ECAD directly with North American CSA C22.2 No. 14/286 and UL 508A shops. Send a sample BOM or question anytime to <a href="mailto:contact@klemcad.com">contact@klemcad.com</a>.</p>
+          </div>
+        </aside>
+
         <section class="blog-cta-box" aria-label="Next steps">
           <h2>Generate traceable SCCR workbooks before your next UL 508A or CSA inspection</h2>
           <p>Own KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and direct phone support) to catch orphaned power devices and 5 kA bottlenecks live, then export English or French PDF compliance workbooks straight from your local .ecad file.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Pro Shop ($499 one-time)</a>
-            <a class="btn btn-secondary" href="/tutorial/07-pdf-packages-and-safety-gate/">Walkthrough: Inspector PDF Packages &amp; Safety Gate</a>
+            <a class="btn btn-secondary" href="/samples/klemcad-sample-inspector-package.pdf" download>Download Real Sample Inspector PDF</a>
           </div>
+          <p class="blog-cta-sub">
+            Want to see the exact workflow first? <a href="/tutorial/07-pdf-packages-and-safety-gate/">Walkthrough: Inspector PDF Packages &amp; Safety Gate</a> or try the <a href="/#wasm-builder">free single-cabinet browser builder</a>.
+          </p>
         </section>
 
         <nav class="tut-pager" aria-label="Article pagination">
@@ -381,7 +398,7 @@
             <span>Klem<span class="logo-cad">CAD</span></span>
           </a>
           <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
-            Cleanroom, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+            Standalone, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
           </p>
         </div>
 

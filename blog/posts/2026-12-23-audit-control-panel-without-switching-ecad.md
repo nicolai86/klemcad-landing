@@ -10,7 +10,7 @@ keywords: "control panel ECAD audit, AutoCAD Electrical alternative, EPLAN sidec
 reading_time: "6 min read"
 author: "Raphael Randschau"
 explainer_image: "/images/blog/sidecar-panel-audit-explainer.jpg"
-explainer_alt: "Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a cleanroom panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list."
+explainer_alt: "Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a standalone panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list."
 explainer_title: "Sidecar Panel Audit Flow (CSV to Shop Outputs)"
 explainer_caption: "**Sidecar adoption without a risky switchover:** Keep drawing schematics in your current tool while auditing BOMs, wire lists, clearances, and shop exports in KlemCAD."
 screenshot_image: "/images/tutorial/tut-01-starter-catalog.png"
@@ -21,6 +21,8 @@ screenshot_caption: "**No silent rating guesses:** Parts missing verified SCCR o
 screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "4. Tutorial 01: Starter Catalog Library Browser" :: catalog/starter/* (160 starter SKUs)'
 related_tutorial: "/tutorial/01-import-bom-and-wire-list/"
 related_tutorial_title: "Walkthrough: Import BOM & Wire CSVs"
+sample_url: "/samples/klemcad-sample-wire-cut-list.csv"
+sample_label: "Download Real Sample Cut List CSV"
 cta_heading: "Audit your next panel build without paying $5,000 a year"
 cta_body: "Buy KlemCAD Pro Shop once ($499 perpetual offline license, or $1,999 Shop Team for 5+ seats with 1 year of upgrades and direct phone support) to import existing BOM and wire list CSVs, catch missing SCCR and watt-loss ratings early, and export 1:1 CNC DXFs and printer labels on macOS, Windows, or Linux."
 cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
@@ -47,11 +49,11 @@ Switching an entire shop's electrical CAD platform all at once carries real oper
 - **Library friction:** Waiting weeks for a vendor cloud portal to model one oddball breaker or specialty relay stalls paying work.
 - **Seat-cost anxiety:** Paying $2,000 to $10,000 per seat every year makes shops hesitant to add another tool unless it proves itself on a real cabinet first (see our side-by-side comparisons against [AutoCAD Electrical](/compare/autocad-electrical/) and [EPLAN Electric P8](/compare/eplan-electric-p8/)).
 
-Testing on a completed build removes the guesswork. You already know where the tight wire duct, awkward door cutout, or inspector question happened on that panel. Running the same BOM and wire list through a cleanroom audit lets you verify whether the software catches the exact issues your shop hit on the floor.
+Testing on a completed build removes the guesswork. You already know where the tight wire duct, awkward door cutout, or inspector question happened on that panel. Running the same BOM and wire list through a standalone audit lets you verify whether the software catches the exact issues your shop hit on the floor.
 
 ## What the sidecar CSV workflow actually takes
 
-KlemCAD is a **cleanroom implementation** built from scratch around published CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890 rules and open file formats. It does not wrap AutoCAD, require proprietary cloud vaults, or lock your files behind a subscription.
+KlemCAD is a **native, standalone desktop app (no AutoCAD runtime or cloud vault required)** built from scratch around published CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890 rules and open file formats. Your project files stay local on your own drive or shop network with zero subscription lock-in.
 
 To run a sidecar check, export two standard RFC-4180 CSV files from your existing CAD tool or shop spreadsheet:
 
@@ -87,10 +89,10 @@ If a part is missing from the built-in part starter library (covering common Pho
 
 Once your parts are placed on DIN rails and any red errors are cleared, KlemCAD generates production outputs directly from the same local `.ecad` project file:
 
-- **1:1 CNC cutout DXFs** (standard ASCII DXF R12) separated onto clean layers (`PANEL_OUTLINE`, `CUTOUT_PROFILE`, `DRILL_CENTERS`, `KEEPOUT_ZONES`, `ETCH_LABELS`) for your laser, plasma, turret punch, or mill.
-- **Label printer CSVs** formatted for Brady, Phoenix Contact, and Weidmüller printers, plus cut lists sorted by Wire ID, Gauge & Color, or Terminal Strip.
-- **Vendor handoff files** for Phoenix Contact PROJECT complete and Rittal RiTherm, built using cleanroom format writers.
-- **Inspector-ready Vector PDF workbooks** covering layouts, terminal strip diagrams, SCCR weakest-link traces, thermal budgets, and CSA/UL nameplate summaries.
+- **1:1 CNC cutout DXFs** (standard ASCII DXF R12) separated onto clean layers (`PANEL_OUTLINE`, `CUTOUT_PROFILE`, `DRILL_CENTERS`, `KEEPOUT_ZONES`, `ETCH_LABELS`) for your laser, plasma, turret punch, or mill ([inspect a real sample door DXF](/samples/klemcad-sample-door-cutouts.dxf)).
+- **Label printer CSVs** formatted for Brady, Phoenix Contact, and Weidmüller printers, plus cut lists sorted by Wire ID, Gauge & Color, or Terminal Strip ([download a sample Brady CSV](/samples/klemcad-sample-brady-labels.csv) or [millimeter cut list CSV](/samples/klemcad-sample-wire-cut-list.csv)).
+- **Vendor handoff files** for Phoenix Contact PROJECT complete and Rittal RiTherm, built using standalone zero-dependency format writers.
+- **Inspector-ready Vector PDF workbooks** covering layouts, terminal strip diagrams, SCCR weakest-link traces, thermal budgets, and CSA/UL nameplate summaries ([inspect a real sample PDF workbook](/samples/klemcad-sample-inspector-package.pdf)).
 
 > **Check:** Production DXF, CSV, and PDF exports are error-gated by default. If an unresolved electrical, clearance, or missing-rating error remains, KlemCAD blocks production release unless you explicitly export a draft copy (watermarked `DRAFT / NOT FOR PRODUCTION` on PDFs, a `DRAFT_WATERMARK` layer on DXFs, and a draft stamp on CSVs).
 

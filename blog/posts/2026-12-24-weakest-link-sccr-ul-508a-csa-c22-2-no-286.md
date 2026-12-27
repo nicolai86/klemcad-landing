@@ -21,6 +21,8 @@ screenshot_caption: "**Zero silent nameplate defaults:** Blank nameplate electri
 screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "9. Tutorial 07: Nameplate Data & Production PDF Package" :: fixtures/m3c-ampacity-pdf/motor_sizing_panel.ecad'
 related_tutorial: "/tutorial/07-pdf-packages-and-safety-gate/"
 related_tutorial_title: "Walkthrough: Inspector PDF Packages & Safety Gate"
+sample_url: "/samples/klemcad-sample-inspector-package.pdf"
+sample_label: "Download Real Sample Inspector PDF"
 cta_heading: "Generate traceable SCCR workbooks before your next UL 508A or CSA inspection"
 cta_body: "Own KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and direct phone support) to catch orphaned power devices and 5 kA bottlenecks live, then export English or French PDF compliance workbooks straight from your local .ecad file."
 cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
@@ -72,7 +74,7 @@ When a single branch drags down your panel SCCR, engineers typically have three 
 
 Many legacy drafting tools ignore SCCR altogether (see how KlemCAD stacks up in [KlemCAD vs. AutoCAD Electrical](/compare/autocad-electrical/) and [KlemCAD vs. SkyCAD Electrical](/compare/skycad-electrical/)) or let you type a nameplate rating into a title block with zero connection to the BOM. Even worse, spreadsheet calculators often skip rows with blank ratings, quietly turning an unverified 5 kA part into an invisible pass. If you want to test SCCR tracing on a finished job before switching drafting software, start with the [BOM and wire list sidecar audit workflow](/blog/audit-control-panel-without-switching-ecad/).
 
-KlemCAD is built as a **cleanroom implementation** from published electrical standards (with zero reverse-engineered legacy tools or copied vendor databases) and enforces a strict fail-closed rule:
+KlemCAD is built from scratch as a **native, standalone desktop tool (no AutoCAD runtime or vendor cloud portal required)** around published electrical standards and enforces a strict fail-closed rule:
 
 - Every unverified component without a confirmed datasheet SCCR raises `SCCR-001` instead of silently passing.
 - Any panel-internal power-circuit device that is not connected into the feeder hierarchy is flagged as an orphaned power device (`SCCR-001`) so late BOM additions never bypass the calculation.
@@ -82,6 +84,10 @@ KlemCAD is built as a **cleanroom implementation** from published electrical sta
 
 ## Walk into inspection with the trace in hand
 
-When your panel is ready for FAT, CSA SPE-1000 field evaluation, or UL 508A shop inspection, KlemCAD includes the full **SCCR Weakest-Link Trace** and **Panel Nameplate Data Summary** directly inside the multi-page Vector PDF package (in English or French; see [Lesson 07: PDF Packages & Safety Gate](/tutorial/07-pdf-packages-and-safety-gate/)). Every single component in the power circuit is accounted for, the weakest link is called out clearly, and any missing nameplate entry prints as `UNSPECIFIED / ENGINEER TO VERIFY` instead of a silent guess.
+When your panel is ready for FAT, CSA SPE-1000 field evaluation, or UL 508A shop inspection, KlemCAD includes the full **SCCR Weakest-Link Trace** and **Panel Nameplate Data Summary** directly inside the multi-page Vector PDF package (in English or French; see [Lesson 07: PDF Packages & Safety Gate](/tutorial/07-pdf-packages-and-safety-gate/) or [download a real sample inspector PDF](/samples/klemcad-sample-inspector-package.pdf)). Every single component in the power circuit is accounted for, the weakest link is called out clearly, and any missing nameplate entry prints as `UNSPECIFIED / ENGINEER TO VERIFY` instead of a silent guess.
+
+## Try it on one job without switching your schematic tool
+
+You do not need to migrate your existing AutoCAD Electrical or EPLAN templates to run a fail-closed SCCR trace. Export your BOM CSV and From/To Wire List CSV from a recent cabinet, load them into KlemCAD in 15 minutes, verify any flagged ratings against datasheets, and export the full inspector PDF workbook to compare against your hand calculations.
 
 > **Takeaway:** Never wait for a customer spec sheet or field inspector to expose a 5 kA bottleneck. Trace every power-circuit device back to the main feeder while the panel is still in design, and lock production prints behind a zero-error release gate.

@@ -45,7 +45,7 @@
       <category>Shop Workflow</category>
       <pubDate>Wed, 23 Dec 2026 13:00:00 +0000</pubDate>
       <description>Run a CSA and UL 508A audit on a past control panel using BOM and wire list CSVs. Check SCCR, heat load, clearances, and CNC DXFs without redrawing.</description>
-      <enclosure url="https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg" length="572233" type="image/jpeg"/>
+      <enclosure url="https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg" length="620479" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

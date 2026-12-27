@@ -24,7 +24,7 @@
   <meta property="og:image" content="https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="756">
-  <meta property="og:image:alt" content="Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a cleanroom panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list.">
+  <meta property="og:image:alt" content="Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a standalone panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list.">
   <meta property="article:published_time" content="2026-12-23T13:00:00Z">
   <meta property="article:modified_time" content="2026-12-23T13:00:00Z">
   <meta property="article:author" content="Raphael Randschau">
@@ -44,11 +44,11 @@
   <meta name="twitter:title" content="Audit Your Next Control Panel Without Switching ECAD Software">
   <meta name="twitter:description" content="Run a CSA and UL 508A audit on a past control panel using BOM and wire list CSVs. Check SCCR, heat load, clearances, and CNC DXFs without redrawing.">
   <meta name="twitter:image" content="https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg">
-  <meta name="twitter:image:alt" content="Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a cleanroom panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list.">
+  <meta name="twitter:image:alt" content="Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a standalone panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list.">
 
   <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -85,7 +85,7 @@
       "inLanguage": "en",
       "articleSection": "Shop Workflow",
       "keywords": "CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, IEC 60890, control panel ECAD audit, AutoCAD Electrical alternative, EPLAN sidecar workflow, BOM CSV wire list import, CSA C22.2 No. 286, UL 508A software",
-      "wordCount": 939,
+      "wordCount": 983,
       "isAccessibleForFree": true,
       "datePublished": "2026-12-23T13:00:00Z",
       "dateModified": "2026-12-23T13:00:00Z",
@@ -181,7 +181,7 @@
           <li><a href="/tutorial/">Tutorials</a></li>
           <li><a href="/blog/" aria-current="page" class="target-current">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
-          <li><a class="nav-cta" href="https://klemcad.com/#buy-pro">Buy Lifetime License</a></li>
+          <li><a class="nav-cta" href="https://klemcad.com/#pricing">See Pricing</a></li>
         </ul>
       </nav>
     </div>
@@ -203,9 +203,9 @@
         <p class="lead">Run a CSA and UL 508A audit on a past control panel using BOM and wire list CSVs. Check SCCR, heat load, clearances, and CNC DXFs without redrawing.</p>
 
         <div class="blog-meta-bar">
-          <span class="blog-date">By Raphael Randschau</span>
+          <span class="blog-date">By <a href="/impressum/#operator">Raphael Randschau</a></span>
           <time class="blog-date" datetime="2026-12-23">Published December 23, 2026</time>
-          <span class="tut-badge is-live">Cleanroom ECAD</span>
+          <span class="tut-badge is-live">Standalone Local-First ECAD</span>
           <span class="tut-badge is-std">CSA C22.2 No. 14 / No. 286</span>
           <span class="tut-badge is-std">UL 508A</span>
           <span class="tut-badge is-std">NFPA 79</span>
@@ -236,8 +236,9 @@
 
         <div class="blog-side-cta">
           <strong>Own KlemCAD forever</strong>
-          <p>Perpetual offline ECAD from $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
+          <p>Perpetual offline ECAD: $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
           <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Pro Shop ($499 one-time)</a>
+          <a class="btn btn-secondary" href="/samples/klemcad-sample-wire-cut-list.csv" download>Download Real Sample Cut List CSV</a>
         </div>
       </aside>
 
@@ -254,7 +255,7 @@
               <a class="preview-zoom" href="/images/blog/sidecar-panel-audit-explainer.jpg" target="_blank" rel="noopener" aria-label="Open full-size Sidecar Panel Audit Flow (CSV to Shop Outputs) diagram">
                 <picture>
                   <source type="image/webp" srcset="/images/blog/sidecar-panel-audit-explainer.webp">
-                  <img src="/images/blog/sidecar-panel-audit-explainer.jpg" alt="Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a cleanroom panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list." width="1344" height="756" loading="eager" decoding="async" fetchpriority="high">
+                  <img src="/images/blog/sidecar-panel-audit-explainer.jpg" alt="Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a standalone panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list." width="1344" height="756" loading="eager" decoding="async" fetchpriority="high">
                 </picture>
               </a>
             </div>
@@ -273,11 +274,11 @@
 
           <ul><li><strong>Template lock-in:</strong> Your title blocks, wire-numbering habits, and repeat motor-starter circuits already ship on time.</li><li><strong>Library friction:</strong> Waiting weeks for a vendor cloud portal to model one oddball breaker or specialty relay stalls paying work.</li><li><strong>Seat-cost anxiety:</strong> Paying $2,000 to $10,000 per seat every year makes shops hesitant to add another tool unless it proves itself on a real cabinet first (see our side-by-side comparisons against <a href="/compare/autocad-electrical/">AutoCAD Electrical</a> and <a href="/compare/eplan-electric-p8/">EPLAN Electric P8</a>).</li></ul>
 
-          <p>Testing on a completed build removes the guesswork. You already know where the tight wire duct, awkward door cutout, or inspector question happened on that panel. Running the same BOM and wire list through a cleanroom audit lets you verify whether the software catches the exact issues your shop hit on the floor.</p>
+          <p>Testing on a completed build removes the guesswork. You already know where the tight wire duct, awkward door cutout, or inspector question happened on that panel. Running the same BOM and wire list through a standalone audit lets you verify whether the software catches the exact issues your shop hit on the floor.</p>
 
           <h2 id="what-the-sidecar-csv-workflow-actually-takes">What the sidecar CSV workflow actually takes</h2>
 
-          <p>KlemCAD is a <strong>cleanroom implementation</strong> built from scratch around published CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890 rules and open file formats. It does not wrap AutoCAD, require proprietary cloud vaults, or lock your files behind a subscription.</p>
+          <p>KlemCAD is a <strong>native, standalone desktop app (no AutoCAD runtime or cloud vault required)</strong> built from scratch around published CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890 rules and open file formats. Your project files stay local on your own drive or shop network with zero subscription lock-in.</p>
 
           <p>To run a sidecar check, export two standard RFC-4180 CSV files from your existing CAD tool or shop spreadsheet:</p>
 
@@ -322,7 +323,7 @@ WireID, Net, SignalClass, Gauge, Color, FromDevice, FromPin, ToDevice, ToPin, La
 
           <p>Once your parts are placed on DIN rails and any red errors are cleared, KlemCAD generates production outputs directly from the same local <code>.ecad</code> project file:</p>
 
-          <ul><li><strong>1:1 CNC cutout DXFs</strong> (standard ASCII DXF R12) separated onto clean layers (<code>PANEL_OUTLINE</code>, <code>CUTOUT_PROFILE</code>, <code>DRILL_CENTERS</code>, <code>KEEPOUT_ZONES</code>, <code>ETCH_LABELS</code>) for your laser, plasma, turret punch, or mill.</li><li><strong>Label printer CSVs</strong> formatted for Brady, Phoenix Contact, and Weidmüller printers, plus cut lists sorted by Wire ID, Gauge &amp; Color, or Terminal Strip.</li><li><strong>Vendor handoff files</strong> for Phoenix Contact PROJECT complete and Rittal RiTherm, built using cleanroom format writers.</li><li><strong>Inspector-ready Vector PDF workbooks</strong> covering layouts, terminal strip diagrams, SCCR weakest-link traces, thermal budgets, and CSA/UL nameplate summaries.</li></ul>
+          <ul><li><strong>1:1 CNC cutout DXFs</strong> (standard ASCII DXF R12) separated onto clean layers (<code>PANEL_OUTLINE</code>, <code>CUTOUT_PROFILE</code>, <code>DRILL_CENTERS</code>, <code>KEEPOUT_ZONES</code>, <code>ETCH_LABELS</code>) for your laser, plasma, turret punch, or mill (<a href="/samples/klemcad-sample-door-cutouts.dxf">inspect a real sample door DXF</a>).</li><li><strong>Label printer CSVs</strong> formatted for Brady, Phoenix Contact, and Weidmüller printers, plus cut lists sorted by Wire ID, Gauge &amp; Color, or Terminal Strip (<a href="/samples/klemcad-sample-brady-labels.csv">download a sample Brady CSV</a> or <a href="/samples/klemcad-sample-wire-cut-list.csv">millimeter cut list CSV</a>).</li><li><strong>Vendor handoff files</strong> for Phoenix Contact PROJECT complete and Rittal RiTherm, built using standalone zero-dependency format writers.</li><li><strong>Inspector-ready Vector PDF workbooks</strong> covering layouts, terminal strip diagrams, SCCR weakest-link traces, thermal budgets, and CSA/UL nameplate summaries (<a href="/samples/klemcad-sample-inspector-package.pdf">inspect a real sample PDF workbook</a>).</li></ul>
 
           <blockquote class="is-check"><p><strong>Check:</strong> Production DXF, CSV, and PDF exports are error-gated by default. If an unresolved electrical, clearance, or missing-rating error remains, KlemCAD blocks production release unless you explicitly export a draft copy (watermarked <code>DRAFT / NOT FOR PRODUCTION</code> on PDFs, a <code>DRAFT_WATERMARK</code> layer on DXFs, and a draft stamp on CSVs).</p></blockquote>
 
@@ -355,13 +356,24 @@ WireID, Net, SignalClass, Gauge, Color, FromDevice, FromPin, ToDevice, ToPin, La
           </div>
         </section>
 
+        <aside class="blog-author-box" aria-label="About the author">
+          <div class="blog-author-avatar" aria-hidden="true">RR</div>
+          <div class="blog-author-meta">
+            <strong>Written by <a href="/impressum/#operator">Raphael Randschau</a> · Founder &amp; Developer of KlemCAD (British Columbia, Canada)</strong>
+            <p>Building standalone, offline industrial control panel ECAD directly with North American CSA C22.2 No. 14/286 and UL 508A shops. Send a sample BOM or question anytime to <a href="mailto:contact@klemcad.com">contact@klemcad.com</a>.</p>
+          </div>
+        </aside>
+
         <section class="blog-cta-box" aria-label="Next steps">
           <h2>Audit your next panel build without paying $5,000 a year</h2>
           <p>Buy KlemCAD Pro Shop once ($499 perpetual offline license, or $1,999 Shop Team for 5+ seats with 1 year of upgrades and direct phone support) to import existing BOM and wire list CSVs, catch missing SCCR and watt-loss ratings early, and export 1:1 CNC DXFs and printer labels on macOS, Windows, or Linux.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Pro Shop ($499 one-time)</a>
-            <a class="btn btn-secondary" href="/tutorial/01-import-bom-and-wire-list/">Walkthrough: Import BOM &amp; Wire CSVs</a>
+            <a class="btn btn-secondary" href="/samples/klemcad-sample-wire-cut-list.csv" download>Download Real Sample Cut List CSV</a>
           </div>
+          <p class="blog-cta-sub">
+            Want to see the exact workflow first? <a href="/tutorial/01-import-bom-and-wire-list/">Walkthrough: Import BOM &amp; Wire CSVs</a> or try the <a href="/#wasm-builder">free single-cabinet browser builder</a>.
+          </p>
         </section>
 
         <nav class="tut-pager" aria-label="Article pagination">
@@ -394,7 +406,7 @@ WireID, Net, SignalClass, Gauge, Color, FromDevice, FromPin, ToDevice, ToPin, La
             <span>Klem<span class="logo-cad">CAD</span></span>
           </a>
           <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
-            Cleanroom, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+            Standalone, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
           </p>
         </div>
 

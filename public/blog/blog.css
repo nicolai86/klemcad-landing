@@ -34,7 +34,7 @@
     color: var(--ink);
   }
 
-  .blog-cleanroom-note {
+  .blog-standalone-note {
     margin-block-start: 1.25rem;
     padding: 0.85rem 1.05rem;
     border-radius: var(--radius-md);
@@ -46,7 +46,7 @@
     max-inline-size: 72ch;
   }
 
-  .blog-cleanroom-note strong {
+  .blog-standalone-note strong {
     color: var(--ink);
   }
 
@@ -324,6 +324,67 @@
     max-inline-size: 64ch;
   }
 
+  .blog-cta-sub {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    margin-block-start: 0.15rem;
+  }
+
+  .blog-cta-sub a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Author Bio Strip */
+  .blog-author-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-alt);
+  }
+
+  .blog-author-avatar {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 999px;
+    background-color: var(--bp-bg);
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .blog-author-meta {
+    display: grid;
+    gap: 0.2rem;
+    flex: 1;
+    min-inline-size: 14rem;
+  }
+
+  .blog-author-meta strong {
+    font-size: var(--text-sm);
+    color: var(--ink);
+  }
+
+  .blog-author-meta p {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .blog-author-meta a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
   .blog-rss-pill {
     display: inline-flex;
     align-items: center;
@@ -408,7 +469,8 @@
 
   @media (forced-colors: active) {
     .blog-card,
-    .blog-cleanroom-note,
+    .blog-standalone-note,
+    .blog-author-box,
     .blog-cta-box,
     .blog-rss-pill {
       border: 1px solid CanvasText;
