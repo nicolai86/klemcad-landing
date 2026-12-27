@@ -19,6 +19,11 @@ screenshot_alt: "KlemCAD full Terminal Strip Editor showing TB_CTRL with Feed-th
 screenshot_title: "KlemCAD Terminal Strip Editor (/view/terminals)"
 screenshot_caption: "**Internal panel vs. external field on one line:** Edit terminal labels inline, add side-aware comb jumpers, and chain shared nets without exceeding per-clamp conductor limits."
 screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "7. Tutorial 04: Full Terminal Strip Editor (/view/terminals)" :: fixtures/m3-terminal-strips/multi_level_tb.ecad'
+live_editor_klem: "/samples/panels/terminal-strip-jumpers.klem"
+live_editor_label: "Open Bridged Terminal Strip Panel in Live Editor"
+live_editor_preview: "backplate"
+live_editor_split: "36,48"
+live_editor_note: "Opens in 2D Backplate view showing bridged +24VDC/0V terminal strips (bridge statements), zero double-landed clamps, and separated actuator terminals."
 related_tutorial: "/tutorial/04-terminals-and-bench-mode/"
 related_tutorial_title: "Walkthrough: Terminal Strips, Jumpers & Labels"
 sample_url: "/samples/klemcad-sample-phoenix-labels.csv"

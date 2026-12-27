@@ -1,0 +1,149 @@
+# KlemCAD Blog Sample: NFPA 79 vs. CSA C22.2 No. 286 Control Panel Wire Colors
+# Demonstrates Black (480V Power), Red (120VAC Control), White (Grounded 120VAC Neutral X2),
+# Blue (+24VDC), White/Blue (0V DC Common), Orange (Foreign Interlock), and Green/Yellow (PE).
+enclosure WIRE_COLORS 600x840x260 nema 12 ambient 35C max_temp 55C sccr 10kA
+
+rail R_TOP at (80, 635) len 440 TS35x7.5
+rail R_MID at (80, 405) len 440 TS35x7.5
+rail R_BOT at (80, 185) len 440 TS35x7.5
+
+duct D_TOP (35, 770) -> (565, 770) 50x80 divided
+duct D_UP  (35, 525) -> (565, 525) 50x80 divided
+duct D_LOW (35, 290) -> (565, 290) 50x80 divided
+duct D_BOT (35, 80)  -> (565, 80)  50x80 divided
+duct D_L   (35, 80)  -> (35, 770)  50x80 divided
+duct D_R   (565, 80) -> (565, 770) 50x80 divided
+
+def MainContactor {
+  size 45x85x105
+  mount din
+  category contactor
+  watts 5W
+  volts 480VAC
+  fla 10A
+  sccr 10kA
+  color #334155
+  meta { mpn = "3RT2026-1BB40", vendor = "Siemens" }
+  ports {
+    top    power_in  L1!, L2!, L3!
+    bottom power_out T1!, T2!, T3!
+    bottom io        A1!, A2!
+  }
+}
+
+# 480/120VAC Control Power Transformer (X2 is the grounded 120VAC neutral reference, White)
+def ControlXfmr {
+  size 96x92x105
+  mount backplate
+  category psu
+  watts 18W
+  volts 120VAC
+  fla 3A
+  sccr 10kA
+  pe required
+  color #475569
+  meta { mpn = "PH350MQMJ", vendor = "Hammond" }
+  ports {
+    top    power_in  H1!, H4!
+    top    pe        PE!
+    bottom power_out X1!, X2!
+  }
+}
+
+def Psu24v120In {
+  size 40x125x114
+  mount din
+  category psu
+  watts 15W
+  volts 24VDC
+  fla 5A
+  sccr 10kA
+  pe required
+  color #0f766e
+  meta { mpn = "NDR-120-24", vendor = "Mean Well" }
+  ports {
+    top    power_in  L!, N!
+    top    pe        PE!
+    bottom power_out +24V!, 0V!
+  }
+}
+
+def InterlockRelay {
+  size 22.5x80x90
+  mount din
+  category relay
+  watts 2W
+  fla 0.2A
+  sccr 10kA
+  color #f97316
+  meta { mpn = "48.52.8.120", vendor = "Finder" }
+  ports {
+    top    io A1!, A2!
+    bottom io 11, 14
+  }
+}
+
+place Q1      "Main Disconnect"    as mpn:OT63F3           on R_TOP @ 15
+place MSP1    "Motor MSP (3RV2021)" as breaker(3, 12A, 10kA) on R_TOP @ +22
+place KM1     "Motor Contactor"    as MainContactor        on R_TOP @ +22
+place CB_PRI  "CPT Primary 3A"     as breaker(2, 3A, 10kA) on R_TOP @ +22
+place CB_120  "120V Sec OCPD 4A"   as breaker(1, 4A, 10kA) on R_TOP @ +18
+place T1      "480/120V 350VA CPT" as ControlXfmr          on backplate at (80, 335)
+place PS24    "120V->24VDC PSU"    as Psu24v120In          on R_MID @ 150
+place CR_EXT  "Foreign Interlock"  as InterlockRelay       on R_MID @ +30
+place TB_MAIN "Control & Field TB" as tb(10)               on R_BOT @ 15
+place PE      "Star PE Bus"        as pe_bar(8)            on R_BOT @ +45
+
+# Black: Ungrounded 480V AC power
+net PWR_L1   480VAC 3ph 10A power   12AWG thhn black
+net PWR_L2   480VAC 3ph 10A power   12AWG thhn black
+net PWR_L3   480VAC 3ph 10A power   12AWG thhn black
+net CPT_H1   480VAC 2A      power   14AWG thhn black
+net CPT_H4   480VAC 2A      power   14AWG thhn black
+net KM_L1    480VAC 3ph 10A power   12AWG thhn black
+net KM_L2    480VAC 3ph 10A power   12AWG thhn black
+net KM_L3    480VAC 3ph 10A power   12AWG thhn black
+net M1_U     480VAC 3ph 10A power   12AWG thhn black
+net M1_V     480VAC 3ph 10A power   12AWG thhn black
+net M1_W     480VAC 3ph 10A power   12AWG thhn black
+# Red: Ungrounded 120VAC control | White: Grounded AC neutral (X2)
+net AC120_H  120VAC 3A      control 14AWG thhn red
+net AC120_C  120VAC 2A      control 14AWG thhn red
+net AC120_N  120VAC 3A      control 14AWG thhn white
+# Blue: +24VDC control | White/Blue: Grounded 0V DC common
+net DC24_P   24VDC  2A      control 14AWG thhn blue
+net DC24_0V  24VDC  2A      control 14AWG thhn white_blue
+net KM_PERM  24VDC  0.5A    control 18AWG thhn blue
+# Orange: Foreign-voltage interlock (live with main disconnect OFF)
+net EXT_INT1 120VAC 0.5A    safety  16AWG thhn orange
+net EXT_INT2 120VAC 0.5A    safety  16AWG thhn orange
+# Green/Yellow: Protective earth (PE)
+net PE_NET   0V             pe      12AWG thhn green_yellow
+
+Q1.{T1, T2, T3}   -> MSP1.{L1, L2, L3} : {PWR_L1, PWR_L2, PWR_L3}
+Q1.{T1, T2}       -> CB_PRI.{L1, L2}   : {PWR_L1, PWR_L2}
+CB_PRI.{T1, T2}   -> T1.{H1, H4}       : {CPT_H1, CPT_H4}
+MSP1.{T1, T2, T3} -> KM1.{L1, L2, L3}  : {KM_L1, KM_L2, KM_L3}
+KM1.{T1, T2, T3}  -> TB_MAIN.{1, 2, 3} : {M1_U, M1_V, M1_W}
+
+# 120VAC Control (Red hot, White grounded neutral)
+T1.X1     -> CB_120.L1 : AC120_H
+CB_120.T1 -> PS24.L    : AC120_C
+CB_120.T1 -> TB_MAIN.4 : AC120_C
+T1.X2     -> PS24.N    : AC120_N
+T1.X2     -> TB_MAIN.5 : AC120_N
+
+# 24VDC Control: Foreign interlock relay CR_EXT permits KM1 run coil
+PS24.+24V -> TB_MAIN.6 -> CR_EXT.11 : DC24_P
+CR_EXT.14 -> KM1.A1    : KM_PERM
+PS24.0V   -> TB_MAIN.7 -> KM1.A2    : DC24_0V
+
+# Foreign-Voltage Interlock coil (Orange: live from upstream MCC)
+TB_MAIN.8 -> CR_EXT.A1 : EXT_INT1
+TB_MAIN.9 -> CR_EXT.A2 : EXT_INT2
+
+# Protective Earth (Green/Yellow)
+PE.PE1 -> Q1.PE      : PE_NET
+PE.PE2 -> T1.PE      : PE_NET
+PE.PE3 -> PS24.PE    : PE_NET
+PE.PE4 -> TB_MAIN.10 : PE_NET

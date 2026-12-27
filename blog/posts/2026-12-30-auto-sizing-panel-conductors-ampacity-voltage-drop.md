@@ -19,6 +19,12 @@ screenshot_alt: "KlemCAD highlighting undersized wire W006 carrying 17.5 A again
 screenshot_title: "Live Ampacity Fault (AMP-002), Locked Gauges & Auto-Size"
 screenshot_caption: "**Pin the gauges you never want touched:** Locked 10 AWG feeders stay fixed while one-click Auto-Size resizes unlocked wires (upsizing undersized wire W006 and trimming over-gauged runs) to pass ampacity and voltage drop."
 screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "6. Tutorial 03: Ampacity Fault (AMP-002), Locked Gauges & Auto-Size" :: fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad'
+live_editor_before_klem: "/samples/panels/auto-sizing-conductors-before.klem"
+live_editor_before_label: "Before: Undersized 14 AWG VFD Feeder (6x AMP-002)"
+live_editor_klem: "/samples/panels/auto-sizing-conductors.klem"
+live_editor_label: "Fixed: Right-Sized 10 AWG Feeder (0 Errors)"
+live_editor_split: "36,48"
+live_editor_note: "4.0 kW / 5 HP PowerFlex 525 (13.8 A input, 48 C internal temp): compare undersized 14 AWG firing 6x AMP-002 against right-sized 10 AWG passing live."
 related_tutorial: "/tutorial/03-3d-routing-and-wire-sizing/"
 related_tutorial_title: "Walkthrough: 3D Routing & Auto Wire-Gauge Sizing"
 sample_url: "/samples/klemcad-sample-wire-cut-list.csv"

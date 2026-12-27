@@ -1,0 +1,108 @@
+# KlemCAD Blog Sample: Terminal Strip Comb Jumpers & Field Marshalling
+# Notice bridge TB_CTL[1..4] (+24V comb jumper) and bridge TB_CTL[5..8] (0V comb jumper):
+# center-shaft jumpers bridge blocks with zero wire clamps consumed!
+enclosure TB_MARSHAL 600x780x240 nema 12 ambient 30C max_temp 55C sccr 5kA
+
+rail R_TOP at (80, 575) len 440 TS35x7.5
+rail R_BOT at (80, 230) len 440 TS35x7.5
+
+duct D_TOP (35, 710) -> (565, 710) 50x80 divided
+duct D_MID (35, 405) -> (565, 405) 50x80 divided
+duct D_BOT (35, 90)  -> (565, 90)  50x80 divided
+duct D_L   (35, 90)  -> (35, 710)  50x80 divided
+duct D_R   (565, 90) -> (565, 710) 50x80 divided
+
+def Psu24v5k {
+  size 40x125x114
+  mount din
+  category psu
+  watts 14W
+  volts 24VDC
+  fla 5A
+  sccr 5kA
+  pe required
+  color #0f766e
+  meta { mpn = "NDR-120-24", vendor = "Mean Well" }
+  ports {
+    top    power_in  L!, N!
+    top    pe        PE!
+    bottom power_out +24V!, 0V!
+  }
+}
+
+def SafetyRelay2Ch {
+  size 23x99x110
+  mount din
+  category relay
+  watts 3W
+  fla 0.2A
+  sccr 5kA
+  color #eab308
+  meta { mpn = "PSR-MC40", vendor = "Phoenix Contact" }
+  ports {
+    top    power_in A1!, A2!
+    top    safety   S11, S12, S21, S22
+    bottom safety   13, 14, 23, 24
+  }
+}
+
+place Q1     "Main Disconnect"   as mpn:OT63F2          on R_TOP @ 15
+place CB1    "240V PSU OCPD 6A"  as breaker(2, 6A, 5kA) on R_TOP @ +22
+place PS24   "24VDC 5A PSU"      as Psu24v5k            on R_TOP @ +22
+place D24P   "PTFIX +24V Bus"    as dist_block(6)       on R_TOP @ +22
+place D24N   "PTFIX 0V Bus"      as dist_block(6)       on R_TOP @ +18
+place SR1    "Safety Relay"      as SafetyRelay2Ch      on R_TOP @ +22
+place TB_CTL "Control Rail X1"   as tb(12)              on R_BOT @ 15
+place PE     "Star PE Bar"       as pe_bar(8)           on R_BOT @ +40
+place J_SENS "Sensor CPC14"      as cpc(14)             on bottom at (220, 110)
+place J_ACT  "Actuator CPC4"     as cpc(4)              on bottom at (360, 110)
+place ESTOP  "Door E-Stop"       40x40x48 on door at (480, 560) cutout round(22.5) fla 0.1A color #dc2626 {
+  inward safety NC1_1, NC1_2, NC2_1, NC2_2
+}
+
+# Center-shaft comb jumpers across positions 1..4 (+24V) and 5..8 (0V)
+bridge TB_CTL[1..4]
+bridge TB_CTL[5..8]
+
+net AC_L1   240VAC 3A   power   14AWG thhn black
+net AC_L2   240VAC 3A   power   14AWG thhn black
+net PS_L1   240VAC 3A   power   14AWG thhn black
+net PS_L2   240VAC 3A   power   14AWG thhn black
+net V24_P   24VDC  3A   control 14AWG thhn blue
+net V24_N   24VDC  3A   control 14AWG thhn white_blue
+net SAF_LP  24VDC  0.1A safety  18AWG thhn yellow
+net SAF_CH1 24VDC  1A   safety  18AWG thhn yellow
+net SAF_CH2 24VDC  1A   safety  18AWG thhn yellow
+net PE_NET  0V          pe      14AWG thhn green_yellow
+
+Q1.{T1, T2}  -> CB1.{L1, L2} : {AC_L1, AC_L2}
+CB1.{T1, T2} -> PS24.{L, N}  : {PS_L1, PS_L2}
+
+PS24.+24V -> D24P.1   : V24_P
+D24P.2    -> TB_CTL.1 : V24_P
+D24P.3    -> SR1.A1   : V24_P
+D24P.4    -> SR1.13   : V24_P
+D24P.5    -> SR1.23   : V24_P
+
+PS24.0V   -> D24N.1   : V24_N
+D24N.2    -> TB_CTL.5 : V24_N
+D24N.3    -> SR1.A2   : V24_N
+
+# Complete dual-channel E-Stop loop driving SR1 safety outputs
+SR1.{S11, S21}       -> ESTOP.{NC1_1, NC2_1} : SAF_LP.*
+ESTOP.{NC1_2, NC2_2} -> SR1.{S12, S22}       : SAF_LP.*
+
+# Field sensors fed directly from bridged comb-jumper positions (0 over-stuffed clamps!)
+TB_CTL.{2, 3, 4} -> J_SENS.{P1, P2, P3} : V24_P
+TB_CTL.{6, 7, 8} -> J_SENS.{P4, P5, P6} : V24_N
+
+# Safety outputs to field actuator bulkhead
+SR1.{14, 24}   -> TB_CTL.{9, 10} : {SAF_CH1, SAF_CH2}
+TB_CTL.{9, 10} -> J_ACT.{P1, P2} : {SAF_CH1, SAF_CH2}
+TB_CTL.12 -> J_ACT.P3 : V24_N
+D24N.4    -> TB_CTL.12 : V24_N
+TB_CTL.11 -> J_ACT.P4 : PE_NET
+
+PE.PE1 -> Q1.PE     : PE_NET
+PE.PE2 -> PS24.PE   : PE_NET
+PE.PE3 -> TB_CTL.11 : PE_NET

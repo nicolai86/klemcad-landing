@@ -19,6 +19,10 @@ screenshot_alt: "KlemCAD Wireman Bench Mode (/bench) read-only shop floor view s
 screenshot_title: "KlemCAD Wireman Bench Mode (/bench)"
 screenshot_caption: "**Read-only on any shop tablet or monitor:** Wiremen tap a wire to see its exact From -> Duct -> To path and check it off live without risking accidental edits to the CAD file."
 screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "3. Landing & Tutorial 04: Wireman Bench Mode (/bench) Assembly & Wire Checkoff" :: fixtures/reference-panel/sample.ecad (default RefPanel-480V-VFD-PLC)'
+live_editor_klem: "/samples/panels/tablet-bench-mode.klem"
+live_editor_label: "Open Bench Panel & Export Offline Bench HTML"
+live_editor_split: "36,48"
+live_editor_note: "Click Download Assembly Bench inside the Live Editor to save a standalone, zero-install tablet checklist HTML file for this 24VDC PLC panel."
 related_tutorial: "/tutorial/04-terminals-and-bench-mode/"
 related_tutorial_title: "Walkthrough: Terminal Strips & Bench Mode"
 sample_url: "/samples/klemcad-sample-brady-labels.csv"

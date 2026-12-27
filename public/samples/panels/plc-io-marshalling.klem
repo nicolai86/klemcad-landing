@@ -1,0 +1,115 @@
+# KlemCAD Blog Sample: Single-Cabinet PLC I/O Marshalling Panel
+# Clean Siemens S7-1200 digital/analog I/O marshalling, Ethernet bulkhead, shielded 0-10V analog cable,
+# and comb-jumpered 24VDC/0V field sensor power. (Multi-sheet split PLC blocks & .aml/.L5X sync are in Pro Shop Desktop.)
+enclosure PLC_MARSHAL 600x840x250 nema 12 ambient 30C max_temp 55C sccr 5kA
+
+rail R_TOP at (80, 645) len 440 TS35x7.5
+rail R_MID at (80, 410) len 440 TS35x7.5
+rail R_BOT at (80, 195) len 440 TS35x7.5
+
+duct D_TOP (35, 775) -> (565, 775) 50x80 divided
+duct D_UP  (35, 520) -> (565, 520) 50x80 divided
+duct D_LOW (35, 295) -> (565, 295) 50x80 divided
+duct D_BOT (35, 90)  -> (565, 90)  50x80 divided
+duct D_L   (35, 90)  -> (35, 775)  50x80 divided
+duct D_R   (565, 90) -> (565, 775) 50x80 divided
+
+def Psu24v5k {
+  size 40x125x114
+  mount din
+  category psu
+  watts 14W
+  volts 24VDC
+  fla 5A
+  sccr 5kA
+  pe required
+  color #0f766e
+  meta { mpn = "NDR-120-24", vendor = "Mean Well" }
+  ports {
+    top    power_in  L!, N!
+    top    pe        PE!
+    bottom power_out +24V!, 0V!
+  }
+}
+
+def CellPlc {
+  size 110x100x75
+  mount din
+  category plc
+  watts 6W
+  fla 0.25A
+  color #1e40af
+  meta { mpn = "S7-1200-1214C", vendor = "Siemens" }
+  ports {
+    top    io       IN[0..5], OUT[0..1] @x=10..76
+    top    analog   AIN0, AGND @x=88..102
+    bottom power_in +24V!, 0V! @x=65..86
+    bottom comm     ETH @x=100
+  }
+}
+
+place Q1     "Main Disconnect"   as mpn:OT63F2          on R_TOP @ 15
+place CB1    "240V PSU OCPD 6A"  as breaker(2, 6A, 5kA) on R_TOP @ +22
+place PS24   "24VDC 5A PSU"      as Psu24v5k            on R_TOP @ +22
+place D24P   "24V+ PTFIX"        as dist_block(6)       on R_TOP @ +22
+place D24N   "0V PTFIX"          as dist_block(6)       on R_TOP @ +18
+place PLC1   "Cell PLC S7-1200"  as CellPlc             on R_MID @ 15
+place TB_DI  "Digital I/O X1"    as tb(12)              on R_BOT @ 15
+place TB_AI  "Analog I/O X2"     as tb(4)               on R_BOT @ +25
+place PE     "Star PE Bus"       as pe_bar(8)           on R_BOT @ +35
+place J_ETH  "PLC Ethernet RJ45" as bulkhead(1, cutout=rect(24x24)) on bottom at (140, 110)
+place J_IO   "Field I/O CPC14"   as cpc(14)             on bottom at (290, 110)
+place J_AI   "0-10V Sensor CPC4" as cpc(4)              on bottom at (420, 110)
+
+bridge TB_DI[1..2]
+bridge TB_DI[3..4]
+
+net AC_L1   240VAC 3A   power   14AWG thhn black
+net AC_L2   240VAC 3A   power   14AWG thhn black
+net PS_L1   240VAC 3A   power   14AWG thhn black
+net PS_L2   240VAC 3A   power   14AWG thhn black
+net V24_P   24VDC  3A   control 14AWG thhn blue
+net V24_N   24VDC  3A   control 14AWG thhn white_blue
+net DI_0    24VDC  0.1A control 18AWG thhn blue
+net DI_1    24VDC  0.1A control 18AWG thhn blue
+net DI_2    24VDC  0.1A control 18AWG thhn blue
+net DI_3    24VDC  0.1A control 18AWG thhn blue
+net DI_4    24VDC  0.1A control 18AWG thhn blue
+net DI_5    24VDC  0.1A control 18AWG thhn blue
+net DO_0    24VDC  0.5A control 18AWG thhn blue
+net DO_1    24VDC  0.5A control 18AWG thhn blue
+net AI_SIG  10VDC  0.1A analog  22AWG stp  orange
+net AI_COM  10VDC  0.1A analog  22AWG stp  orange
+net ETH_CAT 5VDC   0.1A comm    24AWG stp  blue direct
+net PE_NET  0V          pe      14AWG thhn green_yellow
+
+Q1.{T1, T2}  -> CB1.{L1, L2} : {AC_L1, AC_L2}
+CB1.{T1, T2} -> PS24.{L, N}  : {PS_L1, PS_L2}
+
+PS24.+24V -> D24P.1    : V24_P
+D24P.2    -> PLC1.+24V : V24_P
+D24P.3    -> TB_DI.1   : V24_P
+
+PS24.0V   -> D24N.1    : V24_N
+D24N.2    -> PLC1.0V   : V24_N
+D24N.3    -> TB_DI.3   : V24_N
+
+# PLC Digital Inputs & Outputs marshalled to Field CPC14 (identical net on both sides of TB_DI)
+PLC1.{IN0, IN1, IN2, IN3, IN4, IN5} -> TB_DI.{5, 6, 7, 8, 9, 10} : {DI_0, DI_1, DI_2, DI_3, DI_4, DI_5}
+TB_DI.{5, 6, 7, 8, 9, 10} -> J_IO.{P1, P2, P3, P4, P5, P6}       : {DI_0, DI_1, DI_2, DI_3, DI_4, DI_5}
+PLC1.{OUT0, OUT1} -> TB_DI.{11, 12} : {DO_0, DO_1}
+TB_DI.{11, 12}    -> J_IO.{P7, P8}  : {DO_0, DO_1}
+TB_DI.2 -> J_IO.P9  : V24_P
+TB_DI.4 -> J_IO.P10 : V24_N
+
+# Shielded 0-10V Analog Sensor channel + Direct Ethernet patch
+cable CBL_AI "0-10V Analog Shielded" od 7.5 bend 18 double_shield clamp360 -> PE {
+  PLC1.{AIN0, AGND} -> TB_AI.{1, 2} : {AI_SIG, AI_COM}
+}
+cable CBL_AI_FLD "Field 0-10V Analog" od 7.5 bend 18 double_shield clamp360 -> PE {
+  TB_AI.{1, 2} -> J_AI.{P1, P2} : {AI_SIG, AI_COM}
+}
+PLC1.ETH -> J_ETH.P1 : ETH_CAT [direct]
+
+PE.PE1 -> Q1.PE   : PE_NET
+PE.PE2 -> PS24.PE : PE_NET

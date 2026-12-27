@@ -15,7 +15,16 @@ Every blog post MUST include a dedicated, crisp, technically accurate **explaine
 
 - Label the explainer frame honestly as an **Engineering Explainer Diagram** (never disguise a generated diagram as a live CAD screenshot).
 - Visually inspect every newly generated or edited explainer image before publishing to verify clear typography, accurate electrical/mechanical geometry, and clean alignment with the article's claims.
-- When showing KlemCAD's actual software UI inside a post, use only real Playwright E2E captures from `public/images/` with their `<!-- E2E_SOURCE: ... -->` provenance comment.
+- When showing KlemCAD's actual software UI inside a post, use only real Playwright/Chrome E2E captures from `public/images/` (or unique Live Editor captures from `public/images/blog/screen-*.png` + `.webp`) with their provenance comment. Avoid reusing the same screenshot across multiple blog posts.
+
+## 2b. Mandatory Live Editor Example (`.klem`) Where Features Fit
+
+Whenever a blog post's topic fits within the free browser Live Editor's single-enclosure, single-sheet, up-to-48-parts scope (for example: SCCR weakest-link checks, closed-door collisions, wire color references, conductor ampacity, duct fill and bend radius, thermal/nameplate checks, terminal strip comb jumpers, fail-closed missing specs, multi-VFD single-cabinet feeders, or single-cabinet PLC I/O marshalling):
+
+- **Author a unique `.klem` panel file** in `public/samples/panels/<slug>.klem` and verify it directly against `public/live-editor/ecad_wasm.wasm` (zero unintended `ERC`/`PHYS` noise; clean panels must report `0 errors`, and diagnostic demo panels must trigger strictly the intended diagnostic so readers can fix it live in one edit).
+- **Deep-link the post to `/live-editor/`** via frontmatter (`live_editor_klem`, `live_editor_label`, and optional `live_editor_preview` / `live_editor_split`). `scripts/build-blog.py` compresses the `.klem` file automatically into `/live-editor/?z=...` so readers can inspect, edit, and export PNG/Bench HTML/STEP directly in their browser.
+- **Capture a unique real screenshot** from the live browser editor (converted to `.webp` alongside `.png` under `public/images/blog/`) whenever a dedicated desktop E2E screenshot is not uniquely paired with that post.
+- **Keep scope honest:** For inherently multi-enclosure or multi-sheet Pro Shop desktop topics (such as split cabinets or multi-sheet ANSI B schematics), do not attach a misleading single-cabinet deep link; use a unique desktop E2E screenshot instead.
 
 ## 3. Mandatory `Gemini Neon (High)` Factual Accuracy Review Gate
 
@@ -42,6 +51,7 @@ Because `klemcad.com/blog` is a search and conversion channel, every post MUST i
 - **Fast LCP WebP explainer:** Generate a `.webp` sibling alongside every `.jpg`/`.png` explainer in `public/images/blog/` (e.g., `cwebp -q 86 -m 6 input.jpg -o output.webp`).
 - **Search-intent FAQs:** Add 2 to 3 concise, factually accurate `faq_N_q` / `faq_N_a` entries in frontmatter so the generator outputs both an accessible FAQ section and valid `FAQPage` JSON-LD.
 - **Topic-cluster internal links:** Link naturally inside the article body to at least one sibling blog post, one matching `/tutorial/` lesson, and one relevant `/compare/` page.
+- **Interactive Live Editor examples:** Whenever a post covers a concrete panel build, wiring topology, EMI separation, thermal budget, SCCR trace, or terminal strip, link to a verified interactive `/live-editor/?z=...` (or `?sample=...`) example following [../.agents/rules/blog-live-editor-examples.md](../.agents/rules/blog-live-editor-examples.md).
 
 ## 6. Future-Dated Publishing, Author & Verification
 

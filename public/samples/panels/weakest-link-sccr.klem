@@ -1,0 +1,201 @@
+# KlemCAD Blog Sample (FIXED): Verified 65 kA @ 480Y/277V Panel SCCR
+# UL 508A Supplement SB: ABB OS60GJ03 UL 98 Class J disconnect, 65 kA Type F main starter,
+# SB4.3.1 480/120V CPT (2 A Class CC primary; X2 bonded to PE per UL 508A 31.4.2, separate DSL net),
+# and dual-channel E-Stop + manual reset PSR-ESAM4. M_AUX upgraded to 65 kA Type E MSP (0 errors).
+# Compare with Before link to see how one 5 kA starter caps the entire panel to 5 kA.
+enclosure SCCR_AUDIT 840x960x280 nema 12 ambient 35C max_temp 55C sccr 65kA
+
+rail R_TOP at (300, 750) len 465 TS35x7.5
+rail R_MID at (300, 455) len 465 TS35x7.5
+rail R_BOT at (80, 200) len 675 TS35x7.5
+
+duct D_TOP (35, 900) -> (805, 900) 50x80 divided
+duct D_UP  (35, 585) -> (805, 585) 50x80 divided
+duct D_LOW (35, 315) -> (805, 315) 50x80 divided
+duct D_BOT (35, 80)  -> (805, 80)  50x80 divided
+duct D_L   (35, 80)  -> (35, 900)  50x80 divided
+duct D_R   (805, 80) -> (805, 900) 50x80 divided
+
+def MainFusibleDisc {
+  size 145x112x118
+  mount backplate
+  category disconnect
+  watts 8W
+  volts 480VAC
+  fla 60A
+  sccr 65kA
+  pe required
+  color #dc2626
+  meta { mpn = "OS60GJ03", vendor = "ABB" }
+  ports {
+    top    power_in  L1, L2, L3
+    bottom power_out T1!, T2!, T3!
+    bottom pe        PE!
+  }
+}
+
+def TypeFContactor {
+  size 45x85x105
+  mount din
+  category contactor
+  watts 5W
+  volts 480VAC
+  fla 14A
+  sccr 65kA
+  color #334155
+  meta { mpn = "3RT2026-1BB40", vendor = "Siemens" }
+  ports {
+    top    power_in  L1!, L2!, L3!
+    bottom power_out T1!, T2!, T3!
+    bottom io        A1!, A2!
+  }
+}
+
+# 65 kA UL-listed Type E self-protected MSP (3RV2011-4AA10 + 3RV2928-1H line adapter on 480Y/277V)
+def TypeEMsp65k {
+  size 45x97x97
+  mount din
+  category starter
+  watts 6W
+  volts 480VAC
+  fla 10A
+  sccr 65kA
+  color #0f766e
+  meta { mpn = "3RV2011-4AA10+3RV2928-1H", vendor = "Siemens" }
+  ports {
+    top    power_in  L1!, L2!, L3!
+    bottom power_out T1!, T2!, T3!
+  }
+}
+
+def ControlXfmrSb43 {
+  size 114x112x132
+  mount backplate
+  category psu
+  watts 18W
+  volts 120VAC
+  fla 3A
+  sccr 65kA
+  pe required
+  color #475569
+  meta { mpn = "PH350MQMJ", vendor = "Hammond" }
+  ports {
+    top    power_in  H1!, H4!
+    top    pe        PE!
+    bottom power_out X1!, X2!
+  }
+}
+
+def Psu24vIsolated {
+  size 40x125x114
+  mount din
+  category psu
+  watts 14W
+  volts 24VDC
+  fla 2A
+  sccr 65kA
+  pe required
+  color #0f766e
+  meta { mpn = "NDR-120-24", vendor = "Mean Well" }
+  ports {
+    top    power_in  L!, N!
+    top    pe        PE!
+    bottom power_out +24V!, 0V!
+  }
+}
+
+def SafetyRelayEsam4 {
+  size 22.5x99x114
+  mount din
+  category relay
+  watts 3W
+  fla 0.2A
+  sccr 65kA
+  color #eab308
+  meta { mpn = "PSR-SCP-24UC/ESAM4", vendor = "Phoenix Contact" }
+  ports {
+    top    power_in A1!, A2!
+    top    safety   S11, S12, S21, S22
+    bottom safety   S33, S34, 13, 14, 23, 24
+  }
+}
+
+place Q1     "UL98 60A Class J"    as MainFusibleDisc       on backplate at (115, 695)
+place MSP1   "Main MSP (3RV2021)"  as breaker(3, 16A, 65kA) on R_TOP @ 20
+place KM1    "Main Type F Cont."   as TypeFContactor        on R_TOP @ +24
+place M_AUX  "65kA Type E MSP"     as TypeEMsp65k           on R_TOP @ +30
+place FU_PRI "2A Class CC CPT"     as breaker(2, 2A, 65kA)  on R_TOP @ +48
+place T1     "480/120V 350VA CPT"  as ControlXfmrSb43       on backplate at (95, 405)
+place CB_120 "4A 120V Sec OCPD"    as breaker(1, 4A, 65kA)  on R_MID @ 15
+place PS24   "120V->24VDC PSU"     as Psu24vIsolated        on R_MID @ +22
+place SR1    "Safety Relay ESAM4"  as SafetyRelayEsam4      on R_MID @ +22
+place D24P   "24V+ PTFIX Bus"      as dist_block(6)         on R_MID @ +22
+place D24N   "0V PTFIX Bus"        as dist_block(6)         on R_MID @ +18
+place TB_OUT "Motor Output + PE"   as tb(8)                 on R_BOT @ 15
+place PE     "Star PE Bus"         as pe_bar(6)             on R_BOT @ +45
+place ESTOP  "Door E-Stop"         40x40x48 on door at (650, 680) cutout round(22.5) fla 0.1A color #dc2626 {
+  inward safety NC1_1, NC1_2, NC2_1, NC2_2
+}
+place PB_RST "Safety Reset PB"     40x40x48 on door at (650, 600) cutout round(22.5) fla 0.1A color #2563eb {
+  inward safety NO_1, NO_2
+}
+place SS_RUN "Main Run Selector"   40x40x48 on door at (650, 520) cutout round(22.5) fla 0.1A color #16a34a {
+  inward io NO_1, NO_2
+}
+
+# 8 AWG main feeder bus for 28.2 A (125%x14A + 10A + 0.73A)
+net L1_BUS   480VAC 3ph 28A power   8AWG  thhn black
+net L2_BUS   480VAC 3ph 28A power   8AWG  thhn black
+net L3_BUS   480VAC 3ph 28A power   8AWG  thhn black
+net L1_KM1   480VAC 3ph 14A power   12AWG thhn black
+net L2_KM1   480VAC 3ph 14A power   12AWG thhn black
+net L3_KM1   480VAC 3ph 14A power   12AWG thhn black
+net M1_U     480VAC 3ph 14A power   12AWG thhn black
+net M1_V     480VAC 3ph 14A power   12AWG thhn black
+net M1_W     480VAC 3ph 14A power   12AWG thhn black
+net AUX_U    480VAC 3ph 10A power   12AWG thhn black
+net AUX_V    480VAC 3ph 10A power   12AWG thhn black
+net AUX_W    480VAC 3ph 10A power   12AWG thhn black
+net CPT_H1   480VAC 0.8A    power   14AWG thhn black
+net CPT_H4   480VAC 0.8A    power   14AWG thhn black
+net AC120_H  120VAC 3A      control 14AWG thhn red
+net AC120_C  120VAC 2A      control 14AWG thhn red
+net AC120_N  120VAC 3A      control 14AWG thhn white
+net V24_P    24VDC  2A      control 14AWG thhn blue
+net V24_N    24VDC  2A      control 14AWG thhn white_blue
+net SAF_LP   24VDC  0.1A    safety  18AWG thhn yellow
+net SAFE_24V 24VDC  0.5A    safety  18AWG thhn yellow
+net KM_RUN   24VDC  0.5A    control 18AWG thhn blue
+net PE_NET   0V             pe      10AWG thhn green_yellow
+
+Q1.{T1, T2, T3}     -> MSP1.{L1, L2, L3}   : {L1_BUS, L2_BUS, L3_BUS}
+MSP1.{L1, L2, L3}   -> M_AUX.{L1, L2, L3}  : {L1_BUS, L2_BUS, L3_BUS}
+M_AUX.{L1, L2}      -> FU_PRI.{L1, L2}     : {L1_BUS, L2_BUS}
+MSP1.{T1, T2, T3}   -> KM1.{L1, L2, L3}    : {L1_KM1, L2_KM1, L3_KM1}
+KM1.{T1, T2, T3}    -> TB_OUT.{1, 2, 3}    : {M1_U, M1_V, M1_W}
+M_AUX.{T1, T2, T3}  -> TB_OUT.{4, 5, 6}    : {AUX_U, AUX_V, AUX_W}
+
+FU_PRI.{T1, T2} -> T1.{H1, H4} : {CPT_H1, CPT_H4}
+T1.X1           -> CB_120.L1   : AC120_H
+CB_120.T1       -> PS24.L      : AC120_C
+T1.X2           -> PS24.N      : AC120_N
+
+PS24.+24V -> D24P.1 : V24_P
+D24P.2    -> SR1.A1 : V24_P
+D24P.3    -> SR1.13 : V24_P
+PS24.0V   -> D24N.1 : V24_N
+D24N.2    -> SR1.A2 : V24_N
+D24N.3    -> KM1.A2 : V24_N
+
+SR1.{S11, S21}       -> ESTOP.{NC1_1, NC2_1} : SAF_LP.*
+ESTOP.{NC1_2, NC2_2} -> SR1.{S12, S22}       : SAF_LP.*
+SR1.S33              -> PB_RST.NO_1          : SAF_LP.*
+PB_RST.NO_2          -> SR1.S34              : SAF_LP.*
+SR1.14               -> SS_RUN.NO_1          : SAFE_24V
+SS_RUN.NO_2          -> KM1.A1               : KM_RUN
+
+PE.PE1 -> Q1.PE    : PE_NET
+PE.PE2 -> T1.PE    : PE_NET
+PE.PE3 -> PS24.PE  : PE_NET
+PE.PE4 -> TB_OUT.7 : PE_NET
+PE.PE5 -> TB_OUT.8 : PE_NET

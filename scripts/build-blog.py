@@ -10,6 +10,7 @@ public/blog/feed.xml, and updates public/sitemap.xml (with image sitemap tags).
 from __future__ import annotations
 
 import argparse
+import base64
 import dataclasses
 import datetime as dt
 import html
@@ -18,6 +19,7 @@ import re
 import shutil
 import sys
 import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -91,6 +93,13 @@ class Post:
     related_tutorial_title: str
     sample_url: str
     sample_label: str
+    live_editor_klem: str
+    live_editor_label: str
+    live_editor_before_klem: str
+    live_editor_before_label: str
+    live_editor_preview: str
+    live_editor_split: str
+    live_editor_note: str
     cta_heading: str
     cta_body: str
     cta_button: str
@@ -133,6 +142,30 @@ def webp_sibling_url(image_url: str) -> str:
     if cand.exists():
         return "/" + cand.relative_to(PUBLIC_DIR).as_posix()
     return ""
+
+
+def encode_klem_live_editor_url(
+    klem_url: str,
+    *,
+    preview: str = "",
+    split: str = "",
+) -> str:
+    """Compress a .klem file under public/ into a /live-editor/?z=... deep link."""
+    if not klem_url:
+        return ""
+    klem_file = PUBLIC_DIR / klem_url.lstrip("/")
+    if not klem_file.exists():
+        return ""
+    raw = klem_file.read_bytes()
+    comp = zlib.compressobj(level=9, method=zlib.DEFLATED, wbits=-15)
+    deflated = comp.compress(raw) + comp.flush()
+    z = base64.urlsafe_b64encode(deflated).rstrip(b"=").decode("ascii")
+    url = f"/live-editor/?z={z}"
+    if preview:
+        url += f"&preview={preview}"
+    if split:
+        url += f"&split={split}"
+    return url
 
 
 def parse_frontmatter(raw: str, path: Path) -> tuple[dict[str, str], str]:
@@ -219,6 +252,13 @@ def load_post(path: Path) -> Post:
         related_tutorial_title=meta.get("related_tutorial_title", "Browse all KlemCAD tutorials"),
         sample_url=meta.get("sample_url", ""),
         sample_label=meta.get("sample_label", ""),
+        live_editor_klem=meta.get("live_editor_klem", ""),
+        live_editor_label=meta.get("live_editor_label", "Open This Cabinet in Free Live Editor"),
+        live_editor_before_klem=meta.get("live_editor_before_klem", ""),
+        live_editor_before_label=meta.get("live_editor_before_label", "Open Before (Broken) in Live Editor"),
+        live_editor_preview=meta.get("live_editor_preview", ""),
+        live_editor_split=meta.get("live_editor_split", ""),
+        live_editor_note=meta.get("live_editor_note", ""),
         cta_heading=meta["cta_heading"],
         cta_body=meta["cta_body"],
         cta_button=meta["cta_button"],
@@ -286,6 +326,42 @@ def render_explainer_picture(
     return img_tag
 
 
+def render_live_editor_bar(post: Post) -> str:
+    if not post.live_editor_klem:
+        return ""
+    fixed_url = encode_klem_live_editor_url(
+        post.live_editor_klem,
+        preview=post.live_editor_preview,
+        split=post.live_editor_split,
+    )
+    if not fixed_url:
+        return ""
+    before_btn = ""
+    if post.live_editor_before_klem:
+        before_url = encode_klem_live_editor_url(
+            post.live_editor_before_klem,
+            preview=post.live_editor_preview,
+            split=post.live_editor_split,
+        )
+        if before_url:
+            before_btn = (
+                f'<a class="blog-live-btn is-before" href="{html.escape(before_url, quote=True)}" '
+                f'target="_blank" rel="noopener">{html.escape(post.live_editor_before_label)} &rarr;</a>'
+            )
+    note_html = (
+        f'<p class="blog-live-note">{render_inline(post.live_editor_note)}</p>'
+        if post.live_editor_note
+        else ""
+    )
+    return f"""              <div class="blog-live-bar">
+                <div class="blog-live-actions">
+                  {before_btn}<a class="blog-live-btn is-fixed" href="{html.escape(fixed_url, quote=True)}" target="_blank" rel="noopener">{html.escape(post.live_editor_label)} &rarr;</a>
+                  <a class="blog-live-dl" href="{html.escape(post.live_editor_klem, quote=True)}" download>Download .klem</a>
+                </div>
+                {note_html}
+              </div>"""
+
+
 def render_screenshot_figure(post: Post) -> str:
     if not post.screenshot_image:
         return ""
@@ -299,6 +375,7 @@ def render_screenshot_figure(post: Post) -> str:
         if post.screenshot_webp
         else ""
     )
+    live_bar = render_live_editor_bar(post)
     caption_html = (
         f"\n            <figcaption>{render_inline(post.screenshot_caption)}</figcaption>"
         if post.screenshot_caption
@@ -317,6 +394,7 @@ def render_screenshot_figure(post: Post) -> str:
                   </picture>
                 </a>
               </div>
+{live_bar}
             </div>{caption_html}
           </figure>"""
 
@@ -665,7 +743,7 @@ def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
 
   <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <link rel="stylesheet" href="/blog/blog.css?v=4">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -922,7 +1000,7 @@ def render_post_page(
 
   <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <link rel="stylesheet" href="/blog/blog.css?v=4">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -1017,7 +1095,7 @@ def render_post_page(
             {f'<a class="btn btn-secondary" href="{html.escape(post.sample_url, quote=True)}" download>{html.escape(post.sample_label)}</a>' if post.sample_url and post.sample_label else f'<a class="btn btn-secondary" href="{html.escape(post.related_tutorial, quote=True)}">{html.escape(post.related_tutorial_title)}</a>'}
           </div>
           <p class="blog-cta-sub">
-            Want to see the exact workflow first? <a href="{html.escape(post.related_tutorial, quote=True)}">{html.escape(post.related_tutorial_title)}</a> or try the <a href="/#wasm-builder">free single-cabinet browser builder</a>.
+            Want to see the exact workflow first? <a href="{html.escape(post.related_tutorial, quote=True)}">{html.escape(post.related_tutorial_title)}</a> or {f'<a href="{html.escape(encode_klem_live_editor_url(post.live_editor_klem, preview=post.live_editor_preview, split=post.live_editor_split), quote=True)}" target="_blank" rel="noopener">open this cabinet in the free browser Live Editor</a>' if post.live_editor_klem else '<a href="/live-editor/">try the free single-cabinet browser Live Editor</a>'}.
           </p>
         </section>
 
@@ -1147,6 +1225,28 @@ def verify_outputs(posts: list[Post]) -> list[str]:
             samp_rel = post.sample_url.lstrip("/")
             if not (PUBLIC_DIR / samp_rel).exists():
                 errors.append(f"{post.source_path}: sample_url file not found at public/{samp_rel}")
+        if post.live_editor_before_klem and not post.live_editor_klem:
+            errors.append(f"{post.source_path}: live_editor_before_klem requires a paired fixed live_editor_klem")
+        for field_name, klem_url in (
+            ("live_editor_klem", post.live_editor_klem),
+            ("live_editor_before_klem", post.live_editor_before_klem),
+        ):
+            if not klem_url:
+                continue
+            klem_rel = klem_url.lstrip("/")
+            if not (PUBLIC_DIR / klem_rel).exists():
+                errors.append(f"{post.source_path}: {field_name} not found at public/{klem_rel}")
+            else:
+                encoded_url = encode_klem_live_editor_url(
+                    klem_url,
+                    preview=post.live_editor_preview,
+                    split=post.live_editor_split,
+                )
+                full_live_url = f"{SITE_URL}{encoded_url}"
+                if len(full_live_url) >= 3500:
+                    errors.append(
+                        f"{post.source_path}: {field_name} ?z= URL exceeds 3,500-char target ({len(full_live_url)} chars)"
+                    )
 
     generated_files = sorted(BLOG_OUT_DIR.rglob("*.html")) + [BLOG_OUT_DIR / "feed.xml"]
     for path in generated_files:

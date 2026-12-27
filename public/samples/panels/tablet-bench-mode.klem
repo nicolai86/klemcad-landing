@@ -1,0 +1,123 @@
+# KlemCAD Blog Sample: Tablet Bench Mode & Offline Assembly Bench HTML Export
+# Click "Download Assembly Bench" in the top bar to test an offline HTML wireman checklist!
+enclosure BENCH_DEMO 600x780x250 nema 12 ambient 30C max_temp 55C sccr 5kA
+
+rail R_TOP at (80, 575) len 440 TS35x7.5
+rail R_BOT at (80, 230) len 440 TS35x7.5
+
+duct D_TOP (35, 710) -> (565, 710) 50x80 divided
+duct D_MID (35, 405) -> (565, 405) 50x80 divided
+duct D_BOT (35, 90)  -> (565, 90)  50x80 divided
+duct D_L   (35, 90)  -> (35, 710)  50x80 divided
+duct D_R   (565, 90) -> (565, 710) 50x80 divided
+
+def Psu24v5k {
+  size 40x125x114
+  mount din
+  category psu
+  watts 14W
+  volts 24VDC
+  fla 5A
+  sccr 5kA
+  pe required
+  color #0f766e
+  meta { mpn = "NDR-120-24", vendor = "Mean Well" }
+  ports {
+    top    power_in  L!, N!
+    top    pe        PE!
+    bottom power_out +24V!, 0V!
+  }
+}
+
+def SafetyRelay2Ch {
+  size 23x99x110
+  mount din
+  category relay
+  watts 3W
+  fla 0.2A
+  sccr 5kA
+  color #eab308
+  meta { mpn = "PSR-MC40", vendor = "Phoenix Contact" }
+  ports {
+    top    power_in A1!, A2!
+    top    safety   S11, S12, S21, S22
+    bottom safety   13, 14, 23, 24
+  }
+}
+
+def CompactPlc {
+  size 90x100x75
+  mount din
+  category plc
+  watts 6W
+  fla 0.25A
+  color #1e40af
+  meta { mpn = "6ES7212-1AE40-0XB0", vendor = "Siemens" }
+  ports {
+    top    io       IN[0..3] @x=12..60
+    bottom power_in +24V!, 0V! @x=62..80
+  }
+}
+
+place Q1      "Main Disconnect"   as mpn:OT63F2           on R_TOP @ 15
+place CB_PWR  "240V PSU OCPD 6A"  as breaker(2, 6A, 5kA)  on R_TOP @ +22
+place PS24    "24VDC 5A PSU"      as Psu24v5k             on R_TOP @ +22
+place SR1     "Safety Relay"      as SafetyRelay2Ch       on R_TOP @ +22
+place D24P    "24V+ PTFIX"        as dist_block(6)        on R_TOP @ +20
+place D24N    "0V PTFIX"          as dist_block(6)        on R_TOP @ +16
+place PLC1    "Compact PLC"       as CompactPlc           on R_BOT @ 15
+place TB_IO   "Field I/O Strip"   as tb(10)               on R_BOT @ +30
+place PE      "Star PE Bus"       as pe_bar(6)            on R_BOT @ +35
+place J_FLD   "Field CPC14"       as cpc(14)              on bottom at (260, 110)
+place ESTOP   "Door E-Stop"       40x40x48 on door at (480, 560) cutout round(22.5) fla 0.1A color #dc2626 {
+  inward safety NC1_1, NC1_2, NC2_1, NC2_2
+}
+
+bridge TB_IO[1..2]
+bridge TB_IO[4..5]
+
+net AC_L1    240VAC 3A   power   14AWG thhn black
+net AC_L2    240VAC 3A   power   14AWG thhn black
+net AC_PS_L  240VAC 3A   power   14AWG thhn black
+net AC_PS_N  240VAC 3A   power   14AWG thhn black
+net V24_P    24VDC  3A   control 14AWG thhn blue
+net V24_N    24VDC  3A   control 14AWG thhn white_blue
+net SAF_LP   24VDC  0.1A safety  18AWG thhn yellow
+net SAFE_24V 24VDC  1A   safety  18AWG thhn yellow
+net SAF_OK   24VDC  0.1A safety  18AWG thhn yellow
+net DI_1     24VDC  0.2A control 18AWG thhn blue
+net DI_2     24VDC  0.2A control 18AWG thhn blue
+net DI_3     24VDC  0.2A control 18AWG thhn blue
+net PE_NET   0V          pe      14AWG thhn green_yellow
+
+Q1.{T1, T2}     -> CB_PWR.{L1, L2} : {AC_L1, AC_L2}
+CB_PWR.{T1, T2} -> PS24.{L, N}     : {AC_PS_L, AC_PS_N}
+
+PS24.+24V -> D24P.1    : V24_P
+D24P.2    -> PLC1.+24V : V24_P
+D24P.3    -> SR1.A1    : V24_P
+D24P.4    -> SR1.13    : V24_P
+D24P.5    -> SR1.23    : V24_P
+D24P.6    -> TB_IO.1   : V24_P
+
+PS24.0V   -> D24N.1    : V24_N
+D24N.2    -> PLC1.0V   : V24_N
+D24N.3    -> SR1.A2    : V24_N
+D24N.4    -> TB_IO.4   : V24_N
+
+# Complete dual-channel safety loop: E-Stop gates safe field 24V (TB_IO.3) + PLC Safety OK (IN0)
+SR1.{S11, S21}       -> ESTOP.{NC1_1, NC2_1} : SAF_LP.*
+ESTOP.{NC1_2, NC2_2} -> SR1.{S12, S22}       : SAF_LP.*
+SR1.14 -> TB_IO.3  : SAFE_24V
+TB_IO.3 -> J_FLD.P7 : SAFE_24V
+SR1.24 -> PLC1.IN0 : SAF_OK
+
+PLC1.{IN1, IN2, IN3} -> TB_IO.{7, 8, 9}  : {DI_1, DI_2, DI_3}
+TB_IO.{7, 8, 9} -> J_FLD.{P1, P2, P3}    : {DI_1, DI_2, DI_3}
+TB_IO.2 -> J_FLD.P5 : V24_P
+TB_IO.5 -> J_FLD.P6 : V24_N
+
+PE.PE1 -> Q1.PE   : PE_NET
+PE.PE2 -> PS24.PE : PE_NET
+
+PE.PE3 -> J_FLD.P8 : PE_NET

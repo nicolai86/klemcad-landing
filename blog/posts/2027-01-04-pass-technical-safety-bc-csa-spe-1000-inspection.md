@@ -19,6 +19,10 @@ screenshot_alt: "KlemCAD Inspector showing enclosure ENC1 thermal margin +42.3 W
 screenshot_title: "Enclosure Thermal Margin, Nameplate Settings & PDF Readiness"
 screenshot_caption: "**Zero silent nameplate guesses:** Blank electrical-service fields print explicitly as UNSPECIFIED / ENGINEER TO VERIFY on the exported PDF workbook instead of assuming defaults."
 screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "9. Tutorial 07: Nameplate Data & Production PDF Package" :: fixtures/m3c-ampacity-pdf/motor_sizing_panel.ecad'
+live_editor_klem: "/samples/panels/csa-spe-1000-inspection.klem"
+live_editor_label: "Open CSA SPE-1000 Inspection-Ready Skid Panel"
+live_editor_split: "36,48"
+live_editor_note: "Honest 5 kA SCCR, ABB OT60F3 UL 98 disconnect, 40 C ambient thermal margin, separated 480V/24V terminal strips, and dual-channel STO (0 errors)."
 related_tutorial: "/tutorial/07-pdf-packages-and-safety-gate/"
 related_tutorial_title: "Walkthrough: Inspector PDF Packages & Safety Gate"
 sample_url: "/samples/klemcad-sample-inspector-package.pdf"

@@ -1,0 +1,179 @@
+# KlemCAD Blog Sample (BEFORE): Undersized 4.0 kW / 5 HP VFD Feeder (AMP-002)
+# Exact Rockwell 520-TD001 Frame B PF525 (25B-D010N104: 87x185x172 mm, 129 W, 13.8 A in / 10.5 A out).
+# ABB OS60GJ03 UL 98 disconnect + SB4.3.1 CPT (2 A Class CC pri; X2 & 0V bonded to PE per UL 508A 31.4.2,
+# modeled on separate DSL nets for ERC-002). 14 AWG on VFD branch fails derated ampacity (AMP-002).
+# Fix: Change 14AWG on M1_R..M1_W to 10AWG (or open Fixed link) to clear Pass 6 Ampacity live.
+enclosure AMPACITY_DEMO 940x1060x300 nema 12 ambient 35C max_temp 55C sccr 10kA
+
+rail R_TOP at (255, 845) len 360 TS35x7.5
+rail R_BOT at (85, 220) len 770 TS35x7.5
+
+duct D_TOP (40, 990) -> (900, 990) 50x80 divided
+duct D_MID (40, 415) -> (900, 415) 50x80 divided
+duct D_BOT (40, 85)  -> (900, 85)  50x80 divided
+duct D_L   (40, 85)  -> (40, 990)  50x80 divided
+duct D_R   (900, 85) -> (900, 990) 50x80 divided
+
+def MainDiscOs60 {
+  size 145x112x118
+  mount backplate
+  category disconnect
+  watts 8W
+  volts 480VAC
+  fla 60A
+  sccr 65kA
+  pe required
+  color #dc2626
+  meta { mpn = "OS60GJ03", vendor = "ABB" }
+  ports {
+    top    power_in  L1, L2, L3
+    bottom power_out T1!, T2!, T3!
+    bottom pe        PE!
+  }
+}
+
+# Exact Rockwell 520-TD001 Frame B PF525: 87x185x172 mm, 129 W, 13.8 A in / 10.5 A out (4.0 kW / 5 HP)
+def Pf525FrameB {
+  size 87x185x172
+  mount backplate
+  category vfd
+  watts 129W
+  volts 480VAC
+  fla 13.8A
+  sccr 10kA
+  pe required
+  clearance top 50 bottom 50
+  color #475569
+  meta { mpn = "25B-D010N104", vendor = "Allen-Bradley" }
+  ports {
+    top    power_in  R!, S!, T!
+    bottom power_out U!, V!, W!
+    bottom pe        PE!
+    right  safety    S_PLUS!, S1!, S2!
+  }
+}
+
+def ControlXfmr {
+  size 114x112x132
+  mount backplate
+  category psu
+  watts 18W
+  volts 120VAC
+  fla 3A
+  sccr 10kA
+  pe required
+  color #475569
+  meta { mpn = "PH350MLI", vendor = "Hammond" }
+  ports {
+    top    power_in  H1!, H4!
+    top    pe        PE!
+    bottom power_out X1!, X2!
+  }
+}
+
+def Psu24v120In {
+  size 40x125x114
+  mount din
+  category psu
+  watts 14W
+  volts 24VDC
+  fla 2A
+  sccr 10kA
+  pe required
+  color #0f766e
+  meta { mpn = "NDR-120-24", vendor = "Mean Well" }
+  ports {
+    top    power_in  L!, N!
+    top    pe        PE!
+    bottom power_out +24V!, 0V!
+  }
+}
+
+def SafetyRelayEsam4 {
+  size 22.5x99x114
+  mount din
+  category relay
+  watts 3W
+  fla 0.2A
+  sccr 10kA
+  color #eab308
+  meta { mpn = "PSR-SCP-24UC/ESAM4/3X1/1X2/B", vendor = "Phoenix Contact" }
+  ports {
+    top    power_in A1!, A2!
+    top    safety   S11, S12, S21, S22
+    bottom safety   S33, S34, 13, 14, 23, 24
+  }
+}
+
+place Q1     "UL98 60A Class J"    as MainDiscOs60          on backplate at (85, 790)
+place FU_VFD "30A Class J VFD"     as breaker(3, 30A, 10kA) on R_TOP @ 15
+place FU_PRI "2A Class CC CPT"     as breaker(2, 2A, 10kA)  on R_TOP @ +28
+place CB_120 "4A 120V Sec OCPD"    as breaker(1, 4A, 10kA)  on R_TOP @ +24
+place T1     "480/120V 350VA CPT"  as ControlXfmr           on backplate at (120, 555)
+place VFD1   "4.0kW PF525 Frame B" as Pf525FrameB           on backplate at (585, 575)
+place PS24   "120V->24VDC PSU"     as Psu24v120In           on R_BOT @ 15
+place SR1    "STO Safety Relay"    as SafetyRelayEsam4      on R_BOT @ +25
+place D24P   "24V+ PTFIX Bus"      as dist_block(6)         on R_BOT @ +25
+place D24N   "0V PTFIX Bus"        as dist_block(6)         on R_BOT @ +20
+place TB_MTR "Motor Output + PE"   as tb(4)                 on R_BOT @ +35
+place PE     "Star PE Bus"         as pe_bar(6)             on R_BOT @ +55
+place ESTOP  "Door E-Stop"         40x40x48 on door at (775, 640) cutout round(22.5) fla 0.1A color #dc2626 {
+  inward safety NC1_1, NC1_2, NC2_1, NC2_2
+}
+place PB_RST "Safety Reset PB"     40x40x48 on door at (775, 555) cutout round(22.5) fla 0.1A color #2563eb {
+  inward safety NO_1, NO_2
+}
+
+net BUS_L1  480VAC 3ph 15A   power   10AWG thhn black
+net BUS_L2  480VAC 3ph 15A   power   10AWG thhn black
+net BUS_L3  480VAC 3ph 15A   power   10AWG thhn black
+
+# Undersized 14 AWG on 13.8 A VFD branch (17.25 A @ 125% fails derated ampacity -> AMP-002!)
+net M1_R    480VAC 3ph 13.8A power   14AWG thhn black
+net M1_S    480VAC 3ph 13.8A power   14AWG thhn black
+net M1_T    480VAC 3ph 13.8A power   14AWG thhn black
+net M1_U    480VAC 3ph 10.5A power   14AWG thhn black
+net M1_V    480VAC 3ph 10.5A power   14AWG thhn black
+net M1_W    480VAC 3ph 10.5A power   14AWG thhn black
+
+net CPT_H1  480VAC 0.8A      power   14AWG thhn black
+net CPT_H4  480VAC 0.8A      power   14AWG thhn black
+net AC120_H 120VAC 3A        control 12AWG thhn red
+net AC120_C 120VAC 2A        control 12AWG thhn red
+net AC120_N 120VAC 3A        control 12AWG thhn white
+net V24_P   24VDC  2A        control 12AWG thhn blue
+net V24_N   24VDC  2A        control 12AWG thhn white_blue
+net SAF_LP  24VDC  0.1A      safety  18AWG thhn yellow
+net STO_SRC 24VDC  0.1A      safety  16AWG thhn yellow direct
+net STO_LP  24VDC  0.1A      safety  16AWG thhn yellow direct
+net PE_NET  0V               pe      10AWG thhn green_yellow
+
+Q1.{T1, T2, T3}     -> FU_VFD.{L1, L2, L3} : {BUS_L1, BUS_L2, BUS_L3}
+FU_VFD.{L1, L2}     -> FU_PRI.{L1, L2}     : {BUS_L1, BUS_L2}
+FU_VFD.{T1, T2, T3} -> VFD1.{R, S, T}      : {M1_R, M1_S, M1_T}
+cable CBL_MTR "4.0kW Motor Shielded" od 13.5 bend 85 double_shield clamp360 -> PE {
+  VFD1.{U, V, W}    -> TB_MTR.{1, 2, 3}    : {M1_U, M1_V, M1_W}
+}
+FU_PRI.{T1, T2} -> T1.{H1, H4} : {CPT_H1, CPT_H4}
+T1.X1           -> CB_120.L1   : AC120_H
+CB_120.T1       -> PS24.L      : AC120_C
+T1.X2           -> PS24.N      : AC120_N
+
+PS24.+24V -> D24P.1 : V24_P
+D24P.2    -> SR1.A1 : V24_P
+PS24.0V   -> D24N.1 : V24_N
+D24N.2    -> SR1.A2 : V24_N
+
+SR1.{S11, S21}       -> ESTOP.{NC1_1, NC2_1} : SAF_LP.*
+ESTOP.{NC1_2, NC2_2} -> SR1.{S12, S22}       : SAF_LP.*
+SR1.S33              -> PB_RST.NO_1          : SAF_LP.*
+PB_RST.NO_2          -> SR1.S34              : SAF_LP.*
+VFD1.S_PLUS          -> SR1.13               : STO_SRC
+SR1.13               -> SR1.23               : STO_SRC [direct]
+SR1.{14, 24}         -> VFD1.{S1, S2}        : STO_LP.*
+
+PE.PE1 -> Q1.PE    : PE_NET
+PE.PE2 -> T1.PE    : PE_NET
+PE.PE3 -> VFD1.PE  : PE_NET
+PE.PE4 -> PS24.PE  : PE_NET
+PE.PE5 -> TB_MTR.4 : PE_NET

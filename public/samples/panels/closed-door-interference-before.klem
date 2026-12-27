@@ -1,0 +1,153 @@
+# KlemCAD Blog Sample (BEFORE): Closed-Door Interference (PHYS-006)
+# Real PowerFlex 525 Frame A (72x152x172 mm, 86 W) collides into 7-inch Door HMI (70 mm rear depth) inside a 220 mm NEMA 4X box!
+# Fix: Change "700x840x220" to "700x840x300" (or open the Fixed link) to clear PHYS-006 with real subpanel margin!
+enclosure DOOR_CRASH 700x840x220 nema 4X material stainless ambient 30C max_temp 55C sccr 5kA
+
+rail R_TOP at (80, 625) len 250 TS35x7.5
+rail R_BOT at (80, 215) len 540 TS35x7.5
+
+duct D_TOP (35, 775) -> (665, 775) 50x80 divided
+duct D_MID (35, 390) -> (665, 390) 50x80 divided
+duct D_BOT (35, 85)  -> (665, 85)  50x80 divided
+duct D_L   (35, 85)  -> (35, 775)  50x80 divided
+duct D_R   (665, 85) -> (665, 775) 50x80 divided
+
+# Exact Rockwell 520-TD001 Frame A specs: 72x152x172 mm, 86 W, 6.0 A
+def Pf525FrameA {
+  size 72x152x172
+  mount backplate
+  category vfd
+  watts 86W
+  volts 480VAC
+  fla 6A
+  sccr 5kA
+  pe required
+  clearance top 50 bottom 50
+  color #475569
+  meta { mpn = "25B-D6P0N104", vendor = "Allen-Bradley" }
+  ports {
+    top    power_in  R!, S!, T!
+    bottom power_out U!, V!, W!
+    bottom pe        PE!
+    right  safety    STO1!, STO2!, SC!
+  }
+}
+
+def Wdr120Psu {
+  size 40x125x114
+  mount din
+  category psu
+  watts 14W
+  volts 24VDC
+  fla 2A
+  sccr 5kA
+  pe required
+  color #0f766e
+  meta { mpn = "WDR-120-24", vendor = "Mean Well" }
+  ports {
+    top    power_in  L1!, L2!
+    top    pe        PE!
+    bottom power_out +24V!, 0V!
+  }
+}
+
+def SafetyRelay2Ch {
+  size 12.5x99x114
+  mount din
+  category relay
+  watts 3W
+  fla 0.2A
+  sccr 5kA
+  color #eab308
+  meta { mpn = "PSR-MC40", vendor = "Phoenix Contact" }
+  ports {
+    top    power_in A1!, A2!
+    top    safety   S11, S12, S21, S22
+    bottom safety   S33, S34, 13, 14, 23, 24
+  }
+}
+
+# Realistic 7-inch Door HMI w/ rear connectors (70 mm inward protrusion)
+def DoorHmi7 {
+  size 210x150x45
+  mount door
+  category hmi
+  watts 10W
+  fla 0.5A
+  sccr 5kA
+  cutout rect(192x138, r=4)
+  protrusion 70
+  color #0284c7
+  ports {
+    inward power_in +24V!, 0V!
+  }
+}
+
+place Q1     "Main Disconnect"  as mpn:OT63F3           on R_TOP @ 15
+place CB1    "VFD OCPD 15A"     as breaker(3, 15A, 5kA) on R_TOP @ +20
+place CB_CTL "480V Ctl OCPD 6A" as breaker(2, 6A, 5kA)  on R_TOP @ +20
+place VFD1   "2.2kW PF525"      as Pf525FrameA          on backplate at (415, 515)
+place PS24   "480V->24VDC PSU"  as Wdr120Psu            on R_BOT @ 15
+place SR1    "STO Safety Relay" as SafetyRelay2Ch       on R_BOT @ +22
+place D24P   "24V+ PTFIX Bus"   as dist_block(6)        on R_BOT @ +22
+place D24N   "0V PTFIX Bus"     as dist_block(6)        on R_BOT @ +18
+place TB1    "Motor & HMI TB"   as tb(6)                on R_BOT @ +25
+place PE     "Star PE Bus"      as pe_bar(6)            on R_BOT @ +35
+place HMI1   "7in Door HMI"     as DoorHmi7             on door at (345, 515)
+place ESTOP  "Door E-Stop"      40x40x48 on door at (575, 290) cutout round(22.5) fla 0.1A color #dc2626 {
+  inward safety NC1_1, NC1_2, NC2_1, NC2_2
+}
+place PB_RST "Safety Reset PB"  40x40x48 on door at (575, 210) cutout round(22.5) fla 0.1A color #2563eb {
+  inward safety NO_1, NO_2
+}
+
+net L1_BUS  480VAC 3ph 8A power   12AWG thhn black
+net L2_BUS  480VAC 3ph 8A power   12AWG thhn black
+net L3_BUS  480VAC 3ph 8A power   12AWG thhn black
+net L1_VFD  480VAC 3ph 6A power   14AWG thhn black
+net L2_VFD  480VAC 3ph 6A power   14AWG thhn black
+net L3_VFD  480VAC 3ph 6A power   14AWG thhn black
+net M1_U    480VAC 3ph 6A power   14AWG thhn black
+net M1_V    480VAC 3ph 6A power   14AWG thhn black
+net M1_W    480VAC 3ph 6A power   14AWG thhn black
+net CTL_L1  480VAC 2A     power   14AWG thhn black
+net CTL_L2  480VAC 2A     power   14AWG thhn black
+net PE_NET  0V            pe      12AWG thhn green_yellow
+net V24_P   24VDC  2A     control 14AWG thhn blue
+net V24_N   24VDC  2A     control 14AWG thhn white_blue
+net SAF_LP  24VDC  0.1A   safety  18AWG thhn yellow
+net STO_LP  24VDC  0.1A   safety  18AWG thhn yellow direct
+
+Q1.{T1, T2, T3}  -> CB1.{L1, L2, L3} : {L1_BUS, L2_BUS, L3_BUS}
+CB1.{L1, L2}     -> CB_CTL.{L1, L2}  : {L1_BUS, L2_BUS}
+CB1.{T1, T2, T3} -> VFD1.{R, S, T}   : {L1_VFD, L2_VFD, L3_VFD}
+cable CBL_MTR "2.2kW Motor Shielded" od 10.5 bend 30 double_shield clamp360 -> PE {
+  VFD1.{U, V, W} -> TB1.{1, 2, 3}    : {M1_U, M1_V, M1_W}
+}
+CB_CTL.{T1, T2}  -> PS24.{L1, L2}    : {CTL_L1, CTL_L2}
+
+# Clean PTFIX 24VDC + 0V distribution (zero double-landed clamps!)
+PS24.+24V -> D24P.1 : V24_P
+D24P.2    -> TB1.4T : V24_P
+TB1.4B    -> HMI1.+24V : V24_P
+D24P.3    -> SR1.A1 : V24_P
+D24P.4    -> SR1.13 : V24_P
+D24P.5    -> SR1.23 : V24_P
+
+PS24.0V   -> D24N.1  : V24_N
+D24N.2    -> TB1.5T  : V24_N
+TB1.5B    -> HMI1.0V : V24_N
+D24N.3    -> SR1.A2  : V24_N
+D24N.4    -> VFD1.SC : V24_N
+
+# Complete NFPA 79 / ISO 13850 dual-channel E-Stop + manual Reset -> VFD STO1/STO2 + SC return
+SR1.{S11, S21}       -> ESTOP.{NC1_1, NC2_1} : SAF_LP.*
+ESTOP.{NC1_2, NC2_2} -> SR1.{S12, S22}       : SAF_LP.*
+SR1.S33              -> PB_RST.NO_1          : SAF_LP.*
+PB_RST.NO_2          -> SR1.S34              : SAF_LP.*
+SR1.{14, 24}         -> VFD1.{STO1, STO2}    : STO_LP.*
+
+PE.PE1 -> Q1.PE   : PE_NET
+PE.PE2 -> VFD1.PE : PE_NET
+PE.PE3 -> PS24.PE : PE_NET
+PE.PE4 -> TB1.6   : PE_NET
