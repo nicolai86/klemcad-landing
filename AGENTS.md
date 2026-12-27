@@ -28,3 +28,4 @@ Lead with both **CSA C22.2 No. 14 / No. 286** and **UL 508A** (plus CEC/NEC and 
 - **Follow modern web standards:** semantic HTML5 landmarks, single `<h1>`, `color-scheme: light dark`, WCAG AA contrast, responsive `@container` layouts, `clamp()` typography, and valid `SoftwareApplication` + `FAQPage` JSON-LD.
 - **Hard 2,000-line limit per file.**
 - **Publish only `public/`** via `.github/workflows/pages.yml`, keeping `public/CNAME` set to `klemcad.com`.
+- **Blog rules:** All work on `blog/` or `klemcad.com/blog` must also follow [blog/AGENTS.md](blog/AGENTS.md) (cleanroom implementation emphasis, mandatory explainer image per post, and mandatory `Gemini Neon (High)` factual accuracy review before publishing).

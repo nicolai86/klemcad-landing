@@ -27,19 +27,45 @@ Then open <http://localhost:8080/>.
 ```text
 AGENTS.md                      # Permanent audience, copy, and zero em-dash rules
 CNAME                          # Root custom domain record (klemcad.com)
-.github/workflows/pages.yml    # Official GitHub Pages Actions deploy workflow
+.github/workflows/pages.yml    # Official GitHub Pages Actions deploy workflow (push + daily schedule)
+blog/
+  AGENTS.md                    # Blog-specific rules (cleanroom emphasis, explainers, Neon High review)
+  ideas.md                     # Editorial backlog of blog post ideas
+  posts/                       # Source Markdown posts (YYYY-MM-DD-<slug>.md)
 license-worker/                # Stateless npx-managed Cloudflare Worker (Stripe Checkout + klemcad.lic)
-scripts/provision-licensing.sh # 1-command idempotent Cloudflare/Stripe/Resend provisioner
+scripts/
+  build-blog.py                # Zero-dependency static blog generator with future-dated post filtering
+  provision-licensing.sh       # 1-command idempotent Cloudflare/Stripe/Resend provisioner
 public/
   CNAME                        # Published custom domain record (preserved on deploy)
   index.html                   # Primary SEO-optimized landing page
   404.html                     # Branded 404 fallback page (noindex)
+  blog/                        # Generated blog hub, posts, RSS feed, and blog.css
   styles.css                   # Self-contained modern CSS (light/dark, responsive)
   site.js                      # Tiny progressive-enhancement responsive navbar script
   favicon.svg                  # DIN-rail "K" vector favicon
   robots.txt                   # Search engine crawl rules + sitemap pointer
-  sitemap.xml                  # Canonical XML sitemap
+  sitemap.xml                  # Canonical XML sitemap (auto-updated with published blog posts)
 ```
+
+## Blog Publishing & Scheduled Future-Dated Posts (`klemcad.com/blog`)
+
+Blog source posts live in `blog/posts/YYYY-MM-DD-<slug>.md` with frontmatter including `date: YYYY-MM-DD`. See `blog/AGENTS.md` for mandatory editorial, cleanroom, explainer-image, and factual review rules.
+
+Generate and verify published posts locally (only posts with `date <= today UTC` and `draft: false` are written into `public/blog/` and `public/sitemap.xml`):
+
+```sh
+python3 scripts/build-blog.py --verify
+```
+
+Preview future-dated posts locally without waiting for their publish date (or simulate a specific date):
+
+```sh
+python3 scripts/build-blog.py --include-future
+python3 scripts/build-blog.py --as-of 2027-01-15 --verify
+```
+
+`.github/workflows/pages.yml` runs `python3 scripts/build-blog.py --verify` automatically on every push to `main` and once per day on a `0 13 * * *` (13:00 UTC) cron schedule, so future-dated posts go live automatically on their scheduled date with zero manual deploys.
 
 ## GitHub Pages + Cloudflare DNS Setup (`klemcad.com`)
 

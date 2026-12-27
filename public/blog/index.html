@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>KlemCAD Blog: Control Panel Engineering, CSA &amp; UL 508A Notes</title>
+  <meta name="description" content="Practical control panel engineering articles for independent shops and wiremen: CSA C22.2 No. 14/286, UL 508A SCCR traces, closed-door CNC cutouts, and bench wiring workflows.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/blog/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="KlemCAD Blog RSS" href="https://klemcad.com/blog/feed.xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klemcad.com/blog/">
+  <meta property="og:title" content="KlemCAD Blog: Control Panel Engineering, CSA &amp; UL 508A Notes">
+  <meta property="og:description" content="Plain-spoken notes for panel shops building to CSA C22.2 No. 14/286, UL 508A, NFPA 79, and IEC 60890.">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="KlemCAD Blog: Control Panel Engineering Notes">
+  <meta name="twitter:description" content="Practical panel-shop guides on SCCR audits, door clearances, CNC cutouts, and bench wiring.">
+
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "KlemCAD",
+          "item": "https://klemcad.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://klemcad.com/blog/"
+        }
+      ]
+    },
+    {
+      "@type": "Blog",
+      "name": "KlemCAD Control Panel Engineering Blog",
+      "url": "https://klemcad.com/blog/",
+      "description": "Shop-floor articles on CSA C22.2 No. 14/286, UL 508A, NFPA 79, SCCR audits, closed-door clearance, CNC cutouts, and cleanroom control panel ECAD."
+    },
+    {
+      "@type": "ItemList",
+      "name": "Published Articles",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://klemcad.com/blog/tablet-bench-mode-zero-dollar-station/",
+          "name": "Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://klemcad.com/blog/closed-door-interference-control-panels/",
+          "name": "Why Closed-Door Interference Still Ruins Finished Control Panels"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/",
+          "name": "The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://klemcad.com/blog/audit-control-panel-without-switching-ecad/",
+          "name": "Audit Your Next Control Panel Without Switching ECAD Software"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/tutorial/">Tutorials</a></li>
+          <li><a href="/blog/" aria-current="page" class="target-current">Blog</a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="blog-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Blog</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Control panel shop notes</span>
+        <h1>Practical engineering notes for control panel shops and wiremen.</h1>
+        <p class="lead">
+          Plain-spoken guides on passing CSA C22.2 No. 14 / No. 286 and UL 508A inspection on the first try, avoiding door crashes and rework, and cutting hours off bench wiring.
+        </p>
+
+        <div class="blog-meta-bar">
+          <span class="tut-badge is-live">4 Published Articles</span>
+          <span class="tut-badge is-std">CSA C22.2 No. 14 &amp; 286</span>
+          <span class="tut-badge is-std">UL 508A · NFPA 79 · IEC 60890</span>
+          <a class="blog-rss-pill" href="/blog/feed.xml">RSS Feed</a>
+        </div>
+
+        <p class="blog-cleanroom-note">
+          <strong>Cleanroom engineering, from first principles:</strong> KlemCAD is a ground-up cleanroom implementation built directly from published electrical standards and open file formats, with zero reverse-engineering, zero copied vendor databases, and zero copyleft code.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Published articles">
+      <div class="container blog-grid-wrap">
+        <div class="blog-grid">
+          <article class="blog-card">
+            <a class="blog-card-media" href="/blog/tablet-bench-mode-zero-dollar-station/" aria-label="Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists">
+              <img src="/images/blog/tablet-bench-mode-explainer.jpg" alt="Split technical comparison diagram showing a chaotic highlighted paper wire list and hand-measured wire spool on the left versus a clean shop tablet Bench Mode screen on the right displaying gauge/color wire batches, exact millimeter cut lengths, ferrule specs, highlighted cabinet duct path, and live wire checkoffs." width="1344" height="756" loading="lazy" decoding="async">
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-top">
+                <time class="blog-date" datetime="2026-12-27">December 27, 2026</time>
+                <span class="tut-badge is-std">Bench Ergonomics</span>
+              </div>
+              <h2><a href="/blog/tablet-bench-mode-zero-dollar-station/">Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists</a></h2>
+              <p>Why small panel shops skip expensive per-station wiring add-on licenses, and how KlemCAD&#x27;s read-only /bench tablet view turns exact 3D cut lengths, ferrule specs, and live wire checkoffs into a $0 shop-floor upgrade.</p>
+              <div class="blog-card-footer">
+                <span>6 min read</span>
+                <a class="tut-card-link" href="/blog/tablet-bench-mode-zero-dollar-station/">Read article &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <a class="blog-card-media" href="/blog/closed-door-interference-control-panels/" aria-label="Why Closed-Door Interference Still Ruins Finished Control Panels">
+              <img src="/images/blog/closed-door-interference-explainer.jpg" alt="Technical side cross-section diagram of a NEMA 12 industrial control cabinet showing a door-mounted HMI and selector switch protruding inward along the Z-axis and colliding with a tall backplate-mounted VFD and its front airflow keep-out zone when the door is closed." width="1344" height="756" loading="lazy" decoding="async">
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-top">
+                <time class="blog-date" datetime="2026-12-26">December 26, 2026</time>
+                <span class="tut-badge is-std">Layout &amp; CNC</span>
+              </div>
+              <h2><a href="/blog/closed-door-interference-control-panels/">Why Closed-Door Interference Still Ruins Finished Control Panels</a></h2>
+              <p>An HMI bezel or deep selector switch colliding with a VFD or wire duct can scrap a $1,200 NEMA 4X stainless door. Here is how to catch closed-door Z-depth clashes before cutting steel.</p>
+              <div class="blog-card-footer">
+                <span>6 min read</span>
+                <a class="tut-card-link" href="/blog/closed-door-interference-control-panels/">Read article &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <a class="blog-card-media" href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/" aria-label="The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels">
+              <img src="/images/blog/weakest-link-sccr-explainer.jpg" alt="Technical circuit tree diagram showing a 65 kA main feeder supplying three branch circuits where one unverified 5 kA auxiliary component drags the overall control panel SCCR nameplate down to 5 kA, alongside a protected branch showing upstream current-limiting protection." width="1344" height="756" loading="lazy" decoding="async">
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-top">
+                <time class="blog-date" datetime="2026-12-24">December 24, 2026</time>
+                <span class="tut-badge is-std">CSA &amp; UL 508A</span>
+              </div>
+              <h2><a href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels</a></h2>
+              <p>How a single 5 kA or unverified power-circuit component drags an entire 65 kA control panel nameplate down to 5 kA, and how a traceable SCCR workbook prevents red-tag inspection delays.</p>
+              <div class="blog-card-footer">
+                <span>7 min read</span>
+                <a class="tut-card-link" href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">Read article &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <a class="blog-card-media" href="/blog/audit-control-panel-without-switching-ecad/" aria-label="Audit Your Next Control Panel Without Switching ECAD Software">
+              <img src="/images/blog/sidecar-panel-audit-explainer.jpg" alt="Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a cleanroom panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list." width="1344" height="756" loading="lazy" decoding="async">
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-top">
+                <time class="blog-date" datetime="2026-12-23">December 23, 2026</time>
+                <span class="tut-badge is-std">Shop Workflow</span>
+              </div>
+              <h2><a href="/blog/audit-control-panel-without-switching-ecad/">Audit Your Next Control Panel Without Switching ECAD Software</a></h2>
+              <p>Test KlemCAD as a zero-risk sidecar on a past job: drop in your existing BOM and From/To wire list CSVs to audit SCCR, heat load, clearances, and 1:1 CNC cutouts without redrawing schematics.</p>
+              <div class="blog-card-footer">
+                <span>6 min read</span>
+                <a class="tut-card-link" href="/blog/audit-control-panel-without-switching-ecad/">Read article &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Cleanroom, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/#pillars">Why KlemCAD</a></li>
+            <li><a href="/#wasm-builder">Free Builder</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/blog/feed.xml">RSS Feed</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:contact@klemcad.com">contact@klemcad.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p>Third-party brand names (AutoCAD Electrical, EPLAN, Brady, Phoenix Contact, Weidmüller, Rittal, Komax, Schleuniger, Rockwell Automation, Siemens) belong to their respective owners and are used solely to describe cleanroom format compatibility.</p>
+        <p class="footer-origin">Made with love in Canada.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

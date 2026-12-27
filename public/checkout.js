@@ -538,11 +538,25 @@
 
   window.openKlemcadCheckout = openCheckout;
 
+  const HASH_TO_PLAN = {
+    '#buy-maker': 'maker',
+    '#buy-pro': 'pro',
+    '#buy-upgrade': 'upgrade_pro',
+  };
+
+  function openCheckoutFromHash() {
+    const plan = HASH_TO_PLAN[(window.location.hash || '').toLowerCase()];
+    if (plan) openCheckout(plan);
+  }
+
   const params = new URLSearchParams(window.location.search);
   const claimId =
     params.get('claim_session_id') ||
     (params.get('session_id')?.startsWith('cs_') ? params.get('session_id') : null);
   if (claimId) {
     runClaimFlow(claimId.trim());
+  } else {
+    openCheckoutFromHash();
   }
+  window.addEventListener('hashchange', openCheckoutFromHash);
 })();

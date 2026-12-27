@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Why Closed-Door Interference Still Ruins Finished Control Panels | KlemCAD Blog</title>
+  <meta name="description" content="An HMI bezel or deep selector switch colliding with a VFD or wire duct can scrap a $1,200 NEMA 4X stainless door. Here is how to catch closed-door Z-depth clashes before cutting steel.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/blog/closed-door-interference-control-panels/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="KlemCAD Blog RSS" href="https://klemcad.com/blog/feed.xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://klemcad.com/blog/closed-door-interference-control-panels/">
+  <meta property="og:title" content="Why Closed-Door Interference Still Ruins Finished Control Panels">
+  <meta property="og:description" content="An HMI bezel or deep selector switch colliding with a VFD or wire duct can scrap a $1,200 NEMA 4X stainless door. Here is how to catch closed-door Z-depth clashes before cutting steel.">
+  <meta property="og:image" content="https://klemcad.com/images/blog/closed-door-interference-explainer.jpg">
+  <meta property="article:published_time" content="2026-12-26">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Closed-Door Interference Still Ruins Finished Control Panels">
+  <meta name="twitter:description" content="An HMI bezel or deep selector switch colliding with a VFD or wire duct can scrap a $1,200 NEMA 4X stainless door. Here is how to catch closed-door Z-depth clashes before cutting steel.">
+  <meta name="twitter:image" content="https://klemcad.com/images/blog/closed-door-interference-explainer.jpg">
+
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "KlemCAD",
+          "item": "https://klemcad.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://klemcad.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Closed-Door Interference Still Ruins Finished Control Panels",
+          "item": "https://klemcad.com/blog/closed-door-interference-control-panels/"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Why Closed-Door Interference Still Ruins Finished Control Panels",
+      "description": "An HMI bezel or deep selector switch colliding with a VFD or wire duct can scrap a $1,200 NEMA 4X stainless door. Here is how to catch closed-door Z-depth clashes before cutting steel.",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "KlemCAD Engineering",
+        "url": "https://klemcad.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KlemCAD",
+        "url": "https://klemcad.com/"
+      },
+      "image": "https://klemcad.com/images/blog/closed-door-interference-explainer.jpg",
+      "mainEntityOfPage": "https://klemcad.com/blog/closed-door-interference-control-panels/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/tutorial/">Tutorials</a></li>
+          <li><a href="/blog/" aria-current="page" class="target-current">Blog</a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="blog-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li aria-current="page">Layout &amp; CNC</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Layout &amp; CNC · 6 min read</span>
+        <h1>Why Closed-Door Interference Still Ruins Finished Control Panels</h1>
+        <p class="lead">An HMI bezel or deep selector switch colliding with a VFD or wire duct can scrap a $1,200 NEMA 4X stainless door. Here is how to catch closed-door Z-depth clashes before cutting steel.</p>
+
+        <div class="blog-meta-bar">
+          <time class="blog-date" datetime="2026-12-26">Published December 26, 2026</time>
+          <span class="tut-badge is-live">Cleanroom ECAD</span>
+          <span class="tut-badge is-std">CSA C22.2 No. 14 / No. 286</span>
+          <span class="tut-badge is-std">UL 508A</span>
+          <span class="tut-badge is-std">NEMA 12 / 4X</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Article navigation">
+        <div class="tut-sidebar-title">On this page</div>
+        <ul class="tut-toc-list">
+          <li><a href="#why-2d-drafting-lets-door-crashes-slip-through">Why 2D drafting lets door crashes slip through</a></li>
+          <li><a href="#the-coordinate-trap-outside-of-door-vs-inside-of-door-views">The coordinate trap: outside-of-door vs. inside-of-door views</a></li>
+          <li><a href="#checking-the-closed-door-in-3d-before-cutting-steel">Checking the closed door in 3D before cutting steel</a></li>
+          <li><a href="#single-source-of-truth-for-1-1-cnc-cutout-dxfs">Single source of truth for 1:1 CNC cutout DXFs</a></li>
+        </ul>
+
+        <div class="tut-sidebar-title">More on the blog</div>
+        <ul class="tut-lesson-nav">
+          <li><a href="/blog/tablet-bench-mode-zero-dollar-station/">Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists</a></li>
+          <li><a href="/blog/closed-door-interference-control-panels/" aria-current="page">Why Closed-Door Interference Still Ruins Finished Control Panels</a></li>
+          <li><a href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels</a></li>
+          <li><a href="/blog/audit-control-panel-without-switching-ecad/">Audit Your Next Control Panel Without Switching ECAD Software</a></li>
+        </ul>
+      </aside>
+
+      <article class="blog-article">
+        
+
+        <figure class="blog-figure">
+          <div class="blueprint-frame">
+            <div class="blueprint-chrome">
+              <strong>Closed-Door Z-Depth &amp; Airflow Clearance Cross-Section</strong>
+              <span class="blueprint-tag">Engineering Explainer Diagram</span>
+            </div>
+            <div class="blueprint-canvas is-explainer">
+              <a class="preview-zoom" href="/images/blog/closed-door-interference-explainer.jpg" target="_blank" rel="noopener" aria-label="Open full-size Closed-Door Z-Depth &amp; Airflow Clearance Cross-Section diagram">
+                <img src="/images/blog/closed-door-interference-explainer.jpg" alt="Technical side cross-section diagram of a NEMA 12 industrial control cabinet showing a door-mounted HMI and selector switch protruding inward along the Z-axis and colliding with a tall backplate-mounted VFD and its front airflow keep-out zone when the door is closed." width="1344" height="756" loading="eager" decoding="async">
+              </a>
+            </div>
+          </div>
+            <figcaption><strong>2D views hide the Z-axis collision:</strong> Looking at the backplate and door separately misses the exact overlap where a door-mounted HMI&#x27;s internal rear depth hits a VFD or wire duct when the door latches shut.</figcaption>
+        </figure>
+
+        <div class="blog-prose">
+          <p>One of the most expensive mistakes in a panel shop happens at final assembly: the backplate is fully wired, the NEMA 12 painted steel or NEMA 4X stainless door is already punched and fitted with a 10-inch HMI, E-stop, and selector switches, and when the wireman swings the door shut, the back of the HMI slams straight into the VFD heatsink or top wire duct.</p>
+
+          <p>Now you are looking at either a scrapped $1,200 stainless enclosure door, a deep door-extender kit that delays shipping by a week, or ripping half the backplate apart to relocate a drive.</p>
+
+          <h2 id="why-2d-drafting-lets-door-crashes-slip-through">Why 2D drafting lets door crashes slip through</h2>
+
+          <p>Traditional 2D electrical CAD separates the backplate drawing from the door layout drawing onto two flat sheets. Both drawings look clean on paper because 2D blocks do not carry real Z-depth geometry:</p>
+
+          <ul><li><strong>Internal door protrusion is rarely checked against backplate depth.</strong> A 10-inch HMI with its Ethernet cable and 24V power plug easily protrudes 60 to 85 mm behind the inside face of the door. Stacked contact blocks on a 22 mm selector switch or E-stop add another 55 to 75 mm.</li><li><strong>Backplate hardware is taller than its mounting footprint suggests.</strong> Subpanel standoffs plus a 15 mm DIN rail plus a VFD or transformer can consume 180 to 240 mm of a 250 mm or 300 mm deep enclosure before you even count the door stiffener rails or latch mechanism.</li><li><strong>Airflow keep-outs get forgotten.</strong> Even when a door device misses a VFD physically by 10 mm, plugging the VFD&#x27;s required front or top airflow clearance zone violates manufacturer installation requirements under UL 508A and CSA C22.2 No. 286 / No. 14.</li></ul>
+
+          <h2 id="the-coordinate-trap-outside-of-door-vs-inside-of-door-views">The coordinate trap: outside-of-door vs. inside-of-door views</h2>
+
+          <p>Door layout errors get worse when the drawing office and the CNC operator disagree on which face of the door is being dimensioned.</p>
+
+          <ul><li><strong>Outside view (operator face):</strong> <code>(0, 0)</code> sits at the bottom-left corner with <code>+X</code> going right and <code>+Y</code> going up, matching the backplate&#x27;s <code>+X</code> and <code>+Y</code> axes when the door is closed. That makes comparing a door cutout&#x27;s <code>(X, Y)</code> directly against backplate components straightforward.</li><li><strong>Inside view (wiring face):</strong> When the door swings open for wiring or CNC punching from the back face, horizontal positions mirror (<code>x_inside = door_width - x_outside</code>).</li></ul>
+
+          <p>Mixing up those two frames by hand during DXF prep flips an HMI or disconnect handle to the wrong side of the door. Once the laser or punch runs, that error cannot be undone with a wire stripper.</p>
+
+          <h2 id="checking-the-closed-door-in-3d-before-cutting-steel">Checking the closed door in 3D before cutting steel</h2>
+
+          <p>KlemCAD is a <strong>cleanroom ECAD implementation</strong> built from first principles, so every placed device carries its exact physical dimensions, mounting surface, and internal door protrusion in one unified model.</p>
+
+          <p>When you place an HMI, pilot light, or selector switch on the door, KlemCAD calculates its exact closed-door internal volume from the inside face of the door back toward the subpanel and checks four rules automatically:</p>
+
+          <div class="table-wrap"><table><thead><tr><th>Check code</th><th>What KlemCAD verifies</th><th>Why it matters on the floor</th></tr></thead><tbody><tr><td><strong><code>PHYS-006</code></strong></td><td>Door-mounted internal protrusion vs. backplate devices, wire ducts, and DIN rails.</td><td>Catches physical door-closing collisions before any cutout is machined.</td></tr><tr><td><strong><code>PHYS-001</code></strong></td><td>Door-device vs. door-device overlap across each device&#x27;s modeled body and rear protrusion envelope.</td><td>Stops pilot devices and HMI bezels from interfering with each other on the door face.</td></tr><tr><td><strong><code>PHYS-002</code></strong></td><td>Door 2D bounds and total depth vs. enclosure internal depth.</td><td>Ensures deep hardware never exceeds cabinet depth or encroaches on gasket flanges.</td></tr><tr><td><strong><code>PHYS-003</code></strong></td><td>Door protrusion encroaching into VFD, PSU, or transformer airflow keep-out zones.</td><td>Protects thermal margins and manufacturer UL/CSA spacing requirements.</td></tr></tbody></table></div>
+
+                    <figure class="blog-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Live Closed-Door Interference Flag (PHYS-006)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots.spec.mjs :: "5. Tutorial 02: Door Cutouts & Closed-Door Interference (PHYS-006)" :: fixtures/m2-layout-dxf/door_interference.ecad -->
+                <a class="preview-zoom" href="/images/tutorial/tut-02-door-collision.png" target="_blank" rel="noopener" aria-label="Open full-size Live Closed-Door Interference Flag (PHYS-006) screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-02-door-collision.webp">
+                    <img src="/images/tutorial/tut-02-door-collision.png" alt="KlemCAD 2D and 3D layout view flagging a closed-door interference error (PHYS-006) where a door-mounted HMI collides with a backplate-mounted VFD when the enclosure door closes." width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption><strong>Caught before the punch press runs:</strong> KlemCAD computes the exact closed-door rear protrusion volume in 3D and blocks production DXF export until the door clash is resolved.</figcaption>
+          </figure>
+
+          <h2 id="single-source-of-truth-for-1-1-cnc-cutout-dxfs">Single source of truth for 1:1 CNC cutout DXFs</h2>
+
+          <p>In many shops, cutouts are drawn manually as separate CAD rectangles and circles after placing symbols. If an engineer nudges an HMI 25 mm to the left to clear a VFD, it is far too easy to forget to move the cutout polygon on the fabrication layer.</p>
+
+          <p>In KlemCAD, device cutouts are <strong>derived directly from the placed device and its catalog cutout profile</strong>. Move the HMI in 2D or 3D, and its cutout aperture, corner radii, and mounting bolt holes move with it automatically.</p>
+
+          <p>When the layout passes with zero clearance errors, export <strong>1:1 ASCII DXF R12</strong> files straight from KlemCAD (generated by a cleanroom, zero-dependency DXF writer built for universal compatibility with laser, plasma, waterjet, turret punch, and CNC mill controllers):</p>
+
+          <ul><li><strong><code>PANEL_OUTLINE</code>:</strong> Exact enclosure door or backplate boundary at 1:1 millimeter scale.</li><li><strong><code>CUTOUT_PROFILE</code>:</strong> Closed contour profiles (lines, arcs, and circles) for rectangular, circular, polygonal, and rounded-corner apertures plus mounting holes.</li><li><strong><code>DRILL_CENTERS</code>:</strong> Exact center points and crosshairs for punch or drill cycles.</li><li><strong><code>KEEPOUT_ZONES</code>:</strong> Bezel clearance envelopes around panel cutouts.</li><li><strong><code>ETCH_LABELS</code>:</strong> Clean device tags ready for laser etching or fabrication reference.</li></ul>
+
+          <p>If an unresolved <code>PHYS-006</code> door collision or unplaced part remains, KlemCAD blocks production DXF export by default. You can still pull a review copy by explicitly allowing an unverified draft, which places a clear <code>DRAFT_WATERMARK</code> layer across the DXF so nobody loads an unapproved file onto the CNC bed by accident.</p>
+
+          <blockquote class="is-check"><p><strong>Check:</strong> Before sending any enclosure door to the laser or punch, verify three numbers together: <code>enclosure_internal_depth</code>, <code>subpanel_standoff + rail + tallest_backplate_device</code>, and <code>door_device_internal_protrusion</code> (including plugged-in cables and stacked contact blocks). Let the layout check prove the gap in 3D instead of eyeballing two flat drawings.</p></blockquote>
+        </div>
+
+        <section class="blog-cta-box" aria-label="Next steps">
+          <h2>Catch your next door crash before the laser or punch press starts</h2>
+          <p>One saved NEMA 4X stainless door pays for KlemCAD Pro Shop ($499 one-time, or $99 Maker for single-cabinet builds) twice over. Check closed-door 3D clearances live and export 1:1 CNC DXF R12 cutouts straight from placed parts.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Pro Shop ($499 one-time)</a>
+            <a class="btn btn-secondary" href="/tutorial/02-layout-and-door-cutouts/">Walkthrough: Backplate Layout &amp; 1:1 Door DXFs</a>
+          </div>
+        </section>
+
+        <nav class="tut-pager" aria-label="Article pagination">
+          <a href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">
+            <span>Older Post</span>
+            <strong>&larr; The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels</strong>
+          </a>
+          <a class="is-next" href="/blog/tablet-bench-mode-zero-dollar-station/">
+            <span>Newer Post</span>
+            <strong>Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists &rarr;</strong>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Cleanroom, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/#pillars">Why KlemCAD</a></li>
+            <li><a href="/#wasm-builder">Free Builder</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/blog/feed.xml">RSS Feed</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:contact@klemcad.com">contact@klemcad.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p>Third-party brand names (AutoCAD Electrical, EPLAN, Brady, Phoenix Contact, Weidmüller, Rittal, Komax, Schleuniger, Rockwell Automation, Siemens) belong to their respective owners and are used solely to describe cleanroom format compatibility.</p>
+        <p class="footer-origin">Made with love in Canada.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

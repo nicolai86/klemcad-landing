@@ -1,0 +1,101 @@
+# KlemCAD Blog Post Ideas (`klemcad.com/blog`)
+
+Editorial backlog derived from the v1.0 industrial control panel roadmap and written for independent panel shops (10 to 50 people), controls engineers, lead wiremen, and CNC/automation builders working to CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890.
+
+## Editorial Rules
+
+- **Zero em-dashes anywhere.** Use periods, commas, colons, or parentheses.
+- **Plain-spoken shop-floor voice.** Write like an experienced controls engineer talking at the bench. Avoid marketing fluff or hype words.
+- **BLUF (Bottom Line Up Front).** Put the concrete payoff in the first sentence of every post, heading, and section.
+- **Zero internal software jargon.** Talk about shop outcomes (passing inspection, saving wiring hours, clean cutouts, zero annual seat lock-in), never internal implementation names.
+- **Future-dated publishing:** Save posts as Markdown files in `blog/posts/YYYY-MM-DD-<slug>.md` with a `date: YYYY-MM-DD` frontmatter field. The generator (`scripts/build-blog.py`) only publishes posts whose `date` is on or before today (UTC) and `draft: false`. GitHub Actions rebuilds and deploys `public/` automatically once per day.
+
+---
+
+## Launch Batch (Drafted & Dated 2026-12-23 to 2026-12-27)
+
+1. **Audit Your Next Control Panel Without Switching ECAD Software**
+   - **Status:** Drafted (`2026-12-23`)
+   - **Slug:** `audit-control-panel-without-switching-ecad`
+   - **Audience:** Panel shop owners and controls leads using AutoCAD Electrical, EPLAN, or Excel.
+   - **Payoff:** Export a BOM and From/To wire list CSV from an existing build, catch missing SCCR and watt-loss ratings immediately, check clearances, and generate 1:1 CNC cutouts and printer labels without changing your drafting workflow on Day 1.
+
+2. **The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels**
+   - **Status:** Drafted (`2026-12-24`)
+   - **Slug:** `weakest-link-sccr-ul-508a-csa-c22-2-no-286`
+   - **Audience:** Controls engineers and inspectors preparing CSA C22.2 No. 286 and UL 508A submittals.
+   - **Payoff:** Explain how one unverified power component or unmarked branch feeder drops a whole panel nameplate to 5 kA, why silent defaults fail in the field, and how a traceable SCCR trace gets AHJ sign-off on the first visit.
+
+3. **Why Closed-Door Interference Still Ruins Finished Control Panels**
+   - **Status:** Drafted (`2026-12-26`)
+   - **Slug:** `closed-door-interference-control-panels`
+   - **Audience:** Panel designers and CNC/fabrication leads punching NEMA 12 and 4X stainless doors.
+   - **Payoff:** Catch HMI bezels, deep selector switches, wire ducts, and VFD front airflow zones crashing when the door latches shut, and export 1:1 layer-separated CNC cutout DXFs directly from placed parts.
+
+4. **Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists**
+   - **Status:** Drafted (`2026-12-27`)
+   - **Slug:** `tablet-bench-mode-zero-dollar-station`
+   - **Audience:** Lead wiremen and shop floor supervisors.
+   - **Payoff:** Replace highlighter pens and expensive per-station wiring licenses with a read-only shop tablet view (`/bench`) showing grouped gauge/color batches, exact cut lengths, ferrule specs, highlighted 3D/2D paths, and live multi-wireman checkoffs.
+
+---
+
+## Track 1: Passing CSA, UL 508A, NFPA 79 & IEC 60890 Inspection (Ready Now)
+
+5. **NFPA 79 vs. CSA C22.2 No. 286 Wire Colors: Avoiding Rework on Cross-Border Builds**
+   - **Audience:** Canadian and US panel shops shipping cabinets across the border.
+   - **Angle:** Practical bench reference on hot, neutral, `+24VDC`, `0V`, PE, and foreign-voltage interlock color rules, plus blocking label exports when conductor colors disagree with the active job standard.
+
+6. **Auto-Sizing Panel Conductors Without Blindly Over-Gauging Everything**
+   - **Audience:** Controls engineers sizing motor feeders and control branches.
+   - **Angle:** Combine 125% continuous load factors, 75 C / 90 C ampacity tables, ambient/bundling derating, and real 3D cut-length voltage drop while locking critical gauges manually.
+
+7. **Stopping Duct-Fill and Bend-Radius Failures Before the Wireman Opens a Spool**
+   - **Audience:** Panel designers and wiremen fighting crowded slotted ducts.
+   - **Angle:** Why straight-line Manhattan estimates miss real wire length and hide jammed ducts, and how real lane packing and minimum bend-radius checks keep ducts under 40% fill.
+
+8. **How to Pass a Technical Safety BC or CSA SPE-1000 Field Inspection Without Paperwork Panic**
+   - **Audience:** Independent Canadian builders and OEM machinery exporters.
+   - **Angle:** Exactly what field inspectors ask for at the enclosure door: nameplate FLA/SCCR math, IEC 60890 thermal proof, terminal strip documentation, and a single traceable PDF workbook where missing nameplate fields never get silently guessed.
+
+---
+
+## Track 2: Shop-Floor Productivity & Panel Architecture (Ready Now)
+
+9. **Terminal Strip Jumpers, Multi-Level Blocks, and Fuse Holders: Stopping Manual Clamp Math**
+   - **Audience:** Panel designers and wiremen building dense control terminal rails.
+   - **Angle:** Why spreadsheet terminal lists cause double-landed clamps and accidental shorts across fused disconnects. Cover comb jumpers in center bridge shafts, point-to-point wire chaining, and direct exports for Brady, Phoenix Contact, and Weidmuller printers.
+
+10. **Split-Cabinet Design: Keeping 480V VFD Noise Out of Your 24V PLC Cabinet**
+    - **Audience:** Controls engineers building drive-and-PLC automation systems.
+    - **Angle:** Separate dirty power bays from clean control enclosures with EMI-segregated interconnect conduits, cross-cabinet PE bonding, per-enclosure thermal budgets, separate CNC DXFs, and an inter-panel cable pull schedule.
+
+11. **Why Your Panel Layout Software Should Never Guess Missing Datasheet Specs**
+    - **Audience:** Engineering leads evaluating CAD tools for compliance work.
+    - **Angle:** Silent defaults (treating missing watt loss as 0 W or unknown SCCR as passing) hide liabilities until field inspection. Explain fail-closed verification badges and automatic `DRAFT / NOT FOR PRODUCTION` watermarks on unverified prints.
+
+12. **Clean Schematics Without Modal Hell: Practical Habits for 11x17 Ladder Diagrams**
+    - **Audience:** Controls engineers tired of clunky legacy drafting tools.
+    - **Angle:** Automatic relay coil-to-contact maps, 1-to-many `+24VDC` off-page arrows, collapsible sheet groups, field boundary boxes, and revision clouds that stay in sync when a relay moves rungs.
+
+---
+
+## Track 3: Upcoming Capabilities & Deep Dives (Publish With Milestones M5 to M7)
+
+13. **Stop Redrawing the Same 480V VFD Feeder Eight Times** *(Target: M5)*
+    - **Angle:** Parametric circuit macros that stamp a complete motor feeder from a power/voltage table while picking the matching breaker, contactor, wire gauge, and SCCR feeder connection automatically.
+
+14. **Ending Spreadsheet Drift Between Control Schematics and TIA Portal / Studio 5000** *(Target: M5)*
+    - **Angle:** Split PLC schematic blocks paired with bidirectional AutomationML (`.aml`) and Rockwell `.L5X` diff sync so panel drawings and PLC tag tables match through commissioning.
+
+15. **Swapping an Out-of-Stock Contactor or VFD Without Rewiring Half Your Drawing** *(Target: M5b)*
+    - **Angle:** Guided part replacement with pin-by-pin reassignment (`L1/L2/L3` to `R/S/T`) that keeps every wire, net, terminal strip link, and schematic symbol intact in one undoable step.
+
+16. **Rear-of-Backplate Wiring for Compact CNC and OEM Cabinets (With Auto CNC Grommet Cutouts)** *(Target: M6a)*
+    - **Angle:** Using a standoff subpanel as a steel EMI shield, routing 480V motor feeders behind the plate while keeping 24V control wires in front ducts, and exporting automatic CNC pass-through hole/slot cutouts plus bulkhead connector patterns (AMP CPC, Harting, M12).
+
+17. **Beyond "Throw a Bigger Fan on It": Sizing Cabinet Cooling, Thermal Plumes, and PSU Derating** *(Target: M6b)*
+    - **Angle:** Why a single average cabinet temperature misses the hot plume rising from a VFD into a PLC or power supply. Cover intake/exhaust cutout placement, filter fouling, PSU high-temp/altitude derating, and capacitor service life.
+
+18. **Why We Charge One-Time Offline Licensing Instead of a $5,000/Year Seat Tax** *(Target: M6d + M7)*
+    - **Angle:** Real 5-year seat cost math for a 3-engineer panel shop, why offline license keys and local Git-friendly `.ecad` files matter on air-gapped shop networks, and how the free single-cabinet browser builder runs locally via WebAssembly with zero uploads.

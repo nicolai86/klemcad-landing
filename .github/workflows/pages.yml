@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Run once per day at 13:00 UTC (06:00 MST / 08:00 EST) to publish future-dated blog posts automatically
+    - cron: '0 13 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +28,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Build blog posts (date <= today UTC) and verify
+        run: python3 scripts/build-blog.py --verify
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

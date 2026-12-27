@@ -1,0 +1,42 @@
+# KlemCAD Blog (`blog/` & `klemcad.com/blog`) Rules
+
+These rules apply permanently to every agent and contributor creating, editing, or reviewing blog content under `blog/`, `scripts/build-blog.py`, or `public/blog/`. All root rules in [../AGENTS.md](../AGENTS.md) also apply.
+
+## 1. Cleanroom Implementation Emphasis
+
+Every blog post that discusses KlemCAD's software, checks, file formats, or standards calculations MUST clearly reflect and emphasize that **everything in KlemCAD is a cleanroom implementation**:
+
+- Built from scratch from first principles and published engineering standards (CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, IEC 60890), with zero reverse-engineering of legacy ECAD software, zero copied proprietary vendor libraries or databases, and zero copyleft dependencies.
+- File compatibility with industry tools and shop printers (BOM and Wire List CSVs, 1:1 DXF R12 cutouts, Brady / Phoenix Contact / Weidmüller label exports, Phoenix PROJECT complete, Rittal RiTherm, eCl@ss, AutomationML, L5X) is cleanroom interoperability built against open or documented formats.
+- Never imply KlemCAD wraps, forks, decompiles, or embeds proprietary legacy CAD engines.
+
+## 2. Mandatory Explainer Image on Every Post
+
+Every blog post MUST include a dedicated, crisp, technically accurate **explainer diagram** (stored under `public/images/blog/` and declared in frontmatter via `explainer_image`, `explainer_alt`, `explainer_title`, and `explainer_caption`):
+
+- Label the explainer frame honestly as an **Engineering Explainer Diagram** (never disguise a generated diagram as a live CAD screenshot).
+- Visually inspect every newly generated or edited explainer image before publishing to verify clear typography, accurate electrical/mechanical geometry, and clean alignment with the article's claims.
+- When showing KlemCAD's actual software UI inside a post, use only real Playwright E2E captures from `public/images/` with their `<!-- E2E_SOURCE: ... -->` provenance comment.
+
+## 3. Mandatory `Gemini Neon (High)` Factual Accuracy Review Gate
+
+Before any blog post is built for publication or committed to Git, it MUST pass an independent review by a **`Gemini Neon (High)`** reviewer subagent (`Model: "Gemini Neon (High)"`) that researches and verifies the draft on both axes:
+
+1. **KlemCAD Feature Accuracy:** Verify every claim about KlemCAD's current capabilities, workflow steps, diagnostic codes, file formats, pricing, and shipped vs. upcoming roadmap status against the live KlemCAD docs and site pages. Never present a planned milestone feature as already shipped.
+2. **Real-World Engineering & Standards Accuracy:** Independently research and verify every technical claim about CSA C22.2 No. 14 / No. 286, UL 508A (including Supplement SB / Table SB4.1), NFPA 79, CEC/NEC, IEC 60890, NEMA/IP enclosures, SCCR weakest-link and current-limiting feeder rules, wire ampacity, clearances, and shop-floor workflows. Correct every factual error, overstatement, or ambiguous clause reference before publishing.
+
+Only set `neon_reviewed: true` in the post's frontmatter after the `Gemini Neon (High)` reviewer signs off and all reported corrections have been applied.
+
+## 4. Tailored Buy CTA on Every Post
+
+Every blog post MUST end with a specific, meaningful call-to-action linking directly to `https://klemcad.com/#buy-pro`, `https://klemcad.com/#buy-maker`, or `https://klemcad.com/#pricing` (configured via frontmatter fields `cta_heading`, `cta_body`, `cta_button`, and `cta_url`):
+
+- Tie the CTA directly to the exact pain point solved in that post (for example, auditing an existing BOM/wire list, generating traceable SCCR workbooks, catching closed-door clashes before cutting steel, or running `$0/station` tablet Bench Mode).
+- Use `https://klemcad.com/#buy-pro` for commercial panel-shop workflows (multi-cabinet, unlimited parts, Bench Mode, vendor exports) and `https://klemcad.com/#buy-maker` for single-cabinet maker/CNC builds.
+- Never reuse generic boilerplate CTA copy across posts.
+
+## 5. Future-Dated Publishing & Verification
+
+- Store source posts as Markdown files in `blog/posts/YYYY-MM-DD-<slug>.md` with `date: YYYY-MM-DD`.
+- Never manually hand-edit generated files in `public/blog/`; always regenerate via `python3 scripts/build-blog.py --verify`.
+- Posts dated in the future (`date > today UTC`) or marked `draft: true` are automatically excluded from `public/blog/`, `public/blog/feed.xml`, and `public/sitemap.xml` until the daily scheduled GitHub Pages workflow publishes them on their release date.

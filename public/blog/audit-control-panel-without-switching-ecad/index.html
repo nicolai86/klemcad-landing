@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Audit Your Next Control Panel Without Switching ECAD Software | KlemCAD Blog</title>
+  <meta name="description" content="Test KlemCAD as a zero-risk sidecar on a past job: drop in your existing BOM and From/To wire list CSVs to audit SCCR, heat load, clearances, and 1:1 CNC cutouts without redrawing schematics.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/blog/audit-control-panel-without-switching-ecad/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="KlemCAD Blog RSS" href="https://klemcad.com/blog/feed.xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://klemcad.com/blog/audit-control-panel-without-switching-ecad/">
+  <meta property="og:title" content="Audit Your Next Control Panel Without Switching ECAD Software">
+  <meta property="og:description" content="Test KlemCAD as a zero-risk sidecar on a past job: drop in your existing BOM and From/To wire list CSVs to audit SCCR, heat load, clearances, and 1:1 CNC cutouts without redrawing schematics.">
+  <meta property="og:image" content="https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg">
+  <meta property="article:published_time" content="2026-12-23">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Audit Your Next Control Panel Without Switching ECAD Software">
+  <meta name="twitter:description" content="Test KlemCAD as a zero-risk sidecar on a past job: drop in your existing BOM and From/To wire list CSVs to audit SCCR, heat load, clearances, and 1:1 CNC cutouts without redrawing schematics.">
+  <meta name="twitter:image" content="https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg">
+
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "KlemCAD",
+          "item": "https://klemcad.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://klemcad.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Audit Your Next Control Panel Without Switching ECAD Software",
+          "item": "https://klemcad.com/blog/audit-control-panel-without-switching-ecad/"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Audit Your Next Control Panel Without Switching ECAD Software",
+      "description": "Test KlemCAD as a zero-risk sidecar on a past job: drop in your existing BOM and From/To wire list CSVs to audit SCCR, heat load, clearances, and 1:1 CNC cutouts without redrawing schematics.",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Organization",
+        "name": "KlemCAD Engineering",
+        "url": "https://klemcad.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KlemCAD",
+        "url": "https://klemcad.com/"
+      },
+      "image": "https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg",
+      "mainEntityOfPage": "https://klemcad.com/blog/audit-control-panel-without-switching-ecad/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/tutorial/">Tutorials</a></li>
+          <li><a href="/blog/" aria-current="page" class="target-current">Blog</a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="blog-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li aria-current="page">Shop Workflow</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Shop Workflow · 6 min read</span>
+        <h1>Audit Your Next Control Panel Without Switching ECAD Software</h1>
+        <p class="lead">Test KlemCAD as a zero-risk sidecar on a past job: drop in your existing BOM and From/To wire list CSVs to audit SCCR, heat load, clearances, and 1:1 CNC cutouts without redrawing schematics.</p>
+
+        <div class="blog-meta-bar">
+          <time class="blog-date" datetime="2026-12-23">Published December 23, 2026</time>
+          <span class="tut-badge is-live">Cleanroom ECAD</span>
+          <span class="tut-badge is-std">CSA C22.2 No. 14 / No. 286</span>
+          <span class="tut-badge is-std">UL 508A</span>
+          <span class="tut-badge is-std">NFPA 79</span>
+          <span class="tut-badge is-std">IEC 60890</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Article navigation">
+        <div class="tut-sidebar-title">On this page</div>
+        <ul class="tut-toc-list">
+          <li><a href="#why-shops-resist-full-ecad-migrations-and-why-you-should">Why shops resist full ECAD migrations (and why you should)</a></li>
+          <li><a href="#what-the-sidecar-csv-workflow-actually-takes">What the sidecar CSV workflow actually takes</a></li>
+          <li><a href="#four-checks-you-get-in-the-first-15-minutes">Four checks you get in the first 15 minutes</a></li>
+          <li><a href="#shop-outputs-you-can-hand-straight-to-fabrication">Shop outputs you can hand straight to fabrication</a></li>
+          <li><a href="#start-with-one-past-panel">Start with one past panel</a></li>
+        </ul>
+
+        <div class="tut-sidebar-title">More on the blog</div>
+        <ul class="tut-lesson-nav">
+          <li><a href="/blog/tablet-bench-mode-zero-dollar-station/">Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists</a></li>
+          <li><a href="/blog/closed-door-interference-control-panels/">Why Closed-Door Interference Still Ruins Finished Control Panels</a></li>
+          <li><a href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels</a></li>
+          <li><a href="/blog/audit-control-panel-without-switching-ecad/" aria-current="page">Audit Your Next Control Panel Without Switching ECAD Software</a></li>
+        </ul>
+      </aside>
+
+      <article class="blog-article">
+        
+
+        <figure class="blog-figure">
+          <div class="blueprint-frame">
+            <div class="blueprint-chrome">
+              <strong>Sidecar Panel Audit Flow (CSV to Shop Outputs)</strong>
+              <span class="blueprint-tag">Engineering Explainer Diagram</span>
+            </div>
+            <div class="blueprint-canvas is-explainer">
+              <a class="preview-zoom" href="/images/blog/sidecar-panel-audit-explainer.jpg" target="_blank" rel="noopener" aria-label="Open full-size Sidecar Panel Audit Flow (CSV to Shop Outputs) diagram">
+                <img src="/images/blog/sidecar-panel-audit-explainer.jpg" alt="Technical workflow diagram showing an existing BOM CSV and From/To Wire List CSV entering a cleanroom panel audit engine for SCCR, thermal, and clearance checks, then outputting 1:1 CNC DXFs, printer labels, and a shop bench wire list." width="1344" height="756" loading="eager" decoding="async">
+              </a>
+            </div>
+          </div>
+            <figcaption><strong>Sidecar adoption without a risky switchover:</strong> Keep drawing schematics in your current tool while auditing BOMs, wire lists, clearances, and shop exports in KlemCAD.</figcaption>
+        </figure>
+
+        <div class="blog-prose">
+          <p>Most independent control panel shops cannot pause production to migrate ten years of AutoCAD Electrical or EPLAN templates onto a new tool. You have shipping deadlines, repeat OEM cabinets, and wiremen waiting on build packets. You do not need to replace your schematic drafting workflow on Day 1 to get real value from KlemCAD.</p>
+
+          <p>Instead, run KlemCAD as a <strong>sidecar panel compiler</strong> on a job you already built last month. Export two plain CSV files (your Bill of Materials and your From/To Wire List), drop them into KlemCAD, and see what the checks catch before a single hole is punched in steel.</p>
+
+          <h2 id="why-shops-resist-full-ecad-migrations-and-why-you-should">Why shops resist full ECAD migrations (and why you should)</h2>
+
+          <p>Switching an entire shop&#x27;s electrical CAD platform all at once carries real operational risk:</p>
+
+          <ul><li><strong>Template lock-in:</strong> Your title blocks, wire-numbering habits, and repeat motor-starter circuits already ship on time.</li><li><strong>Library friction:</strong> Waiting weeks for a vendor cloud portal to model one oddball breaker or specialty relay stalls paying work.</li><li><strong>Seat-cost anxiety:</strong> Paying $2,000 to $10,000 per seat every year makes shops hesitant to add another tool unless it proves itself on a real cabinet first.</li></ul>
+
+          <p>Testing on a completed build removes the guesswork. You already know where the tight wire duct, awkward door cutout, or inspector question happened on that panel. Running the same BOM and wire list through a cleanroom audit lets you verify whether the software catches the exact issues your shop hit on the floor.</p>
+
+          <h2 id="what-the-sidecar-csv-workflow-actually-takes">What the sidecar CSV workflow actually takes</h2>
+
+          <p>KlemCAD is a <strong>cleanroom implementation</strong> built from scratch around published CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890 rules and open file formats. It does not wrap AutoCAD, require proprietary cloud vaults, or lock your files behind a subscription.</p>
+
+          <p>To run a sidecar check, export two standard RFC-4180 CSV files from your existing CAD tool or shop spreadsheet:</p>
+
+          <pre><code>BOM CSV columns:
+Tag, MPN, Manufacturer, Description, Location, Qty
+
+Wire List CSV columns:
+WireID, Net, SignalClass, Gauge, Color, FromDevice, FromPin, ToDevice, ToPin, Label</code></pre>
+
+          <p>Two details save hours right away during import:</p>
+
+          <ol><li><strong>Mark external loads as <code>Field</code>.</strong> Setting <code>Location</code> to <code>Field</code> for motors (<code>M1</code>), limit switches (<code>LS1</code>), and remote pushbuttons keeps them out of your enclosure heat budget, out of internal wire duct routing, and out of the backplate placement tray. They still appear on the field side of your terminal strip schedule.</li><li><strong>Unknown part numbers fail closed instead of crashing or lying.</strong> If your BOM contains a shop-specific part number that is not in the starter library, KlemCAD creates a placeholder part with the terminal pins referenced in your wire list, and flags its missing SCCR (<code>SCCR-001</code>) and missing watt loss (<code>THERM-003</code>) explicitly. It never guesses <code>0 W</code> heat load or assumes a passing short-circuit rating.</li></ol>
+
+                    <figure class="blog-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>KlemCAD Component Catalog &amp; Honest Verification Badges</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots.spec.mjs :: "4. Tutorial 01: Starter Catalog Library Browser" :: catalog/starter/* (160 starter SKUs) -->
+                <a class="preview-zoom" href="/images/tutorial/tut-01-starter-catalog.png" target="_blank" rel="noopener" aria-label="Open full-size KlemCAD Component Catalog &amp; Honest Verification Badges screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-01-starter-catalog.webp">
+                    <img src="/images/tutorial/tut-01-starter-catalog.png" alt="KlemCAD Component Catalog Library displaying 160 starter SKUs across Phoenix Contact, Allen-Bradley, Eaton, and Siemens with honest Unverified badges where datasheet ratings still need engineer confirmation." width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption><strong>No silent rating guesses:</strong> Parts missing verified SCCR or watt-loss numbers stay flagged with an amber Unverified tag until an engineer checks the datasheet.</figcaption>
+          </figure>
+
+          <h2 id="four-checks-you-get-in-the-first-15-minutes">Four checks you get in the first 15 minutes</h2>
+
+          <p>Even before you draw a single schematic sheet in KlemCAD, importing a BOM and wire list unlocks concrete shop-floor verification:</p>
+
+          <div class="table-wrap"><table><thead><tr><th>Check</th><th>What it catches before shop release</th><th>Standard basis</th></tr></thead><tbody><tr><td><strong>Catalog &amp; Rating Audit</strong></td><td>Missing terminal gauge/clamp specs (<code>CAT-001</code>), unknown SCCR ratings (<code>SCCR-001</code>), and missing watt dissipation (<code>THERM-003</code>).</td><td>UL 508A, CSA C22.2 No. 286</td></tr><tr><td><strong>Enclosure Thermal Budget</strong></td><td>Total internal watt load vs. enclosure wall dissipation, mounting condition, and predicted internal air temperature.</td><td>IEC 60890</td></tr><tr><td><strong>Backplate &amp; Closed-Door Clearance</strong></td><td>Unplaced internal parts (<code>PHYS-005</code>), VFD airflow keep-outs (<code>PHYS-003</code>), and door-mounted hardware hitting backplate parts when closed (<code>PHYS-006</code>).</td><td>UL 508A, CSA C22.2 No. 14 / No. 286</td></tr><tr><td><strong>Wire Routing, Duct Fill &amp; Sizing</strong></td><td>Overfilled ducts, tight bend radii (<code>DUCT-005</code>), and undersized wire gauges relative to current load and routed cut length.</td><td>NFPA 79, CEC/NEC</td></tr></tbody></table></div>
+
+          <p>If a part is missing from the built-in 160-part starter library (covering common Phoenix Contact, Eaton, Allen-Bradley, and Siemens parts plus standard enclosures, DIN rail, and duct), you can author it locally in under two minutes from the datasheet, bulk-import your shop&#x27;s top parts via CSV (with presets for standard exports, DigiKey, AutomationDirect, and ERP sheets), or load vendor eCl@ss XML and <code>.edz</code> packages offline.</p>
+
+          <h2 id="shop-outputs-you-can-hand-straight-to-fabrication">Shop outputs you can hand straight to fabrication</h2>
+
+          <p>Once your parts are placed on DIN rails and any red errors are cleared, KlemCAD generates production outputs directly from the same local <code>.ecad</code> project file:</p>
+
+          <ul><li><strong>1:1 CNC cutout DXFs</strong> (standard ASCII DXF R12) separated onto clean layers (<code>PANEL_OUTLINE</code>, <code>CUTOUT_PROFILE</code>, <code>DRILL_CENTERS</code>, <code>KEEPOUT_ZONES</code>, <code>ETCH_LABELS</code>) for your laser, plasma, turret punch, or mill.</li><li><strong>Label printer CSVs</strong> formatted for Brady, Phoenix Contact, and Weidmüller printers, plus cut lists sorted by Wire ID, Gauge &amp; Color, or Terminal Strip.</li><li><strong>Vendor handoff files</strong> for Phoenix Contact PROJECT complete and Rittal RiTherm, built using cleanroom format writers.</li><li><strong>Inspector-ready Vector PDF workbooks</strong> covering layouts, terminal strip diagrams, SCCR weakest-link traces, thermal budgets, and CSA/UL nameplate summaries.</li></ul>
+
+          <blockquote class="is-check"><p><strong>Check:</strong> Production DXF, CSV, and PDF exports are error-gated by default. If an unresolved electrical, clearance, or missing-rating error remains, KlemCAD blocks production release unless you explicitly export a draft copy (watermarked <code>DRAFT / NOT FOR PRODUCTION</code> on PDFs, a <code>DRAFT_WATERMARK</code> layer on DXFs, and a draft stamp on CSVs).</p></blockquote>
+
+          <h2 id="start-with-one-past-panel">Start with one past panel</h2>
+
+          <p>Pick one recently shipped 30-to-50-device cabinet where your shop spent too long chasing wire lengths, checking heat dissipation by hand, or fixing a tight door cutout. Run its BOM and wire list through the sidecar workflow first. Keep your existing schematic software running until the numbers on the bench earn your trust.</p>
+        </div>
+
+        <section class="blog-cta-box" aria-label="Next steps">
+          <h2>Audit your next panel build without paying $5,000 a year</h2>
+          <p>Buy KlemCAD Pro Shop once ($499 perpetual offline license) to import existing BOM and wire list CSVs, catch missing SCCR and watt-loss ratings early, and export 1:1 CNC DXFs and printer labels on macOS, Windows, or Linux.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Pro Shop ($499 one-time)</a>
+            <a class="btn btn-secondary" href="/tutorial/01-import-bom-and-wire-list/">Walkthrough: Import BOM &amp; Wire CSVs</a>
+          </div>
+        </section>
+
+        <nav class="tut-pager" aria-label="Article pagination">
+          <a href="/blog/">
+            <span>Back to Blog</span>
+            <strong>&larr; All Articles</strong>
+          </a>
+          <a class="is-next" href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">
+            <span>Newer Post</span>
+            <strong>The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels &rarr;</strong>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Cleanroom, local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/#pillars">Why KlemCAD</a></li>
+            <li><a href="/#wasm-builder">Free Builder</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/blog/feed.xml">RSS Feed</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:contact@klemcad.com">contact@klemcad.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p>Third-party brand names (AutoCAD Electrical, EPLAN, Brady, Phoenix Contact, Weidmüller, Rittal, Komax, Schleuniger, Rockwell Automation, Siemens) belong to their respective owners and are used solely to describe cleanroom format compatibility.</p>
+        <p class="footer-origin">Made with love in Canada.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
