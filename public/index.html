@@ -104,7 +104,7 @@
             "name": "Are my .ecad project files offline and Git-friendly?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every job saves to plain, local .ecad files on your own drive or shop network share. Your customer schematics never leave your building unless you send them. Because the files are structured text, you can back them up normally or track revisions in Git without proprietary cloud vaults."
+              "text": "Yes. Every job saves to plain, local .ecad files on your own drive or shop network share. Your customer schematics never leave your building unless you send them. Because the files save as deterministic, key-sorted text without cached 3D spline clutter, you can back them up normally, review clean line-by-line diffs in Git, and compact edit history before branching without proprietary cloud vaults."
             }
           },
           {
@@ -112,7 +112,7 @@
             "name": "Which electrical standards does KlemCAD check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "KlemCAD checks North American and export control panel standards as you draw: CSA C22.2 No. 14, CSA C22.2 No. 286, UL 508A, NFPA 79, CEC/NEC wire ampacity rules, and IEC 60890 enclosure thermal calculations. Missing catalog ratings such as watt loss or SCCR are flagged clearly instead of silently guessed as zero."
+              "text": "KlemCAD checks UL 508A (Supplement SB SCCR and Table 28.1 ampacity), NFPA 79:2024 (wire colors, control ampacity, and duct fill), NEC 2023 conductor derating with CEC Rule 8-102 voltage-drop limits, CSA C22.2 No. 286 wire-color and PE-bonding hooks, and IEC 60890 enclosure thermal rise as you draw. Missing catalog ratings such as watt loss, SCCR, or wire OD are flagged fail-closed (and unverified placeholder tables raise an explicit RULE-001 reminder) instead of silently assuming zero. Always confirm final compliance and certification against the active CSA, UL, or CEC/NEC edition with your AHJ or certifying body."
             }
           },
           {
@@ -726,15 +726,15 @@
             <summary>Are my .ecad project files offline and Git-friendly?</summary>
             <div class="faq-body">
               <p>Yes. Every job saves to plain, local <code>.ecad</code> files on your own drive or shop network share. Your customer schematics never leave your building unless you send them.</p>
-              <p>Because the files are structured text, you can back them up normally or track revisions in Git without proprietary cloud vaults or database servers.</p>
+              <p>Because the files save as deterministic, key-sorted text without cached 3D spline clutter, you can back them up normally, review clean line-by-line diffs in Git, and compact edit history before branching without proprietary cloud vaults or database servers.</p>
             </div>
           </details>
 
           <details>
             <summary>Which electrical standards does KlemCAD check?</summary>
             <div class="faq-body">
-              <p>KlemCAD checks CSA C22.2 No. 14, CSA C22.2 No. 286, UL 508A, NFPA 79, CEC/NEC wire ampacity rules, and IEC 60890 enclosure thermal calculations as you draw.</p>
-              <p>Missing catalog ratings such as watt loss, SCCR, or wire OD are flagged clearly instead of silently assumed to be zero. Always confirm final certification with your AHJ or certifying body.</p>
+              <p>KlemCAD checks UL 508A (Supplement SB SCCR and Table 28.1 ampacity), NFPA 79:2024 (wire colors, control ampacity, and duct fill), NEC 2023 conductor derating with CEC Rule 8-102 voltage-drop limits, CSA C22.2 No. 286 wire-color and PE-bonding hooks, and IEC 60890 enclosure thermal rise as you draw.</p>
+              <p>Missing catalog ratings such as watt loss, SCCR, or wire OD are flagged fail-closed (and unverified placeholder tables raise an explicit <code>RULE-001</code> reminder) instead of silently assuming zero. Always confirm final compliance and certification against the active CSA, UL, or CEC/NEC edition with your AHJ or certifying body.</p>
             </div>
           </details>
 
