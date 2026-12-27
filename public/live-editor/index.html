@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017">
+
+  <title>KlemCAD Live Editor: Free Browser Control Panel CAD</title>
+  <meta name="description" content="Design, check, and export single-cabinet industrial control panels right in your browser. Live 2D schematic, 3D cabinet, PNG, Bench HTML, and STEP export.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://klemcad.com/live-editor/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klemcad.com/live-editor/">
+  <meta property="og:title" content="KlemCAD Live Editor: Free Browser Control Panel CAD">
+  <meta property="og:description" content="Edit panel text and see a live 2D schematic and 3D cabinet checked right in your browser via WebAssembly. Export schematic PNG, offline bench checklist HTML, and 3D STEP.">
+  <meta property="og:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KlemCAD Live Editor: Free Browser Control Panel CAD">
+  <meta name="twitter:description" content="Free single-cabinet control panel builder running locally via WebAssembly. Export PNG schematics, offline Assembly Bench HTML, and 3D STEP assemblies.">
+  <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
+  <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
+
+  <link rel="stylesheet" href="live-editor.css?v=1">
+  <script src="wasm-bridge.js?v=1" defer></script>
+  <script src="renderer-schematic.js?v=1" defer></script>
+  <script src="renderer-cabinet.js?v=1" defer></script>
+  <script src="bench-export.js?v=1" defer></script>
+  <script src="live-editor.js?v=1" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "KlemCAD Live Editor",
+        "url": "https://klemcad.com/live-editor/",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "Browser Electrical CAD for Control Panels",
+        "operatingSystem": "WebAssembly (Browser)",
+        "description": "Free browser-based single-cabinet control panel designer running locally in WebAssembly with live 2D schematic, 3D cabinet layout, 2D backplate view, PNG export, offline Assembly Bench HTML export, and AP214 STEP export.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "KlemCAD",
+            "item": "https://klemcad.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Live Editor",
+            "item": "https://klemcad.com/live-editor/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="le-topbar">
+      <div class="le-brand">
+        <a class="le-logo" href="../" aria-label="Back to KlemCAD home">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="24" height="24">
+            <rect fill="#0e1116" width="64" height="64" rx="14"/>
+            <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+            <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+            <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+            <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+            <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+          </svg>
+          <span>Klem<span class="cad">CAD</span></span>
+        </a>
+        <h1 class="le-title-tag" style="margin:0;">Live Editor</h1>
+      </div>
+
+      <div class="le-stats" aria-live="polite">
+        <span id="stat-parts" class="stat-pill">0 parts</span>
+        <span id="stat-errors" class="stat-pill is-ok">0 errors</span>
+        <span id="stat-warns" class="stat-pill">0 warnings</span>
+        <span id="stat-heat" class="stat-pill">0 W</span>
+        <span id="stat-sccr" class="stat-pill">SCCR 0 kA</span>
+        <span id="stat-duct" class="stat-pill">Duct 0%</span>
+      </div>
+
+      <div class="le-actions">
+        <button type="button" id="btn-share" class="le-btn" title="Copy shareable link with panel text compressed in URL">Share</button>
+        <button type="button" id="btn-dl-schematic" class="le-btn" title="Download high-resolution schematic PNG">Download Schematic</button>
+        <button type="button" id="btn-dl-bench" class="le-btn" title="Download offline single-file Assembly Bench HTML checklist">Download Assembly Bench</button>
+        <button type="button" id="btn-dl-cabinet" class="le-btn le-btn-primary" title="Download 3D cabinet assembly STEP file">Download Cabinet</button>
+        <a class="le-btn" href="../#pricing">Upgrade</a>
+      </div>
+    </header>
+
+    <main class="le-workspace" id="workspace">
+      <section class="le-left-pane" id="left-pane" aria-label="Editor and reference">
+        <div class="le-tablist" role="tablist" aria-label="Editor panels">
+          <button type="button" class="le-tab" role="tab" id="tab-code" aria-selected="true" tabindex="0">Code</button>
+          <button type="button" class="le-tab" role="tab" id="tab-catalog" aria-selected="false" tabindex="-1">Catalog</button>
+          <button type="button" class="le-tab" role="tab" id="tab-docs" aria-selected="false" tabindex="-1">Docs</button>
+        </div>
+
+        <div class="le-tabpanels">
+          <div class="le-tabpanel" role="tabpanel" id="panel-code" aria-labelledby="tab-code">
+            <div class="code-panel-inner">
+              <div class="editor-wrap">
+                <pre id="line-gutter" class="line-gutter" aria-hidden="true">1</pre>
+                <textarea
+                  id="dsl-editor"
+                  class="dsl-textarea"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  autocorrect="off"
+                  aria-label="Control panel layout text editor"
+                ></textarea>
+              </div>
+              <div class="diag-drawer" aria-label="Diagnostics">
+                <div class="diag-head">
+                  <span id="diag-summary">Checks</span>
+                  <span class="mono" style="font-weight:400;">Click item to jump to line</span>
+                </div>
+                <div id="diag-list" class="diag-list">
+                  <div class="diag-ok">Waiting for engine...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="le-tabpanel" role="tabpanel" id="panel-catalog" aria-labelledby="tab-catalog" hidden>
+            <div class="catalog-inner">
+              <div class="catalog-toolbar">
+                <input type="search" id="catalog-search" class="le-input le-input-grow" placeholder="Search MPN, vendor, or part..." aria-label="Search parts catalog">
+                <select id="catalog-category" class="le-input" aria-label="Filter catalog category">
+                  <option value="all">All categories</option>
+                </select>
+              </div>
+              <div id="catalog-list" class="catalog-list"></div>
+            </div>
+          </div>
+
+          <div class="le-tabpanel" role="tabpanel" id="panel-docs" aria-labelledby="tab-docs" hidden>
+            <div class="docs-inner">
+              <p>Everything compiles locally in your browser using WebAssembly. No account and zero uploads.</p>
+
+              <h3>1. Enclosure</h3>
+              <pre class="docs-code">enclosure CNC_CAB 600x800x260 nema 12 standoff 60 ambient 30C max_temp 55C sccr 5kA</pre>
+              <p>Dimensions are in millimeters (WxHxD). Set <code>standoff</code> for rear cavity routing.</p>
+
+              <h3>2. DIN Rails &amp; Wire Ducts</h3>
+              <pre class="docs-code">rail R_TOP at (70, 610) len 460 TS35x7.5
+duct D_TOP (35, 725) -&gt; (565, 725) 40x60 divided</pre>
+              <p>Add <code>divided</code> to separate power and signal wires inside one duct.</p>
+
+              <h3>3. Place Parts</h3>
+              <pre class="docs-code">place Q1 "Main Disconnect" as mpn:OT63F2 on R_TOP @ 10
+place PS24 "24V PSU" as psu(24VDC, 5A) on R_TOP @ +15
+place ESTOP "E-Stop" 40x40x48 on door at (485, 600) cutout round(22.5) color #dc2626 {
+  inward safety NC1_1, NC1_2
+}</pre>
+              <p>Use the <strong>Catalog</strong> tab to search built-in vendor parts and insert snippets at your cursor.</p>
+
+              <h3>4. Nets, Wires &amp; Shielded Cables</h3>
+              <pre class="docs-code">net V24_P 24VDC 3A control 16AWG thhn blue
+PS24.+24V -&gt; CSMIO.+24V : V24_P
+cable CBL_X1 "X1 Motor" od 10.5 bend 25 double_shield clamp360 -&gt; PE_STAR {
+  DRV_X1.{A+, A-, B+, B-} -&gt; J_X1.P[1..4] : MOT_DRV.*
+}</pre>
+              <p>Add <code>rear</code> or <code>direct</code> on a net to control duct vs. rear-cavity routing.</p>
+
+              <h3>5. Keyboard Shortcuts</h3>
+              <p><code>Ctrl/Cmd + Enter</code> runs an immediate check. <code>Tab</code> inserts two spaces in the editor. Drag the split bars to resize panes.</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="samples-box" id="samples-box" open>
+          <summary>Sample Panels</summary>
+          <div id="samples-grid" class="samples-grid"></div>
+        </details>
+      </section>
+
+      <div
+        class="splitter-v"
+        id="split-vertical"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize editor and preview panes"
+        tabindex="0"
+      ></div>
+
+      <section class="le-right-pane" id="right-pane" aria-label="Live schematic and cabinet previews">
+        <div class="pane-schematic" id="pane-schematic">
+          <div class="pane-toolbar">
+            <span class="pane-title">2D Schematic</span>
+            <div class="pane-controls">
+              <button type="button" id="btn-sch-zoom-out" class="le-btn le-btn-sm" aria-label="Zoom out schematic">-</button>
+              <button type="button" id="btn-sch-zoom-in" class="le-btn le-btn-sm" aria-label="Zoom in schematic">+</button>
+              <button type="button" id="btn-sch-fit" class="le-btn le-btn-sm">Fit</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="schematic-canvas" role="img" aria-label="2D electrical schematic canvas"></canvas>
+            <div id="schematic-tooltip" class="canvas-tooltip" hidden></div>
+          </div>
+        </div>
+
+        <div
+          class="splitter-h"
+          id="split-horizontal"
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="Resize schematic and 3D cabinet panes"
+          tabindex="0"
+        ></div>
+
+        <div class="pane-preview" id="pane-preview">
+          <div class="pane-toolbar">
+            <span class="pane-title" id="preview-title">3D Cabinet</span>
+            <div class="pane-controls">
+              <button type="button" id="btn-mode-3d" class="le-btn le-btn-sm" aria-pressed="true">3D Cabinet</button>
+              <button type="button" id="btn-mode-bp" class="le-btn le-btn-sm" aria-pressed="false">2D Backplate</button>
+              <span id="view-presets" class="pane-controls">
+                <button type="button" class="le-btn le-btn-sm" data-view="iso">Iso</button>
+                <button type="button" class="le-btn le-btn-sm" data-view="front">Front</button>
+                <button type="button" class="le-btn le-btn-sm" data-view="side">Side</button>
+                <button type="button" class="le-btn le-btn-sm" data-view="top">Top</button>
+              </span>
+              <button type="button" id="btn-cab-fit" class="le-btn le-btn-sm">Fit</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="cabinet-canvas" role="img" aria-label="3D cabinet layout canvas"></canvas>
+            <div id="cabinet-tooltip" class="canvas-tooltip" hidden></div>
+            <div class="canvas-legend" id="cabinet-legend">
+              <span>Solid: Front</span>
+              <span>Dashed: Rear</span>
+              <span>Dotted: Direct</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+    <strong>Loading KlemCAD engine...</strong>
+    <span style="color:#a3b1c2;font-size:11.5px;">Running 100% locally in your browser via WebAssembly.</span>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
