@@ -29,12 +29,12 @@
   <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
 
-  <link rel="stylesheet" href="live-editor.css?v=3">
+  <link rel="stylesheet" href="live-editor.css?v=4">
   <script src="wasm-bridge.js?v=1" defer></script>
   <script src="renderer-schematic.js?v=1" defer></script>
   <script src="renderer-cabinet.js?v=1" defer></script>
   <script src="bench-export.js?v=2" defer></script>
-  <script src="live-editor.js?v=2" defer></script>
+  <script src="live-editor.js?v=3" defer></script>
 
   <script type="application/ld+json">
   {
@@ -93,6 +93,16 @@
         <h1 class="le-title-tag" style="margin:0;">Live Editor</h1>
       </div>
 
+      <div class="le-sample-picker">
+        <label for="sample-select" class="le-sample-label">Sample:</label>
+        <select id="sample-select" class="le-input le-sample-select" aria-label="Load sample cabinet">
+          <option value="cnc-plasma">CNC Plasma (4-Axis)</option>
+          <option value="vfd-starter">VFD Starter</option>
+          <option value="safety-24v">24V Safety Relay</option>
+          <option value="" hidden>Custom text</option>
+        </select>
+      </div>
+
       <div class="le-stats" aria-live="polite">
         <span id="stat-parts" class="stat-pill">0 parts</span>
         <span id="stat-errors" class="stat-pill is-ok">0 errors</span>
@@ -122,6 +132,7 @@
         <div class="le-tabpanels">
           <div class="le-tabpanel" role="tabpanel" id="panel-code" aria-labelledby="tab-code">
             <div class="code-panel-inner">
+              <p class="code-callout">Fast code-driven browser sandbox: edit text to update 2D/3D live. Desktop adds full drag-and-drop 2D/3D.</p>
               <div class="editor-wrap">
                 <pre id="line-gutter" class="line-gutter" aria-hidden="true">1</pre>
                 <textarea
@@ -206,9 +217,9 @@ cable CBL_X1 "X1 Motor" od 10.5 bend 20 double_shield clamp360 -&gt; PE_STAR {
                   <a href="docs/#editions" target="_blank" rel="noopener">Full matrix &rarr;</a>
                 </div>
                 <ul class="docs-editions-list">
-                  <li><strong>Free (Browser):</strong> 1 enclosure, up to 48 parts, <code>.klem</code> text, Passes 1 to 6, PNG, Bench HTML, and STEP downloads.</li>
-                  <li><strong>Maker ($49 Founding Launch, reg. $99 at v1.0):</strong> Offline desktop app, saves <code>.ecad</code> files, 1 sheet, under 30 parts, drag-and-drop 2D/3D + Wireman Bench, ductless tie-mount looms, hinge flex &amp; tool access, DXF/BOM/PDF.</li>
-                  <li><strong>Pro Shop ($399 Founding Launch, reg. $499 at v1.0):</strong> Unlimited sheets, parts &amp; enclosures, EMI crosstalk simulation, airflow &amp; fan sizing, joint optimal auto-layout, margin heatmaps &amp; 3D barrier creepage, Smart Mode, Komax/Perforex/ECLASS/RiTherm, and 66-tool MCP server.</li>
+                  <li><strong>Free (Browser):</strong> 1 cabinet, up to 48 parts, <code>.klem</code> text format &amp; shareable URL links, live checks (ERC, 3D clearance, duct fill, bend radius, SCCR, thermal, and wire ampacity), PNG schematic, offline Assembly Bench HTML, and 3D STEP downloads.</li>
+                  <li><strong>Maker ($49 USD Founding Launch, reg. $99 at v1.0):</strong> Offline desktop app, saves <code>.ecad</code> files, 1 schematic sheet, 1 enclosure, up to 60 components, full drag-and-drop 2D/3D + Wireman Bench + basic FAT walkthrough, DXF cutouts, BOM/wire lists, PDF shop drawings, and 1:1 connector pinout stickers.</li>
+                  <li><strong>Pro Shop ($399 USD Founding Launch, reg. $499 at v1.0):</strong> Unlimited enclosures, sheets, and parts + Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, and AI / MCP automation (72 tools): generate, wire, and audit cabinets from prompts or spreadsheets.</li>
                 </ul>
                 <button type="button" id="btn-upgrade-docs" class="le-btn le-btn-sm">Compare &amp; Upgrade</button>
               </div>
@@ -318,32 +329,32 @@ cable CBL_X1 "X1 Motor" od 10.5 bend 20 double_shield clamp360 -&gt; PE_STAR {
         <tbody>
           <tr>
             <th scope="row">Size &amp; sheets</th>
-            <td data-col="Free Browser">1 enclosure, up to 48 parts</td>
-            <td data-col="Maker">1 enclosure, 1 sheet, under 30 parts</td>
+            <td data-col="Free Browser">1 cabinet, up to 48 parts</td>
+            <td data-col="Maker">1 enclosure, 1 schematic sheet, up to 60 components</td>
             <td data-col="Pro Shop" class="is-pro">Unlimited enclosures, sheets &amp; parts</td>
           </tr>
           <tr>
             <th scope="row">Editor &amp; files</th>
-            <td data-col="Free Browser">Text <code>.klem</code> syntax, URL share links (no <code>.ecad</code> save)</td>
-            <td data-col="Maker">Offline app, saves <code>.ecad</code>, drag-and-drop 2D/3D + Wireman Bench</td>
+            <td data-col="Free Browser">Text <code>.klem</code> format &amp; shareable URL links (local <code>.ecad</code> saving in Desktop)</td>
+            <td data-col="Maker">Offline <code>.ecad</code> files, full drag-and-drop 2D/3D + Wireman Bench + basic FAT walkthrough</td>
             <td data-col="Pro Shop" class="is-pro">All Maker features + Smart Mode Auto-Manage</td>
           </tr>
           <tr>
             <th scope="row">Checks &amp; physics</th>
-            <td data-col="Free Browser">Basic Passes 1 to 6 (ERC, clearance, duct, bend, SCCR, thermal, ampacity)</td>
+            <td data-col="Free Browser">Live checks: ERC, 3D clearance, duct fill, bend radius, SCCR, thermal, and wire ampacity</td>
             <td data-col="Maker">Full core checks, ductless tie-mount looms, door hinge flex &amp; 3D tool access</td>
-            <td data-col="Pro Shop" class="is-pro">EMI crosstalk simulation, airflow &amp; fan sizing, margin heatmaps &amp; 3D barrier creepage</td>
+            <td data-col="Pro Shop" class="is-pro">EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting &amp; margin heatmaps</td>
           </tr>
           <tr>
             <th scope="row">Layout &amp; automation</th>
-            <td data-col="Free Browser">Explicit coordinates only</td>
-            <td data-col="Maker">Manual interactive layout</td>
-            <td data-col="Pro Shop" class="is-pro">Joint optimal auto-layout (heat/EMI/voltage zones) &amp; 66-tool MCP server</td>
+            <td data-col="Free Browser">Explicit coordinates in <code>.klem</code> text</td>
+            <td data-col="Maker">Full drag-and-drop 2D/3D layout</td>
+            <td data-col="Pro Shop" class="is-pro">Joint optimal auto-layout &amp; AI / MCP automation (72 tools): generate, wire, and audit cabinets from prompts or spreadsheets</td>
           </tr>
           <tr>
             <th scope="row">Exports</th>
-            <td data-col="Free Browser">PNG schematic, offline Bench HTML, 3D STEP</td>
-            <td data-col="Maker">DXF cutouts, BOM, wire list, PDF shop drawings</td>
+            <td data-col="Free Browser">PNG schematic, offline Assembly Bench HTML, 3D STEP</td>
+            <td data-col="Maker">DXF cutouts, BOM/wire lists, PDF shop drawings, 1:1 connector pinout stickers</td>
             <td data-col="Pro Shop" class="is-pro">Komax, Perforex, ECLASS, RiTherm, label printers &amp; PLC sync</td>
           </tr>
           <tr>

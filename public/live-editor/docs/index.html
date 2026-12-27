@@ -1021,17 +1021,17 @@ CSMIO.ETH -&gt; J_ETH.P1 : ETH_NET [direct]</code></pre>
           </section>
 
           <section id="checks" class="docs-section">
-            <h2>12. What the Built-in Checks Validate (Passes 1 to 6)</h2>
+            <h2>12. What the Live Checks Validate</h2>
             <p>
-              Every edit runs six deterministic engineering checks directly in your browser (click any diagnostic row to jump straight to its line and highlight the part in 2D and 3D):
+              Every edit runs live checks directly in your browser (ERC, 3D clearance, duct fill, bend radius, SCCR, thermal, and wire ampacity). Click any diagnostic row to jump straight to its line and highlight the part in 2D and 3D:
             </p>
             <ul>
-              <li><strong>Pass 1 (Electrical Rules, <code>ERC-*</code>):</strong> Required terminals left open, conflicting voltage rails, wire gauge outside terminal limits, more than 2 wires on one clamp, and missing protective earth bonds.</li>
-              <li><strong>Pass 2 (3D Clearances &amp; Keepouts, <code>PHYS-*</code>):</strong> Part overlaps in 3D space (including inward door protrusions vs. backplate parts), parts extending past the enclosure walls, blocked airflow keepouts, and DIN rail length overflow.</li>
-              <li><strong>Pass 3 (Wire Duct Fill, EMI &amp; Bend Radius, <code>DUCT-*</code>):</strong> Slotted duct fill percentage, power and signal wires sharing an undivided duct, missing wire outer diameter, unreachable duct paths, tight bend radii, and shallow rear standoff clearance.</li>
-              <li><strong>Pass 4 (Short-Circuit Rating, <code>SCCR-*</code>):</strong> Missing component SCCR values and weakest-link panel SCCR below the supply fault current.</li>
-              <li><strong>Pass 5 (Thermal Rise, <code>THERM-*</code>):</strong> IEC 60890 internal temperature rise against <code>max_temp</code>, passive thermal margin warnings, and missing device watt-loss specs.</li>
-              <li><strong>Pass 6 (Wire Ampacity, UL 508A / NEC):</strong> Checks wire gauge against declared net current ratings and flags undersized conductors.</li>
+              <li><strong>Electrical Rules (<code>ERC-*</code>):</strong> Required terminals left open, conflicting voltage rails, wire gauge outside terminal limits, more than 2 wires on one clamp, and missing protective earth bonds.</li>
+              <li><strong>3D Clearances &amp; Keepouts (<code>PHYS-*</code>):</strong> Part overlaps in 3D space (including inward door protrusions vs. backplate parts), parts extending past the enclosure walls, blocked airflow keepouts, and DIN rail length overflow.</li>
+              <li><strong>Wire Duct Fill, EMI &amp; Bend Radius (<code>DUCT-*</code>):</strong> Slotted duct fill percentage, power and signal wires sharing an undivided duct, missing wire outer diameter, unreachable duct paths, tight bend radii, and shallow rear standoff clearance.</li>
+              <li><strong>Short-Circuit Rating (<code>SCCR-*</code>):</strong> Missing component SCCR values and weakest-link panel SCCR below the supply fault current.</li>
+              <li><strong>Thermal Rise (<code>THERM-*</code>):</strong> IEC 60890 internal temperature rise against <code>max_temp</code>, passive thermal margin warnings, and missing device watt-loss specs.</li>
+              <li><strong>Wire Ampacity (UL 508A / NEC):</strong> Checks wire gauge against declared net current ratings and flags undersized conductors.</li>
             </ul>
             <p>Missing ratings are never assumed to be zero. If a part lacks watt loss, SCCR, or wire OD, the Live Editor flags it clearly so you know before building.</p>
           </section>
@@ -1075,56 +1075,56 @@ CSMIO.ETH -&gt; J_ETH.P1 : ETH_NET [direct]</code></pre>
                   <tr>
                     <th scope="row">Component limit</th>
                     <td data-col="Free Live Editor">Up to 48 parts</td>
-                    <td data-col="Maker Desktop">Under 30 parts (up to 29)</td>
+                    <td data-col="Maker Desktop">Up to 60 components</td>
                     <td data-col="Pro Shop Desktop" class="col-pro">Unlimited parts</td>
                   </tr>
                   <tr>
                     <th scope="row">Editing workflow</th>
-                    <td data-col="Free Live Editor">Plain-text <code>.klem</code> editor + URL share links</td>
-                    <td data-col="Maker Desktop">Interactive drag-and-drop 2D/3D studio</td>
-                    <td data-col="Pro Shop Desktop" class="col-pro">Interactive 2D/3D + Smart Mode Auto-Manage</td>
+                    <td data-col="Free Live Editor">Plain-text <code>.klem</code> editor + shareable URL links</td>
+                    <td data-col="Maker Desktop">Full drag-and-drop 2D/3D studio</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Full drag-and-drop 2D/3D + Smart Mode Auto-Manage</td>
                   </tr>
                   <tr>
                     <th scope="row">Local <code>.ecad</code> saving</th>
-                    <td data-col="Free Live Editor">No (share via URL only)</td>
+                    <td data-col="Free Live Editor">No (<code>.klem</code> text &amp; URL links; Desktop adds <code>.ecad</code>)</td>
                     <td data-col="Maker Desktop"><span class="check-pill">Included</span> (Git-friendly text)</td>
                     <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">Included</span> (Git-friendly text)</td>
                   </tr>
                   <tr>
-                    <th scope="row">Core checks (Passes 1 to 6)</th>
-                    <td data-col="Free Live Editor">Basic ERC, clearance, duct, bend, SCCR, thermal, ampacity</td>
-                    <td data-col="Maker Desktop">Full core checks + door hinge flex &amp; 3D tool-access</td>
-                    <td data-col="Pro Shop Desktop" class="col-pro">Full checks + adjoint margin heatmaps &amp; 3D barrier creepage</td>
+                    <th scope="row">Live engineering checks</th>
+                    <td data-col="Free Live Editor">Live checks: ERC, 3D clearance, duct fill, bend radius, SCCR, thermal, and wire ampacity</td>
+                    <td data-col="Maker Desktop">Full core checks + door hinge flex &amp; 3D tool access</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Full checks + creepage/safety/arc-flash/labor quoting &amp; margin heatmaps</td>
                   </tr>
                   <tr>
                     <th scope="row">Shop-floor assembly</th>
                     <td data-col="Free Live Editor">Offline single-file Assembly Bench HTML download</td>
-                    <td data-col="Maker Desktop">Live Wireman Bench Mode + ductless tie-mount looms</td>
-                    <td data-col="Pro Shop Desktop" class="col-pro">Unlimited tablet Bench Mode + nailboard harness maps</td>
+                    <td data-col="Maker Desktop">Wireman Bench + basic FAT walkthrough + ductless tie-mount looms</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Unlimited tablet Bench Mode + full FAT &amp; nailboard harness maps</td>
                   </tr>
                   <tr>
                     <th scope="row">EMI &amp; thermal simulation</th>
                     <td data-col="Free Live Editor">Basic divided-duct rule &amp; IEC 60890 rise</td>
                     <td data-col="Maker Desktop">Divided-duct rules &amp; IEC 60890 rise</td>
-                    <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">EMI Crosstalk Simulation</span> (mV coupling + shield fixes) &amp; Thermal Airflow + Fan Sizing</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">EMI Crosstalk Simulation</span> (mV coupling + shield fixes) &amp; Airflow / Fan Sizing</td>
                   </tr>
                   <tr>
                     <th scope="row">Optimal auto-layout</th>
-                    <td data-col="Free Live Editor">No (explicit coordinates only)</td>
-                    <td data-col="Maker Desktop">Manual drag-and-drop placement</td>
+                    <td data-col="Free Live Editor">No (explicit coordinates in <code>.klem</code>)</td>
+                    <td data-col="Maker Desktop">Full drag-and-drop placement</td>
                     <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">Joint Optimal Auto-Layout</span> (heat, EMI &amp; voltage zones)</td>
                   </tr>
                   <tr>
                     <th scope="row">Exports</th>
-                    <td data-col="Free Live Editor">PNG schematic, Assembly Bench HTML, 3D STEP</td>
-                    <td data-col="Maker Desktop">DXF cutouts, BOM, wire list, PDF shop drawings</td>
-                    <td data-col="Pro Shop Desktop" class="col-pro">Komax, Perforex, ECLASS, RiTherm, Brady/Phoenix/Weidmüller labels, PLC sync</td>
+                    <td data-col="Free Live Editor">PNG schematic, offline Assembly Bench HTML, 3D STEP</td>
+                    <td data-col="Maker Desktop">DXF cutouts, BOM/wire lists, PDF shop drawings, 1:1 connector pinout stickers</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Komax, Perforex, ECLASS, RiTherm, label printers &amp; PLC sync</td>
                   </tr>
                   <tr>
                     <th scope="row">Automation API</th>
                     <td data-col="Free Live Editor">None</td>
                     <td data-col="Maker Desktop">None</td>
-                    <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">66-tool MCP server</span></td>
+                    <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">AI / MCP automation (72 tools)</span>: generate, wire, and audit cabinets from prompts or spreadsheets</td>
                   </tr>
                 </tbody>
               </table>
@@ -1144,13 +1144,13 @@ CSMIO.ETH -&gt; J_ETH.P1 : ETH_NET [direct]</code></pre>
               <div class="tier-card">
                 <strong>Maker Desktop</strong>
                 <div class="tier-price">$49 USD <small>Founding Launch (reg. $99 at v1.0)</small></div>
-                <p>Offline desktop app for garage CNC, robotics, and single-sheet panels with DXF, BOM, and PDF drawings.</p>
+                <p>Offline desktop app for garage CNC, robotics, and single-sheet panels (up to 60 components) with DXF, BOM, PDF, basic FAT walkthrough, and 1:1 connector pinout stickers.</p>
                 <a class="btn btn-secondary" href="/#buy-maker">Get Maker ($49 USD)</a>
               </div>
               <div class="tier-card is-pro">
                 <strong>Pro Shop Desktop</strong>
                 <div class="tier-price">$399 USD <small>Founding Launch (reg. $499 at v1.0)</small></div>
-                <p>Unlimited multi-enclosure panels with EMI crosstalk, airflow/fan sizing, auto-layout, Komax/Perforex, and 66-tool MCP.</p>
+                <p>Unlimited enclosures, sheets, and parts with Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, and AI / MCP automation (72 tools).</p>
                 <a class="btn btn-primary" href="/#buy-pro">Get Pro Shop ($399 USD)</a>
               </div>
             </div>

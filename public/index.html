@@ -33,7 +33,7 @@
 
   <link rel="stylesheet" href="styles.css?v=9">
   <script src="site.js?v=3" defer></script>
-  <script src="checkout.js?v=7" defer></script>
+  <script src="checkout.js?v=8" defer></script>
 
   <script type="application/ld+json">
   {
@@ -53,21 +53,21 @@
             "name": "Maker Browser Edition (Single Cabinet)",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "Free in-browser single-cabinet control panel showcase running locally via WebAssembly with no account and no server uploads."
+            "description": "Free in-browser single-cabinet control panel designer (up to 48 parts, .klem text format and shareable URL links) running locally via WebAssembly with PNG schematic, offline Assembly Bench HTML, and 3D STEP exports."
           },
           {
             "@type": "Offer",
             "name": "Maker Desktop Perpetual License (Founding Launch)",
             "price": "49",
             "priceCurrency": "USD",
-            "description": "Founding Launch pricing ($49 one-time, $50 off the $99 v1.0 price). Perpetual offline license for macOS, Windows, and Linux (1 schematic sheet, up to 29 components, 1 enclosure) with 6 months of free upgrades and optional $49 6-month upgrade passes anytime."
+            "description": "Founding Launch pricing ($49 one-time, $50 off the $99 v1.0 price). Perpetual offline license for macOS, Windows, and Linux (1 schematic sheet, up to 60 components, 1 enclosure, offline .ecad files, drag-and-drop 2D/3D, Wireman Bench, basic FAT walkthrough, DXF cutouts, BOM/wire lists, PDF shop drawings, 1:1 connector pinout stickers) with 6 months of free upgrades and optional $49 6-month upgrade passes anytime."
           },
           {
             "@type": "Offer",
             "name": "Pro Shop Perpetual License (Founding Launch)",
             "price": "399",
             "priceCurrency": "USD",
-            "description": "Founding Launch pricing ($399 one-time, $100 off the $499 v1.0 price). Perpetual offline license for macOS, Windows, and Linux with unlimited sheets, components, and enclosures, Auto-Place, EMI crosstalk, multi-zone thermal and PSU derating, macros, PLC sync, CNC/Komax/Perforex exports, and 6 months of free upgrades (optional $299 6-month upgrade passes anytime)."
+            "description": "Founding Launch pricing ($399 one-time, $100 off the $499 v1.0 price). Perpetual offline license for macOS, Windows, and Linux with unlimited sheets, components, and enclosures, Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, AI / MCP automation (72 tools), and 6 months of free upgrades (optional $299 6-month upgrade passes anytime)."
           },
           {
             "@type": "Offer",
@@ -316,19 +316,19 @@
             <ul class="wasm-points">
               <li>
                 <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>1 full enclosure:</strong> DIN rails, wire ducts, PSU, VFDs, relays, PLC, and terminals.</span>
+                <span><strong>1 full enclosure (up to 48 parts):</strong> plain-text <code>.klem</code> syntax for DIN rails, ducts, PSU, VFDs, relays, PLC, and terminals.</span>
               </li>
               <li>
                 <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>Real checks as you place parts:</strong> wire sizing, voltage drop, heat rise, duct fill, and shorts.</span>
+                <span><strong>Live checks:</strong> ERC, 3D clearance, duct fill, bend radius, SCCR, thermal, and wire ampacity.</span>
               </li>
               <li>
                 <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>Build-ready outputs:</strong> PDF schematic, BOM, wire cut list, and backplate cutout DXF.</span>
+                <span><strong>Instant browser exports:</strong> PNG schematic, offline Assembly Bench HTML, and 3D STEP download.</span>
               </li>
               <li>
                 <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>Easy upgrade path:</strong> open your exact <code>.ecad</code> file later in Desktop Pro for multi-cabinet shop jobs.</span>
+                <span><strong>Easy sharing &amp; upgrade path:</strong> share via URL links. Step up to Desktop Maker or Pro for local <code>.ecad</code> file saving and drag-and-drop 2D/3D.</span>
               </li>
             </ul>
 
@@ -354,12 +354,12 @@
                 <span>Instant feedback</span>
               </li>
               <li>
-                <strong>4. Save local .ecad + DXF</strong>
-                <span>Yours to keep</span>
+                <strong>4. Export PNG, Bench HTML &amp; STEP</strong>
+                <span>Share via URL link</span>
               </li>
             </ol>
             <p class="price-note">
-              Need multi-door cabinets, PLC I/O sync, Komax/Schleuniger machine files, or tablet bench mode? Move the same project straight into KlemCAD Desktop Pro when you outgrow one enclosure.
+              Need offline <code>.ecad</code> files, full drag-and-drop 2D/3D, DXF cutouts, PDF shop drawings, multi-door cabinets, PLC sync, or Komax/Perforex machine files? Move up to Desktop Maker (up to 60 components) or Pro Shop (unlimited) anytime.
             </p>
           </aside>
         </div>
@@ -557,10 +557,10 @@
             <div class="price-figure">$49 USD <s class="price-strike">$99</s> <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
             <p class="price-note">Founding Launch price (full $99 USD at v1.0). Perpetual offline license + 6 months free upgrades. Optional $49 USD for another 6 months anytime.</p>
             <ul class="price-features">
-              <li><span>+</span><span>Native macOS, Windows, and Linux apps</span></li>
-              <li><span>+</span><span>1 schematic sheet, up to 29 components, 1 cabinet</span></li>
-              <li><span>+</span><span>Core CSA, UL 508A, 3D clearance, duct &amp; thermal checks</span></li>
-              <li><span>+</span><span>1:1 CNC DXF cutouts, BOM, wire lists &amp; PDF exports</span></li>
+              <li><span>+</span><span>Native macOS, Windows, and Linux apps with offline <code>.ecad</code> files</span></li>
+              <li><span>+</span><span>1 schematic sheet, 1 enclosure, up to 60 components</span></li>
+              <li><span>+</span><span>Full drag-and-drop 2D/3D, Wireman Bench &amp; basic FAT walkthrough</span></li>
+              <li><span>+</span><span>DXF cutouts, BOM/wire lists, PDF shop drawings &amp; 1:1 connector pinout stickers</span></li>
               <li><span>+</span><span>Upgrade to Pro Shop later for the $350 USD difference</span></li>
             </ul>
             <a class="btn btn-secondary" href="#buy-maker" data-checkout-sku="maker" data-checkout-test-label="Test Maker Checkout ($49 USD)">Buy Maker ($49 USD)</a>
@@ -572,10 +572,10 @@
             <div class="price-figure">$399 USD <s class="price-strike">$499</s> <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
             <p class="price-note">Founding Launch price (full $499 USD at v1.0). Perpetual offline license + 6 months free upgrades. Optional $299 USD for another 6 months anytime.</p>
             <ul class="price-features">
-              <li><span>+</span><span>Unlimited multi-cabinet projects, sheets &amp; components</span></li>
-              <li><span>+</span><span>Auto-Place, EMI crosstalk, multi-zone thermal &amp; PSU derating</span></li>
-              <li><span>+</span><span>Parametric macros, variant tables &amp; TIA/Studio 5000 PLC sync</span></li>
-              <li><span>+</span><span>Brady, Phoenix, Weidmüller, Komax, Perforex &amp; nailboard</span></li>
+              <li><span>+</span><span>Unlimited enclosures, sheets &amp; parts + Smart Mode Auto-Manage</span></li>
+              <li><span>+</span><span>EMI crosstalk, airflow/fan sizing, creepage, safety, arc-flash &amp; labor quoting</span></li>
+              <li><span>+</span><span>Komax, Perforex, ECLASS, RiTherm, label printers &amp; PLC sync</span></li>
+              <li><span>+</span><span>AI / MCP automation (72 tools): generate, wire &amp; audit cabinets from prompts or spreadsheets</span></li>
               <li><span>+</span><span>Unlimited tablet Wireman Bench views + EN/FR PDF packs</span></li>
             </ul>
             <a class="btn btn-primary" href="#buy-pro" data-checkout-sku="pro" data-checkout-test-label="Test Pro Shop Checkout ($399 USD)">Buy Pro Shop ($399 USD)</a>
@@ -601,10 +601,10 @@
             <p class="price-note">Try real electrical checks in your browser on one cabinet with zero install, zero login, and zero server uploads.</p>
             <ul class="price-features">
               <li><span>+</span><span>Runs locally in your browser via WebAssembly</span></li>
-              <li><span>+</span><span>1 enclosure (up to 48 components) in plain-text .klem syntax</span></li>
-              <li><span>+</span><span>Live wire, thermal, duct, clearance &amp; short-circuit checks</span></li>
-              <li><span>+</span><span>Instant PNG schematic, offline Assembly Bench HTML &amp; 3D STEP download</span></li>
-              <li><span>+</span><span>Share designs via URL; upgrade to Maker or Pro for local .ecad projects</span></li>
+              <li><span>+</span><span>1 cabinet (up to 48 parts) in <code>.klem</code> text + shareable URL links</span></li>
+              <li><span>+</span><span>Live checks: ERC, 3D clearance, duct fill, bend radius, SCCR, thermal &amp; ampacity</span></li>
+              <li><span>+</span><span>Exports PNG schematic, offline Assembly Bench HTML &amp; 3D STEP</span></li>
+              <li><span>+</span><span>Local <code>.ecad</code> saving &amp; drag-and-drop 2D/3D require Desktop Maker or Pro</span></li>
             </ul>
             <a class="btn btn-secondary" href="/live-editor/">Open Live Editor</a>
           </article>
@@ -648,7 +648,7 @@
               </tr>
               <tr>
                 <th scope="row">Enclosures &amp; scale</th>
-                <td>1 cabinet, 1 sheet, up to 29 parts</td>
+                <td>1 cabinet, 1 sheet, up to 60 components</td>
                 <td class="col-highlight">Unlimited multi-cabinet, sheets &amp; parts</td>
                 <td>Often extra paid add-on modules</td>
               </tr>
@@ -817,7 +817,7 @@
         <div class="lic-summary" style="margin-block: 0.9rem;">
           <div>
             <strong id="lic-summary-title">KlemCAD Pro Shop Perpetual License (Founding Launch)</strong>
-            <p id="lic-summary-desc">Founding Launch pricing ($100 off $499 v1.0 price). Unlimited multi-cabinet projects, sheets, and parts + Auto-Place, EMI, thermal TRN, macros, PLC sync, CNC/Komax exports, and 6 months of free upgrades.</p>
+            <p id="lic-summary-desc">Founding Launch pricing ($100 off $499 v1.0 price). Unlimited multi-cabinet projects, sheets, and parts + Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, AI / MCP automation (72 tools), and 6 months of free upgrades.</p>
           </div>
           <span id="lic-summary-price" class="lic-summary-price">$399 USD</span>
         </div>

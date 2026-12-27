@@ -7,6 +7,7 @@
   const diagList = document.getElementById("diag-list");
   const diagSummary = document.getElementById("diag-summary");
   const samplesGrid = document.getElementById("samples-grid");
+  const sampleSelect = document.getElementById("sample-select");
   const catalogList = document.getElementById("catalog-list");
   const catalogSearch = document.getElementById("catalog-search");
   const catalogCat = document.getElementById("catalog-category");
@@ -179,16 +180,40 @@
     for (const btn of samplesGrid.querySelectorAll(".sample-card")) {
       btn.setAttribute("aria-pressed", btn.dataset.sampleId === id ? "true" : "false");
     }
+    if (sampleSelect) {
+      sampleSelect.value = id && sampleSelect.querySelector('option[value="' + id + '"]') ? id : "";
+    }
   }
 
-  function loadSample(id) {
-    const s = samples.find((x) => x.id === id);
+  function syncSampleUrlParam(id) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("z");
+      url.searchParams.delete("code");
+      if (id) url.searchParams.set("sample", id);
+      else url.searchParams.delete("sample");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (_err) {
+      // Ignore history API restrictions in sandboxed origins.
+    }
+  }
+
+  function loadSample(id, updateUrl) {
+    const normalizedId = String(id || "").replace(/_/g, "-");
+    const s = samples.find((x) => x.id === id || x.id === normalizedId);
     if (!s) return;
     markActiveSample(s.id);
+    if (updateUrl !== false) syncSampleUrlParam(s.id);
     editor.value = s.code;
     updateLineNumbers();
     isFirstEval = true;
     runEval();
+  }
+
+  if (sampleSelect) {
+    sampleSelect.addEventListener("change", () => {
+      if (sampleSelect.value) loadSample(sampleSelect.value, true);
+    });
   }
 
   // Render catalog list safely using textContent
@@ -545,6 +570,7 @@
       const zParam = params.get("z");
       const codeParam = params.get("code");
       const sampleParam = params.get("sample");
+      const normalizedSample = sampleParam ? sampleParam.replace(/_/g, "-") : "";
 
       if (zParam) {
         try {
@@ -552,23 +578,24 @@
           markActiveSample("");
         } catch (err) {
           showToast("Could not read shared link: " + (err && err.message ? err.message : "invalid"));
-          loadSample("cnc-plasma");
+          loadSample("cnc-plasma", true);
           loadingOverlay.hidden = true;
           return;
         }
       } else if (codeParam !== null) {
         if (codeParam.length > window.KlemWasm.MAX_URL_BYTES) {
           showToast("URL code exceeds 64 KiB limit; loaded default sample.");
-          loadSample("cnc-plasma");
+          loadSample("cnc-plasma", true);
           loadingOverlay.hidden = true;
           return;
         }
         editor.value = codeParam;
         markActiveSample("");
-      } else if (sampleParam && samples.some((s) => s.id === sampleParam)) {
-        const s = samples.find((x) => x.id === sampleParam);
+      } else if (normalizedSample && samples.some((s) => s.id === normalizedSample)) {
+        const s = samples.find((x) => x.id === normalizedSample);
         editor.value = s.code;
         markActiveSample(s.id);
+        if (sampleParam !== s.id) syncSampleUrlParam(s.id);
       } else if (samples.length > 0) {
         const def = samples.find((x) => x.id === "cnc-plasma") || samples[0];
         editor.value = def.code;
