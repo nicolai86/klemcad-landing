@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
   <title>Lesson 01: Import a BOM &amp; Wire List, and Add Custom Parts | KlemCAD Tutorials</title>
-  <meta name="description" content="Test KlemCAD on a past panel build without redrawing it: import BOM and wire list CSVs, browse 160 starter parts, add custom parts from a datasheet, or load vendor eCl@ss and .edz files.">
+  <meta name="description" content="Test KlemCAD on a past panel build without redrawing it: import BOM and wire list CSVs, browse 2,445 North American catalog parts across 39 brands, add custom parts, or load vendor eCl@ss and .edz files.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/tutorial/01-import-bom-and-wire-list/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
         "name": "Import a BOM and Wire List and Build Custom Parts in KlemCAD",
         "description": "Load an existing control panel BOM and wire list into KlemCAD, verify catalog ratings, and add custom or vendor parts.",
         "step": [
-          { "@type": "HowToStep", "name": "Browse the starter component library", "text": "Open Parts then Catalog Library to search 160 starter SKUs including Phoenix Contact, Eaton, Allen-Bradley, and Siemens parts." },
+          { "@type": "HowToStep", "name": "Browse the component library", "text": "Open Parts then Catalog Library to search 2,445 North American catalog parts across 39 brands including Phoenix Contact, Eaton, Allen-Bradley, and Siemens." },
           { "@type": "HowToStep", "name": "Import an existing BOM and From/To Wire List CSV", "text": "Upload your shop BOM and Wire List CSVs with field motors set to Location: Field so they stay out of enclosure heat load." },
           { "@type": "HowToStep", "name": "Add missing parts from the datasheet", "text": "Use the Part Builder form or import vendor eCl@ss XML and .edz packages with exact dimensions, terminals, and contacts." }
         ]
@@ -108,13 +108,13 @@
       <aside class="tut-sidebar" aria-label="Lesson navigation">
         <div class="tut-sidebar-title">On this page</div>
         <ul class="tut-toc-list">
-          <li><a href="#starter-catalog">1. Browse 160 starter parts</a></li>
+          <li><a href="#starter-catalog">1. Browse 2,445 catalog parts</a></li>
           <li><a href="#import-csv">2. Import BOM &amp; wire CSVs</a></li>
           <li><a href="#part-builder">3. Build a part or load vendor files</a></li>
           <li><a href="#checks">4. What KlemCAD checks</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All live lessons</div>
+        <div class="tut-sidebar-title">All 12 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/" aria-current="page">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -123,6 +123,11 @@
           <li><a href="/tutorial/05-multi-cabinet-emi-routing/">05. Multi-Cabinet EMI</a></li>
           <li><a href="/tutorial/06-multi-sheet-schematics/">06. Multi-Sheet Schematics</a></li>
           <li><a href="/tutorial/07-pdf-packages-and-safety-gate/">07. PDF Packages &amp; Gate</a></li>
+          <li><a href="/tutorial/08-macros-part-swaps-plc-sync/">08. Macros, Swaps &amp; PLC Sync</a></li>
+          <li><a href="/tutorial/09-rear-routing-looms-bulkheads/">09. Rear Routing &amp; Looms</a></li>
+          <li><a href="/tutorial/10-revisions-harnesses-shop-exports/">10. Revisions &amp; Harnesses</a></li>
+          <li><a href="/tutorial/11-pro-physics-emi-thermal-autolayout/">11. Pro Physics &amp; Thermal</a></li>
+          <li><a href="/tutorial/12-smart-mode-and-browser-live-editor/">12. Smart Mode &amp; Live Editor</a></li>
         </ul>
       </aside>
 
@@ -133,9 +138,9 @@
         </div>
 
         <section id="starter-catalog" class="tut-section" tabindex="-1">
-          <h2>1. Browse the 160-part starter library</h2>
+          <h2>1. Browse 2,445 North American catalog parts across 39 brands</h2>
           <p>
-            Open <strong>Parts &rarr; Catalog Library</strong> (or press <kbd>Ctrl</kbd>+<kbd>K</kbd> from anywhere in the app) to search built-in industrial components across Phoenix Contact (132 parts), Allen-Bradley, Eaton, Siemens, plus standard enclosures, DIN rail, and wire duct.
+            Open <strong>Parts &rarr; Catalog Library</strong> (or press <kbd>Ctrl</kbd>+<kbd>K</kbd> from anywhere in the app) to search 2,445 North American catalog parts across 39 brands, including Phoenix Contact, Allen-Bradley, Eaton, Siemens, plus standard enclosures, DIN rail, and wire duct.
           </p>
 
           <figure class="tut-figure">

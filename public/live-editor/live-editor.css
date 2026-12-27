@@ -539,6 +539,226 @@ html, body {
   white-space: pre;
 }
 
+.docs-hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 7px;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.docs-hero-bar p {
+  margin: 0;
+  color: var(--le-ink);
+  font-size: 11.5px;
+}
+
+.docs-editions-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.65rem;
+  border: 1px solid rgba(245, 165, 36, 0.42);
+  border-radius: 7px;
+  background: rgba(245, 165, 36, 0.07);
+}
+
+.docs-editions-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 12px;
+  color: var(--le-amber);
+}
+
+.docs-editions-head a {
+  color: var(--le-cyan);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.docs-editions-head a:hover {
+  text-decoration: underline;
+}
+
+.docs-editions-list {
+  margin: 0;
+  padding-left: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 11.2px;
+  line-height: 1.42;
+  color: var(--le-ink);
+}
+
+.docs-editions-list strong {
+  color: var(--le-amber);
+}
+
+/* Native Upgrade comparison modal dialog */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.upgrade-dialog {
+  width: min(920px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--le-border-strong);
+  border-radius: 10px;
+  background: var(--le-surface);
+  color: var(--le-ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.upgrade-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.upgrade-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.upgrade-dialog::backdrop {
+  background: rgba(6, 10, 16, 0.78);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.upgrade-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.upgrade-head h1 {
+  margin: 0 0 0.2rem;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.upgrade-head p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--le-muted);
+}
+
+.upgrade-table-wrap {
+  overflow: auto;
+  max-width: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--le-border);
+  border-radius: 7px;
+  background: var(--le-bg);
+}
+
+.upgrade-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  text-align: left;
+}
+
+.upgrade-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: 0.55rem 0.65rem;
+  background: var(--le-surface-2);
+  color: var(--le-ink);
+  border-bottom: 1px solid var(--le-border-strong);
+}
+
+.upgrade-table tbody th,
+.upgrade-table tbody td {
+  padding: 0.52rem 0.65rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--le-border);
+  color: var(--le-muted);
+  line-height: 1.42;
+}
+
+.upgrade-table tbody tr:last-child th,
+.upgrade-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.upgrade-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--le-bg);
+  color: var(--le-ink);
+  font-weight: 700;
+}
+
+.upgrade-table .is-pro {
+  background: rgba(245, 165, 36, 0.08);
+  color: var(--le-ink);
+}
+
+.upgrade-table thead .is-pro {
+  background: rgba(245, 165, 36, 0.16);
+  color: var(--le-amber);
+}
+
+@container (width < 560px) {
+  .upgrade-table,
+  .upgrade-table thead,
+  .upgrade-table tbody,
+  .upgrade-table tr,
+  .upgrade-table th,
+  .upgrade-table td {
+    display: block;
+  }
+
+  .upgrade-table thead {
+    display: none;
+  }
+
+  .upgrade-table tbody tr {
+    border-bottom: 1px solid var(--le-border-strong);
+  }
+
+  .upgrade-table tbody th {
+    position: static;
+    background: var(--le-surface-2);
+  }
+
+  .upgrade-table tbody td::before {
+    content: attr(data-col) ": ";
+    font-weight: 700;
+    color: var(--le-ink);
+  }
+}
+
+.upgrade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
 /* Collapsible Sample Panels grid */
 .samples-box {
   flex: 0 0 auto;

@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>KlemCAD .klem Syntax Docs: Live Editor Reference</title>
+  <meta name="description" content="Complete .klem syntax reference for the free KlemCAD Live Editor. Define enclosures, DIN rails, ducts, custom parts, wires, and shielded cables in plain text.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://klemcad.com/live-editor/docs/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://klemcad.com/live-editor/docs/">
+  <meta property="og:title" content="KlemCAD .klem Syntax Docs: Live Editor Reference">
+  <meta property="og:description" content="Write a control cabinet in plain text and get an instant 2D schematic, 3D enclosure preview, offline Assembly Bench HTML, and 3D STEP file in your browser.">
+  <meta property="og:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KlemCAD .klem Syntax Docs: Live Editor Reference">
+  <meta name="twitter:description" content="Plain-text control panel syntax reference for the free browser KlemCAD Live Editor, plus Free vs. Maker ($99) vs. Pro Shop ($499) comparison.">
+  <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
+  <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
+
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <style>
+    @layer components {
+      .docs-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+      }
+
+      @media (min-width: 60rem) {
+        .docs-layout {
+          grid-template-columns: 15.5rem minmax(0, 1fr);
+          gap: 2.5rem;
+        }
+      }
+
+      .docs-toc {
+        padding: 1.1rem;
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+      }
+
+      @media (min-width: 60rem) {
+        .docs-toc {
+          position: sticky;
+          top: 4.9rem;
+          max-block-size: calc(100dvh - 6rem);
+          overflow-y: auto;
+        }
+      }
+
+      .docs-toc h2 {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-block-end: 0.7rem;
+      }
+
+      .docs-toc ol {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        font-size: 0.9rem;
+      }
+
+      .docs-toc a {
+        display: block;
+        padding: 0.22rem 0.4rem;
+        border-radius: 6px;
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .docs-toc a:hover,
+      .docs-toc a:focus-visible {
+        color: var(--ink);
+        background: var(--surface-alt);
+      }
+
+      .docs-toc .toc-divider {
+        border-block-start: 1px solid var(--border-subtle);
+        margin-block: 0.6rem 0.45rem;
+      }
+
+      .docs-article {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        min-inline-size: 0;
+      }
+
+      .docs-section {
+        scroll-margin-block-start: 5rem;
+        padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+      }
+
+      .docs-section h2 {
+        font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
+        margin-block-end: 0.6rem;
+      }
+
+      .docs-section h3 {
+        font-size: 1.05rem;
+        margin-block: 1.35rem 0.45rem;
+        color: var(--ink);
+      }
+
+      .docs-section p {
+        color: var(--muted);
+        line-height: 1.6;
+        margin-block-end: 0.75rem;
+        max-inline-size: 72ch;
+      }
+
+      .docs-section ul {
+        padding-inline-start: 1.25rem;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-block-end: 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        max-inline-size: 72ch;
+      }
+
+      .docs-section li strong,
+      .docs-section p strong {
+        color: var(--ink);
+      }
+
+      .docs-section code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        padding: 0.08rem 0.34rem;
+        border-radius: 4px;
+        background: var(--surface-alt);
+        color: var(--ink);
+      }
+
+      .code-block {
+        position: relative;
+        margin-block: 0.65rem 1rem;
+        border: 1px solid #283241;
+        border-radius: 10px;
+        background: #0a0f18;
+        color: #e6edf5;
+        overflow: hidden;
+      }
+
+      .code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.38rem 0.75rem;
+        background: #141a23;
+        border-block-end: 1px solid #283241;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: #a3b1c2;
+      }
+
+      .copy-btn {
+        min-height: 26px;
+        padding: 0.12rem 0.55rem;
+        border: 1px solid #43536b;
+        border-radius: 5px;
+        background: #1b2330;
+        color: #eef2f6;
+        font-family: var(--font-sans);
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        border-color: #38bdf8;
+        color: #ffffff;
+      }
+
+      .copy-btn:focus-visible {
+        outline: 2px solid #38bdf8;
+        outline-offset: 2px;
+      }
+
+      .code-block pre {
+        margin: 0;
+        padding: 0.85rem 1rem;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        line-height: 1.55;
+        white-space: pre;
+      }
+
+      .code-block pre code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+      }
+
+      .docs-note {
+        padding: 0.85rem 1rem;
+        margin-block: 0.85rem;
+        border-inline-start: 3px solid var(--info);
+        border-radius: 6px;
+        background: var(--info-soft);
+        color: var(--ink);
+        font-size: 0.92rem;
+        line-height: 1.55;
+      }
+
+      .docs-note.is-amber {
+        border-inline-start-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .sample-links-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: 0.85rem;
+        margin-block-start: 1rem;
+      }
+
+      .sample-link-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        padding: 1rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        background: var(--surface-alt);
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .sample-link-card:hover {
+        border-color: var(--accent);
+      }
+
+      .sample-link-card strong {
+        font-size: 0.98rem;
+      }
+
+      .sample-link-card span {
+        font-size: 0.86rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .sample-link-card .open-label {
+        margin-block-start: auto;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--info);
+      }
+
+      /* Responsive tables using container queries */
+      .docs-table-wrap {
+        overflow: auto;
+        max-inline-size: 100%;
+        container-type: inline-size;
+        margin-block: 0.75rem 1rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+      }
+
+      .docs-table-wrap:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .docs-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.89rem;
+        text-align: left;
+      }
+
+      .docs-table caption {
+        caption-side: top;
+        text-align: left;
+        padding: 0.7rem 0.9rem;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--surface-alt);
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .docs-table thead th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+        padding: 0.65rem 0.85rem;
+        background: var(--surface-alt);
+        color: var(--ink);
+        font-weight: 700;
+        border-block-end: 1px solid var(--border-strong);
+      }
+
+      .docs-table tbody th,
+      .docs-table tbody td {
+        padding: 0.62rem 0.85rem;
+        vertical-align: top;
+        border-block-end: 1px solid var(--border-subtle);
+        color: var(--muted);
+        line-height: 1.48;
+      }
+
+      .docs-table tbody tr:last-child th,
+      .docs-table tbody tr:last-child td {
+        border-block-end: 0;
+      }
+
+      .docs-table tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .docs-table .col-pro {
+        background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+      }
+
+      .docs-table thead .col-pro {
+        background: color-mix(in srgb, var(--accent) 16%, var(--surface-alt));
+      }
+
+      @container (width < 560px) {
+        .docs-table,
+        .docs-table thead,
+        .docs-table tbody,
+        .docs-table tr,
+        .docs-table th,
+        .docs-table td {
+          display: block;
+        }
+
+        .docs-table thead {
+          display: none;
+        }
+
+        .docs-table tbody tr {
+          border-block-end: 1px solid var(--border-strong);
+        }
+
+        .docs-table tbody th {
+          position: static;
+          background: var(--surface-alt);
+          border-block-end: 1px solid var(--border-subtle);
+        }
+
+        .docs-table tbody td::before {
+          content: attr(data-col) ": ";
+          font-weight: 700;
+          color: var(--ink);
+        }
+      }
+
+      .tier-cta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: 1rem;
+        margin-block-start: 1.25rem;
+      }
+
+      .tier-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1.15rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        background: var(--surface-alt);
+      }
+
+      .tier-card.is-pro {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+      }
+
+      .tier-card .tier-price {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.15;
+      }
+
+      .tier-card .tier-price small {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .tier-card p {
+        margin: 0;
+        font-size: 0.88rem;
+      }
+
+      .tier-card .btn {
+        margin-block-start: auto;
+        text-align: center;
+      }
+
+      .check-pill {
+        display: inline-block;
+        padding: 0.08rem 0.42rem;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+
+      .warn-pill {
+        display: inline-block;
+        padding: 0.08rem 0.42rem;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        background: var(--accent-soft);
+        color: var(--accent-hover);
+      }
+
+      .docs-footer-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: 1.75rem;
+        border-block-start: 1px solid var(--border-subtle);
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .docs-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .docs-footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .docs-footer-links a:hover {
+        color: var(--accent);
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "KlemCAD .klem Syntax Docs: Live Editor Reference",
+        "description": "Complete .klem syntax reference for the free KlemCAD Live Editor, covering enclosures, rails, ducts, custom parts, built-in generators, nets, cables, URL sharing, and edition differences.",
+        "url": "https://klemcad.com/live-editor/docs/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "KlemCAD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "KlemCAD",
+          "url": "https://klemcad.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "KlemCAD",
+            "item": "https://klemcad.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Live Editor",
+            "item": "https://klemcad.com/live-editor/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": ".klem Syntax Docs",
+            "item": "https://klemcad.com/live-editor/docs/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/live-editor/">Live Editor</a></li>
+          <li><a href="/live-editor/docs/" aria-current="page" class="target-current">.klem Docs</a></li>
+          <li><a href="/tutorial/">Tutorials</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a class="nav-cta" href="/#pricing">See Pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/live-editor/">Live Editor</a></li>
+            <li aria-current="page">.klem Syntax Docs</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Plain-Text Control Panel Reference</span>
+        <h1>Write a cabinet in plain text. Check and export it in your browser.</h1>
+        <p class="lead">
+          Describe an enclosure, DIN rails, wire ducts, components, and wiring in <code>.klem</code> text. The free KlemCAD Live Editor runs locally via WebAssembly to generate a live 2D schematic, 3D cabinet preview, offline Assembly Bench HTML checklist, and 3D STEP file with zero login and zero uploads.
+        </p>
+
+        <div class="btn-row" style="margin-block-start:1.25rem;">
+          <a class="btn btn-primary" href="/live-editor/">Open Live Editor</a>
+          <a class="btn btn-secondary" href="#editions">Compare Free vs. Maker vs. Pro Shop</a>
+        </div>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-live">Free in Browser (up to 48 parts)</span>
+          <span class="tut-badge is-std">CSA C22.2 No. 14/286 &amp; UL 508A</span>
+          <span class="tut-badge is-std">IEC 60890 Thermal</span>
+          <span class="tut-badge is-std">Zero Server Uploads</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container docs-layout">
+        <aside class="docs-toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#quickstart">1. Start from a Sample</a></li>
+            <li><a href="#enclosure">2. Enclosure</a></li>
+            <li><a href="#let">3. Constants (let)</a></li>
+            <li><a href="#rails-ducts">4. DIN Rails &amp; Wire Ducts</a></li>
+            <li><a href="#def">5. Custom Parts (def)</a></li>
+            <li><a href="#place">6. Placing Parts &amp; Built-ins</a></li>
+            <li><a href="#bridge">7. Terminal Bridges</a></li>
+            <li><a href="#nets">8. Nets &amp; Routing Modes</a></li>
+            <li><a href="#wires">9. Connections &amp; Fan-Outs</a></li>
+            <li><a href="#cables">10. Shielded Cables</a></li>
+            <li><a href="#sharing">11. URL Sharing &amp; Prefill</a></li>
+            <li><a href="#checks">12. Built-in Live Checks</a></li>
+            <li class="toc-divider"></li>
+            <li><a href="#editions">Free vs. Maker vs. Pro Shop</a></li>
+          </ol>
+        </aside>
+
+        <div class="docs-article">
+          <section id="quickstart" class="docs-section">
+            <h2>1. Start from a Sample Panel</h2>
+            <p>
+              If you want a working cabinet right away, open one of the three built-in sample panels directly in the browser editor. Every sample passes all built-in electrical, clearance, duct, SCCR, and thermal checks with zero errors.
+            </p>
+            <div class="sample-links-grid">
+              <a class="sample-link-card" href="/live-editor/?sample=cnc-plasma">
+                <strong>4-Axis CNC Plasma Cabinet</strong>
+                <span>24 parts: 240VAC to 48V/24V, CSMIO/IP-M, 4x DM556E drives, Hypertherm CPC bulkhead, rear-routed 48V bus, and 6 shielded cables bonded to star ground.</span>
+                <span class="open-label">Open ?sample=cnc-plasma &rarr;</span>
+              </a>
+              <a class="sample-link-card" href="/live-editor/?sample=vfd-starter">
+                <strong>480V 3-Phase VFD Starter</strong>
+                <span>8 parts: ABB disconnect, 2.2 kW spindle VFD, divided EMI wire ducts, 7 in door HMI, and dual-NC door E-Stop wired to STO inputs.</span>
+                <span class="open-label">Open ?sample=vfd-starter &rarr;</span>
+              </a>
+              <a class="sample-link-card" href="/live-editor/?sample=safety-24v">
+                <strong>24VDC Safety Relay Box</strong>
+                <span>7 parts: 300x400x220 fiberglass NEMA 4X enclosure, dual-channel safety relay, door E-Stop and reset pushbuttons, and bottom CPC7 bulkhead.</span>
+                <span class="open-label">Open ?sample=safety-24v &rarr;</span>
+              </a>
+            </div>
+            <div class="docs-note">
+              <strong>Syntax basics:</strong> Lines starting with <code>#</code> are comments. Statements end at a newline or semicolon (<code>;</code>). All dimensions are in millimeters (mm). Identifiers use letters, digits, and underscores (no dots or dashes inside device tags).
+            </div>
+          </section>
+
+          <section id="enclosure" class="docs-section">
+            <h2>2. Enclosure</h2>
+            <p>
+              Declare one enclosure per file with width, height, and depth (<code>WxHxD</code> in mm). Every interior coordinate lives inside <code>[0..W, 0..H, 0..D]</code>, with <code>(0, 0)</code> at the bottom-left corner of the backplate.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code>enclosure CNC_PLASMA 600x800x260 nema 12 material steel standoff 60 ambient 30C max_temp 55C sccr 5kA</code></pre>
+            </div>
+            <ul>
+              <li><strong><code>nema</code>:</strong> <code>1</code>, <code>12</code> (default), <code>3R</code>, <code>4</code>, or <code>4X</code>.</li>
+              <li><strong><code>material</code>:</strong> <code>steel</code> (default), <code>stainless</code>, <code>aluminum</code>, or <code>fiberglass</code>. Setting <code>fiberglass</code> treats enclosure walls as non-conductive while still checking earth bonding on metallic components that require PE.</li>
+              <li><strong><code>standoff</code>:</strong> Subpanel standoff depth in mm (default <code>0</code>). Set a positive depth (for example <code>60</code>) to create a rear cavity behind the backplate for <code>rear</code> routed power buses.</li>
+              <li><strong><code>ambient</code> / <code>max_temp</code>:</strong> Maximum outside ambient temperature (default <code>40C</code>) and maximum allowed inside air temperature (default <code>50C</code>) used by IEC 60890 thermal rise checks.</li>
+              <li><strong><code>sccr</code>:</strong> Target panel short-circuit current rating and supply fault current in kA (default <code>5kA</code>).</li>
+            </ul>
+          </section>
+
+          <section id="let" class="docs-section">
+            <h2>3. Constants (<code>let</code>)</h2>
+            <p>
+              Use <code>let</code> to name shared X/Y coordinates, margins, and offsets. Expressions evaluate top-to-bottom and support addition (<code>+</code>) and subtraction (<code>-</code>) on numbers and earlier constants.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code>let X_DL  = 35
+let X_DR  = 565
+let X_R   = X_DL + 40
+let Y_TOP = 610
+let Y_MID = Y_TOP - 220</code></pre>
+            </div>
+            <p>Negative geometry coordinates or zero-length rails/ducts are flagged right away instead of silently shifting parts.</p>
+          </section>
+
+          <section id="rails-ducts" class="docs-section">
+            <h2>4. DIN Rails &amp; Wire Ducts</h2>
+            <p>
+              Rails and slotted Panduit-style wire ducts share the same centerline coordinate system so alignment stays predictable when laying out rows.
+            </p>
+            <h3>DIN Rails (<code>rail</code>)</h3>
+            <p>
+              Specify the left start point <code>(x, y)</code> on the rail horizontal centerline, its length in mm, and the profile (<code>TS35x7.5</code>, <code>TS35x15</code>, or <code>G32</code>).
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code>rail R_TOP at (75, 610) len 450 TS35x7.5
+rail R_MID at (75, 390) len 240 TS35x15</code></pre>
+            </div>
+
+            <h3>Wire Ducts (<code>duct</code>)</h3>
+            <p>
+              Draw a duct between two centerline points with cross-section <code>WxD</code> (width by depth in mm). Add <code>divided</code> to include an internal partition that separates power wires from low-voltage signal, safety, and analog wires inside one trunk.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code>duct D_TOP (35, 725) -&gt; (565, 725) 50x80 divided
+duct D_MID (35, 500) -&gt; (565, 500) 50x80 divided
+duct D_BOT (35, 280) -&gt; (565, 280) 50x80 divided
+duct D_L   (35, 280) -&gt; (35, 725)  50x80 divided
+duct D_R   (565, 280) -&gt; (565, 725) 50x80 divided</code></pre>
+            </div>
+            <p>Intersecting ducts automatically join and split into T-junctions so routed wires turn cleanly from horizontal trunks into vertical drops.</p>
+          </section>
+
+          <section id="def" class="docs-section">
+            <h2>5. Custom Components (<code>def</code>)</h2>
+            <p>
+              Define reusable part templates with physical dimensions, mounting surface, heat loss, electrical ratings, cooling keepouts, display color, metadata, and terminal port banks.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code>def CsmioIpM {
+  size 145x106x45
+  mount din
+  category plc
+  watts 6W
+  fla 0.25A
+  color #1e40af
+  meta { mpn = "CSMIO/IP-M", vendor = "CS-Lab" }
+  ports {
+    top    io       STEP[0..3]{+,-}, DIR[0..3]{+,-}, OUT[0..1] @x=10..92
+    top    analog   AIN0, AGND @x=112..134
+    bottom io       IN[0..7] @x=12..84
+    bottom power_in +24V!, 0V! @x=100..118
+    bottom comm     ETH @x=134
+  }
+}
+
+def MeanWellRsp750 {
+  size 220x127x41
+  mount backplate
+  category psu
+  watts 60W
+  volts 48VDC
+  fla 10A
+  pe required
+  clearance top 20 bottom 20
+  meta { mpn = "RSP-750-48", vendor = "Mean Well" }
+  ports {
+    left  power_in  L!, N!
+    left  pe        PE!
+    right power_out +48V(4), 0V(4)
+  }
+}</code></pre>
+            </div>
+
+            <ul>
+              <li><strong><code>mount</code>:</strong> <code>din</code>, <code>backplate</code>, <code>door</code>, <code>bottom</code>, <code>top</code>, <code>left</code>, or <code>right</code>.</li>
+              <li><strong><code>category</code>:</strong> <code>psu</code>, <code>breaker</code> (or <code>ocpd</code>), <code>disconnect</code>, <code>contactor</code>, <code>starter</code>, <code>relay</code>, <code>plc</code>, <code>vfd</code>, <code>drive</code>, <code>filter</code>, <code>tb</code>, <code>hmi</code>, <code>pb</code>, <code>fan</code>, <code>heater</code>, <code>pe_bar</code>, or <code>generic</code>.</li>
+              <li><strong>Ratings &amp; clearances:</strong> <code>watts</code> (e.g. <code>60W</code>), <code>volts</code> (<code>VAC</code>, <code>VDC</code>, or <code>V</code>), <code>fla</code> (e.g. <code>10A</code>), <code>sccr</code> (e.g. <code>5kA</code> or <code>exempt</code>), <code>pe required</code> (or <code>pe none</code>), and <code>clearance top 20 bottom 20 left 10 right 10 front 30</code>.</li>
+              <li><strong>Display &amp; notes:</strong> <code>color #1e40af</code> sets the preview tint, and <code>meta { key = "value" }</code> stores part numbers, vendor names, or revisions.</li>
+              <li><strong>Port face &amp; role:</strong> <code>ports { face role pins [@x=a..b | @y=a..b | @(x,y)] }</code> where <code>face</code> is <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, <code>front</code>, or <code>inward</code> (door/wall parts facing into the cabinet) and <code>role</code> is <code>power</code>, <code>power_in</code>, <code>power_out</code>, <code>io</code>, <code>analog</code>, <code>safety</code>, <code>comm</code>, or <code>pe</code>.</li>
+            </ul>
+
+            <h3>Port Shorthand Rules</h3>
+            <div class="docs-table-wrap" tabindex="0" role="region" aria-labelledby="port-shorthand-cap">
+              <table class="docs-table">
+                <caption id="port-shorthand-cap">Port bank expansion syntax</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Syntax</th>
+                    <th scope="col">What it creates</th>
+                    <th scope="col">Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>IN[0..7]</code></th>
+                    <td data-col="What it creates">Inclusive numbered range</td>
+                    <td data-col="Example"><code>IN0, IN1, ..., IN7</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>STEP[0..3]{+,-}</code></th>
+                    <td data-col="What it creates">Interleaved differential suffixes (no space after <code>]</code>)</td>
+                    <td data-col="Example"><code>STEP0+, STEP0-, ..., STEP3+, STEP3-</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>+48V(4)</code></th>
+                    <td data-col="What it creates">Multiplicity (creates N numbered terminals)</td>
+                    <td data-col="Example"><code>+48V_1, +48V_2, +48V_3, +48V_4</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>L!</code></th>
+                    <td data-col="What it creates">Required terminal (flags error if left unwired)</td>
+                    <td data-col="Example"><code>L!, N!, PE!</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>@x=10..92</code></th>
+                    <td data-col="What it creates">Evenly spaces terminals along a span (also <code>@y=a..b</code> or <code>@(x, y)</code>)</td>
+                    <td data-col="Example"><code>ETH @x=134</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Do not put a space between <code>]</code> and suffix braces like <code>{+,-}</code>. Because suffixes only attach with zero whitespace, a range at the end of a line will never swallow the next line.</p>
+          </section>
+
+          <section id="place" class="docs-section">
+            <h2>6. Placing Parts &amp; Built-in Generators</h2>
+            <p>
+              Every <code>place</code> statement puts one part at an explicit position (zero surprise auto-moving). Stack parts along a DIN rail with <code>@ +gap</code>, or place parts directly on <code>backplate</code>, <code>door</code>, <code>bottom</code>, <code>top</code>, <code>left</code>, or <code>right</code> with <code>at (x, y)</code>.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code># Catalog MPN, built-in generators, and relative rail stacking (@ +gap)
+place Q1      "Main Disconnect"  as mpn:OT63F2         on R_TOP @ 10
+place CB_PWR  "48V PSU Breaker"  as breaker(2, 10A)    on R_TOP @ +12
+place PS24    "24V Logic PSU"    as psu(24VDC, 5A)     on R_TOP @ +15
+place D24P    "24V+ PTFIX"       as dist_block(6)      on R_TOP @ +15
+place TB_IO   "Field I/O Strip"  as tb(8)              on R_MID @ +18
+place PE_STAR "Star Ground Bus"  as pe_bar(8)          on R_TOP @ +20
+
+# Wall penetrations (gland, bulkhead, AMP CPC)
+place G_AC    "240V M20 Gland"   as gland(20)          on bottom at (80, 120)
+place J_ETH   "Panel RJ45"       as bulkhead(1, cutout=rect(24x24)) on bottom at (215, 125)
+place J_HYP   "Hypertherm CPC14" as cpc(14)            on bottom at (150, 115)
+
+# Inline custom part with door cutout and color
+place ESTOP   "Door E-Stop" 40x40x48 on door at (485, 600) cutout round(22.5) fla 0.1A color #dc2626 {
+  inward safety NC1_1, NC1_2, NC2_1, NC2_2
+}</code></pre>
+            </div>
+
+            <h3>Built-in Part Generators</h3>
+            <div class="docs-table-wrap" tabindex="0" role="region" aria-labelledby="builtins-cap">
+              <table class="docs-table">
+                <caption id="builtins-cap">Zero-setup built-in component generators</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Generator</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Default Pins</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>breaker(poles, amps[, sccr])</code></th>
+                    <td data-col="Description">DIN circuit breaker (17.5 mm/pole, default 10 kA SCCR)</td>
+                    <td data-col="Default Pins"><code>L1..LN</code>, <code>T1..TN</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>psu(volts, amps)</code></th>
+                    <td data-col="Description">DIN-rail power supply (e.g. <code>psu(24VDC, 5A)</code>)</td>
+                    <td data-col="Default Pins"><code>L, N, PE</code> / <code>+24V, 0V</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>tb(N[, pitch=5.2])</code></th>
+                    <td data-col="Description">Feed-through terminal strip (4 wires per slice max)</td>
+                    <td data-col="Default Pins"><code>1T..NT</code>, <code>1B..NB</code> (or bare <code>1..N</code>)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>dist_block(N[, pitch=5.2])</code></th>
+                    <td data-col="Description">Commoned PTFIX-style distribution block</td>
+                    <td data-col="Default Pins"><code>1..N</code> (internally bridged)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>pe_bar(N)</code></th>
+                    <td data-col="Description">Protective earth ground bar; bonds metallic enclosure</td>
+                    <td data-col="Default Pins"><code>PE1..PEN</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>cpc(N)</code></th>
+                    <td data-col="Description">TE AMP CPC circular bulkhead receptacle (1 to 37 pins)</td>
+                    <td data-col="Default Pins"><code>P1..PN</code> (inward)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>gland(dia)</code></th>
+                    <td data-col="Description">Cable gland with round hole cutout (e.g. <code>gland(20)</code>)</td>
+                    <td data-col="Default Pins"><code>IN</code> (optional)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>bulkhead(N, cutout=...)</code></th>
+                    <td data-col="Description">Custom wall connector using <code>round(d)</code>, <code>rect(WxH)</code>, or <code>slot(WxH)</code></td>
+                    <td data-col="Default Pins"><code>P1..PN</code> (inward)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>mpn:&lt;KEY&gt;</code> / <code>digikey:&lt;KEY&gt;</code></th>
+                    <td data-col="Description">Offline embedded catalog (e.g. <code>mpn:OT63F2</code>, <code>mpn:OT63F3</code>, <code>mpn:RSP-750-48</code>, <code>mpn:NDR-120-24</code>, <code>mpn:DM556E</code>, <code>mpn:25B-D6P0N104</code>, <code>mpn:PSR-MC40</code>)</td>
+                    <td data-col="Default Pins">Open the <strong>Catalog</strong> tab in the editor</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Door and wall cutouts support <code>cutout round(22.5)</code>, <code>cutout rect(192x138, r=4)</code>, and <code>cutout slot(40x16)</code>. When referencing bare <code>TB.1</code> instead of <code>TB.1T</code> or <code>TB.1B</code>, the editor automatically picks the side facing the opposite endpoint and honors the 2-wires-per-clamp limit.</p>
+          </section>
+
+          <section id="bridge" class="docs-section">
+            <h2>7. Terminal Bridges (<code>bridge</code>)</h2>
+            <p>
+              Add comb jumper bars across consecutive terminals in a <code>tb(N)</code> strip without consuming clamp slots or adding fake wires to your cut list.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code>place TB_IO "Field I/O Strip" as tb(8) on R_MID @ +18
+bridge TB_IO[1..4]</code></pre>
+            </div>
+            <p>Electrical checks treat bridged slices as connected, and the schematic view draws the jumper bar straight across the terminal strip.</p>
+          </section>
+
+          <section id="nets" class="docs-section">
+            <h2>8. Nets &amp; Routing Modes (<code>net</code>)</h2>
+            <p>
+              Declare each electrical net with its voltage, optional design current, signal class, wire gauge, optional insulation type, wire color, and optional routing mode.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code>net AC_L1   240VAC 10A power   12AWG thhn black
+net AC48_L1 240VAC  8A power   12AWG thhn black        rear
+net V24_P   24VDC   3A control 16AWG thhn blue
+net PE_NET  0V         pe      14AWG thhn green_yellow
+net ESTOP   24VDC 0.1A safety  18AWG thhn yellow
+net HYP_ARC 10VDC 0.1A analog  22AWG stp  orange
+net ETH_NET 5VDC  0.1A comm    24AWG stp  blue         direct</code></pre>
+            </div>
+            <ul>
+              <li><strong>Signal classes:</strong> <code>power</code>, <code>control</code>, <code>safety</code>, <code>analog</code>, <code>comm</code>, and <code>pe</code>.</li>
+              <li><strong>Gauge &amp; insulation:</strong> <code>AWG</code> or <code>mm2</code> (for example <code>14AWG</code>, <code>2.5mm2</code>); insulation <code>thhn</code>, <code>mtw</code>, <code>sis</code>, or <code>stp</code>.</li>
+              <li><strong>Wire colors:</strong> <code>black</code>, <code>red</code>, <code>blue</code>, <code>white</code>, <code>white_blue</code>, <code>green_yellow</code>, <code>orange</code>, <code>gray</code>, <code>yellow</code>, or <code>brown</code>.</li>
+              <li><strong>Routing modes:</strong>
+                <ul>
+                  <li><code>front</code> (default): routes through the front slotted wire ducts.</li>
+                  <li><code>rear</code>: routes behind the subpanel mounting plate inside the <code>standoff</code> cavity.</li>
+                  <li><code>direct</code>: routes point-to-point in free air (ideal for Ethernet patches, door jumpers, or short drive harnesses that should not crowd ducts).</li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+
+          <section id="wires" class="docs-section">
+            <h2>9. Connections, Bundles &amp; Fan-Outs</h2>
+            <p>
+              Connect pins using <code>-&gt;</code> followed by <code>: NET</code>. Single connections, multi-pin bundles, sequential chains, and auto-numbered net families (<code>NET.*</code>) all work inline.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code># Single wire
+PE_STAR.PE1 -&gt; PS24.PE : PE_NET
+
+# Zipped bundle with matching net list
+Q1.{T1, T2, T3} -&gt; CB1.{L1, L2, L3} : {L1_MAIN, L2_MAIN, L3_MAIN}
+
+# Differential bundle with auto-numbered nets (SIG_STP_1, SIG_STP_2, ...)
+CSMIO.{STEP0+, STEP0-, DIR0+, DIR0-} -&gt; DRV_X1.{PUL+, PUL-, DIR+, DIR-} : SIG_STP.*
+
+# Daisy chain through a terminal strip
+PS24.+24V -&gt; TB1.4 -&gt; HMI1.+24V : V24_P
+
+# Per-wire override in brackets
+CSMIO.ETH -&gt; J_ETH.P1 : ETH_NET [direct]</code></pre>
+            </div>
+            <p>Using <code>.*</code> after a net name increments a unique counter for every wire in the statement so separate signal pairs never accidentally merge into one net.</p>
+          </section>
+
+          <section id="cables" class="docs-section">
+            <h2>10. Multi-Conductor &amp; Shielded Cables (<code>cable</code>)</h2>
+            <p>
+              Group conductors that travel together inside one jacket using <code>cable</code>. Declare outer diameter (<code>od</code>), minimum bend radius (<code>bend</code>), shielding (<code>unshielded</code>, <code>shielded</code>, or <code>double_shield</code>), and shield bonding (<code>clamp360 -&gt; PE_STAR</code>, <code>pigtail</code>, or <code>drain</code>).
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>.klem</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              <pre><code>cable CBL_X1 "X1 Motor" od 10.5 bend 20 double_shield clamp360 -&gt; PE_STAR {
+  DRV_X1.{A+, A-, B+, B-} -&gt; J_X1.P[1..4] : MOT_DRV.*
+}</code></pre>
+            </div>
+            <p>The target after <code>-&gt;</code> (here <code>PE_STAR</code>) must be a placed <code>pe_bar</code> device. The schematic view draws the shielded cable jacket and its ground bond symbol back to the star ground bus.</p>
+          </section>
+
+          <section id="sharing" class="docs-section">
+            <h2>11. URL Sharing &amp; Prefill Parameters</h2>
+            <p>
+              Link directly to a specific cabinet layout from docs, GitHub issues, or forum posts using URL query parameters. Click <strong>Share</strong> inside the Live Editor to copy a compressed <code>?z=</code> link automatically (up to 64 KiB decompressed).
+            </p>
+            <div class="docs-table-wrap" tabindex="0" role="region" aria-labelledby="url-params-cap">
+              <table class="docs-table">
+                <caption id="url-params-cap">Live Editor URL query parameters (priority: z &gt; code &gt; sample)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Parameter</th>
+                    <th scope="col">Purpose</th>
+                    <th scope="col">Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>?sample=</code></th>
+                    <td data-col="Purpose">Loads a built-in sample (<code>cnc-plasma</code>, <code>vfd-starter</code>, or <code>safety-24v</code>)</td>
+                    <td data-col="Example"><code>/live-editor/?sample=vfd-starter</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>?code=</code></th>
+                    <td data-col="Purpose">Prefills the editor with URL-encoded <code>.klem</code> text</td>
+                    <td data-col="Example"><code>?code=enclosure%20E%20400x400x200</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>?z=</code></th>
+                    <td data-col="Purpose">Loads compressed panel text generated by the <strong>Share</strong> button</td>
+                    <td data-col="Example"><code>?z=eJzL...</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>?split=</code></th>
+                    <td data-col="Purpose">Sets pane split percentages: <code>leftPct,topPct</code> (each 20 to 80)</td>
+                    <td data-col="Example"><code>?split=38,52</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>?preview=</code></th>
+                    <td data-col="Purpose">Opens bottom-right pane in <code>3d</code> (default) or <code>backplate</code> mode</td>
+                    <td data-col="Example"><code>?preview=backplate</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="checks" class="docs-section">
+            <h2>12. What the Built-in Checks Validate (Passes 1 to 6)</h2>
+            <p>
+              Every edit runs six deterministic engineering checks directly in your browser (click any diagnostic row to jump straight to its line and highlight the part in 2D and 3D):
+            </p>
+            <ul>
+              <li><strong>Pass 1 (Electrical Rules, <code>ERC-*</code>):</strong> Required terminals left open, conflicting voltage rails, wire gauge outside terminal limits, more than 2 wires on one clamp, and missing protective earth bonds.</li>
+              <li><strong>Pass 2 (3D Clearances &amp; Keepouts, <code>PHYS-*</code>):</strong> Part overlaps in 3D space (including inward door protrusions vs. backplate parts), parts extending past the enclosure walls, blocked airflow keepouts, and DIN rail length overflow.</li>
+              <li><strong>Pass 3 (Wire Duct Fill, EMI &amp; Bend Radius, <code>DUCT-*</code>):</strong> Slotted duct fill percentage, power and signal wires sharing an undivided duct, missing wire outer diameter, unreachable duct paths, tight bend radii, and shallow rear standoff clearance.</li>
+              <li><strong>Pass 4 (Short-Circuit Rating, <code>SCCR-*</code>):</strong> Missing component SCCR values and weakest-link panel SCCR below the supply fault current.</li>
+              <li><strong>Pass 5 (Thermal Rise, <code>THERM-*</code>):</strong> IEC 60890 internal temperature rise against <code>max_temp</code>, passive thermal margin warnings, and missing device watt-loss specs.</li>
+              <li><strong>Pass 6 (Wire Ampacity, UL 508A / NEC):</strong> Checks wire gauge against declared net current ratings and flags undersized conductors.</li>
+            </ul>
+            <p>Missing ratings are never assumed to be zero. If a part lacks watt loss, SCCR, or wire OD, the Live Editor flags it clearly so you know before building.</p>
+          </section>
+
+          <section id="editions" class="docs-section">
+            <h2>Free Browser Live Editor vs. Maker ($99) vs. Pro Shop ($499)</h2>
+            <p>
+              Use the free browser Live Editor for single-cabinet planning and quick checks. Step up to a one-time perpetual desktop license when you want local <code>.ecad</code> project files, interactive drag-and-drop editing, shop drawings, or full panel-shop automation.
+            </p>
+
+            <div class="docs-table-wrap" tabindex="0" role="region" aria-labelledby="editions-cap">
+              <table class="docs-table">
+                <caption id="editions-cap">Feature comparison across KlemCAD editions (no forced subscriptions)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Capability</th>
+                    <th scope="col">Free Live Editor<br><small style="font-weight:500;">Browser ($0)</small></th>
+                    <th scope="col">Maker Desktop<br><small style="font-weight:500;">$99 one-time</small></th>
+                    <th scope="col" class="col-pro">Pro Shop Desktop<br><small style="font-weight:500;">$499 one-time</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Where it runs</th>
+                    <td data-col="Free Live Editor">Any modern browser (WebAssembly)</td>
+                    <td data-col="Maker Desktop">Offline macOS, Windows, Linux</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Offline macOS, Windows, Linux</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">License &amp; upgrades</th>
+                    <td data-col="Free Live Editor">Free forever, no account</td>
+                    <td data-col="Maker Desktop">Perpetual + 6 mo free upgrades ($49 USD optional)</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Perpetual + 6 mo free upgrades ($299 USD optional)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Enclosures &amp; sheets</th>
+                    <td data-col="Free Live Editor">1 enclosure, auto-generated schematic</td>
+                    <td data-col="Maker Desktop">1 enclosure, 1 schematic sheet</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Unlimited multi-enclosure &amp; sheets</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Component limit</th>
+                    <td data-col="Free Live Editor">Up to 48 parts</td>
+                    <td data-col="Maker Desktop">Under 30 parts (up to 29)</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Unlimited parts</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Editing workflow</th>
+                    <td data-col="Free Live Editor">Plain-text <code>.klem</code> editor + URL share links</td>
+                    <td data-col="Maker Desktop">Interactive drag-and-drop 2D/3D studio</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Interactive 2D/3D + Smart Mode Auto-Manage</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Local <code>.ecad</code> saving</th>
+                    <td data-col="Free Live Editor">No (share via URL only)</td>
+                    <td data-col="Maker Desktop"><span class="check-pill">Included</span> (Git-friendly text)</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">Included</span> (Git-friendly text)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Core checks (Passes 1 to 6)</th>
+                    <td data-col="Free Live Editor">Basic ERC, clearance, duct, bend, SCCR, thermal, ampacity</td>
+                    <td data-col="Maker Desktop">Full core checks + door hinge flex &amp; 3D tool-access</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Full checks + adjoint margin heatmaps &amp; 3D barrier creepage</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Shop-floor assembly</th>
+                    <td data-col="Free Live Editor">Offline single-file Assembly Bench HTML download</td>
+                    <td data-col="Maker Desktop">Live Wireman Bench Mode + ductless tie-mount looms</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Unlimited tablet Bench Mode + nailboard harness maps</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">EMI &amp; thermal simulation</th>
+                    <td data-col="Free Live Editor">Basic divided-duct rule &amp; IEC 60890 rise</td>
+                    <td data-col="Maker Desktop">Divided-duct rules &amp; IEC 60890 rise</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">EMI Crosstalk Simulation</span> (mV coupling + shield fixes) &amp; Thermal Airflow + Fan Sizing</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Optimal auto-layout</th>
+                    <td data-col="Free Live Editor">No (explicit coordinates only)</td>
+                    <td data-col="Maker Desktop">Manual drag-and-drop placement</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">Joint Optimal Auto-Layout</span> (heat, EMI &amp; voltage zones)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Exports</th>
+                    <td data-col="Free Live Editor">PNG schematic, Assembly Bench HTML, 3D STEP</td>
+                    <td data-col="Maker Desktop">DXF cutouts, BOM, wire list, PDF shop drawings</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro">Komax, Perforex, ECLASS, RiTherm, Brady/Phoenix/Weidmüller labels, PLC sync</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Automation API</th>
+                    <td data-col="Free Live Editor">None</td>
+                    <td data-col="Maker Desktop">None</td>
+                    <td data-col="Pro Shop Desktop" class="col-pro"><span class="check-pill">66-tool MCP server</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="docs-note is-amber">
+              <strong>Need 5+ engineering seats?</strong> Shop Team is <strong>$1,999 USD one-time</strong> with everything in Pro Shop, 1 full year of free upgrades, one offline team license key, and direct phone support. You can also upgrade Maker to Pro Shop anytime for the $400 USD difference. All prices in USD.
+            </div>
+
+            <div class="tier-cta-grid">
+              <div class="tier-card">
+                <strong>Free Live Editor</strong>
+                <div class="tier-price">$0 USD <small>in browser</small></div>
+                <p>Up to 48 parts in one cabinet, instant schematic PNG, offline Bench HTML, and 3D STEP export.</p>
+                <a class="btn btn-secondary" href="/live-editor/">Open Live Editor</a>
+              </div>
+              <div class="tier-card">
+                <strong>Maker Desktop</strong>
+                <div class="tier-price">$99 USD <small>one-time</small></div>
+                <p>Offline desktop app for garage CNC, robotics, and single-sheet panels with DXF, BOM, and PDF drawings.</p>
+                <a class="btn btn-secondary" href="/#buy-maker">Get Maker ($99 USD)</a>
+              </div>
+              <div class="tier-card is-pro">
+                <strong>Pro Shop Desktop</strong>
+                <div class="tier-price">$499 USD <small>one-time</small></div>
+                <p>Unlimited multi-enclosure panels with EMI crosstalk, airflow/fan sizing, auto-layout, Komax/Perforex, and 66-tool MCP.</p>
+                <a class="btn btn-primary" href="/#buy-pro">Get Pro Shop ($499 USD)</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="docs-footer-bar">
+      <span>KlemCAD: Control panel ECAD checked to CSA C22.2 No. 14/286, UL 508A, and IEC 60890.</span>
+      <nav class="docs-footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/live-editor/">Live Editor</a>
+        <a href="/tutorial/">Tutorials</a>
+        <a href="/compare/">Compare</a>
+        <a href="/blog/">Blog</a>
+        <a href="/impressum/">Impressum</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      for (const btn of document.querySelectorAll("[data-copy]")) {
+        btn.addEventListener("click", async () => {
+          const block = btn.closest(".code-block");
+          const code = block ? block.querySelector("code") : null;
+          if (!code || !navigator.clipboard || !navigator.clipboard.writeText) return;
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            const prev = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+          } catch (_err) {
+            btn.textContent = "Failed";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

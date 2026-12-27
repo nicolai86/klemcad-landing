@@ -12,6 +12,9 @@
   const catalogCat = document.getElementById("catalog-category");
   const loadingOverlay = document.getElementById("loading-overlay");
   const toastEl = document.getElementById("toast");
+  const upgradeDialog = document.getElementById("upgrade-dialog");
+  const btnUpgrade = document.getElementById("btn-upgrade");
+  const btnUpgradeDocs = document.getElementById("btn-upgrade-docs");
 
   const statParts = document.getElementById("stat-parts");
   const statErrors = document.getElementById("stat-errors");
@@ -489,6 +492,33 @@
       showToast("STEP export failed: " + (err && err.message ? err.message : "error"));
     }
   });
+
+  // Upgrade comparison modal dialog (with closedby light-dismiss fallback)
+  function openUpgradeDialog() {
+    if (upgradeDialog && typeof upgradeDialog.showModal === "function" && !upgradeDialog.open) {
+      upgradeDialog.showModal();
+    }
+  }
+  if (btnUpgrade) btnUpgrade.addEventListener("click", openUpgradeDialog);
+  if (btnUpgradeDocs) btnUpgradeDocs.addEventListener("click", openUpgradeDialog);
+  if (upgradeDialog) {
+    upgradeDialog.addEventListener("close", () => {
+      upgradeDialog.returnValue = "";
+    });
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = upgradeDialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      upgradeDialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e);
+      });
+      upgradeDialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e)) upgradeDialog.close();
+      });
+    }
+  }
 
   // Boot sequence respecting URL query params: ?z= > ?code= > ?sample=
   async function boot() {

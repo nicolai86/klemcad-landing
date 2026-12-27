@@ -21,11 +21,74 @@
     const sx = (x) => x * view.scale + view.tx;
     const sy = (y) => view.ty - y * view.scale;
 
-    function isPeOrGnd(name) {
+    function isPeNet(name) {
       const u = String(name || "").toUpperCase();
       return u === "PE" || u.startsWith("PE_") || u.startsWith("PE0") || u.startsWith("PE1") ||
-        u.includes("GND") || u === "0V" || u === "0VDC" || u === "COM" || u.endsWith("_COM") ||
-        u.endsWith("_0V") || /^V\d+_N$/.test(u);
+        u === "SHLD" || u.startsWith("SHLD") || u.includes("SHIELD") || u === "EARTH";
+    }
+
+    function isDcReturnNet(name) {
+      if (isPeNet(name)) return false;
+      const u = String(name || "").toUpperCase();
+      return u === "0V" || u === "0VDC" || u === "GND" || u.includes("GND") ||
+        u === "COM" || u.endsWith("_COM") || u.endsWith("_0V") || /^V\d+_N$/.test(u);
+    }
+
+    function isAcNeutralNet(name) {
+      const u = String(name || "").toUpperCase();
+      return u === "AC_N" || u === "AC_IN_N" || u.endsWith("_AC_N") || /^AC\d*_N$/.test(u);
+    }
+
+    const CLASS_COLORS = {
+      pe:      { dark: "#22c55e", print: "#16a34a" },
+      safety:  { dark: "#eab308", print: "#ca8a04" },
+      ac:      { dark: "#ef4444", print: "#dc2626" },
+      dc48:    { dark: "#f59e0b", print: "#d97706" },
+      analog:  { dark: "#c084fc", print: "#9333ea" },
+      comm:    { dark: "#22d3ee", print: "#0891b2" },
+      ctrl:    { dark: "#60a5fa", print: "#2563eb" },
+      ret:     { dark: "#94a3b8", print: "#475569" },
+    };
+
+    function classifyNet(netName, voltage, rawHex) {
+      const u = String(netName || "").toUpperCase();
+      const v = typeof voltage === "number" ? voltage : 0;
+      const lc = String(rawHex || "").toLowerCase();
+      // 1. PE / Shield ALWAYS green
+      if (isPeNet(u) || lc === "#16a34a" || lc === "#22c55e") return "pe";
+      // 2. DC 0V return (V48_N, V24_N, 0V, GND, AGND, EGND) ALWAYS slate gray (NEVER orange!)
+      if (isDcReturnNet(u)) return "ret";
+      // 3. AC Neutral (AC_N, AC_IN_N) neutral slate gray (distinct from red AC hot!)
+      if (isAcNeutralNet(u)) return "ret";
+      // 4. Safety / E-Stop / STO ALWAYS yellow
+      if (u.includes("ESTOP") || u.startsWith("SAF") || u.startsWith("STO") || lc === "#eab308" || lc === "#facc15") return "safety";
+      // 5. 48VDC positive power (V48_P, V48_RAW, V48_PROT, MOT_DRV, CBL_X/Y/Z) ALWAYS orange
+      if (u.startsWith("V48") || u.startsWith("MOT_DRV") || u.startsWith("CBL_X") || u.startsWith("CBL_Y") || u.startsWith("CBL_Z") || (v >= 36 && v < 100)) return "dc48";
+      // 6. AC Power hot lines (AC_L*, AC_PWR_*, AC24_*, AC48_*, AC_IN_L, L*_MAIN/VFD/CTL, M*_U/V/W) ALWAYS red
+      if (v >= 100 || u.startsWith("AC") || /^L[123](_|$)/.test(u) || /^M\d+_[UVW]$/.test(u)) return "ac";
+      // 7. Analog / Step-Dir ALWAYS purple
+      if (u.includes("STP") || u.includes("ARC") || u.includes("THC") || u.includes("AIN")) return "analog";
+      // 8. Comm / Ethernet ALWAYS cyan
+      if (u.includes("ETH") || u.includes("RS485") || u.includes("CAN") || u.includes("MODBUS")) return "comm";
+      // 9. Raw color fallback
+      if (lc === "#dc2626" || lc === "#ef4444") return "ac";
+      if (lc === "#ea580c" || lc === "#fb923c") return "analog";
+      return "ctrl";
+    }
+
+    function colorForClass(cls, printMode) {
+      const entry = CLASS_COLORS[cls] || CLASS_COLORS.ctrl;
+      return printMode ? entry.print : entry.dark;
+    }
+
+    function buildNetVoltageMap(sch) {
+      const m = new Map();
+      for (const w of (sch && sch.wires) || []) {
+        if (w.net && typeof w.voltage === "number" && !m.has(w.net)) {
+          m.set(w.net, w.voltage);
+        }
+      }
+      return m;
     }
 
     function getBounds() {
@@ -91,10 +154,29 @@
       scheduleDraw();
     }
 
+    function getSelectedNetSet() {
+      if (!selected) return null;
+      const set = new Set();
+      if (Array.isArray(selected.nets)) {
+        for (const n of selected.nets) if (n) set.add(String(n));
+      }
+      if (selected.net) set.add(String(selected.net));
+      return set.size > 0 ? set : null;
+    }
+
     function isWireHighlighted(w) {
-      if (selected && selected.type === "wire") return w.id === selected.id;
+      if (selected && (selected.type === "wire" || selected.type === "net")) {
+        const netSet = getSelectedNetSet();
+        if (netSet && netSet.has(String(w.net))) return true;
+        if (w.id && selected.id && w.id === selected.id) return true;
+        return false;
+      }
       if (selected && selected.type === "device") return w.from_tag === selected.tag || w.to_tag === selected.tag;
-      return Boolean(hovered && hovered.type === "wire" && w.id === hovered.id);
+      if (hovered && (hovered.type === "wire" || hovered.type === "net")) {
+        if (Array.isArray(hovered.nets) && hovered.nets.includes(String(w.net))) return true;
+        return hovered.net === w.net || (hovered.id && hovered.id === w.id);
+      }
+      return false;
     }
 
     function isDeviceHighlighted(s) {
@@ -103,11 +185,14 @@
       return Boolean(hovered && hovered.type === "device" && s.tag === hovered.tag);
     }
 
-    function wireStrokeForTheme(hex, printMode) {
+    function wireStrokeForTheme(hex, printMode, netName, voltage) {
+      if (netName) {
+        return colorForClass(classifyNet(netName, voltage, hex), printMode);
+      }
       const lc = (hex || "#60a5fa").toLowerCase();
-      if (!printMode && (lc === "#1f2937" || lc === "#111827" || lc === "#000000" || lc === "#334155")) return "#94a3b8";
+      if (!printMode && (lc === "#1f2937" || lc === "#111827" || lc === "#000000" || lc === "#334155")) return "#ef4444";
       if (printMode && (lc === "#f1f5f9" || lc === "#ffffff" || lc === "#e2e8f0")) return "#475569";
-      return hex || (printMode ? "#1e293b" : "#60a5fa");
+      return hex || (printMode ? "#2563eb" : "#60a5fa");
     }
 
     function drawPillBadge(c, label, cx, cy, strokeColor, textColor, printMode, fontPx, alignMode) {
@@ -115,64 +200,89 @@
       c.save();
       c.font = "700 " + fontPx.toFixed(1) + "px ui-monospace, monospace";
       const tw = c.measureText(label).width;
-      const bw = tw + Math.max(5, fontPx * 0.6) * 2;
-      const bh = Math.max(13, fontPx + 6);
+      const padX = Math.max(2.2, fontPx * 0.48);
+      const bw = tw + padX * 2;
+      const bh = Math.max(fontPx * 1.38, fontPx + 2.4);
       const bx = alignMode === "right" ? cx - bw : alignMode === "left" ? cx : cx - bw / 2;
       const by = cy - bh / 2;
       c.fillStyle = printMode ? "#f8fafc" : "#0f172a";
       c.strokeStyle = strokeColor;
-      c.lineWidth = Math.max(1.1, Math.min(2.0, fontPx * 0.14));
+      c.lineWidth = Math.max(0.75, Math.min(1.8, fontPx * 0.13));
       c.beginPath();
-      c.roundRect(bx, by, bw, bh, Math.min(4, bh * 0.3));
+      c.roundRect(bx, by, bw, bh, Math.min(3.5, bh * 0.28));
       c.fill();
       c.stroke();
       c.fillStyle = textColor;
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.fillText(label, bx + bw / 2, cy + 0.5);
+      c.fillText(label, bx + bw / 2, cy + 0.35);
       c.restore();
     }
 
-    function drawPowerRails(c, sch, tx, ty, v, baseWireW, printMode) {
+    function drawPowerRails(c, sch, tx, ty, v, baseWireW, printMode, netVolts) {
       const rails = sch.power_rails || [];
-      const railW = baseWireW * 2.6;
-      const dotR = Math.max(2.6, Math.min(6.0, 1.15 * v.scale));
-      const fontPx = Math.max(8, Math.min(13, 3.0 * v.scale));
-      const gap = Math.max(5, 1.8 * v.scale);
+      const netSet = printMode ? null : getSelectedNetSet();
+      const railW = baseWireW * 2.5;
+      const dotR = Math.max(1.8, Math.min(5.5, 1.05 * v.scale));
+      const fontPx = Math.max(4.5, Math.min(11.5, 2.2 * v.scale));
+      const gap = Math.max(2.5, 1.35 * v.scale);
       for (const r of rails) {
-        const y = ty(r.y), x0 = tx(r.x0), x1 = tx(r.x1), pe = isPeOrGnd(r.net);
-        const stroke = r.color ? wireStrokeForTheme(r.color, printMode) : pe ? (printMode ? "#15803d" : "#22c55e") : (printMode ? "#b91c1c" : "#f87171");
-        const textCol = pe ? (printMode ? "#15803d" : "#4ade80") : stroke;
+        const y = ty(r.y), x0 = tx(r.x0), x1 = tx(r.x1);
+        const rName = String(r.net || "");
+        const pe = isPeNet(rName);
+        const dcRet = isDcReturnNet(rName);
+        const isHl = netSet != null && netSet.has(rName);
+        const cls = classifyNet(rName, netVolts.get(rName), r.color);
+        const stroke = pe ? colorForClass("pe", printMode)
+          : dcRet ? colorForClass("ret", printMode)
+          : colorForClass(cls, printMode);
+        const textCol = stroke;
         c.save();
-        c.strokeStyle = stroke; c.lineWidth = railW; c.lineCap = "square";
+        if (netSet != null && !isHl) c.globalAlpha = 0.18;
+        if (isHl) {
+          c.strokeStyle = "rgba(56,189,248,0.48)";
+          c.lineWidth = railW + 5;
+          c.lineCap = "square";
+          c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+        }
+        c.strokeStyle = stroke; c.lineWidth = isHl ? railW + 1.2 : railW; c.lineCap = "square";
         c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
         c.fillStyle = stroke;
         for (const tp of r.taps || []) {
           c.beginPath(); c.arc(tx(tp[0]), ty(tp[1]), dotR, 0, Math.PI * 2); c.fill();
         }
         c.restore();
-        drawPillBadge(c, String(r.net || ""), x0 - gap, y, stroke, textCol, printMode, fontPx, "right");
-        drawPillBadge(c, String(r.net || ""), x1 + gap, y, stroke, textCol, printMode, fontPx, "left");
+        c.save();
+        if (netSet != null && !isHl) c.globalAlpha = 0.18;
+        drawPillBadge(c, rName, x0 - gap, y, isHl ? "#38bdf8" : stroke, textCol, printMode, fontPx, "right");
+        drawPillBadge(c, rName, x1 + gap, y, isHl ? "#38bdf8" : stroke, textCol, printMode, fontPx, "left");
+        c.restore();
       }
     }
 
-    function busColor(b, printMode) {
-      const lc = String(b.color || "").toLowerCase();
-      const neutral = !lc || lc === "#1f2937" || lc === "#111827" || lc === "#334155" || lc === "#1e40af";
-      return neutral ? (printMode ? "#0369a1" : "#38bdf8") : wireStrokeForTheme(b.color, printMode);
+    function busColor(b, printMode, netVolts) {
+      const members = Array.isArray(b.member_nets) ? b.member_nets : [];
+      const firstNet = members.length > 0 ? String(members[0]) : "";
+      const sampleV = firstNet ? netVolts.get(firstNet) : undefined;
+      const cls = classifyNet(firstNet || String(b.label || b.id || ""), sampleV, b.color);
+      return colorForClass(cls, printMode);
     }
 
-    function drawBusTrunkLines(c, sch, tx, ty, v, baseWireW, printMode) {
-      const trunkW = baseWireW * 2.6;
-      const ripW = Math.max(1.1, baseWireW * 0.9);
-      const tapR = Math.max(2.0, Math.min(4.2, 0.85 * v.scale));
+    function drawBusTrunkLines(c, sch, tx, ty, v, baseWireW, printMode, netVolts) {
+      const netSet = printMode ? null : getSelectedNetSet();
+      const trunkW = baseWireW * 2.5;
+      const ripW = Math.max(0.9, baseWireW * 0.88);
+      const tapR = Math.max(1.5, Math.min(4.0, 0.78 * v.scale));
       const labels = [];
       for (const b of sch.bus_trunks || []) {
         const pts = b.points || [];
         if (pts.length < 2) continue;
-        const stroke = busColor(b, printMode);
+        const members = Array.isArray(b.member_nets) ? b.member_nets.map(String) : [];
+        const isHl = netSet != null && members.some((m) => netSet.has(m));
+        const stroke = busColor(b, printMode, netVolts);
         c.save();
-        c.strokeStyle = stroke; c.lineWidth = ripW; c.lineJoin = "round"; c.lineCap = "round";
+        if (netSet != null && !isHl) c.globalAlpha = 0.18;
+        c.strokeStyle = stroke; c.lineWidth = isHl ? ripW + 1.0 : ripW; c.lineJoin = "round"; c.lineCap = "round";
         for (const rip of b.rippers || []) {
           const dx = rip.tap_x - rip.pin_x, dy = rip.tap_y - rip.pin_y;
           const adx = Math.abs(dx), ady = Math.abs(dy);
@@ -204,78 +314,134 @@
         let bestLen = -1;
         let midX = tx((pts[0][0] + pts[pts.length - 1][0]) / 2);
         let midY = ty((pts[0][1] + pts[pts.length - 1][1]) / 2);
+        const segsPx = [];
         for (let i = 1; i < pts.length; i++) {
-          const segLen = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+          const x1 = tx(pts[i - 1][0]), y1 = ty(pts[i - 1][1]);
+          const x2 = tx(pts[i][0]), y2 = ty(pts[i][1]);
+          const segLen = Math.hypot(x2 - x1, y2 - y1);
+          segsPx.push({ x1, y1, x2, y2, len: segLen });
           if (segLen > bestLen) {
             bestLen = segLen;
-            midX = tx((pts[i - 1][0] + pts[i][0]) / 2);
-            midY = ty((pts[i - 1][1] + pts[i][1]) / 2);
+            midX = (x1 + x2) / 2;
+            midY = (y1 + y2) / 2;
           }
         }
+        const ripPts = (b.rippers || []).map((rip) => ({
+          x: tx(rip.tap_x),
+          y: ty(rip.tap_y),
+        }));
         const label = String(b.label || b.id || "");
-        if (label) labels.push({ label, midX, midY, stroke });
+        const segsMm = [];
+        let bestLenMm = -1;
+        let midXMm = (pts[0][0] + pts[pts.length - 1][0]) / 2;
+        let midYMm = (pts[0][1] + pts[pts.length - 1][1]) / 2;
+        for (let i = 1; i < pts.length; i++) {
+          const x1m = pts[i - 1][0], y1m = pts[i - 1][1];
+          const x2m = pts[i][0], y2m = pts[i][1];
+          const lenMm = Math.hypot(x2m - x1m, y2m - y1m);
+          segsMm.push({ x1: x1m, y1: y1m, x2: x2m, y2: y2m, len: lenMm });
+          if (lenMm > bestLenMm) {
+            bestLenMm = lenMm;
+            midXMm = (x1m + x2m) / 2;
+            midYMm = (y1m + y2m) / 2;
+          }
+        }
+        const ripPtsMm = (b.rippers || []).map((rip) => ({ x: rip.tap_x, y: rip.tap_y }));
+        if (label) labels.push({ label, midX, midY, stroke, segsPx, ripPts, midXMm, midYMm, segsMm, ripPtsMm });
       }
       return labels;
     }
 
-    function drawRailFlags(c, sch, tx, ty, v, bg, printMode) {
+    function drawRailFlags(c, sch, tx, ty, v, bg, printMode, netVolts) {
       const flags = sch.rail_flags || [];
-      const fontPx = Math.max(7.2, Math.min(11.0, 2.4 * v.scale));
-      const stemW = Math.max(1.2, Math.min(2.4, 0.65 * v.scale));
-      const capHalf = Math.max(3.6, Math.min(7.8, 1.9 * v.scale));
+      const netSet = printMode ? null : getSelectedNetSet();
+      const fontPx = Math.max(4.5, Math.min(10.0, 2.0 * v.scale));
+      const stemW = Math.max(0.85, Math.min(2.2, 0.58 * v.scale));
+      const capHalf = Math.max(2.4, Math.min(7.2, 1.65 * v.scale));
       const placedLabels = [];
 
       for (const f of flags) {
+        const fName = String(f.net || "");
+        const isHl = netSet != null && netSet.has(fName);
         const fx = tx(f.x), fy = ty(f.y);
         const hasPin = typeof f.pin_x === "number" && typeof f.pin_y === "number";
         const px = hasPin ? tx(f.pin_x) : fx, py = hasPin ? ty(f.pin_y) : fy;
-        const pe = isPeOrGnd(f.net);
+        const pe = isPeNet(fName);
+        const dcRet = isDcReturnNet(fName);
         const side = f.side || (f.is_top ? "top" : "bottom");
-        const color = pe ? (printMode ? "#15803d" : "#22c55e") : f.color ? wireStrokeForTheme(f.color, printMode) : (printMode ? "#0369a1" : "#38bdf8");
-        const textCol = pe ? (printMode ? "#15803d" : "#4ade80") : color;
+        const color = pe ? colorForClass("pe", printMode)
+          : dcRet ? colorForClass("ret", printMode)
+          : wireStrokeForTheme(f.color, printMode, fName, netVolts.get(fName));
+        const textCol = color;
         const nx = side === "left" ? -1 : side === "right" ? 1 : 0;
         const ny = side === "top" ? -1 : side === "bottom" ? 1 : 0;
         const txv = -ny, tyv = nx;
 
         c.save();
-        c.strokeStyle = color; c.fillStyle = color; c.lineWidth = stemW;
+        if (netSet != null && !isHl) c.globalAlpha = 0.18;
+        c.strokeStyle = isHl ? "#38bdf8" : color; c.fillStyle = isHl ? "#38bdf8" : color; c.lineWidth = isHl ? stemW + 1.0 : stemW;
         c.lineCap = "round"; c.lineJoin = "round";
         if (hasPin) { c.beginPath(); c.moveTo(px, py); c.lineTo(fx, fy); c.stroke(); }
 
         if (pe) {
-          const step = Math.max(2.2, capHalf * 0.48);
+          // Green 3-bar earth rake STRICTLY reserved for Protective Earth / Shield!
+          const step = Math.max(1.8, capHalf * 0.48);
           for (let i = 0; i < 3; i++) {
             const half = capHalf * (1 - i * 0.32);
             const bx = fx + nx * (i * step), by = fy + ny * (i * step);
             c.beginPath(); c.moveTo(bx - txv * half, by - tyv * half); c.lineTo(bx + txv * half, by + tyv * half); c.stroke();
           }
-        } else {
-          const aw = capHalf * 0.62, ah = capHalf * 0.88;
+        } else if (dcRet) {
+          // DC 0V / common return: clean hollow downward triangle (never green earth rake!)
+          const aw = capHalf * 0.72, ah = capHalf * 0.95;
+          c.fillStyle = bg;
           c.beginPath();
-          c.moveTo(fx, fy);
-          c.lineTo(fx - nx * ah + txv * aw, fy - ny * ah + tyv * aw);
-          c.lineTo(fx - nx * ah - txv * aw, fy - ny * ah - tyv * aw);
+          c.moveTo(fx - txv * aw, fy - tyv * aw);
+          c.lineTo(fx + txv * aw, fy + tyv * aw);
+          c.lineTo(fx + nx * ah, fy + ny * ah);
           c.closePath();
           c.fill();
-          c.beginPath();
-          c.moveTo(fx - txv * capHalf * 0.8, fy - tyv * capHalf * 0.8);
-          c.lineTo(fx + txv * capHalf * 0.8, fy + tyv * capHalf * 0.8);
           c.stroke();
+        } else {
+          // Positive supply / line flag: crisp T-bar + upward arrow (or bold supply bar at bottom)
+          const aw = capHalf * 0.6, ah = capHalf * 0.85;
+          if (side === "bottom") {
+            c.lineWidth = Math.max(stemW * 1.4, 1.6);
+            c.beginPath();
+            c.moveTo(fx - capHalf * 0.85, fy);
+            c.lineTo(fx + capHalf * 0.85, fy);
+            c.stroke();
+            c.lineWidth = stemW;
+            const r = Math.max(1.6, capHalf * 0.28);
+            c.beginPath();
+            c.arc(fx, fy - r * 0.2, r, 0, Math.PI * 2);
+            c.fill();
+          } else {
+            c.beginPath();
+            c.moveTo(fx, fy);
+            c.lineTo(fx - nx * ah + txv * aw, fy - ny * ah + tyv * aw);
+            c.lineTo(fx - nx * ah - txv * aw, fy - ny * ah - tyv * aw);
+            c.closePath();
+            c.fill();
+            c.beginPath();
+            c.moveTo(fx - txv * capHalf * 0.85, fy - tyv * capHalf * 0.85);
+            c.lineTo(fx + txv * capHalf * 0.85, fy + tyv * capHalf * 0.85);
+            c.stroke();
+          }
         }
 
-        const label = String(f.net || "");
+        const label = fName;
         if (label) {
           c.font = "700 " + fontPx.toFixed(1) + "px ui-monospace, monospace";
           const tw = c.measureText(label).width;
-          const th = fontPx + 2;
-          const pad = pe ? capHalf * 1.45 + 3 : 3.5;
+          const th = fontPx + 1.5;
+          const pad = pe || dcRet ? capHalf * 1.3 + 2 : 2.5;
           let lx = fx, ly = fy;
           if (side === "top") { ly = fy - pad - th / 2; }
           else if (side === "bottom") { ly = fy + pad + th / 2; }
           else if (side === "left") { lx = fx - pad - tw / 2; }
           else { lx = fx + pad + tw / 2; }
 
-          // Skip duplicate identical label if it would collide directly with an already-placed one
           const collides = placedLabels.some((pl) =>
             Math.abs(pl.lx - lx) < (pl.tw + tw) / 2 + 2 &&
             Math.abs(pl.ly - ly) < (pl.th + th) / 2 + 1
@@ -283,11 +449,11 @@
           if (!collides) {
             placedLabels.push({ lx, ly, tw, th, label });
             c.fillStyle = bg;
-            c.fillRect(lx - tw / 2 - 2, ly - th / 2, tw + 4, th);
+            c.fillRect(lx - tw / 2 - 1.5, ly - th / 2, tw + 3, th);
             c.fillStyle = textCol;
             c.textAlign = "center";
             c.textBaseline = "middle";
-            c.fillText(label, lx, ly + 0.5);
+            c.fillText(label, lx, ly + 0.35);
           }
         }
         c.restore();
@@ -327,10 +493,10 @@
       c.fillStyle = s.color || "#334155";
       c.beginPath(); c.roundRect(x + 0.5, y + 0.5, Math.min(accentW, pw), Math.max(0, ph - 1), [3.5, 0, 0, 3.5]); c.fill();
 
-      const pinR = Math.max(2.0, Math.min(4.0, 1.0 * v.scale));
-      const showPinText = v.scale >= 1.35 || printMode;
-      const pinFontPx = Math.max(6.6, Math.min(9.8, 2.25 * v.scale));
-      const inset = pinR + 3.2;
+      const pinR = Math.max(1.3, Math.min(3.8, 0.9 * v.scale));
+      const showPinText = v.scale >= 1.1 || printMode;
+      const pinFontPx = Math.max(4.0, Math.min(9.5, 1.85 * v.scale));
+      const inset = pinR + Math.max(1.6, 0.9 * v.scale);
 
       // Measure left/right pin label widths so device tag/subtitle never collides
       c.font = "600 " + pinFontPx.toFixed(1) + "px ui-monospace, monospace";
@@ -426,8 +592,9 @@
       if (!sch) return;
 
       const hasSel = !printMode && selected != null;
-      const baseWireW = printMode ? 1.65 : Math.max(1.35, Math.min(2.3, 0.72 * v.scale));
+      const baseWireW = printMode ? 1.65 : Math.max(1.15, Math.min(2.2, 0.65 * v.scale));
       const wires = sch.wires || [];
+      const netVolts = buildNetVoltageMap(sch);
       const symMap = new Map();
       for (const s of sch.symbols || []) symMap.set(s.tag, s);
 
@@ -439,7 +606,7 @@
       }
 
       // 1. Top/bottom horizontal power and return rails
-      drawPowerRails(c, sch, tx, ty, v, baseWireW, printMode);
+      drawPowerRails(c, sch, tx, ty, v, baseWireW, printMode, netVolts);
 
       // 2. Compact shielded cable ellipses
       const cableGroups = new Map();
@@ -466,10 +633,10 @@
         c.strokeStyle = printMode ? "#047857" : "#34d399";
         c.lineWidth = 1.3; c.setLineDash([4, 3]);
         c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.stroke();
-        c.font = "700 9px ui-monospace, monospace";
+        c.font = "700 " + Math.max(4.5, Math.min(10.5, 2.0 * v.scale)).toFixed(1) + "px ui-monospace, monospace";
         c.fillStyle = printMode ? "#047857" : "#34d399";
         c.textAlign = "center";
-        c.fillText(cid, cx, cy - ry - 5);
+        c.fillText(cid, cx, cy - ry - Math.max(2.5, 1.4 * v.scale));
         const peTag = shieldBonds.get(cid);
         if (peTag && symMap.has(peTag)) {
           const pe = symMap.get(peTag);
@@ -481,7 +648,7 @@
       }
 
       // 3. Bus trunk lines + 45-degree rippers (labels deferred over wires)
-      const busLabels = drawBusTrunkLines(c, sch, tx, ty, v, baseWireW, printMode);
+      const busLabels = drawBusTrunkLines(c, sch, tx, ty, v, baseWireW, printMode, netVolts);
 
       // 4. Authoritative orthogonal wires (2-pass for selection glow)
       for (const pass of [0, 1]) {
@@ -491,14 +658,14 @@
           const pts = w.points || [];
           if (pts.length < 2) continue;
           c.save();
-          const stroke = wireStrokeForTheme(w.color, printMode);
+          const stroke = wireStrokeForTheme(w.color, printMode, w.net, w.voltage);
           c.lineJoin = "round"; c.lineCap = "round";
-          c.globalAlpha = hasSel && !hl ? 0.2 : 1;
+          c.globalAlpha = hasSel && !hl ? 0.18 : 1;
           c.beginPath();
           c.moveTo(tx(pts[0][0]), ty(pts[0][1]));
           for (let i = 1; i < pts.length; i++) c.lineTo(tx(pts[i][0]), ty(pts[i][1]));
-          if (hl) { c.strokeStyle = "rgba(56,189,248,0.42)"; c.lineWidth = 6.5; c.stroke(); }
-          c.strokeStyle = stroke; c.lineWidth = hl ? 2.8 : baseWireW;
+          if (hl) { c.strokeStyle = "rgba(56,189,248,0.48)"; c.lineWidth = 6.5; c.stroke(); }
+          c.strokeStyle = stroke; c.lineWidth = hl ? 3.2 : baseWireW;
           if (w.shielded) c.setLineDash([7, 2.5]);
           c.stroke();
           c.restore();
@@ -508,15 +675,15 @@
       // 5. Semicircular bridge hops over non-connecting '+' crossings
       const crossings = sch.crossings || [];
       if (crossings.length > 0) {
-        const hopR = Math.max(3.2, Math.min(8.0, 1.6 * v.scale));
+        const hopR = Math.max(2.5, Math.min(7.5, 1.45 * v.scale));
         for (const cp of crossings) {
           const hw = findWireAt(wires, cp[0], cp[1], true);
           const hl = !printMode && hw != null && isWireHighlighted(hw);
-          const stroke = hw ? wireStrokeForTheme(hw.color, printMode) : (printMode ? "#334155" : "#94a3b8");
+          const stroke = hw ? wireStrokeForTheme(hw.color, printMode, hw.net, hw.voltage) : (printMode ? "#334155" : "#94a3b8");
           const cx = tx(cp[0]), cy = ty(cp[1]);
           c.save();
           c.globalAlpha = hasSel && !hl ? 0.25 : 1;
-          c.strokeStyle = bg; c.lineWidth = Math.max(4.5, baseWireW * 2.5);
+          c.strokeStyle = bg; c.lineWidth = Math.max(3.5, baseWireW * 2.3);
           c.beginPath(); c.moveTo(cx - hopR, cy); c.lineTo(cx + hopR, cy); c.stroke();
           c.strokeStyle = stroke; c.lineWidth = hl ? 2.8 : baseWireW;
           c.beginPath(); c.arc(cx, cy, hopR, Math.PI, 0, false); c.stroke();
@@ -527,11 +694,11 @@
       // 6. Explicit T-junction solder dots
       const junctions = sch.junctions || [];
       if (junctions.length > 0) {
-        const dotR = Math.max(2.4, Math.min(5.4, 1.1 * v.scale));
+        const dotR = Math.max(1.8, Math.min(5.0, 1.0 * v.scale));
         for (const jp of junctions) {
           const w = findWireAt(wires, jp[0], jp[1], false);
           const hl = !printMode && w != null && isWireHighlighted(w);
-          const fill = w ? wireStrokeForTheme(w.color, printMode) : (printMode ? "#0f172a" : "#e2e8f0");
+          const fill = w ? wireStrokeForTheme(w.color, printMode, w.net, w.voltage) : (printMode ? "#0f172a" : "#e2e8f0");
           c.save();
           c.globalAlpha = hasSel && !hl ? 0.25 : 1;
           c.fillStyle = fill; c.strokeStyle = bg; c.lineWidth = 0.85;
@@ -540,14 +707,156 @@
         }
       }
 
-      // 7. Bus trunk pill labels above wires so no wire slices across text
-      const busFontPx = Math.max(8, Math.min(12.5, 2.75 * v.scale));
-      for (const bl of busLabels) {
-        drawPillBadge(c, bl.label, bl.midX, bl.midY, bl.stroke, printMode ? "#0c4a6e" : "#e0f2fe", printMode, busFontPx, "center");
+      // 7. Bus trunk pill labels sized & collision-avoided purely in world coordinates (mm)
+      // so low-zoom canvases never inflate pills into adjacent device symbol boxes.
+      const BUS_REF_FONT = 20;
+      const busFontMm = 2.05;
+      const mmPerRef = busFontMm / BUS_REF_FONT;
+      const symRectsMm = (sch.symbols || []).map((s) => {
+        const wMm = symW(s), hMm = symH(s);
+        const pad = 2.2;
+        return {
+          x0: s.x - wMm / 2 - pad,
+          y0: s.y - hMm / 2 - pad,
+          x1: s.x + wMm / 2 + pad,
+          y1: s.y + hMm / 2 + pad,
+        };
+      });
+      const wireSegsMm = [];
+      for (const w of wires) {
+        const pts = w.points || [];
+        for (let i = 1; i < pts.length; i++) {
+          wireSegsMm.push({
+            x1: pts[i - 1][0], y1: pts[i - 1][1],
+            x2: pts[i][0], y2: pts[i][1],
+          });
+        }
       }
+      const busTrunkSegsMm = [];
+      for (const bl of busLabels) {
+        for (const sg of bl.segsMm || []) {
+          busTrunkSegsMm.push({ x1: sg.x1, y1: sg.y1, x2: sg.x2, y2: sg.y2 });
+        }
+      }
+      const flagRectsMm = (sch.rail_flags || []).map((f) => {
+        const r = 5.0;
+        return { x0: f.x - r, y0: f.y - r, x1: f.x + r, y1: f.y + r };
+      });
+      const rectsOverlap = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+      const segHitsRect = (sg, r) => {
+        const sx0 = Math.min(sg.x1, sg.x2), sx1 = Math.max(sg.x1, sg.x2);
+        const sy0 = Math.min(sg.y1, sg.y2), sy1 = Math.max(sg.y1, sg.y2);
+        return sx0 < r.x1 && sx1 > r.x0 && sy0 < r.y1 && sy1 > r.y0;
+      };
+      const placedBusRectsMm = [];
+
+      c.save();
+      c.font = "700 " + BUS_REF_FONT + "px ui-monospace, monospace";
+      for (const bl of busLabels) {
+        const twRef = c.measureText(bl.label).width;
+        const padXRef = BUS_REF_FONT * 0.48;
+        const bwRef = twRef + padXRef * 2;
+        const bhRef = BUS_REF_FONT * 1.42;
+        const bwMm = bwRef * mmPerRef;
+        const bhMm = bhRef * mmPerRef;
+
+        const cands = [];
+        for (const sg of bl.segsMm || []) {
+          if (sg.len < 2.5) continue;
+          const isVert = Math.abs(sg.x2 - sg.x1) < Math.abs(sg.y2 - sg.y1);
+          const ts = [0.5, 0.32, 0.68, 0.16, 0.84, 0.04, 0.96];
+          const off1 = (isVert ? bwMm * 0.58 : bhMm * 0.95) + 1.8;
+          const step = 5.5;
+          const offs = [off1, -off1, off1 + step, -(off1 + step), off1 + step * 2.2, -(off1 + step * 2.2)];
+          for (const t of ts) {
+            const bx = sg.x1 + (sg.x2 - sg.x1) * t;
+            const by = sg.y1 + (sg.y2 - sg.y1) * t;
+            cands.push({ x: bx, y: by, anchorX: bx, anchorY: by, onTrunk: true });
+            for (const off of offs) {
+              cands.push({
+                x: isVert ? bx + off : bx,
+                y: isVert ? by : by + off,
+                anchorX: bx,
+                anchorY: by,
+                onTrunk: false,
+              });
+            }
+          }
+          // Also offer clear end-cap placements just beyond the trunk start/end
+          const endPad = bhMm + 2.2;
+          if (isVert) {
+            const botY = Math.min(sg.y1, sg.y2), topY = Math.max(sg.y1, sg.y2);
+            const ex = 0.5 * (sg.x1 + sg.x2);
+            cands.push({ x: ex, y: topY + endPad, anchorX: ex, anchorY: topY, onTrunk: false });
+            cands.push({ x: ex, y: botY - endPad, anchorX: ex, anchorY: botY, onTrunk: false });
+          } else {
+            const leftX = Math.min(sg.x1, sg.x2), rightX = Math.max(sg.x1, sg.x2);
+            const ey = 0.5 * (sg.y1 + sg.y2);
+            cands.push({ x: leftX - bwMm * 0.55 - 2.2, y: ey, anchorX: leftX, anchorY: ey, onTrunk: false });
+            cands.push({ x: rightX + bwMm * 0.55 + 2.2, y: ey, anchorX: rightX, anchorY: ey, onTrunk: false });
+          }
+        }
+        if (cands.length === 0) {
+          cands.push({ x: bl.midXMm, y: bl.midYMm, anchorX: bl.midXMm, anchorY: bl.midYMm, onTrunk: true });
+        }
+
+        const padBox = 0.9;
+        let best = cands[0], bestScore = Infinity;
+        for (const cand of cands) {
+          const r = { x0: cand.x - bwMm / 2 - padBox, y0: cand.y - bhMm / 2 - padBox, x1: cand.x + bwMm / 2 + padBox, y1: cand.y + bhMm / 2 + padBox };
+          let score = Math.hypot(cand.x - bl.midXMm, cand.y - bl.midYMm) * 0.18 +
+            Math.hypot(cand.x - cand.anchorX, cand.y - cand.anchorY) * 0.85 +
+            (cand.onTrunk ? 220 : 0);
+          for (const sr of symRectsMm) if (rectsOverlap(r, sr)) score += 12000;
+          for (const pr of placedBusRectsMm) if (rectsOverlap(r, pr)) score += 4500;
+          for (const fr of flagRectsMm) if (rectsOverlap(r, fr)) score += 3500;
+          for (const rp of bl.ripPtsMm || []) {
+            if (rp.x >= r.x0 && rp.x <= r.x1 && rp.y >= r.y0 && rp.y <= r.y1) score += 900;
+          }
+          for (const bs of busTrunkSegsMm) {
+            if (segHitsRect(bs, r)) score += 750;
+          }
+          for (const ws of wireSegsMm) {
+            if (segHitsRect(ws, r)) score += 420;
+          }
+          if (score < bestScore) {
+            bestScore = score;
+            best = cand;
+          }
+        }
+        placedBusRectsMm.push({ x0: best.x - bwMm / 2 - 1.3, y0: best.y - bhMm / 2 - 1.3, x1: best.x + bwMm / 2 + 1.3, y1: best.y + bhMm / 2 + 1.3 });
+        if (Math.hypot(best.x - best.anchorX, best.y - best.anchorY) > 2.5) {
+          c.save();
+          c.strokeStyle = bl.stroke;
+          c.lineWidth = Math.max(0.45, baseWireW * 0.55);
+          c.setLineDash([Math.max(1.0, 1.1 * v.scale), Math.max(0.8, 0.9 * v.scale)]);
+          c.beginPath();
+          c.moveTo(tx(best.anchorX), ty(best.anchorY));
+          c.lineTo(tx(best.x), ty(best.y));
+          c.stroke();
+          c.restore();
+        }
+        c.save();
+        c.translate(tx(best.x), ty(best.y));
+        const pillScale = v.scale * mmPerRef;
+        c.scale(pillScale, pillScale);
+        c.fillStyle = printMode ? "#f8fafc" : "#0f172a";
+        c.strokeStyle = bl.stroke;
+        c.lineWidth = BUS_REF_FONT * 0.13;
+        c.beginPath();
+        c.roundRect(-bwRef / 2, -bhRef / 2, bwRef, bhRef, bhRef * 0.28);
+        c.fill();
+        c.stroke();
+        c.fillStyle = printMode ? "#0f172a" : "#e2e8f0";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(bl.label, 0, BUS_REF_FONT * 0.04);
+        c.restore();
+      }
+      c.restore();
 
       // 8. Attached IEC rail stub flags with duplicate-overlap suppression
-      drawRailFlags(c, sch, tx, ty, v, bg, printMode);
+      drawRailFlags(c, sch, tx, ty, v, bg, printMode, netVolts);
 
       // 9. Terminal strip jumper bars
       for (const j of sch.jumpers || []) {
@@ -589,6 +898,38 @@
           return { type: "device", tag: s.tag, label: s.label, category: s.category, line: s.line };
         }
       }
+      // Power rail bars & left/right pill badges
+      for (const r of sch.power_rails || []) {
+        const ry = sy(r.y), rx0 = sx(r.x0), rx1 = sx(r.x1);
+        const padX = Math.max(26, 12 * view.scale);
+        if (px >= rx0 - padX && px <= rx1 + padX && Math.abs(py - ry) <= 10) {
+          return { type: "net", net: r.net, nets: [r.net], line: 1 };
+        }
+      }
+      // Power/ground stub flags
+      for (const f of sch.rail_flags || []) {
+        const fx = sx(f.x), fy = sy(f.y);
+        const ppx = typeof f.pin_x === "number" ? sx(f.pin_x) : fx;
+        const ppy = typeof f.pin_y === "number" ? sy(f.pin_y) : fy;
+        if (distToSegment(px, py, ppx, ppy, fx, fy) <= 10 || Math.hypot(px - fx, py - fy) <= 14) {
+          return { type: "net", net: f.net, nets: [f.net], line: 1 };
+        }
+      }
+      // Bus trunks & rippers
+      for (const b of sch.bus_trunks || []) {
+        const members = Array.isArray(b.member_nets) ? b.member_nets.slice() : [];
+        const pts = b.points || [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          if (distToSegment(px, py, sx(pts[i][0]), sy(pts[i][1]), sx(pts[i + 1][0]), sy(pts[i + 1][1])) <= 8) {
+            return { type: "net", net: b.label || b.id, nets: members, line: 1 };
+          }
+        }
+        for (const rip of b.rippers || []) {
+          if (distToSegment(px, py, sx(rip.pin_x), sy(rip.pin_y), sx(rip.tap_x), sy(rip.tap_y)) <= 7) {
+            return { type: "net", net: b.label || b.id, nets: members, line: 1 };
+          }
+        }
+      }
       let best = null, bestDist = 7;
       for (const w of sch.wires || []) {
         const pts = w.points || [];
@@ -596,7 +937,7 @@
           const d = distToSegment(px, py, sx(pts[i][0]), sy(pts[i][1]), sx(pts[i + 1][0]), sy(pts[i + 1][1]));
           if (d < bestDist) {
             bestDist = d;
-            best = { type: "wire", id: w.id, net: w.net, gauge: w.gauge, voltage: w.voltage, cable_id: w.cable_id, from_tag: w.from_tag, to_tag: w.to_tag, line: w.line };
+            best = { type: "net", id: w.id, net: w.net, nets: [w.net], gauge: w.gauge, voltage: w.voltage, cable_id: w.cable_id, from_tag: w.from_tag, to_tag: w.to_tag, line: w.line };
           }
         }
       }
@@ -609,7 +950,7 @@
       const rect = canvas.getBoundingClientRect();
       tooltipEl.textContent = hit.type === "device"
         ? hit.tag + " (" + (hit.label || hit.category) + ")"
-        : hit.id + " · " + hit.net + " · " + hit.gauge + (hit.voltage ? " · " + hit.voltage + "V" : "") + (hit.cable_id ? " [" + hit.cable_id + "]" : "");
+        : (hit.id ? hit.id + " · " : "") + hit.net + (hit.gauge ? " · " + hit.gauge : "") + (hit.voltage ? " · " + hit.voltage + "V" : "") + (hit.cable_id ? " [" + hit.cable_id + "]" : "");
       tooltipEl.style.left = Math.min(rect.width - 180, Math.max(8, clientX - rect.left + 12)) + "px";
       tooltipEl.style.top = Math.min(rect.height - 44, Math.max(8, clientY - rect.top + 12)) + "px";
       tooltipEl.hidden = false;
@@ -697,14 +1038,23 @@
 
       oc.strokeStyle = "#0f172a";
       oc.beginPath(); oc.moveTo(legX, tbY); oc.lineTo(legX, outH - 20); oc.stroke();
-      oc.fillStyle = "#0f172a"; oc.font = "700 17px ui-sans-serif, system-ui, sans-serif";
-      oc.fillText("LEGEND", legX + 26, tbY + 20);
-      [["#dc2626", "AC Power"], ["#2563eb", "24V Control"], ["#eab308", "Safety"], ["#16a34a", "PE / Shield"]].forEach((item, idx) => {
-        const lx = legX + 26 + (idx % 2) * 235, ly = tbY + 62 + Math.floor(idx / 2) * 38;
-        oc.strokeStyle = item[0]; oc.lineWidth = 5;
-        oc.beginPath(); oc.moveTo(lx, ly); oc.lineTo(lx + 34, ly); oc.stroke();
-        oc.font = "600 16px ui-monospace, monospace"; oc.fillStyle = "#1e293b";
-        oc.fillText(item[1], lx + 44, ly - 8);
+      oc.fillStyle = "#0f172a"; oc.font = "700 15px ui-sans-serif, system-ui, sans-serif";
+      oc.fillText("DIAGRAM SIGNAL COLORS (see Bench for wire color)", legX + 20, tbY + 16);
+      [
+        ["#dc2626", "AC Power"],
+        ["#d97706", "48VDC Power"],
+        ["#2563eb", "24V Control"],
+        ["#ca8a04", "Safety / STO"],
+        ["#9333ea", "Analog / Step"],
+        ["#16a34a", "PE / Shield"],
+        ["#475569", "DC 0V Return"],
+        ["#0891b2", "Comm / Eth"],
+      ].forEach((item, idx) => {
+        const lx = legX + 24 + (idx % 2) * 238, ly = tbY + 48 + Math.floor(idx / 2) * 26;
+        oc.strokeStyle = item[0]; oc.lineWidth = 4.5;
+        oc.beginPath(); oc.moveTo(lx, ly); oc.lineTo(lx + 28, ly); oc.stroke();
+        oc.font = "600 14px ui-monospace, monospace"; oc.fillStyle = "#1e293b";
+        oc.fillText(item[1], lx + 36, ly - 7);
       });
       return off;
     }

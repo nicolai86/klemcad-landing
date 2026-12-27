@@ -87,12 +87,30 @@
       scheduleDraw();
     }
 
+    function getZFrame() {
+      const enc = getEnc();
+      const st = enc.standoff_mm || 0;
+      const D = enc.d_mm || 260;
+      if (st <= 0) return { shellZ0: 0, shellDepth: D, subpanelZ: 0, cz: D / 2 };
+      const s3 = (data && data.scene3d) || {};
+      let minBpZ = Infinity;
+      for (const r of s3.rails || []) minBpZ = Math.min(minBpZ, r.box[2]);
+      for (const dev of s3.devices || []) {
+        if (dev.surface === "backplate") minBpZ = Math.min(minBpZ, dev.box[2]);
+      }
+      if (isFinite(minBpZ) && minBpZ >= st - 1) {
+        // DSL / front-origin frame: shell spans [0, D], subpanel front sits at z = st
+        return { shellZ0: 0, shellDepth: D, subpanelZ: st, cz: D / 2 };
+      }
+      return { shellZ0: -st, shellDepth: D + st, subpanelZ: 0, cz: (D - st) / 2 };
+    }
+
     // Center world coordinates on cabinet center
     function project3D(wx, wy, wz) {
       const enc = getEnc();
       const cx = (enc.w_mm || 600) / 2;
       const cy = (enc.h_mm || 800) / 2;
-      const cz = (enc.d_mm || 250) / 2;
+      const cz = getZFrame().cz;
       let x = wx - cx;
       let y = wy - cy;
       let z = wz - cz;
@@ -218,11 +236,12 @@
       ctx.fillStyle = "#0b111c";
       ctx.fillRect(0, 0, cssW, cssH);
 
-      // Enclosure shell with back wall at z = 0
+      // Enclosure shell matches Rust STEP Z-frame (exact [0, D] depth for DSL front-origin panels)
+      const zf = getZFrame();
       const shellFill = isFiberglass ? "rgba(148,163,184,0.16)" : "rgba(51,65,85,0.22)";
       const shellStroke = isFiberglass ? "#94a3b8" : "#475569";
 
-      const shellCorners = boxCorners(0, 0, 0, W, H, D).map((c) => project3D(c[0], c[1], c[2]));
+      const shellCorners = boxCorners(0, 0, zf.shellZ0, W, H, zf.shellDepth).map((c) => project3D(c[0], c[1], c[2]));
       // Back wall
       drawPoly([shellCorners[0], shellCorners[1], shellCorners[2], shellCorners[3]], shellFill, shellStroke, 1.4);
       // Side walls translucent
@@ -233,26 +252,26 @@
       // Top wall frame
       drawPoly([shellCorners[3], shellCorners[2], shellCorners[6], shellCorners[7]], "rgba(51,65,85,0.12)", shellStroke, 0.9);
 
-      // Removable subpanel plate at z = standoff (st) with subtle 100 mm grid
-      const sp = boxCorners(16, 16, st, W - 32, H - 32, 0).map((c) => project3D(c[0], c[1], c[2]));
+      // Rear-routed wires (drawn behind steel subpanel plate)
+      draw3DWires(s3.wires, "rear");
+
+      // Mounting subpanel plate flush at z = subpanelZ with subtle 100 mm grid
+      const sp = boxCorners(16, 16, zf.subpanelZ, W - 32, H - 32, 0).map((c) => project3D(c[0], c[1], c[2]));
       drawPoly([sp[0], sp[1], sp[2], sp[3]], isFiberglass ? "#1f2937" : "#182230", "#64748b", 1.1);
       ctx.save();
       ctx.strokeStyle = "rgba(148,163,184,0.12)";
       ctx.lineWidth = 0.7;
       for (let gx = 100; gx < W - 32; gx += 100) {
-        const a = project3D(gx, 16, st);
-        const b = project3D(gx, H - 16, st);
+        const a = project3D(gx, 16, zf.subpanelZ);
+        const b = project3D(gx, H - 16, zf.subpanelZ);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       for (let gy = 100; gy < H - 32; gy += 100) {
-        const a = project3D(16, gy, st);
-        const b = project3D(W - 16, gy, st);
+        const a = project3D(16, gy, zf.subpanelZ);
+        const b = project3D(W - 16, gy, zf.subpanelZ);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       ctx.restore();
-
-      // Rear-routed wires (drawn before subpanel devices so depth feels natural)
-      draw3DWires(s3.wires, "rear");
 
       // DIN rails
       for (const r of s3.rails || []) {
@@ -305,30 +324,35 @@
       draw3DWires(s3.wires, "front");
       draw3DWires(s3.wires, "direct");
 
-      // Cutouts (on bottom/wall/door)
+      // Cutouts projected flat onto their true 3D wall/door plane (never screen-space billboards)
+      function surfacePoint3D(surface, u, v) {
+        if (surface === "door") return project3D(u, v, D);
+        if (surface === "bottom") return project3D(u, 0, v);
+        if (surface === "top") return project3D(u, H, v);
+        if (surface === "left") return project3D(0, v, u);
+        if (surface === "right") return project3D(W, v, u);
+        return project3D(u, v, 1);
+      }
       for (const c of s3.cutouts || []) {
-        let pt;
-        if (c.surface === "door") pt = project3D(c.cx, c.cy, D);
-        else if (c.surface === "bottom") pt = project3D(c.cx, 0, c.cy);
-        else if (c.surface === "top") pt = project3D(c.cx, H, c.cy);
-        else if (c.surface === "left") pt = project3D(0, c.cy, c.cx);
-        else if (c.surface === "right") pt = project3D(W, c.cy, c.cx);
-        else pt = project3D(c.cx, c.cy, 2);
-
-        const rPx = Math.max(4, (Math.min(c.w, c.h) / 2) * cam.zoom);
-        ctx.save();
-        ctx.strokeStyle = "#f59e0b";
-        ctx.fillStyle = "rgba(15,23,42,0.75)";
-        ctx.lineWidth = 1.3;
+        const hw = (c.w || 0) / 2;
+        const hh = (c.h || 0) / 2;
+        let pts;
         if (c.shape === "circle") {
-          ctx.beginPath(); ctx.arc(pt.x, pt.y, rPx, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          pts = [];
+          const segs = 20;
+          for (let i = 0; i < segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            pts.push(surfacePoint3D(c.surface, c.cx + hw * Math.cos(a), c.cy + hh * Math.sin(a)));
+          }
         } else {
-          const rw = Math.max(8, c.w * cam.zoom);
-          const rh = Math.max(6, c.h * cam.zoom);
-          ctx.fillRect(pt.x - rw / 2, pt.y - rh / 2, rw, rh);
-          ctx.strokeRect(pt.x - rw / 2, pt.y - rh / 2, rw, rh);
+          pts = [
+            surfacePoint3D(c.surface, c.cx - hw, c.cy - hh),
+            surfacePoint3D(c.surface, c.cx + hw, c.cy - hh),
+            surfacePoint3D(c.surface, c.cx + hw, c.cy + hh),
+            surfacePoint3D(c.surface, c.cx - hw, c.cy + hh),
+          ];
         }
-        ctx.restore();
+        drawPoly(pts, "rgba(15,23,42,0.65)", "#f59e0b", 1.3);
       }
 
       // Open-front translucent door plane outline
@@ -356,28 +380,52 @@
       ctx.restore();
     }
 
+    function isWireSelected(w) {
+      if (!selected) return false;
+      if (selected.type === "device") return w.from_tag === selected.tag || w.to_tag === selected.tag;
+      if (selected.type === "wire" && selected.id && w.id === selected.id) return true;
+      if (selected.type === "net" || selected.type === "wire") {
+        if (Array.isArray(selected.nets) && selected.nets.includes(w.net)) return true;
+        if (selected.net && w.net === selected.net) return true;
+      }
+      return false;
+    }
+
     function draw3DWires(wires, filterMode) {
       const hasSel = selected != null;
-      for (const w of wires || []) {
-        if ((w.mode || "front") !== filterMode) continue;
-        const pts3 = w.points || [];
-        if (pts3.length < 2) continue;
-        const pts = pts3.map((p) => project3D(p[0], p[1], p[2]));
-        const isSel = selected && ((selected.type === "wire" && selected.id === w.id) || (selected.type === "device" && (w.from_tag === selected.tag || w.to_tag === selected.tag)));
-        ctx.save();
-        ctx.globalAlpha = hasSel && !isSel ? 0.16 : filterMode === "rear" ? 0.78 : 0.92;
-        ctx.strokeStyle = wireColorForDark(w.color);
-        ctx.lineWidth = isSel ? 3.2 : filterMode === "direct" ? 1.3 : 1.75;
-        ctx.lineJoin = "round";
-        ctx.lineCap = "round";
-        if (filterMode === "rear") ctx.setLineDash([5, 4]);
-        else if (filterMode === "direct") ctx.setLineDash([2.5, 3]);
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-        ctx.stroke();
-        ctx.restore();
-        hitWires.push({ pts, data: { type: "wire", id: w.id, net: w.net, mode: filterMode, line: w.line, cable_id: w.cable_id, from_tag: w.from_tag, to_tag: w.to_tag } });
+      for (const pass of [0, 1]) {
+        for (const w of wires || []) {
+          if ((w.mode || "front") !== filterMode) continue;
+          const pts3 = w.points || [];
+          if (pts3.length < 2) continue;
+          const isSel = isWireSelected(w);
+          if ((pass === 0 && isSel) || (pass === 1 && !isSel)) continue;
+          const pts = pts3.map((p) => project3D(p[0], p[1], p[2]));
+          ctx.save();
+          ctx.globalAlpha = hasSel && !isSel ? 0.14 : isSel ? 1.0 : filterMode === "rear" ? 0.78 : 0.92;
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+          if (filterMode === "rear") ctx.setLineDash([5, 4]);
+          else if (filterMode === "direct") ctx.setLineDash([2.5, 3]);
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          if (isSel) {
+            ctx.save();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = "rgba(56,189,248,0.45)";
+            ctx.lineWidth = 6.5;
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.strokeStyle = wireColorForDark(w.color);
+          ctx.lineWidth = isSel ? 3.4 : filterMode === "direct" ? 1.3 : 1.75;
+          ctx.stroke();
+          ctx.restore();
+          if (pass === 0 || (pass === 1 && isSel)) {
+            hitWires.push({ pts, data: { type: "net", id: w.id, net: w.net, nets: [w.net], mode: filterMode, line: w.line, cable_id: w.cable_id, from_tag: w.from_tag, to_tag: w.to_tag } });
+          }
+        }
       }
     }
 
@@ -512,11 +560,11 @@
         const pts3 = w.points || [];
         if (pts3.length < 2) continue;
         const pts = pts3.map((p) => ({ x: sx(p[0]), y: sy(p[1]) }));
-        const isSel = selected && ((selected.type === "wire" && selected.id === w.id) || (selected.type === "device" && (w.from_tag === selected.tag || w.to_tag === selected.tag)));
+        const isSel = isWireSelected(w);
         ctx.save();
-        ctx.globalAlpha = hasSel && !isSel ? 0.18 : 0.85;
+        ctx.globalAlpha = hasSel && !isSel ? 0.14 : isSel ? 1.0 : 0.85;
         ctx.strokeStyle = wireColorForDark(w.color);
-        ctx.lineWidth = isSel ? 3 : 1.3;
+        ctx.lineWidth = isSel ? 3.4 : 1.3;
         if (w.mode === "rear") ctx.setLineDash([5, 4]);
         else if (w.mode === "direct") ctx.setLineDash([2, 3]);
         ctx.beginPath();
@@ -524,7 +572,7 @@
         for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
         ctx.stroke();
         ctx.restore();
-        hitWires.push({ pts, data: { type: "wire", id: w.id, net: w.net, mode: w.mode, line: w.line, cable_id: w.cable_id, from_tag: w.from_tag, to_tag: w.to_tag } });
+        hitWires.push({ pts, data: { type: "net", id: w.id, net: w.net, nets: [w.net], mode: w.mode, line: w.line, cable_id: w.cable_id, from_tag: w.from_tag, to_tag: w.to_tag } });
       }
 
       // Door/backplate cutouts
@@ -600,7 +648,7 @@
         const b = hit.box || [0, 0, 0];
         tooltipEl.textContent = hit.tag + " · " + (hit.label || "") + (hit.watts ? " · " + hit.watts + "W" : "") + " (" + b[0] + "," + b[1] + "," + b[2] + " mm)";
       } else {
-        tooltipEl.textContent = hit.id + " · " + hit.net + " · " + hit.mode + (hit.cable_id ? " [" + hit.cable_id + "]" : "");
+        tooltipEl.textContent = (hit.id ? hit.id + " · " : "") + hit.net + (hit.mode ? " · " + hit.mode : "") + (hit.cable_id ? " [" + hit.cable_id + "]" : "");
       }
       tooltipEl.style.left = x + "px";
       tooltipEl.style.top = y + "px";

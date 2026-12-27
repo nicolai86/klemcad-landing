@@ -33,7 +33,7 @@
 
   <link rel="stylesheet" href="styles.css?v=7">
   <script src="site.js?v=3" defer></script>
-  <script src="checkout.js?v=4" defer></script>
+  <script src="checkout.js?v=5" defer></script>
 
   <script type="application/ld+json">
   {
@@ -202,7 +202,7 @@
           </p>
 
           <div class="btn-row">
-            <a class="btn btn-primary" href="#wasm-builder">Free Single-Cabinet Builder</a>
+            <a class="btn btn-primary" href="/live-editor/">Try Live Editor Free</a>
             <a class="btn btn-secondary" href="#pricing">See Lifetime License</a>
           </div>
 
@@ -228,86 +228,16 @@
 
         <figure class="blueprint-frame">
           <div class="blueprint-chrome">
-            <strong>CAB-01 Main Control Subpanel</strong>
-            <span class="blueprint-tag">Schematic Preview</span>
+            <strong>KlemCAD Studio · 2D Schematic + 3D Cabinet</strong>
+            <span class="blueprint-tag is-live">Live UI Capture</span>
           </div>
-          <div class="blueprint-canvas">
-            <svg role="img" viewBox="0 0 640 400" width="640" height="400" aria-labelledby="hero-svg-title hero-svg-desc">
-              <title id="hero-svg-title">Illustrative control panel backplate schematic preview</title>
-              <desc id="hero-svg-desc">Vector schematic showing a 2-rail DIN enclosure with main disconnect, circuit breakers, PLC rack, VFD with airflow keep-out zone, slotted wire ducts, and bottom terminal strip. Not a captured software screenshot.</desc>
-
-              <!-- Backplate border -->
-              <rect x="28" y="20" width="584" height="360" rx="6" fill="#0d1729" stroke="#475f85" stroke-width="2"/>
-              <text x="44" y="42" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">BACKPLATE 800 x 600 mm · NEMA 12 · 1:1 DXF READY</text>
-
-              <!-- Wire Ducts -->
-              <rect x="52" y="60" width="536" height="24" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
-              <rect x="52" y="182" width="536" height="24" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
-              <rect x="52" y="328" width="536" height="24" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
-              <rect x="52" y="84" width="22" height="244" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
-              <rect x="566" y="84" width="22" height="244" fill="#17243a" stroke="#334766" stroke-width="1.5"/>
-              <text x="276" y="76" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">DUCT D1 · 34% FILL</text>
-              <text x="276" y="198" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">DUCT D2 · 28% FILL</text>
-
-              <!-- DIN Rail 1 -->
-              <rect x="86" y="124" width="468" height="12" fill="#1e2f4a" stroke="#38bdf8" stroke-width="1"/>
-              <!-- Main Disconnect -->
-              <rect x="98" y="96" width="84" height="72" rx="3" fill="#1a2639" stroke="#f5a524" stroke-width="2"/>
-              <text x="140" y="125" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="11" font-weight="700">CB1</text>
-              <text x="140" y="142" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="10">60A 65kA</text>
-              <!-- Branch Breakers -->
-              <rect x="196" y="102" width="38" height="60" rx="2" fill="#1a2639" stroke="#94a3b8" stroke-width="1.5"/>
-              <text x="215" y="136" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">CB2</text>
-              <rect x="240" y="102" width="38" height="60" rx="2" fill="#1a2639" stroke="#94a3b8" stroke-width="1.5"/>
-              <text x="259" y="136" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">CB3</text>
-              <!-- 24VDC PSU -->
-              <rect x="294" y="96" width="76" height="72" rx="3" fill="#1a2639" stroke="#34d399" stroke-width="1.5"/>
-              <text x="332" y="126" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PS1</text>
-              <text x="332" y="142" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="9">24VDC 10A</text>
-              <!-- Safety Relay -->
-              <rect x="386" y="102" width="44" height="60" rx="2" fill="#2a1f12" stroke="#f5a524" stroke-width="1.5"/>
-              <text x="408" y="136" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="10">KSR</text>
-              <!-- Contactors -->
-              <rect x="444" y="100" width="48" height="64" rx="2" fill="#1a2639" stroke="#94a3b8" stroke-width="1.5"/>
-              <text x="468" y="136" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">KM1</text>
-              <rect x="498" y="100" width="48" height="64" rx="2" fill="#1a2639" stroke="#94a3b8" stroke-width="1.5"/>
-              <text x="522" y="136" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">KM2</text>
-
-              <!-- VFD with Airflow Keep-Out Zone -->
-              <rect x="86" y="214" width="128" height="106" rx="3" fill="none" stroke="#f87171" stroke-width="1.2" stroke-dasharray="5 4"/>
-              <rect x="100" y="228" width="100" height="78" rx="3" fill="#1d2438" stroke="#38bdf8" stroke-width="2"/>
-              <text x="150" y="262" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="12" font-weight="700">VFD1</text>
-              <text x="150" y="279" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9">7.5 HP · 142 W</text>
-              <text x="150" y="224" text-anchor="middle" fill="#f87171" font-family="ui-monospace, monospace" font-size="8">AIRFLOW CLEAR OK</text>
-
-              <!-- DIN Rail 2: PLC + Terminal Strip -->
-              <rect x="232" y="256" width="322" height="12" fill="#1e2f4a" stroke="#38bdf8" stroke-width="1"/>
-              <!-- PLC Rack -->
-              <rect x="240" y="226" width="144" height="72" rx="3" fill="#152338" stroke="#38bdf8" stroke-width="1.8"/>
-              <line x1="276" y1="226" x2="276" y2="298" stroke="#334766"/>
-              <line x1="312" y1="226" x2="312" y2="298" stroke="#334766"/>
-              <line x1="348" y1="226" x2="348" y2="298" stroke="#334766"/>
-              <text x="312" y="266" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="10" font-weight="700">PLC · DI · DO · AI</text>
-              <!-- Terminal Strip X1 -->
-              <g>
-                <rect x="404" y="236" width="16" height="52" fill="#1c2738" stroke="#94a3b8"/>
-                <rect x="422" y="236" width="16" height="52" fill="#1c2738" stroke="#94a3b8"/>
-                <rect x="440" y="236" width="16" height="52" fill="#1c2738" stroke="#94a3b8"/>
-                <rect x="458" y="236" width="16" height="52" fill="#1c2738" stroke="#94a3b8"/>
-                <rect x="476" y="236" width="16" height="52" fill="#2a2110" stroke="#f5a524"/>
-                <rect x="494" y="236" width="16" height="52" fill="#2a2110" stroke="#f5a524"/>
-                <rect x="512" y="236" width="16" height="52" fill="#142b23" stroke="#34d399"/>
-                <rect x="530" y="236" width="16" height="52" fill="#142b23" stroke="#34d399"/>
-              </g>
-              <text x="475" y="308" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">X1 TERMINAL STRIP + PE</text>
-
-              <!-- Routed Power & Control Wire Hints -->
-              <path d="M140 96 V72 H332 V96" fill="none" stroke="#f5a524" stroke-width="2"/>
-              <path d="M140 168 V194 H150 V228" fill="none" stroke="#f5a524" stroke-width="2"/>
-              <path d="M332 168 V194 H312 V226" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
-              <path d="M350 298 V340 H448 V288" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
-              <path d="M200 267 H232" fill="none" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4 3"/>
-            </svg>
+          <div class="blueprint-canvas is-capture">
+            <a class="preview-zoom" href="images/preview-studio-split-2d-3d.png" target="_blank" rel="noopener" aria-label="Open full-size KlemCAD Studio 2D schematic and 3D cabinet split view screenshot">
+              <picture>
+                <source type="image/webp" srcset="images/preview-studio-split-2d-3d.webp">
+                <img src="images/preview-studio-split-2d-3d.png" alt="KlemCAD Studio showing a synchronized 4-sheet 2D ladder schematic alongside a 3D DIN-rail cabinet with highlighted contactor KM1, routed wires, SCCR 65 kA, thermal budget, and wire cut list" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync">
+              </picture>
+            </a>
           </div>
           <div class="blueprint-telemetry">
             <div>
@@ -613,7 +543,7 @@
         <div class="section-head">
           <span class="eyebrow">Simple perpetual licensing</span>
           <h2 id="pricing-heading">Buy it once. Never rent access to your own drawings.</h2>
-          <p>Legacy panel suites lock teams into $2,000 to $10,000 per seat every year. KlemCAD sells perpetual licenses you keep forever, with a free browser edition for single-cabinet builders.</p>
+          <p>Legacy panel suites lock teams into $2,000 to $10,000 USD per seat every year. KlemCAD sells perpetual licenses you keep forever, with a free browser edition for single-cabinet builders. All prices in USD.</p>
         </div>
 
         <div id="stripe-test-mode-banner" class="stripe-test-banner" hidden>
@@ -623,22 +553,22 @@
         <div class="pricing-grid">
           <article id="buy-maker" class="price-card">
             <span class="price-tier">Maker Desktop</span>
-            <div class="price-figure">$99 <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
-            <p class="price-note">Perpetual offline license + 6 months free upgrades. Optional $49 for another 6 months anytime. Free single-cabinet browser mode included.</p>
+            <div class="price-figure">$99 USD <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
+            <p class="price-note">Perpetual offline license + 6 months free upgrades. Optional $49 USD for another 6 months anytime. Free single-cabinet browser mode included.</p>
             <ul class="price-features">
               <li><span>+</span><span>Native macOS, Windows, and Linux apps</span></li>
               <li><span>+</span><span>1 schematic sheet, up to 29 components, 1 cabinet</span></li>
               <li><span>+</span><span>Core CSA, UL 508A, 3D clearance, duct &amp; thermal checks</span></li>
               <li><span>+</span><span>1:1 CNC DXF cutouts, BOM, wire lists &amp; PDF exports</span></li>
-              <li><span>+</span><span>Upgrade to Pro Shop later for the $400 difference</span></li>
+              <li><span>+</span><span>Upgrade to Pro Shop later for the $400 USD difference</span></li>
             </ul>
-            <a class="btn btn-secondary" href="#buy-maker" data-checkout-sku="maker" data-checkout-test-label="Test Maker Checkout ($99)">Buy Maker ($99)</a>
+            <a class="btn btn-secondary" href="#buy-maker" data-checkout-sku="maker" data-checkout-test-label="Test Maker Checkout ($99 USD)">Buy Maker ($99 USD)</a>
           </article>
 
           <article id="buy-pro" class="price-card price-recommended">
             <span class="price-tier">Pro Shop</span>
-            <div class="price-figure">$499 <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
-            <p class="price-note">Perpetual offline license + 6 months free upgrades. Optional $299 for another 6 months anytime, regardless of when you bought.</p>
+            <div class="price-figure">$499 USD <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
+            <p class="price-note">Perpetual offline license + 6 months free upgrades. Optional $299 USD for another 6 months anytime, regardless of when you bought.</p>
             <ul class="price-features">
               <li><span>+</span><span>Unlimited multi-cabinet projects, sheets &amp; components</span></li>
               <li><span>+</span><span>Auto-Place, EMI crosstalk, multi-zone thermal &amp; PSU derating</span></li>
@@ -646,12 +576,12 @@
               <li><span>+</span><span>Brady, Phoenix, Weidmüller, Komax, Perforex &amp; nailboard</span></li>
               <li><span>+</span><span>Unlimited tablet Wireman Bench views + EN/FR PDF packs</span></li>
             </ul>
-            <a class="btn btn-primary" href="#buy-pro" data-checkout-sku="pro" data-checkout-test-label="Test Pro Shop Checkout ($499)">Buy Pro Shop ($499)</a>
+            <a class="btn btn-primary" href="#buy-pro" data-checkout-sku="pro" data-checkout-test-label="Test Pro Shop Checkout ($499 USD)">Buy Pro Shop ($499 USD)</a>
           </article>
 
           <article id="buy-team" class="price-card">
             <span class="price-tier">Shop Team (5+ Seats)</span>
-            <div class="price-figure">$1,999 <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
+            <div class="price-figure">$1,999 USD <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
             <p class="price-note">Perpetual offline team license for 5+ engineers + 1 full year of free upgrades and direct phone support.</p>
             <ul class="price-features">
               <li><span>+</span><span>Everything in Pro Shop for 5+ engineering seats</span></li>
@@ -660,19 +590,19 @@
               <li><span>+</span><span>One offline <code>klemcad.lic</code> key for your whole shop team</span></li>
               <li><span>+</span><span>Zero license servers; works 100% air-gapped forever</span></li>
             </ul>
-            <a class="btn btn-secondary" href="#buy-team" data-checkout-sku="team" data-checkout-test-label="Test Shop Team Checkout ($1,999)">Buy Shop Team ($1,999)</a>
+            <a class="btn btn-secondary" href="#buy-team" data-checkout-sku="team" data-checkout-test-label="Test Shop Team Checkout ($1,999 USD)">Buy Shop Team ($1,999 USD)</a>
           </article>
 
           <article class="price-card">
             <span class="price-tier">Maker Browser</span>
-            <div class="price-figure">$0 forever</div>
+            <div class="price-figure">$0 USD forever</div>
             <p class="price-note">Try real electrical checks in your browser on one cabinet with zero install, zero login, and zero server uploads.</p>
             <ul class="price-features">
               <li><span>+</span><span>Runs locally in your browser via WebAssembly</span></li>
-              <li><span>+</span><span>1 enclosure (up to 20 components)</span></li>
-              <li><span>+</span><span>Live wire, thermal, duct &amp; short-circuit checks</span></li>
-              <li><span>+</span><span>PDF schematic, BOM &amp; DXF cutout export</span></li>
-              <li><span>+</span><span>Local .ecad files stay on your own drive</span></li>
+              <li><span>+</span><span>1 enclosure (up to 48 components) in plain-text .klem syntax</span></li>
+              <li><span>+</span><span>Live wire, thermal, duct, clearance &amp; short-circuit checks</span></li>
+              <li><span>+</span><span>Instant PNG schematic, offline Assembly Bench HTML &amp; 3D STEP download</span></li>
+              <li><span>+</span><span>Share designs via URL; upgrade to Maker or Pro for local .ecad projects</span></li>
             </ul>
             <a class="btn btn-secondary" href="/live-editor/">Open Live Editor</a>
           </article>
@@ -680,8 +610,8 @@
 
         <div id="pricing-checkout-subactions" class="pricing-subactions" hidden>
           <span>Already own a KlemCAD license?</span>
-          <a href="#buy-upgrade" data-checkout-sku="upgrade_pro">Upgrade Maker to Pro Shop ($400)</a>
-          <a href="#pricing" data-checkout-sku="renew_pro">Extend Upgrades +6 Months ($49 Maker / $299 Pro Shop)</a>
+          <a href="#buy-upgrade" data-checkout-sku="upgrade_pro">Upgrade Maker to Pro Shop ($400 USD)</a>
+          <a href="#pricing" data-checkout-sku="renew_pro">Extend Upgrades +6 Months ($49 USD Maker / $299 USD Pro Shop)</a>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
@@ -698,9 +628,9 @@
             <tbody>
               <tr>
                 <th scope="row">Cost model</th>
-                <td>$99 one-time (+$49 / 6 mo optional)</td>
-                <td class="col-highlight">$499 one-time (or $1,999 for 5+ seats + 1 yr updates &amp; phone support)</td>
-                <td>$2,095 to $10,000+ / seat / year</td>
+                <td>$99 USD one-time (+$49 USD / 6 mo optional)</td>
+                <td class="col-highlight">$499 USD one-time (or $1,999 USD for 5+ seats + 1 yr updates &amp; phone support)</td>
+                <td>$2,095 to $10,000+ USD / seat / year</td>
               </tr>
               <tr>
                 <th scope="row">If you stop paying</th>
@@ -749,8 +679,8 @@
           <details open>
             <summary>How does the one-time perpetual license work?</summary>
             <div class="faq-body">
-              <p>You buy KlemCAD once ($99 for Maker, $499 for Pro Shop, or $1,999 for a 5+ seat Shop Team license) and own the version you purchase forever. Maker and Pro Shop include 6 months of free upgrades; Shop Team (5+ seats) includes 1 full year of free upgrades plus direct phone support.</p>
-              <p>After your upgrade window ends, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, you pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you originally bought or how long ago your window ended.</p>
+              <p>You buy KlemCAD once ($99 USD for Maker, $499 USD for Pro Shop, or $1,999 USD for a 5+ seat Shop Team license) and own the version you purchase forever. Maker and Pro Shop include 6 months of free upgrades; Shop Team (5+ seats) includes 1 full year of free upgrades plus direct phone support.</p>
+              <p>After your upgrade window ends, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, you pay a flat $49 USD (Maker) or $299 USD (Pro Shop) for another 6 months of upgrades, regardless of when you originally bought or how long ago your window ended.</p>
             </div>
           </details>
 
@@ -793,15 +723,15 @@
       <div class="container">
         <div class="cta-band">
           <div>
-            <span class="eyebrow">Coming in v1.0</span>
+            <span class="eyebrow">Audit Before You Buy</span>
             <h2 id="cta-heading">Want to test KlemCAD on two past panel builds?</h2>
             <p>
-              We work directly with independent CSA and UL 508A panel shops to dial in component libraries, label formats, and CNC cutout DXFs on real jobs before v1.0 release. No rip-and-replace required.
+              Open the free browser Live Editor to export a real schematic PNG, offline Assembly Bench HTML, and 3D STEP cabinet right now, or email two past BOM and wire-list CSVs to test KlemCAD side-by-side with your existing shop workflow.
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="mailto:contact@klemcad.com?subject=KlemCAD%20v1.0%20Pilot%20%2F%20Updates">Email contact@klemcad.com</a>
-            <a class="btn btn-secondary" href="#features">Review v1.0 Scope</a>
+            <a class="btn btn-primary" href="/live-editor/">Open Free Live Editor</a>
+            <a class="btn btn-secondary" href="mailto:contact@klemcad.com?subject=KlemCAD%20Panel%20Shop%20Evaluation">Email contact@klemcad.com</a>
           </div>
         </div>
       </div>
@@ -868,16 +798,16 @@
 
       <div id="lic-checkout-view">
         <div class="lic-tabs" role="group" aria-label="Select license plan">
-          <button type="button" class="lic-tab" data-plan="maker" aria-pressed="false">Maker ($99)</button>
-          <button type="button" class="lic-tab is-active" data-plan="pro" aria-pressed="true">Pro Shop ($499)</button>
-          <button type="button" class="lic-tab" data-plan="team" aria-pressed="false">Shop Team 5+ ($1,999)</button>
-          <button type="button" class="lic-tab" data-plan="upgrade_pro" aria-pressed="false">Upgrade ($400)</button>
+          <button type="button" class="lic-tab" data-plan="maker" aria-pressed="false">Maker ($99 USD)</button>
+          <button type="button" class="lic-tab is-active" data-plan="pro" aria-pressed="true">Pro Shop ($499 USD)</button>
+          <button type="button" class="lic-tab" data-plan="team" aria-pressed="false">Shop Team 5+ ($1,999 USD)</button>
+          <button type="button" class="lic-tab" data-plan="upgrade_pro" aria-pressed="false">Upgrade ($400 USD)</button>
           <button type="button" class="lic-tab" data-plan="renew_pro" aria-pressed="false">+6 Mo Upgrades</button>
         </div>
 
         <div id="lic-renew-subtoggle" class="lic-tabs" style="margin-block-start: 0.55rem;" hidden>
-          <button type="button" class="lic-tab" data-plan="renew_maker" aria-pressed="false">Maker Renewal ($49)</button>
-          <button type="button" class="lic-tab is-active" data-plan="renew_pro" aria-pressed="true">Pro Shop Renewal ($299)</button>
+          <button type="button" class="lic-tab" data-plan="renew_maker" aria-pressed="false">Maker Renewal ($49 USD)</button>
+          <button type="button" class="lic-tab is-active" data-plan="renew_pro" aria-pressed="true">Pro Shop Renewal ($299 USD)</button>
         </div>
 
         <div class="lic-summary" style="margin-block: 0.9rem;">
@@ -885,7 +815,7 @@
             <strong id="lic-summary-title">KlemCAD Pro Shop Perpetual License</strong>
             <p id="lic-summary-desc">Unlimited multi-cabinet projects, sheets, and parts + Auto-Place, EMI, thermal TRN, macros, PLC sync, CNC/Komax exports, and 6 months of free upgrades.</p>
           </div>
-          <span id="lic-summary-price" class="lic-summary-price">$499</span>
+          <span id="lic-summary-price" class="lic-summary-price">$499 USD</span>
         </div>
 
         <form id="lic-checkout-form" class="lic-form" novalidate>
@@ -917,7 +847,7 @@
           </div>
 
           <button type="submit" id="lic-submit-btn" class="btn btn-primary" style="inline-size: 100%;">
-            Continue to Stripe Checkout ($499)
+            Continue to Stripe Checkout ($499 USD)
           </button>
 
           <div id="lic-checkout-status" class="lic-status" role="status" aria-live="polite" hidden></div>

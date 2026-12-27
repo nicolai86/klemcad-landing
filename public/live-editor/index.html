@@ -29,12 +29,12 @@
   <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
 
-  <link rel="stylesheet" href="live-editor.css?v=1">
+  <link rel="stylesheet" href="live-editor.css?v=2">
   <script src="wasm-bridge.js?v=1" defer></script>
   <script src="renderer-schematic.js?v=1" defer></script>
   <script src="renderer-cabinet.js?v=1" defer></script>
   <script src="bench-export.js?v=1" defer></script>
-  <script src="live-editor.js?v=1" defer></script>
+  <script src="live-editor.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -107,7 +107,7 @@
         <button type="button" id="btn-dl-schematic" class="le-btn" title="Download high-resolution schematic PNG">Download Schematic</button>
         <button type="button" id="btn-dl-bench" class="le-btn" title="Download offline single-file Assembly Bench HTML checklist">Download Assembly Bench</button>
         <button type="button" id="btn-dl-cabinet" class="le-btn le-btn-primary" title="Download 3D cabinet assembly STEP file">Download Cabinet</button>
-        <a class="le-btn" href="../#pricing">Upgrade</a>
+        <button type="button" id="btn-upgrade" class="le-btn" title="Compare Free Live Editor, Maker ($99), and Pro Shop ($499)">Upgrade</button>
       </div>
     </header>
 
@@ -160,35 +160,58 @@
 
           <div class="le-tabpanel" role="tabpanel" id="panel-docs" aria-labelledby="tab-docs" hidden>
             <div class="docs-inner">
-              <p>Everything compiles locally in your browser using WebAssembly. No account and zero uploads.</p>
+              <div class="docs-hero-bar">
+                <p>Runs locally in your browser via WebAssembly. No account, no uploads, up to <strong>48 parts</strong> in one cabinet.</p>
+                <a class="le-btn le-btn-primary le-btn-sm" href="docs/" target="_blank" rel="noopener">Full Syntax Reference &rarr;</a>
+              </div>
 
-              <h3>1. Enclosure</h3>
-              <pre class="docs-code">enclosure CNC_CAB 600x800x260 nema 12 standoff 60 ambient 30C max_temp 55C sccr 5kA</pre>
-              <p>Dimensions are in millimeters (WxHxD). Set <code>standoff</code> for rear cavity routing.</p>
+              <h3>1. Enclosure &amp; Constants</h3>
+              <pre class="docs-code">enclosure CNC_CAB 600x800x260 nema 12 material steel standoff 60 ambient 30C max_temp 55C sccr 5kA
+let X_DL = 35
+let X_DR = 565</pre>
+              <p>Dimensions are in mm (WxHxD). Set <code>standoff</code> for rear-cavity routing or <code>material fiberglass</code> for non-conductive shells.</p>
 
               <h3>2. DIN Rails &amp; Wire Ducts</h3>
-              <pre class="docs-code">rail R_TOP at (70, 610) len 460 TS35x7.5
-duct D_TOP (35, 725) -&gt; (565, 725) 40x60 divided</pre>
-              <p>Add <code>divided</code> to separate power and signal wires inside one duct.</p>
+              <pre class="docs-code">rail R_TOP at (75, 610) len 450 TS35x7.5
+duct D_TOP (X_DL, 725) -&gt; (X_DR, 725) 50x80 divided</pre>
+              <p>Add <code>divided</code> to separate power and signal wires inside one duct. Crossing ducts auto-split into T-junctions.</p>
 
-              <h3>3. Place Parts</h3>
+              <h3>3. Custom Parts (<code>def</code>) &amp; Built-in <code>place</code></h3>
               <pre class="docs-code">place Q1 "Main Disconnect" as mpn:OT63F2 on R_TOP @ 10
+place CB1 "Breaker" as breaker(2, 10A) on R_TOP @ +12
 place PS24 "24V PSU" as psu(24VDC, 5A) on R_TOP @ +15
+place TB1 "I/O Strip" as tb(8) on R_MID @ 10
+bridge TB1[1..4]
 place ESTOP "E-Stop" 40x40x48 on door at (485, 600) cutout round(22.5) color #dc2626 {
   inward safety NC1_1, NC1_2
 }</pre>
-              <p>Use the <strong>Catalog</strong> tab to search built-in vendor parts and insert snippets at your cursor.</p>
+              <p>Built-ins: <code>breaker</code>, <code>psu</code>, <code>tb</code>, <code>dist_block</code>, <code>pe_bar</code>, <code>cpc</code>, <code>gland</code>, <code>bulkhead</code>, and <code>mpn:KEY</code>. Use the <strong>Catalog</strong> tab to insert parts at your cursor.</p>
 
-              <h3>4. Nets, Wires &amp; Shielded Cables</h3>
+              <h3>4. Nets, Bundles &amp; Shielded Cables</h3>
               <pre class="docs-code">net V24_P 24VDC 3A control 16AWG thhn blue
-PS24.+24V -&gt; CSMIO.+24V : V24_P
-cable CBL_X1 "X1 Motor" od 10.5 bend 25 double_shield clamp360 -&gt; PE_STAR {
+net ETH_NET 5VDC 0.1A comm 24AWG stp blue direct
+PS24.+24V -&gt; TB1.1 -&gt; CSMIO.+24V : V24_P
+cable CBL_X1 "X1 Motor" od 10.5 bend 20 double_shield clamp360 -&gt; PE_STAR {
   DRV_X1.{A+, A-, B+, B-} -&gt; J_X1.P[1..4] : MOT_DRV.*
 }</pre>
-              <p>Add <code>rear</code> or <code>direct</code> on a net to control duct vs. rear-cavity routing.</p>
+              <p>Routing modes on nets: <code>front</code> (default), <code>rear</code> (behind backplate), or <code>direct</code> (free-air patch).</p>
 
-              <h3>5. Keyboard Shortcuts</h3>
-              <p><code>Ctrl/Cmd + Enter</code> runs an immediate check. <code>Tab</code> inserts two spaces in the editor. Drag the split bars to resize panes.</p>
+              <h3>5. Share Links &amp; Shortcuts</h3>
+              <p>Prefill with <code>?sample=cnc-plasma|vfd-starter|safety-24v</code>, <code>?code=</code>, <code>?z=</code>, <code>?split=42,50</code>, or <code>?preview=backplate</code>.</p>
+              <p><code>Ctrl/Cmd + Enter</code> checks immediately. <code>Tab</code> inserts two spaces. Click any diagnostic row to jump to its line.</p>
+
+              <div class="docs-editions-card">
+                <div class="docs-editions-head">
+                  <strong>Compare Editions</strong>
+                  <a href="docs/#editions" target="_blank" rel="noopener">Full matrix &rarr;</a>
+                </div>
+                <ul class="docs-editions-list">
+                  <li><strong>Free (Browser):</strong> 1 enclosure, up to 48 parts, <code>.klem</code> text, Passes 1 to 6, PNG, Bench HTML, and STEP downloads.</li>
+                  <li><strong>Maker ($99 one-time):</strong> Offline desktop app, saves <code>.ecad</code> files, 1 sheet, under 30 parts, drag-and-drop 2D/3D + Wireman Bench, ductless tie-mount looms, hinge flex &amp; tool access, DXF/BOM/PDF.</li>
+                  <li><strong>Pro Shop ($499 one-time):</strong> Unlimited sheets, parts &amp; enclosures, EMI crosstalk simulation, airflow &amp; fan sizing, joint optimal auto-layout, margin heatmaps &amp; 3D barrier creepage, Smart Mode, Komax/Perforex/ECLASS/RiTherm, and 66-tool MCP server.</li>
+                </ul>
+                <button type="button" id="btn-upgrade-docs" class="le-btn le-btn-sm">Compare &amp; Upgrade</button>
+              </div>
             </div>
           </div>
         </div>
@@ -261,6 +284,76 @@ cable CBL_X1 "X1 Motor" od 10.5 bend 25 double_shield clamp360 -&gt; PE_STAR {
       </section>
     </main>
   </div>
+
+  <dialog id="upgrade-dialog" class="upgrade-dialog" closedby="any" aria-labelledby="upgrade-dialog-title">
+    <div class="upgrade-head">
+      <div>
+        <h1 id="upgrade-dialog-title">Free Live Editor vs. Maker vs. Pro Shop</h1>
+        <p>Start free in the browser. Buy desktop once and own it forever offline (no forced subscription). All prices in USD.</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="le-btn le-btn-sm" aria-label="Close upgrade comparison" autofocus>Close</button>
+      </form>
+    </div>
+
+    <div class="upgrade-table-wrap" tabindex="0" role="region" aria-labelledby="upgrade-table-cap">
+      <table class="upgrade-table">
+        <caption id="upgrade-table-cap" class="visually-hidden">Comparison of Free Browser Live Editor, Maker Desktop ($99 USD), and Pro Shop Desktop ($499 USD)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Free Browser ($0 USD)</th>
+            <th scope="col">Maker ($99 USD one-time)</th>
+            <th scope="col" class="is-pro">Pro Shop ($499 USD one-time)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Size &amp; sheets</th>
+            <td data-col="Free Browser">1 enclosure, up to 48 parts</td>
+            <td data-col="Maker">1 enclosure, 1 sheet, under 30 parts</td>
+            <td data-col="Pro Shop" class="is-pro">Unlimited enclosures, sheets &amp; parts</td>
+          </tr>
+          <tr>
+            <th scope="row">Editor &amp; files</th>
+            <td data-col="Free Browser">Text <code>.klem</code> syntax, URL share links (no <code>.ecad</code> save)</td>
+            <td data-col="Maker">Offline app, saves <code>.ecad</code>, drag-and-drop 2D/3D + Wireman Bench</td>
+            <td data-col="Pro Shop" class="is-pro">All Maker features + Smart Mode Auto-Manage</td>
+          </tr>
+          <tr>
+            <th scope="row">Checks &amp; physics</th>
+            <td data-col="Free Browser">Basic Passes 1 to 6 (ERC, clearance, duct, bend, SCCR, thermal, ampacity)</td>
+            <td data-col="Maker">Full core checks, ductless tie-mount looms, door hinge flex &amp; 3D tool access</td>
+            <td data-col="Pro Shop" class="is-pro">EMI crosstalk simulation, airflow &amp; fan sizing, margin heatmaps &amp; 3D barrier creepage</td>
+          </tr>
+          <tr>
+            <th scope="row">Layout &amp; automation</th>
+            <td data-col="Free Browser">Explicit coordinates only</td>
+            <td data-col="Maker">Manual interactive layout</td>
+            <td data-col="Pro Shop" class="is-pro">Joint optimal auto-layout (heat/EMI/voltage zones) &amp; 66-tool MCP server</td>
+          </tr>
+          <tr>
+            <th scope="row">Exports</th>
+            <td data-col="Free Browser">PNG schematic, offline Bench HTML, 3D STEP</td>
+            <td data-col="Maker">DXF cutouts, BOM, wire list, PDF shop drawings</td>
+            <td data-col="Pro Shop" class="is-pro">Komax, Perforex, ECLASS, RiTherm, label printers &amp; PLC sync</td>
+          </tr>
+          <tr>
+            <th scope="row">Upgrades</th>
+            <td data-col="Free Browser">Always free in browser</td>
+            <td data-col="Maker">6 months free (+$49 USD optional)</td>
+            <td data-col="Pro Shop" class="is-pro">6 months free (+$299 USD optional); Team 5+ seats $1,999 USD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="upgrade-actions">
+      <a class="le-btn" href="docs/#editions" target="_blank" rel="noopener">Full Docs Matrix</a>
+      <a class="le-btn" href="../#buy-maker">Buy Maker ($99 USD)</a>
+      <a class="le-btn le-btn-primary" href="../#buy-pro">Buy Pro Shop ($499 USD)</a>
+    </div>
+  </dialog>
 
   <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
     <strong>Loading KlemCAD engine...</strong>

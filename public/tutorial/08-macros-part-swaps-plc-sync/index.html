@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Lesson 08: Circuit Macros, Part Swaps &amp; PLC Sync | KlemCAD</title>
+  <meta name="description" content="Stamp VFD circuit macros, swap backordered parts with guided pin remapping, and sync PLC tags with TIA Portal (.aml) and Studio 5000 (.L5X).">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://klemcad.com/tutorial/08-macros-part-swaps-plc-sync/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://klemcad.com/tutorial/08-macros-part-swaps-plc-sync/">
+  <meta property="og:title" content="Lesson 08: Circuit Macros, Part Swaps &amp; PLC Sync | KlemCAD">
+  <meta property="og:description" content="Reuse parametric VFD feeder macros, swap backordered SKUs with automatic pin remapping, and sync PLC tags with Siemens TIA Portal and Rockwell Studio 5000.">
+  <meta property="og:image" content="https://klemcad.com/images/tutorial-08-macros-plc-sync.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="KlemCAD PLC Tag and Address Sync preview diff for Siemens TIA Portal AutomationML">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lesson 08: Circuit Macros, Part Swaps &amp; PLC Sync | KlemCAD">
+  <meta name="twitter:description" content="Stamp VFD macros, swap backordered parts with pin remapping, and sync PLC tags with TIA Portal (.aml) and Studio 5000 (.L5X).">
+  <meta name="twitter:image" content="https://klemcad.com/images/tutorial-08-macros-plc-sync.png">
+  <meta name="twitter:image:alt" content="KlemCAD PLC Tag and Address Sync preview diff for Siemens TIA Portal AutomationML">
+
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KlemCAD", "item": "https://klemcad.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://klemcad.com/tutorial/" },
+          { "@type": "ListItem", "position": 3, "name": "Lesson 08: Circuit Macros, Part Swaps & PLC Sync", "item": "https://klemcad.com/tutorial/08-macros-part-swaps-plc-sync/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Stamp Circuit Macros, Swap Backordered Parts, and Sync PLC Tags in KlemCAD",
+        "description": "Reuse parametric VFD feeder circuits, replace unavailable SKUs with guided pin remapping, and run two-way PLC tag sync with TIA Portal and Studio 5000.",
+        "step": [
+          { "@type": "HowToStep", "name": "Stamp a parametric circuit macro", "text": "Open Parts then Stamp Macro, pick a circuit such as 480V VFD Motor Feeder, choose a motor power variant (2.2 kW, 5.5 kW, or 7.5 kW), and place it on a schematic sheet." },
+          { "@type": "HowToStep", "name": "Sync PLC tags with TIA Portal or Studio 5000", "text": "Open File then Import PLC Sync (.aml / .L5X), upload your AutomationML or L5X file, review the read-only diff table, and click Apply Updates in one undoable step." },
+          { "@type": "HowToStep", "name": "Swap a backordered part with guided pin remapping", "text": "Select a device like VFD1, click Replace Part in the inspector (or press ; r p), pick an alternate SKU, verify the footprint/SCCR delta and pin map, and apply the swap." }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#previews">Previews</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/tutorial/" aria-current="page" class="target-current">Tutorials</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a class="nav-cta" href="/#pricing">See Pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li aria-current="page">Lesson 08</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Track C · Lesson 08 · 8 min</span>
+        <h1>Reusable Circuit Macros, Part Swaps &amp; PLC Tag Sync.</h1>
+        <p class="lead">
+          Stop redrawing the same VFD feeder on every job or retyping PLC tags from spreadsheets. Stamp sized circuit blocks, replace backordered drives with guided pin mapping, and pull tag updates straight from Siemens TIA Portal and Rockwell Studio 5000.
+        </p>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-live">Live Now</span>
+          <span class="tut-badge is-std">AutomationML (.aml)</span>
+          <span class="tut-badge is-std">Studio 5000 (.L5X)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Lesson navigation">
+        <div class="tut-sidebar-title">On this page</div>
+        <ul class="tut-toc-list">
+          <li><a href="#macros">1. Stamp sized circuit macros</a></li>
+          <li><a href="#plc-sync">2. Sync PLC tags (.aml / .L5X)</a></li>
+          <li><a href="#part-swap">3. Swap backordered parts</a></li>
+          <li><a href="#checks">4. What KlemCAD checks</a></li>
+        </ul>
+
+        <div class="tut-sidebar-title">All 12 live lessons</div>
+        <ul class="tut-lesson-nav">
+          <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
+          <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
+          <li><a href="/tutorial/03-3d-routing-and-wire-sizing/">03. 3D Routing &amp; Wire Sizing</a></li>
+          <li><a href="/tutorial/04-terminals-and-bench-mode/">04. Terminals &amp; Bench Mode</a></li>
+          <li><a href="/tutorial/05-multi-cabinet-emi-routing/">05. Multi-Cabinet EMI</a></li>
+          <li><a href="/tutorial/06-multi-sheet-schematics/">06. Multi-Sheet Schematics</a></li>
+          <li><a href="/tutorial/07-pdf-packages-and-safety-gate/">07. PDF Packages &amp; Gate</a></li>
+          <li><a href="/tutorial/08-macros-part-swaps-plc-sync/" aria-current="page">08. Macros, Swaps &amp; PLC Sync</a></li>
+          <li><a href="/tutorial/09-rear-routing-looms-bulkheads/">09. Rear Routing &amp; Looms</a></li>
+          <li><a href="/tutorial/10-revisions-harnesses-shop-exports/">10. Revisions &amp; Harnesses</a></li>
+          <li><a href="/tutorial/11-pro-physics-emi-thermal-autolayout/">11. Pro Physics &amp; Thermal</a></li>
+          <li><a href="/tutorial/12-smart-mode-and-browser-live-editor/">12. Smart Mode &amp; Live Editor</a></li>
+        </ul>
+      </aside>
+
+      <article class="tut-article">
+        <div class="tut-outcome">
+          <strong>What you walk away with</strong>
+          <p>A panel updated with sized VFD feeder macros, verified split PLC I/O tags synced directly with your controls team's `.aml` or `.L5X` file, and a safe alternate-drive swap with every wire, footprint, and rating checked automatically.</p>
+        </div>
+
+        <section id="macros" class="tut-section" tabindex="-1">
+          <h2>1. Stamp reusable VFD and feeder macros in seconds</h2>
+          <p>
+            Most control cabinets repeat the same building blocks: a 480V VFD feeder, a 24VDC power supply, or a safety relay loop. Instead of copy-pasting lines and fixing tag collisions by hand, open <strong>Parts &rarr; Stamp Macro</strong> and drop in a portable <code>.ecad_macro</code> file.
+          </p>
+          <ol class="tut-steps">
+            <li>
+              <strong>Pick the circuit variant</strong>
+              <p>Select <strong>480V VFD Motor Feeder</strong> and choose a motor size such as <code>2.2kW</code>, <code>5.5kW</code>, or <code>7.5kW</code>. KlemCAD swaps the drive SKU and motor feeder wire gauge (for example <code>12 AWG</code> for 5.5 kW or <code>10 AWG</code> for 7.5 kW) automatically.</p>
+            </li>
+            <li>
+              <strong>Connect cleanly to existing buses</strong>
+              <p>Shared power rails like <code>L1_FEED</code>, <code>L2_FEED</code>, <code>L3_FEED</code>, and <code>PE</code> attach directly to your panel's main bus instead of cloning duplicate nets. Each stamp lands as one undoable step in the timeline bar.</p>
+            </li>
+            <li>
+              <strong>Keep split PLC blocks complete</strong>
+              <p>In <code>split_plc_16pt.ecad</code>, a 16-point PLC splits across Sheet 2 (power pins <code>24V+</code>, <code>0V</code>, <code>PE</code>), Sheet 4 (inputs <code>DI0..DI7</code>), and Sheet 5 (outputs <code>DO0..DO7</code>). KlemCAD tracks all three slices so no terminal gets forgotten or wired twice.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="plc-sync" class="tut-section" tabindex="-1">
+          <h2>2. Sync PLC tags with TIA Portal and Studio 5000</h2>
+          <p>
+            When your controls programmer renames I/O tags mid-build, typing changes into both the PLC software and the schematic invites bench mistakes. Open <strong>File &rarr; Import PLC Sync (.aml / .L5X)</strong> to review every change before committing.
+          </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>PLC Tag &amp; Address Sync (AutomationML Preview Diff)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial-08-macros-plc-sync.png" target="_blank" rel="noopener" aria-label="Open full-size PLC Tag and Address Sync screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial-08-macros-plc-sync.webp">
+                    <img src="/images/tutorial-08-macros-plc-sync.png" alt="KlemCAD PLC Tag and Address Sync modal showing sample_tia_portal.aml diff preview with 4 Updated rows and 1 Unchanged row for PLC1 DI0 through DO1, plus Export AutomationML (.aml), Export Studio 5000 (.L5X), and Apply Updates buttons" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Preview before modifying a single sheet:</strong> Uploading <code>sample_tia_portal.aml</code> produces a read-only diff showing exact tag counts (<code>Unchanged: 1 · Updated: 4 · Ambiguous: 0 · Invalid: 0</code>) so you confirm every rename before clicking <strong>Apply Updates</strong>.
+            </figcaption>
+          </figure>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Upload .aml or .L5X and click Preview Changes</strong>
+              <p>Previewing does not change your project. Every channel row displays its status (<code>Updated</code>, <code>Unchanged</code>, <code>Added</code>, or <code>Ambiguous</code>), device tag, terminal, PLC address (<code>I0.0</code>, <code>Q0.1</code>), current tag, and incoming tag.</p>
+            </li>
+            <li>
+              <strong>Apply in one click or round-trip back out</strong>
+              <p>Click <strong>Apply Updates</strong> to update all schematic PLC slices, the right-pane <strong>PLC I/O</strong> tab, and <kbd>Ctrl</kbd>+<kbd>K</kbd> search at once. You can also click <strong>Export AutomationML (.aml)</strong> or <strong>Export Studio 5000 (.L5X)</strong> to send updated panel tags back to the programmer.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="part-swap" class="tut-section" tabindex="-1">
+          <h2>3. Swap backordered parts without rewiring by hand</h2>
+          <p>
+            Lead times change after drawings go out. When an Allen-Bradley <code>25B-D6P0N104</code> drive is backordered and you need to substitute a Yaskawa <code>CIMR-VU4A0007BAA</code>, select <code>VFD1</code> and click <strong>Replace Part...</strong> in the inspector (or press the keyboard chord <kbd>;</kbd> <kbd>r</kbd> <kbd>p</kbd>).
+          </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Replace Part Dialog with Footprint Delta &amp; Pin Remap</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial-08-part-swap.png" target="_blank" rel="noopener" aria-label="Open full-size Replace Part dialog screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial-08-part-swap.webp">
+                    <img src="/images/tutorial-08-part-swap.png" alt="KlemCAD Replace Part modal for VFD1 comparing Allen-Bradley 25B-D6P0N104 against Yaskawa CIMR-VU4A0007BAA with +25 mm width warning, +5.0 W heat loss, +35.0 kA SCCR delta, and Pin Reassignment table showing Alias match and Exact match badges" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Catch width and heat surprises before approving the substitute:</strong> The dialog compares footprint (<code>+25x0 mm</code>), heat loss (<code>+5.0 W</code>), and SCCR (<code>+35.0 kA</code>), then automatically matches <code>L1/L2/L3</code> to <code>R/S/T</code> and <code>U/V/W</code> to <code>T1/T2/T3</code>.
+            </figcaption>
+          </figure>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Filter and pick an alternate SKU</strong>
+              <p>Type a manufacturer, MPN, or category in the Replacement SKU filter box. KlemCAD warns you in amber right away if the replacement is wider or deeper than the original part.</p>
+            </li>
+            <li>
+              <strong>Verify every pin match and apply</strong>
+              <p>Wired terminals show green <code>Exact match</code> or <code>Alias match</code> badges. Applying updates all 7 connected wires, the schematic symbol pins, the DIN-rail footprint, and the BOM in one undoable step.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="checks" class="tut-section" tabindex="-1">
+          <h2>4. What KlemCAD checks automatically</h2>
+          <div class="tut-callout is-check">
+            <span class="tut-callout-title">Built-in safeguards in this workflow</span>
+            <ul>
+              <li><strong>No orphaned PLC pins:</strong> Split PLC symbols across sheets stay verified so power pins and spare I/O points cannot slip off the drawings.</li>
+              <li><strong>Single-step Undo on swaps and syncs:</strong> Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> after a bulk tag import or VFD replacement to roll back every wire, pin, and rating cleanly.</li>
+              <li><strong>Rail clearance re-checked right away:</strong> A wider substitute immediately triggers a physical check if it runs out of DIN rail or crowds adjacent breakers.</li>
+            </ul>
+          </div>
+          <p class="tut-note">Need Pro features like circuit macros, guided part swaps, and PLC sync on your shop bench? See <a href="https://klemcad.com/#pricing">KlemCAD Pro Shop ($499 USD one-time)</a>.</p>
+        </section>
+
+        <nav class="tut-pager" aria-label="Lesson pagination">
+          <a href="/tutorial/07-pdf-packages-and-safety-gate/">
+            <span>Previous Lesson</span>
+            <strong>&larr; 07. PDF Packages &amp; Gate</strong>
+          </a>
+          <a class="is-next" href="/tutorial/09-rear-routing-looms-bulkheads/">
+            <span>Next Lesson</span>
+            <strong>09. Rear Routing &amp; Looms &rarr;</strong>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:contact@klemcad.com">contact@klemcad.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p class="footer-origin">Made with love in Canada.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
