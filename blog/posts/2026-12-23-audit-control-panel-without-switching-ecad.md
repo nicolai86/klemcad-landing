@@ -73,7 +73,7 @@ Even before you draw a single schematic sheet in KlemCAD, importing a BOM and wi
 | **Backplate & Closed-Door Clearance** | Unplaced internal parts (`PHYS-005`), VFD airflow keep-outs (`PHYS-003`), and door-mounted hardware hitting backplate parts when closed (`PHYS-006`). | UL 508A, CSA C22.2 No. 14 / No. 286 |
 | **Wire Routing, Duct Fill & Sizing** | Overfilled ducts, tight bend radii (`DUCT-005`), and undersized wire gauges relative to current load and routed cut length. | NFPA 79, CEC/NEC |
 
-If a part is missing from the built-in 160-part starter library (covering common Phoenix Contact, Eaton, Allen-Bradley, and Siemens parts plus standard enclosures, DIN rail, and duct), you can author it locally in under two minutes from the datasheet, bulk-import your shop's top parts via CSV (with presets for standard exports, DigiKey, AutomationDirect, and ERP sheets), or load vendor eCl@ss XML and `.edz` packages offline.
+If a part is missing from the built-in part starter library (covering common Phoenix Contact, Eaton, Allen-Bradley, and Siemens parts plus standard enclosures, DIN rail, and duct), you can author it locally in under two minutes from the datasheet, bulk-import your shop's top parts via CSV (with presets for standard exports, DigiKey, AutomationDirect, and ERP sheets), or load vendor eCl@ss XML and `.edz` packages offline.
 
 ## Shop outputs you can hand straight to fabrication
 
