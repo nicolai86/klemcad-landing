@@ -22,6 +22,7 @@ export const SKU_CATALOG = Object.freeze({
     tier: 'maker',
     action: 'buy',
     seats: 2,
+    upgradeMonths: 6,
     maxSheets: 1,
     maxComponents: 29,
     maxEnclosures: 1,
@@ -39,6 +40,7 @@ export const SKU_CATALOG = Object.freeze({
     tier: 'pro',
     action: 'buy',
     seats: 3,
+    upgradeMonths: 6,
     maxSheets: null,
     maxComponents: null,
     maxEnclosures: null,
@@ -51,11 +53,30 @@ export const SKU_CATALOG = Object.freeze({
     needsExisting: false,
     requiredExistingTier: null,
   }),
+  team: Object.freeze({
+    sku: 'team',
+    tier: 'pro',
+    action: 'buy',
+    seats: 5,
+    upgradeMonths: 12,
+    maxSheets: null,
+    maxComponents: null,
+    maxEnclosures: null,
+    amountCents: 199900,
+    priceEnvVar: 'STRIPE_PRICE_TEAM',
+    productName: 'KlemCAD Shop Team (5+ Seats) Perpetual License',
+    description:
+      'One-time perpetual offline license for 5+ engineering seats with everything in Pro Shop, 1 full year of free software upgrades, and direct phone support.',
+    displayTier: 'KlemCAD Shop Team (5+ Seats)',
+    needsExisting: false,
+    requiredExistingTier: null,
+  }),
   upgrade_pro: Object.freeze({
     sku: 'upgrade_pro',
     tier: 'pro',
     action: 'upgrade',
     seats: 3,
+    upgradeMonths: 6,
     maxSheets: null,
     maxComponents: null,
     maxEnclosures: null,
@@ -73,6 +94,7 @@ export const SKU_CATALOG = Object.freeze({
     tier: 'maker',
     action: 'renew',
     seats: 2,
+    upgradeMonths: 6,
     maxSheets: 1,
     maxComponents: 29,
     maxEnclosures: 1,
@@ -90,6 +112,7 @@ export const SKU_CATALOG = Object.freeze({
     tier: 'pro',
     action: 'renew',
     seats: 3,
+    upgradeMonths: 6,
     maxSheets: null,
     maxComponents: null,
     maxEnclosures: null,
@@ -410,7 +433,8 @@ export async function buildDeterministicLicensePayloadFromStripeSession(
       upgradeBaseDate = prevRaw;
     }
   }
-  const upgradeUntilDate = addUtcMonths(upgradeBaseDate, UPGRADE_WINDOW_MONTHS);
+  const upgradeMonths = skuDef.upgradeMonths ?? UPGRADE_WINDOW_MONTHS;
+  const upgradeUntilDate = addUtcMonths(upgradeBaseDate, upgradeMonths);
 
   const holderEmail = String(
     session?.customer_details?.email ||

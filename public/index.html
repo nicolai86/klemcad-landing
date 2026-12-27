@@ -23,9 +23,9 @@
   <meta name="twitter:title" content="KlemCAD: Control Panel ECAD Checked to CSA and UL 508A">
   <meta name="twitter:description" content="One-time license control panel ECAD with live SCCR, thermal, duct-fill, and wiring checks. Free single-cabinet builder in your browser.">
 
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script src="site.js?v=3" defer></script>
-  <script src="checkout.js?v=2" defer></script>
+  <script src="checkout.js?v=3" defer></script>
 
   <script type="application/ld+json">
   {
@@ -60,6 +60,13 @@
             "price": "499",
             "priceCurrency": "USD",
             "description": "One-time $499 perpetual offline license for macOS, Windows, and Linux with unlimited sheets, components, and enclosures, Auto-Place, EMI crosstalk, multi-zone thermal and PSU derating, macros, PLC sync, CNC/Komax/Perforex exports, and 6 months of free upgrades (optional $299 6-month upgrade passes anytime)."
+          },
+          {
+            "@type": "Offer",
+            "name": "Shop Team (5+ Seats) Perpetual License",
+            "price": "1999",
+            "priceCurrency": "USD",
+            "description": "One-time $1,999 perpetual offline license for 5+ engineering seats with everything in Pro Shop, 1 full year of free upgrades and rule updates, and direct phone support."
           }
         ],
         "featureList": [
@@ -81,7 +88,7 @@
             "name": "How does the one-time perpetual license work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You buy KlemCAD once ($99 Maker or $499 Pro Shop) and own the version you purchase forever. Every desktop license includes 6 months of free upgrades and new rule updates. After those 6 months, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you bought or how long ago your window ended."
+              "text": "You buy KlemCAD once ($99 Maker, $499 Pro Shop, or $1,999 Shop Team for 5+ seats) and own the version you purchase forever. Maker and Pro Shop include 6 months of free upgrades; Shop Team (5+ seats) includes 1 full year of free upgrades plus direct phone support. After your upgrade window ends, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you bought."
             }
           },
           {
@@ -626,6 +633,20 @@
             <a class="btn btn-primary" href="#early-access" data-checkout-sku="pro" data-checkout-test-label="Test Pro Shop Checkout ($499)">Get Launch Notice</a>
           </article>
 
+          <article id="buy-team" class="price-card">
+            <span class="price-tier">Shop Team (5+ Seats)</span>
+            <div class="price-figure">$1,999 <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
+            <p class="price-note">Perpetual offline team license for 5+ engineers + 1 full year of free upgrades and direct phone support.</p>
+            <ul class="price-features">
+              <li><span>+</span><span>Everything in Pro Shop for 5+ engineering seats</span></li>
+              <li><span>+</span><span>1 full year of free upgrades &amp; rule updates included</span></li>
+              <li><span>+</span><span>Direct phone support for engineering &amp; shop onboarding</span></li>
+              <li><span>+</span><span>One offline <code>klemcad.lic</code> key for your whole shop team</span></li>
+              <li><span>+</span><span>Zero license servers; works 100% air-gapped forever</span></li>
+            </ul>
+            <a class="btn btn-secondary" href="#early-access" data-checkout-sku="team" data-checkout-test-label="Test Shop Team Checkout ($1,999)">Get Launch Notice</a>
+          </article>
+
           <article class="price-card">
             <span class="price-tier">Maker Browser</span>
             <div class="price-figure">$0 forever</div>
@@ -662,7 +683,7 @@
               <tr>
                 <th scope="row">Cost model</th>
                 <td>$99 one-time (+$49 / 6 mo optional)</td>
-                <td class="col-highlight">$499 one-time (+$299 / 6 mo optional)</td>
+                <td class="col-highlight">$499 one-time (or $1,999 for 5+ seats + 1 yr updates &amp; phone support)</td>
                 <td>$2,095 to $10,000+ / seat / year</td>
               </tr>
               <tr>
@@ -712,8 +733,8 @@
           <details open>
             <summary>How does the one-time perpetual license work?</summary>
             <div class="faq-body">
-              <p>You buy KlemCAD once ($99 for Maker or $499 for Pro Shop) and own the version you purchase forever. Every desktop license includes 6 months of free upgrades and new rule updates.</p>
-              <p>After those 6 months, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, you pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you originally bought or how long ago your window ended.</p>
+              <p>You buy KlemCAD once ($99 for Maker, $499 for Pro Shop, or $1,999 for a 5+ seat Shop Team license) and own the version you purchase forever. Maker and Pro Shop include 6 months of free upgrades; Shop Team (5+ seats) includes 1 full year of free upgrades plus direct phone support.</p>
+              <p>After your upgrade window ends, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, you pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you originally bought or how long ago your window ended.</p>
             </div>
           </details>
 
@@ -832,6 +853,7 @@
         <div class="lic-tabs" role="group" aria-label="Select license plan">
           <button type="button" class="lic-tab" data-plan="maker" aria-pressed="false">Maker ($99)</button>
           <button type="button" class="lic-tab is-active" data-plan="pro" aria-pressed="true">Pro Shop ($499)</button>
+          <button type="button" class="lic-tab" data-plan="team" aria-pressed="false">Shop Team 5+ ($1,999)</button>
           <button type="button" class="lic-tab" data-plan="upgrade_pro" aria-pressed="false">Upgrade ($400)</button>
           <button type="button" class="lic-tab" data-plan="renew_pro" aria-pressed="false">+6 Mo Upgrades</button>
         </div>

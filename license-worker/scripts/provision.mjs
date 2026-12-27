@@ -646,6 +646,7 @@ async function provisionStripeCatalogAndWebhook({
       priceIds: {
         STRIPE_PRICE_MAKER: 'price_dry_run_maker',
         STRIPE_PRICE_PRO: 'price_dry_run_pro',
+        STRIPE_PRICE_TEAM: 'price_dry_run_team',
         STRIPE_PRICE_UPGRADE_PRO: 'price_dry_run_upgrade_pro',
         STRIPE_PRICE_RENEW_MAKER: 'price_dry_run_renew_maker',
         STRIPE_PRICE_RENEW_PRO: 'price_dry_run_renew_pro',

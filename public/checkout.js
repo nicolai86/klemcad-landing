@@ -99,6 +99,17 @@
       stampTier: 'Pro Shop',
       needsExisting: false,
     },
+    team: {
+      sku: 'team',
+      tier: 'pro',
+      action: 'buy',
+      priceLabel: '$1,999',
+      title: 'KlemCAD Shop Team (5+ Seats) Perpetual License',
+      desc: 'One-time perpetual offline team license for 5+ engineers with everything in Pro Shop, 1 full year of free upgrades, and direct phone support.',
+      cta: 'Continue to Stripe Checkout ($1,999)',
+      stampTier: 'Shop Team (5+ Seats)',
+      needsExisting: false,
+    },
     upgrade_pro: {
       sku: 'upgrade_pro',
       tier: 'pro',
@@ -541,6 +552,7 @@
   const HASH_TO_PLAN = {
     '#buy-maker': 'maker',
     '#buy-pro': 'pro',
+    '#buy-team': 'team',
     '#buy-upgrade': 'upgrade_pro',
   };
 

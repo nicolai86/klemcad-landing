@@ -350,6 +350,41 @@ test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and re
   );
   assert.equal(okRenewPro.status, 200);
   assert.equal(capturedStripeBodies[3].get('line_items[0][price_data][unit_amount]'), '29900');
+
+  // 6. team (5+ seats, $1,999 one-time, 12 months upgrades + phone support)
+  const teamRes = await worker.fetch(
+    new Request('https://license.klemcad.com/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sku: 'team',
+        name: 'Prairie Panel Builders',
+        email: 'ops@prairiepanels.ca',
+      }),
+    }),
+    env
+  );
+  assert.equal(teamRes.status, 200);
+  assert.equal(capturedStripeBodies[4].get('line_items[0][price_data][unit_amount]'), '199900');
+  assert.equal(capturedStripeBodies[4].get('metadata[sku]'), 'team');
+  assert.equal(capturedStripeBodies[4].get('metadata[tier]'), 'pro');
+
+  const teamPayload = await buildDeterministicLicensePayloadFromStripeSession({
+    id: 'cs_live_team_5plus_test',
+    livemode: true,
+    created: 1798243200, // 2026-12-26
+    payment_status: 'paid',
+    customer_email: 'ops@prairiepanels.ca',
+    metadata: {
+      sku: 'team',
+      shop_name: 'Prairie Panel Builders',
+    },
+  });
+  assert.equal(teamPayload.tier, 'pro');
+  assert.equal(teamPayload.seats, 5);
+  assert.equal(teamPayload.issued_at, '2026-12-26');
+  assert.equal(teamPayload.upgrade_until, '2027-12-26');
+  assert.equal(teamPayload.permissions.allowMcpServer, true);
 });
 
 test('GET /claim & POST /webhook/stripe mint identical deterministic klemcad.lic and send Resend attachment', async () => {

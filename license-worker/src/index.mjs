@@ -97,7 +97,14 @@ export function buildLicenseEmailContent({ payload, token, skuDef, sessionId, si
   const upgradeDate = String(payload.upgrade_until || '').slice(0, 10);
   const testQuery = isTestMode ? 'stripe_env=test&' : '';
   const claimUrl = `${siteOrigin.replace(/\/+$/, '')}/?${testQuery}claim_session_id=${encodeURIComponent(sessionId)}#pricing`;
-  const seatsLabel = `${payload.seats} shop computer${payload.seats === 1 ? '' : 's'}`;
+  const seatsLabel =
+    skuDef.sku === 'team'
+      ? '5+ shop computers (Shop Team license)'
+      : `Up to ${payload.seats} shop computer${payload.seats === 1 ? '' : 's'}`;
+  const supportLine =
+    skuDef.sku === 'team'
+      ? 'Direct phone support included (reply to this email to connect with engineering)'
+      : 'Email support included';
 
   const subject = `Your ${displayTier} Perpetual Offline License (${LICENSE_FILENAME})`;
 
@@ -109,8 +116,9 @@ export function buildLicenseEmailContent({ payload, token, skuDef, sessionId, si
     `License Summary`,
     `  Licensee       : ${stampPreview}`,
     `  Edition        : ${displayTier} (Perpetual, never expires)`,
-    `  Activations    : Up to ${seatsLabel} (honor system, zero phone-home)`,
+    `  Activations    : ${seatsLabel} (honor system, zero phone-home)`,
     `  Upgrades Window: Included through ${upgradeDate} (perpetual fallback on builds dated on or before ${upgradeDate})`,
+    `  Support        : ${supportLine}`,
     ``,
     `Activate Offline in 3 Steps:`,
     `  1. Save ${LICENSE_FILENAME} alongside your panel job backups so you always have a copy.`,
@@ -144,8 +152,9 @@ export function buildLicenseEmailContent({ payload, token, skuDef, sessionId, si
     <div style="background:#0c1017;border:1px solid #374151;border-radius:8px;padding:14px 16px;margin-bottom:20px;font-size:14px;">
       <div style="color:#10b981;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;margin-bottom:8px;">${escapeHtml(stampPreview)}</div>
       <div style="color:#d1d5db;"><strong>Edition:</strong> ${escapeHtml(displayTier)} (Perpetual, never expires)</div>
-      <div style="color:#d1d5db;"><strong>Shop Seats:</strong> Up to ${escapeHtml(seatsLabel)}</div>
+      <div style="color:#d1d5db;"><strong>Shop Seats:</strong> ${escapeHtml(seatsLabel)}</div>
       <div style="color:#d1d5db;"><strong>Included Releases:</strong> Through ${escapeHtml(upgradeDate)}</div>
+      <div style="color:#d1d5db;"><strong>Support:</strong> ${escapeHtml(supportLine)}</div>
     </div>
 
     <div style="margin-bottom:22px;">
