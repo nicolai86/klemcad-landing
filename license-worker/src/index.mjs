@@ -1,10 +1,12 @@
 import {
   LICENSE_FILENAME,
+  PRODUCT_ID,
   SKU_CATALOG,
   STRIPE_SOFTWARE_TAX_CODE,
   base64EncodeUtf8,
   buildDeterministicLicensePayloadFromStripeSession,
   derivePublicKeyHex,
+  isSessionForKlemcad,
   isTestStripeSession,
   normalizeTier,
   resolveSkuFromStripeSession,
@@ -349,6 +351,7 @@ async function handleCheckout(request, env, fetchImpl) {
     params.set('line_items[0][price_data][product_data][tax_code]', STRIPE_SOFTWARE_TAX_CODE);
   }
 
+  params.set('metadata[product]', PRODUCT_ID);
   params.set('metadata[sku]', skuDef.sku);
   params.set('metadata[tier]', skuDef.tier);
   params.set('metadata[action]', skuDef.action);
@@ -443,6 +446,18 @@ async function handleClaim(request, url, env, fetchImpl) {
     );
   }
 
+  if (!isSessionForKlemcad(session)) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: 'This checkout session does not belong to KlemCAD.',
+      },
+      403,
+      request,
+      env
+    );
+  }
+
   const allowPerpetualTestLicenses =
     String(env?.ALLOW_PERPETUAL_TEST_LICENSES || '').trim().toLowerCase() === 'true';
   const payload = await buildDeterministicLicensePayloadFromStripeSession(session, {
@@ -513,6 +528,20 @@ async function handleStripeWebhook(request, env, fetchImpl, options = {}) {
   const session = event?.data?.object;
   if (!session || session.payment_status !== 'paid') {
     return jsonResponse({ ok: true, ignored: true, reason: 'payment_not_paid' }, 200, request, env);
+  }
+
+  if (!isSessionForKlemcad(session)) {
+    return jsonResponse(
+      {
+        ok: true,
+        ignored: true,
+        reason: 'product_mismatch',
+        product: String(session?.metadata?.product || session?.metadata?.app || 'unknown'),
+      },
+      200,
+      request,
+      env
+    );
   }
 
   const skuDef = resolveSkuFromStripeSession(session);

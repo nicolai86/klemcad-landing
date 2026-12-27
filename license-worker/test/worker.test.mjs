@@ -366,6 +366,7 @@ test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and re
   );
   assert.equal(teamRes.status, 200);
   assert.equal(capturedStripeBodies[4].get('line_items[0][price_data][unit_amount]'), '199900');
+  assert.equal(capturedStripeBodies[4].get('metadata[product]'), 'klemcad');
   assert.equal(capturedStripeBodies[4].get('metadata[sku]'), 'team');
   assert.equal(capturedStripeBodies[4].get('metadata[tier]'), 'pro');
 
@@ -402,6 +403,7 @@ test('GET /claim & POST /webhook/stripe mint identical deterministic klemcad.lic
       name: 'Fallback Cardholder',
     },
     metadata: {
+      product: 'klemcad',
       sku: 'pro',
       tier: 'pro',
       action: 'buy',
@@ -560,6 +562,7 @@ test('GET /claim & POST /webhook/stripe mint identical deterministic klemcad.lic
     payment_status: 'paid',
     customer_email: 'controls@panelshop.ca',
     metadata: {
+      product: 'klemcad',
       sku: 'renew_maker',
       license_id: 'lic_existing1234',
       shop_name: 'Northern Controls Ltd.',
@@ -593,6 +596,7 @@ test('GET /claim & POST /webhook/stripe mint identical deterministic klemcad.lic
     payment_status: 'paid',
     customer_email: 'controls@panelshop.ca',
     metadata: {
+      product: 'klemcad',
       sku: 'renew_pro',
       license_id: 'lic_pro99999999',
       shop_name: 'Northern Controls Ltd.',
@@ -727,6 +731,7 @@ test('Defense-in-depth: livemode=false / cs_test_ caps expires_at to +1h and tes
     created: 1798243200, // 2026-12-26T00:00:00Z
     payment_status: 'paid',
     customer_email: 'tester@shop.ca',
+    success_url: 'https://klemcad.com/?stripe_env=test&claim_session_id={CHECKOUT_SESSION_ID}#pricing',
     metadata: {
       sku: 'pro',
       shop_name: 'Test Bench Shop',
@@ -932,4 +937,100 @@ test('public/checkout.js ?stripe_env=test swaps worker origin, preserves return 
   assert.equal(decoded.tier, 'maker');
   assert.equal(decoded.upgrade_until, '2027-06-26');
   assert.equal(helpers.decodeKlemcadLicensePayload('not-a-token'), null);
+});
+
+test('Shared Stripe account isolation: KlemCAD webhook ignores RotaryCAM sessions and /claim rejects them with 403', async () => {
+  const { privateKeyHex, publicKeyHex } = await generateOfflineKeyPair();
+  const webhookSecret = 'whsec_test_isolation_secret';
+
+  const rotarycamSessions = [
+    {
+      id: 'cs_live_rotarycam_tagged',
+      livemode: true,
+      created: 1798243200,
+      payment_status: 'paid',
+      customer_email: 'welder@rotarycam.app',
+      success_url: 'https://rotarycam.app/?claim_session_id={CHECKOUT_SESSION_ID}#pricing',
+      metadata: { product: 'rotarycam', sku: 'pro', shop_name: 'Apex Fab' },
+    },
+    {
+      id: 'cs_live_rotarycam_legacy',
+      livemode: true,
+      created: 1798243200,
+      payment_status: 'paid',
+      customer_email: 'welder@rotarycam.app',
+      success_url: 'https://rotarycam.app/?claim_session_id={CHECKOUT_SESSION_ID}#pricing',
+      metadata: { sku: 'pro', shop_name: 'Apex Fab' },
+    },
+  ];
+
+  const resendCalls = [];
+  const sessionById = new Map(rotarycamSessions.map((s) => [s.id, s]));
+  const worker = createWorkerHandler({
+    nowSeconds: 1798243250,
+    fetchImpl: async (url) => {
+      if (url.startsWith('https://api.stripe.com/v1/checkout/sessions/')) {
+        const sid = url.split('/').pop();
+        return new Response(JSON.stringify(sessionById.get(sid)), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      if (url === 'https://api.resend.com/emails') {
+        resendCalls.push(url);
+        return new Response(JSON.stringify({ id: 'should_not_send' }), { status: 200 });
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    },
+  });
+
+  const env = {
+    KLEMCAD_OFFLINE_PRIVATE_KEY_HEX: privateKeyHex,
+    KLEMCAD_OFFLINE_PUBLIC_KEY_HEX: publicKeyHex,
+    STRIPE_SECRET_KEY: 'sk_test_mock',
+    STRIPE_WEBHOOK_SECRET: webhookSecret,
+    RESEND_API_KEY: 're_test_mock',
+  };
+
+  for (const foreignSession of rotarycamSessions) {
+    const claimRes = await worker.fetch(
+      new Request(`https://license.klemcad.com/claim?session_id=${foreignSession.id}`),
+      env
+    );
+    assert.equal(claimRes.status, 403);
+
+    const rawEvent = JSON.stringify({
+      id: `evt_${foreignSession.id}`,
+      type: 'checkout.session.completed',
+      data: { object: foreignSession },
+    });
+    const ts = 1798243250;
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(webhookSecret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign']
+    );
+    const sigHex = Buffer.from(
+      await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${ts}.${rawEvent}`))
+    ).toString('hex');
+
+    const whRes = await worker.fetch(
+      new Request('https://license.klemcad.com/webhook/stripe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Stripe-Signature': `t=${ts},v1=${sigHex}`,
+        },
+        body: rawEvent,
+      }),
+      env
+    );
+    assert.equal(whRes.status, 200);
+    const whJson = await whRes.json();
+    assert.equal(whJson.ignored, true);
+    assert.equal(whJson.reason, 'product_mismatch');
+  }
+  assert.equal(resendCalls.length, 0);
 });

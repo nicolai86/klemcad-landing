@@ -13,8 +13,37 @@ const ONE_HOUR_MS = 60 * 60 * 1000;
 export const LICENSE_FILENAME = 'klemcad.lic';
 export const LICENSE_TOKEN_PREFIX = 'KLC1';
 export const LICENSE_SCHEMA_VERSION = 1;
+export const PRODUCT_ID = 'klemcad';
 export const UPGRADE_WINDOW_MONTHS = 6;
 export const STRIPE_SOFTWARE_TAX_CODE = 'txcd_10202003';
+
+function urlMatchesAllowedDomain(rawUrl, rootDomain) {
+  if (!rawUrl || typeof rawUrl !== 'string') return false;
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase();
+    return host === rootDomain || host.endsWith(`.${rootDomain}`);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Fail-closed product ownership gate for shared Stripe accounts.
+ * Prevents KlemCAD webhooks and /claim endpoints from minting licenses or sending emails
+ * for checkout sessions belonging to other products (such as RotaryCAM).
+ */
+export function isSessionForKlemcad(session) {
+  const product = String(session?.metadata?.product || session?.metadata?.app || '')
+    .trim()
+    .toLowerCase();
+  if (product) {
+    return product === PRODUCT_ID;
+  }
+  return (
+    urlMatchesAllowedDomain(session?.success_url, 'klemcad.com') ||
+    urlMatchesAllowedDomain(session?.cancel_url, 'klemcad.com')
+  );
+}
 
 export const SKU_CATALOG = Object.freeze({
   maker: Object.freeze({
