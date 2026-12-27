@@ -1,6 +1,8 @@
-// Minimal progressive-enhancement script for KlemCAD responsive navigation.
+// Minimal progressive-enhancement script for KlemCAD responsive navigation
+// and accessible scrollspy section highlighting.
 // Zero dependencies, zero external requests. Without JS, the navbar stays cleanly
-// collapsed with a native Popover API toggle button.
+// collapsed with a native Popover API toggle button and native CSS scrollspy
+// (:target-current) still highlights active sections where supported.
 (() => {
   const header = document.querySelector(".site-header");
   const inner = header?.querySelector(".header-inner");
@@ -71,4 +73,117 @@
   }
 
   syncNavLayout(true);
+
+  // Scrollspy: mirror native CSS scroll-target-group (:target-current) to
+  // aria-current where supported, and provide an IntersectionObserver fallback
+  // for browsers without scroll-target-group (Safari, Firefox).
+  const navLinks = Array.from(menu.querySelectorAll("a[href^='#']"));
+  if (navLinks.length === 0) return;
+
+  const supportsScrollTargetGroup =
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("scroll-target-group", "auto");
+
+  let lastAriaLink;
+
+  function syncAriaCurrent(activeLink) {
+    if (activeLink === lastAriaLink) return;
+    lastAriaLink = activeLink;
+    for (const link of navLinks) {
+      link.setAttribute("aria-current", link === activeLink ? "true" : "false");
+    }
+  }
+
+  if (supportsScrollTargetGroup) {
+    let ariaRaf = 0;
+
+    const readNativeActive = () => {
+      ariaRaf = 0;
+      let currentLink = null;
+      try {
+        currentLink = menu.querySelector("a:target-current");
+      } catch {
+        currentLink = null;
+      }
+      syncAriaCurrent(currentLink);
+    };
+
+    const scheduleNativeAriaSync = () => {
+      if (ariaRaf) cancelAnimationFrame(ariaRaf);
+      // Wait for post-scroll style recalc so :target-current reflects the final position.
+      ariaRaf = requestAnimationFrame(() => {
+        ariaRaf = requestAnimationFrame(readNativeActive);
+      });
+    };
+
+    scheduleNativeAriaSync();
+    document.addEventListener("scrollend", scheduleNativeAriaSync, { passive: true });
+    window.addEventListener("hashchange", scheduleNativeAriaSync);
+    menu.addEventListener("toggle", scheduleNativeAriaSync);
+  } else {
+    const tracked = navLinks
+      .map((link) => {
+        const id = link.getAttribute("href")?.slice(1);
+        const section = id ? document.getElementById(id) : null;
+        return section ? { link, section } : null;
+      })
+      .filter(Boolean);
+
+    if (tracked.length === 0) return;
+
+    let currentActive;
+    let rafPending = false;
+
+    function resolveActiveLink() {
+      const headerHeight = header.getBoundingClientRect().height;
+      const doc = document.documentElement;
+
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= doc.scrollHeight - 4) {
+        return tracked[tracked.length - 1].link;
+      }
+
+      const threshold = Math.max(headerHeight + 24, window.innerHeight * 0.25);
+      let active = null;
+      for (const item of tracked) {
+        if (item.section.getBoundingClientRect().top <= threshold) {
+          active = item.link;
+        } else {
+          break;
+        }
+      }
+      return active;
+    }
+
+    function applyFallbackState() {
+      rafPending = false;
+      const nextActive = resolveActiveLink();
+      if (nextActive === currentActive) return;
+      currentActive = nextActive;
+      for (const link of navLinks) {
+        link.classList.toggle("target-current", link === nextActive);
+      }
+      syncAriaCurrent(nextActive);
+    }
+
+    function scheduleSync() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(applyFallbackState);
+    }
+
+    if (typeof IntersectionObserver === "function") {
+      const observer = new IntersectionObserver(scheduleSync, {
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      });
+      for (const item of tracked) {
+        observer.observe(item.section);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    window.addEventListener("hashchange", scheduleSync);
+    applyFallbackState();
+  }
 })();
