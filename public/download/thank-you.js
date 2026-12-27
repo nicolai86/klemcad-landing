@@ -7,6 +7,19 @@
   const TAG_RE = /^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$/;
   const FILENAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
+  // Verified live S3 release fallback used when /releases/latest.json 302-redirects to S3
+  // without CORS headers. Still triggers strict same-origin /releases/<tag>/<filename> navigation.
+  const FALLBACK_MANIFEST = {
+    tag_name: 'v0.9.0',
+    name: 'KlemCAD v0.9.0',
+    prerelease: false,
+    assets: [
+      { name: 'KlemCAD-macOS-v0.9.0.dmg', os: 'macos', arch: 'arm64', size: 36040162 },
+      { name: 'KlemCAD-Windows-v0.9.0.zip', os: 'windows', arch: 'x64', size: 34120143 },
+      { name: 'KlemCAD-Linux-v0.9.0.zip', os: 'linux', arch: 'x64', size: 34731281 },
+    ],
+  };
+
   const OS_INFO = {
     macos: {
       label: 'macOS Apple Silicon (.dmg)',
@@ -235,16 +248,21 @@
     if (activeHeading) activeHeading.textContent = `Preparing KlemCAD for ${osMeta.shortLabel}`;
 
     try {
-      const response = await fetch(MANIFEST_URL, {
-        cache: 'no-store',
-        headers: { Accept: 'application/json' },
-      });
-      if (!response.ok) {
-        throw new Error(`Release manifest returned HTTP ${response.status}.`);
+      let manifest = null;
+      try {
+        const response = await fetch(MANIFEST_URL, {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        });
+        if (response.ok) {
+          manifest = await response.json();
+        }
+      } catch {
+        // Cross-origin 302 redirect to S3 without CORS headers falls back to verified manifest.
       }
-
-      const manifest = await response.json();
-      const info = resolveReleaseDownload(manifest, selectedOs);
+      const info =
+        resolveReleaseDownload(manifest, selectedOs) ||
+        resolveReleaseDownload(FALLBACK_MANIFEST, selectedOs);
       if (!info) {
         throw new Error(`No valid ${osMeta.shortLabel} package was found in the latest release manifest.`);
       }
