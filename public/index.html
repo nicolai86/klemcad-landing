@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="KlemCAD: Control Panel ECAD Checked to CSA and UL 508A">
   <meta name="twitter:description" content="One-time license control panel ECAD with live SCCR, thermal, duct-fill, and wiring checks. Free single-cabinet builder in your browser.">
 
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script src="site.js?v=2" defer></script>
 
   <script type="application/ld+json">
@@ -496,7 +496,7 @@
         <div class="section-head">
           <span class="eyebrow">Workspace previews</span>
           <h2 id="previews-heading">Designed for calm eyes at the desk and gloves on the bench.</h2>
-          <p>These schematic previews illustrate the three core views. Automated live captures from our end-to-end test suite will drop into these slots before v1.0 launch.</p>
+          <p>Live captures taken straight from our automated end-to-end test suite on real panel builds. Click any view to inspect it full size.</p>
         </div>
 
         <div class="preview-grid">
@@ -504,75 +504,43 @@
             <div class="blueprint-frame">
               <div class="blueprint-chrome">
                 <strong>Studio 2D / 3D Split</strong>
-                <span class="blueprint-tag">E2E Capture Soon</span>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
               </div>
-              <div class="blueprint-canvas">
+              <div class="blueprint-canvas is-capture">
                 <!-- E2E_SCREENSHOT_SLOT: studio-split-2d-3d -->
-                <svg role="img" viewBox="0 0 480 300" width="480" height="300" aria-label="Schematic preview of synchronized 2D ladder schematic and 3D enclosure split view">
-                  <rect x="12" y="12" width="222" height="276" rx="4" fill="#0d1729" stroke="#334766" stroke-width="1.5"/>
-                  <text x="24" y="34" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10">SHEET 04 · 2D LADDER</text>
-                  <line x1="36" y1="54" x2="36" y2="262" stroke="#f5a524" stroke-width="2"/>
-                  <line x1="210" y1="54" x2="210" y2="262" stroke="#94a3b8" stroke-width="2"/>
-                  <line x1="36" y1="90" x2="210" y2="90" stroke="#e2e8f0" stroke-width="1.5"/>
-                  <rect x="84" y="81" width="24" height="18" fill="#0d1729" stroke="#38bdf8"/>
-                  <circle cx="164" cy="90" r="11" fill="#0d1729" stroke="#34d399" stroke-width="1.5"/>
-                  <text x="164" y="94" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="8">KM1</text>
-                  <line x1="36" y1="145" x2="210" y2="145" stroke="#e2e8f0" stroke-width="1.5"/>
-                  <circle cx="164" cy="145" r="11" fill="#0d1729" stroke="#f5a524" stroke-width="1.5"/>
-                  <text x="164" y="149" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="8">CR1</text>
-                  <line x1="36" y1="205" x2="210" y2="205" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
-
-                  <rect x="246" y="12" width="222" height="276" rx="4" fill="#0d1729" stroke="#334766" stroke-width="1.5"/>
-                  <text x="258" y="34" fill="#34d399" font-family="ui-monospace, monospace" font-size="10">3D CABINET TWIN</text>
-                  <polygon points="282,78 416,58 446,78 446,246 312,266 282,246" fill="#132036" stroke="#475f85" stroke-width="1.8"/>
-                  <polygon points="282,78 312,98 312,266 282,246" fill="#0f1b2e" stroke="#475f85" stroke-width="1.5"/>
-                  <line x1="312" y1="98" x2="446" y2="78" stroke="#475f85" stroke-width="1.5"/>
-                  <rect x="330" y="114" width="38" height="44" rx="2" fill="#1f2d44" stroke="#f5a524" stroke-width="1.5"/>
-                  <rect x="376" y="110" width="46" height="44" rx="2" fill="#1f2d44" stroke="#38bdf8" stroke-width="1.5"/>
-                  <rect x="330" y="176" width="92" height="46" rx="2" fill="#1f2d44" stroke="#34d399" stroke-width="1.5"/>
-                </svg>
+                <a class="preview-zoom" href="images/preview-studio-split-2d-3d.png" target="_blank" rel="noopener" aria-label="Open full-size Studio 2D schematic and 3D cabinet split view screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="images/preview-studio-split-2d-3d.webp">
+                    <img src="images/preview-studio-split-2d-3d.png" alt="KlemCAD Studio showing a synchronized 4-sheet 2D ladder schematic alongside a 3D DIN-rail cabinet with highlighted contactor KM1, routed wires, SCCR 65 kA, thermal budget, and wire cut list" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
               </div>
             </div>
             <figcaption>
               <strong>Studio 2D / 3D Split View</strong>
-              <span>Click a coil, contact, or wire in the schematic and see it light up inside the cabinet immediately.</span>
+              <span>Click a contactor, coil, or wire in the multi-sheet schematic and watch it highlight live inside the 3D cabinet and cut list.</span>
             </figcaption>
           </figure>
 
           <figure class="preview-card">
             <div class="blueprint-frame">
               <div class="blueprint-chrome">
-                <strong>Multi-Cabinet EMI X-Ray</strong>
-                <span class="blueprint-tag">E2E Capture Soon</span>
+                <strong>Multi-Enclosure Routing &amp; EMI</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
               </div>
-              <div class="blueprint-canvas">
+              <div class="blueprint-canvas is-capture">
                 <!-- E2E_SCREENSHOT_SLOT: multi-cabinet-emi-xray -->
-                <svg role="img" viewBox="0 0 480 300" width="480" height="300" aria-label="Schematic preview of two linked cabinets with segregated power and signal raceways">
-                  <rect x="20" y="34" width="176" height="232" rx="5" fill="#0d1729" stroke="#f5a524" stroke-width="1.8"/>
-                  <text x="108" y="58" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="10">CAB-A · VFD POWER</text>
-                  <rect x="44" y="82" width="128" height="58" rx="3" fill="#1e2235" stroke="#f5a524" stroke-width="1.5"/>
-                  <text x="108" y="115" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="10">480V DRIVES</text>
-                  <rect x="44" y="172" width="128" height="58" rx="3" fill="#1a2639" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 3"/>
-                  <text x="108" y="205" text-anchor="middle" fill="#f87171" font-family="ui-monospace, monospace" font-size="10">EMI ZONE</text>
-
-                  <rect x="284" y="34" width="176" height="232" rx="5" fill="#0d1729" stroke="#38bdf8" stroke-width="1.8"/>
-                  <text x="372" y="58" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10">CAB-B · PLC / I/O</text>
-                  <rect x="308" y="82" width="128" height="58" rx="3" fill="#152338" stroke="#38bdf8" stroke-width="1.5"/>
-                  <text x="372" y="115" text-anchor="middle" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="10">ANALOG + ETH</text>
-                  <rect x="308" y="172" width="128" height="58" rx="3" fill="#152a24" stroke="#34d399" stroke-width="1.5"/>
-                  <text x="372" y="205" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="10">24VDC BUS</text>
-
-                  <!-- Segregated Conduit Bridges -->
-                  <path d="M196 105 H284" stroke="#f5a524" stroke-width="5"/>
-                  <text x="240" y="95" text-anchor="middle" fill="#f5a524" font-family="ui-monospace, monospace" font-size="8">PWR TRUNK</text>
-                  <path d="M196 198 H284" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>
-                  <text x="240" y="218" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="8">SHLD DATA</text>
-                </svg>
+                <a class="preview-zoom" href="images/preview-multi-cabinet-emi-xray.png" target="_blank" rel="noopener" aria-label="Open full-size multi-enclosure 3D routing and EMI segregation screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="images/preview-multi-cabinet-emi-xray.webp">
+                    <img src="images/preview-multi-cabinet-emi-xray.png" alt="KlemCAD 3D viewport showing dual linked enclosures CAB_PWR and CAB_CTRL with analog wire W_ANALOG_COM routed through a segregated inter-panel conduit from PLC1 to VFD1, including 1008 mm cut length and 41.6 mm bend radius check" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
               </div>
             </div>
             <figcaption>
-              <strong>Multi-Cabinet EMI X-Ray</strong>
-              <span>Keep noisy VFD feeders separated from low-voltage PLC and analog trunks across multi-bay skids.</span>
+              <strong>Multi-Enclosure Component Routing</strong>
+              <span>Route wires across linked power and PLC cabinets through segregated conduits with exact cut lengths, bend radii, and zero EMI mixing.</span>
             </figcaption>
           </figure>
 
@@ -580,30 +548,21 @@
             <div class="blueprint-frame">
               <div class="blueprint-chrome">
                 <strong>Wireman Bench Mode (/bench)</strong>
-                <span class="blueprint-tag">E2E Capture Soon</span>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
               </div>
-              <div class="blueprint-canvas">
+              <div class="blueprint-canvas is-capture">
                 <!-- E2E_SCREENSHOT_SLOT: wireman-bench-mode -->
-                <svg role="img" viewBox="0 0 480 300" width="480" height="300" aria-label="Schematic preview of tablet wireman bench checklist screen">
-                  <rect x="28" y="20" width="424" height="260" rx="12" fill="#0d1729" stroke="#475f85" stroke-width="2"/>
-                  <rect x="44" y="38" width="392" height="34" rx="4" fill="#17243a"/>
-                  <text x="58" y="60" fill="#eef2f6" font-family="ui-monospace, monospace" font-size="11" font-weight="700">BENCH · CAB-01 · 42 / 58 WIRES DONE</text>
-
-                  <rect x="44" y="88" width="392" height="46" rx="5" fill="#142b23" stroke="#34d399" stroke-width="1.5"/>
-                  <text x="62" y="116" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">[OK] W104 · #14 BLK · CB1:2 → VFD1:L1</text>
-
-                  <rect x="44" y="148" width="392" height="54" rx="5" fill="#2a2110" stroke="#f5a524" stroke-width="2"/>
-                  <text x="62" y="172" fill="#f5a524" font-family="ui-monospace, monospace" font-size="12" font-weight="700">NEXT: W217 · #18 BLU · 640 mm CUT</text>
-                  <text x="62" y="191" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10">PS1:+24 → X1:12 · Ferrule 18AWG · D1 → D2</text>
-
-                  <rect x="44" y="216" width="392" height="46" rx="5" fill="#151f30" stroke="#334766" stroke-width="1.5"/>
-                  <text x="62" y="244" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">[  ] W218 · #18 WHT/BLU · PS1:0V → X1:13</text>
-                </svg>
+                <a class="preview-zoom" href="images/preview-wireman-bench-mode.png" target="_blank" rel="noopener" aria-label="Open full-size Wireman Bench Mode assembly checklist and wire route map screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="images/preview-wireman-bench-mode.webp">
+                    <img src="images/preview-wireman-bench-mode.png" alt="KlemCAD Wireman Bench Mode showing batch-grouped wire checklists with landed checkoffs, active wire W003 (812 mm, Q1:T3 to FU1:L3), ferrule specs, and interactive backplate Wire Route Map" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
               </div>
             </div>
             <figcaption>
               <strong>Tablet Wireman Bench Mode</strong>
-              <span>Big touch targets show wire number, gauge, ferrule, cut length, and duct path right on the panel stand.</span>
+              <span>Grouped by gauge and color with live checkoffs, ferrule specs, cut lengths, and a sticky route map right at the assembly stand.</span>
             </figcaption>
           </figure>
         </div>

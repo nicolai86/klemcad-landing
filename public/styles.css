@@ -732,6 +732,10 @@
     text-transform: uppercase;
   }
 
+  .blueprint-tag.is-live {
+    color: var(--bp-emerald);
+  }
+
   .blueprint-canvas {
     padding: 0.75rem;
     background-image:
@@ -740,10 +744,42 @@
     background-size: 24px 24px;
   }
 
-  .blueprint-canvas svg {
+  .blueprint-canvas.is-capture {
+    padding: 0;
+    background-image: none;
+    background-color: var(--bp-bg);
+  }
+
+  .blueprint-canvas svg,
+  .blueprint-canvas img {
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .preview-zoom {
+    display: block;
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  .preview-zoom img {
+    transition: transform 180ms ease;
+  }
+
+  .preview-zoom:hover img {
+    transform: scale(1.015);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preview-zoom img {
+      transition: none;
+    }
+
+    .preview-zoom:hover img {
+      transform: none;
+    }
   }
 
   .blueprint-telemetry {
