@@ -1,0 +1,14 @@
+{
+  "name": "klemcad-license-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stateless npx-managed Cloudflare Worker for KlemCAD Stripe Checkout, deterministic Ed25519 klemcad.lic minting, and Resend delivery",
+  "scripts": {
+    "dev": "npx --yes wrangler@^4 dev",
+    "deploy": "npx --yes wrangler@^4 deploy",
+    "deploy:test": "npx --yes wrangler@^4 deploy --env test",
+    "provision": "node scripts/provision.mjs",
+    "test": "node --test test/worker.test.mjs test/subscribe.test.mjs"
+  }
+}

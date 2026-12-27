@@ -1,0 +1,39 @@
+name = "klemcad-license-worker"
+main = "src/index.mjs"
+compatibility_date = "2025-01-01"
+routes = [
+  { pattern = "license.klemcad.com", custom_domain = true }
+]
+
+[vars]
+SITE_ORIGIN = "https://klemcad.com"
+FROM_EMAIL = "KlemCAD Licenses <licenses@klemcad.com>"
+BCC_EMAIL = "contact@klemcad.com"
+SUBSCRIBE_FROM_EMAIL = "KlemCAD <contact@klemcad.com>"
+# Optional: Resend audience (segment) ID for POST /subscribe opt-ins. Not a secret.
+RESEND_AUDIENCE_ID = ""
+
+# Per-IP limit for POST /subscribe (Workers Rate Limiting binding, free plan OK).
+[[ratelimits]]
+name = "SUBSCRIBE_RATE_LIMITER"
+namespace_id = "3001"
+simple = { limit = 5, period = 60 }
+
+[env.test]
+name = "klemcad-license-worker-test"
+routes = [
+  { pattern = "license-test.klemcad.com", custom_domain = true }
+]
+
+[env.test.vars]
+SITE_ORIGIN = "https://klemcad.com"
+FROM_EMAIL = "KlemCAD Licenses <contact@klemcad.com>"
+BCC_EMAIL = "contact@klemcad.com"
+SUBSCRIBE_FROM_EMAIL = "KlemCAD <contact@klemcad.com>"
+# Optional: test Resend audience (segment) ID for POST /subscribe opt-ins.
+RESEND_AUDIENCE_ID = ""
+
+[[env.test.ratelimits]]
+name = "SUBSCRIBE_RATE_LIMITER"
+namespace_id = "3002"
+simple = { limit = 5, period = 60 }

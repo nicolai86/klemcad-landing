@@ -28,6 +28,8 @@ Then open <http://localhost:8080/>.
 AGENTS.md                      # Permanent audience, copy, and zero em-dash rules
 CNAME                          # Root custom domain record (klemcad.com)
 .github/workflows/pages.yml    # Official GitHub Pages Actions deploy workflow
+license-worker/                # Stateless npx-managed Cloudflare Worker (Stripe Checkout + klemcad.lic)
+scripts/provision-licensing.sh # 1-command idempotent Cloudflare/Stripe/Resend provisioner
 public/
   CNAME                        # Published custom domain record (preserved on deploy)
   index.html                   # Primary SEO-optimized landing page
@@ -84,3 +86,28 @@ CAPTURE_LANDING_SCREENSHOTS=1 make e2e
 ```
 
 (`UPDATE_LANDING_SCREENSHOTS=1 make e2e` is also accepted as an alias.)
+
+## Stateless Licensing Worker (`license-worker/`)
+
+`license-worker/` is an `npx`-managed Cloudflare Worker (zero runtime dependencies, no `npm install` required) that powers Stripe Checkout, deterministic Ed25519 `klemcad.lic` (`KLC1.<payload>.<sig>`) minting, Resend email delivery, and CASL-compliant `/subscribe` handling on `license.klemcad.com` (and `license-test.klemcad.com` for `--env test`).
+
+Run unit tests locally:
+
+```sh
+cd license-worker && npm test
+```
+
+Run a dry-run provision check (validates Ed25519 signing keypair and Wrangler bundle via `npx --yes wrangler@^4`):
+
+```sh
+./scripts/provision-licensing.sh --dry-run
+```
+
+Provision and deploy to staging (`sk_test_...`) or production (`sk_live_...`):
+
+```sh
+export CLOUDFLARE_API_TOKEN="..."
+export STRIPE_SECRET_KEY="sk_test_..." # or sk_live_...
+export RESEND_API_KEY="re_..."         # optional
+./scripts/provision-licensing.sh
+```
