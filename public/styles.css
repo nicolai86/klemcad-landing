@@ -1425,6 +1425,12 @@
     gap: 0.45rem;
   }
 
+  .footer-origin {
+    margin-block-start: 0.35rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
   /* 404 Page */
   .error-hero {
     min-block-size: calc(100dvh - 14rem);
