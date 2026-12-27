@@ -1134,7 +1134,7 @@ async function main() {
   // Step 3: Stripe Catalog & Webhook
   const effectiveStripeKey =
     stripeSecretKey || (targetEnv === 'test' ? 'sk_test_dry_run' : 'sk_live_dry_run');
-  console.log('\n[3/5] Stripe KlemCAD Catalog (5 SKUs) & Webhook');
+  console.log(`\n[3/5] Stripe KlemCAD Catalog (${Object.keys(SKU_CATALOG).length} SKUs) & Webhook`);
   const stripeResult = await provisionStripeCatalogAndWebhook({
     stripeSecretKey: effectiveStripeKey,
     licenseHost,
