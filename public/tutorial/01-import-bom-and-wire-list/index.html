@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
-  <title>Lesson 01: Import a BOM &amp; Wire List, Plus Build Custom Parts | KlemCAD Tutorials</title>
-  <meta name="description" content="Test KlemCAD on an existing panel build in minutes: import BOM and wire list CSVs, browse 160 starter SKUs, author custom parts in under 2 minutes, and load vendor eCl@ss or .edz packages.">
+  <title>Lesson 01: Import a BOM &amp; Wire List, and Add Custom Parts | KlemCAD Tutorials</title>
+  <meta name="description" content="Test KlemCAD on a past panel build without redrawing it: import BOM and wire list CSVs, browse 160 starter parts, add custom parts from a datasheet, or load vendor eCl@ss and .edz files.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/tutorial/01-import-bom-and-wire-list/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,8 +34,8 @@
         "description": "Load an existing control panel BOM and wire list into KlemCAD, verify catalog ratings, and add custom or vendor parts.",
         "step": [
           { "@type": "HowToStep", "name": "Browse the starter component library", "text": "Open Parts then Catalog Library to search 160 starter SKUs including Phoenix Contact, Eaton, Allen-Bradley, and Siemens parts." },
-          { "@type": "HowToStep", "name": "Import an existing BOM and From/To Wire List CSV", "text": "Upload your shop BOM and Wire List CSVs with field motors marked External so they stay out of enclosure thermal load." },
-          { "@type": "HowToStep", "name": "Add missing parts in under 2 minutes", "text": "Use the Part Builder form or import vendor eCl@ss XML and .edz packages with exact dimensions, terminals, and contacts." }
+          { "@type": "HowToStep", "name": "Import an existing BOM and From/To Wire List CSV", "text": "Upload your shop BOM and Wire List CSVs with field motors set to Location: Field so they stay out of enclosure heat load." },
+          { "@type": "HowToStep", "name": "Add missing parts from the datasheet", "text": "Use the Part Builder form or import vendor eCl@ss XML and .edz packages with exact dimensions, terminals, and contacts." }
         ]
       }
     ]
@@ -91,14 +91,14 @@
         </nav>
 
         <span class="eyebrow">Track A · Lesson 01 · 6 min</span>
-        <h1>Import a BOM &amp; Wire List, Plus Build Custom Parts in Under 2 Minutes.</h1>
+        <h1>Test an Old Job in KlemCAD: Import Your BOM, Wire List, and Custom Parts.</h1>
         <p class="lead">
           You do not need to redraw an old job to test KlemCAD. Drop in an existing BOM and From/To wire CSV, spot missing SCCR or watt-loss ratings immediately, and add shop-specific parts without waiting on a cloud portal.
         </p>
 
         <div class="tut-meta-row">
           <span class="tut-badge is-live">Live Now</span>
-          <span class="tut-badge is-std">CSA C22.2 No. 286</span>
+          <span class="tut-badge is-std">CSA C22.2 No. 14 / No. 286</span>
           <span class="tut-badge is-std">UL 508A</span>
         </div>
       </div>
@@ -129,13 +129,13 @@
       <article class="tut-article">
         <div class="tut-outcome">
           <strong>What you walk away with</strong>
-          <p>A working project loaded from your shop's own BOM and wire list, with every internal device checked for catalog ratings, SCCR, and heat load, plus any custom or vendor SKUs saved locally in your library.</p>
+          <p>A working project loaded from your shop's own BOM and wire list, with every cabinet-mounted device checked for catalog ratings, SCCR, and heat load, plus any custom or vendor parts saved locally in your library.</p>
         </div>
 
         <section id="starter-catalog" class="tut-section" tabindex="-1">
           <h2>1. Browse the 160-part starter library</h2>
           <p>
-            Open <strong>Parts &rarr; Catalog Library</strong> (or press <kbd>Ctrl</kbd>+<kbd>K</kbd> from anywhere in the workspace) to search built-in industrial components across Phoenix Contact (132 SKUs), Allen-Bradley, Eaton, Siemens, and standard enclosures, rails, and ducts.
+            Open <strong>Parts &rarr; Catalog Library</strong> (or press <kbd>Ctrl</kbd>+<kbd>K</kbd> from anywhere in the app) to search built-in industrial components across Phoenix Contact (132 parts), Allen-Bradley, Eaton, Siemens, plus standard enclosures, DIN rail, and wire duct.
           </p>
 
           <figure class="tut-figure">
@@ -155,18 +155,18 @@
               </div>
             </div>
             <figcaption>
-              <strong>Honest catalog ratings:</strong> Parts without engineer-verified watt loss or SCCR values show an amber <code>Unverified</code> tag instead of quietly assuming 0 W or infinite fault rating.
+              <strong>Honest catalog ratings:</strong> Parts without engineer-verified watt-loss or SCCR values show an amber <code>Unverified</code> tag instead of quietly assuming 0 W or a passing SCCR.
             </figcaption>
           </figure>
 
           <ol class="tut-steps">
             <li>
               <strong>Filter by manufacturer or part number</strong>
-              <p>Type a prefix like <code>QUINT4</code>, <code>PT 2,5</code>, or <code>25B-D6P0</code> to narrow the list instantly. Search works across part numbers, categories, and voltage ratings.</p>
+              <p>Type a prefix like <code>QUINT4</code>, <code>PT 2,5</code>, or <code>25B-D6P0</code> to filter the list. Search works across part numbers, categories, and voltage ratings.</p>
             </li>
             <li>
               <strong>Add to Project or drop directly onto the panel</strong>
-              <p>Click <strong>Add to Project</strong> to stock the SKU in your local project library, or click <strong>+ Place</strong> to add a device tag right away.</p>
+              <p>Click <strong>Add to Project</strong> to save the part to your local project library, or click <strong>+ Place</strong> to add a device tag to the job.</p>
             </li>
           </ol>
         </section>
@@ -174,7 +174,7 @@
         <section id="import-csv" class="tut-section" tabindex="-1">
           <h2>2. Import an existing BOM and From/To wire CSV</h2>
           <p>
-            When testing KlemCAD on a job drawn in AutoCAD Electrical, EPLAN, or a spreadsheet, use the Sidecar importer under <strong>File &rarr; Import BOM + Wires CSV</strong>. You get an immediate thermal and SCCR audit without redrawing a single ladder rung.
+            When testing KlemCAD on a job drawn in AutoCAD Electrical, EPLAN, or a spreadsheet, use <strong>File &rarr; Import BOM + Wires CSV</strong> as a sidecar check. You get an immediate heat-load and SCCR audit without redrawing a single ladder rung.
           </p>
 
           <ol class="tut-steps">
@@ -184,33 +184,33 @@
             </li>
             <li>
               <strong>Upload the From/To Wire List alongside the BOM</strong>
-              <p>Your wire CSV takes <code>WireID, Net, SignalClass, Gauge, Color, FromDevice, FromPin, ToDevice, ToPin, Label</code>. KlemCAD matches known SKUs automatically and creates clear placeholder entries for any unknown part numbers so you can fill in their ratings later.</p>
+              <p>Your wire CSV takes <code>WireID, Net, SignalClass, Gauge, Color, FromDevice, FromPin, ToDevice, ToPin, Label</code>. KlemCAD matches known part numbers automatically and creates placeholder entries for any unknown part numbers so you can fill in their ratings later.</p>
             </li>
             <li>
               <strong>Review the Panel Checks drawer right away</strong>
-              <p>Unplaced cabinet parts appear in the Unplaced Tray ready for Lesson 02, while missing thermal watts or SCCR ratings are listed clearly in Panel Checks so nothing slips through unchecked.</p>
+              <p>Unplaced cabinet parts appear in the Unplaced Tray ready for Lesson 02, while missing watt-loss or SCCR ratings are listed in Panel Checks so nothing slips through unchecked.</p>
             </li>
           </ol>
         </section>
 
         <section id="part-builder" class="tut-section" tabindex="-1">
-          <h2>3. Author a custom part or import vendor packages</h2>
+          <h2>3. Build a custom part or import vendor files</h2>
           <p>
             No panel shop should wait days for a cloud library request when a relay or fuse block is missing. You have three fast offline options under the <strong>Parts</strong> menu:
           </p>
 
           <ol class="tut-steps">
             <li>
-              <strong>New Part Builder (under 2 minutes)</strong>
-              <p>Click <strong>Parts &rarr; New Part</strong>, enter manufacturer, MPN, dimensions (W x H x D in mm), mounting type, terminal pins (name, role, wire gauge range, max conductors per clamp), and NO/NC contacts. Save and use immediately.</p>
+              <strong>New Part Builder (from the datasheet)</strong>
+              <p>Click <strong>Parts &rarr; New Part</strong>, enter manufacturer, MPN, dimensions (W x H x D in mm), mounting type, terminal pins (name, role, wire gauge range, max conductors per clamp), and NO/NC contacts. Save and use right away.</p>
             </li>
             <li>
               <strong>Bulk Parts CSV import</strong>
-              <p>Use presets for standard shop exports, DigiKey, AutomationDirect, or ERP spreadsheets to onboard your shop's top 100 parts in one shot.</p>
+              <p>Use presets for standard shop exports, DigiKey, AutomationDirect, or ERP spreadsheets to load your shop's top 100 parts in one batch.</p>
             </li>
             <li>
               <strong>Vendor eCl@ss XML and .edz packages</strong>
-              <p>Click <strong>Parts &rarr; Import Vendor Package</strong> to load manufacturer eCl@ss XML or <code>.edz</code> archives. Imported parts appear immediately in <kbd>Ctrl</kbd>+<kbd>K</kbd> search and keep clear provenance so your engineer can verify ratings against the datasheet.</p>
+              <p>Click <strong>Parts &rarr; Import Vendor Package</strong> to load manufacturer eCl@ss XML or <code>.edz</code> archives. Imported parts show up in <kbd>Ctrl</kbd>+<kbd>K</kbd> search right away and stay flagged for engineering review until you verify the ratings against the datasheet.</p>
             </li>
           </ol>
         </section>
@@ -220,8 +220,8 @@
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Built-in checks in this workflow</span>
             <ul>
-              <li><strong>Missing ratings never default to zero:</strong> Unknown SCCR (<code>SCCR-001</code>) and missing heat dissipation (<code>THERM-003</code>) stay flagged until you verify them from the datasheet.</li>
-              <li><strong>External field devices stay isolated:</strong> Motors and remote sensors marked <code>Field</code> never inflate cabinet heat load or demand a backplate spot.</li>
+              <li><strong>Missing ratings are never guessed or zeroed out:</strong> Unknown SCCR (<code>SCCR-001</code>) and missing watt-loss data (<code>THERM-003</code>) stay flagged until you verify them from the datasheet.</li>
+              <li><strong>Field devices stay out of cabinet totals:</strong> Motors and remote sensors marked <code>Field</code> never inflate cabinet heat load or demand a backplate spot.</li>
               <li><strong>Local files only:</strong> Your project and custom parts save to plain <code>.ecad</code> files on your own drive or shop network share, with zero cloud uploads.</li>
             </ul>
           </div>
@@ -267,13 +267,14 @@
             <li><a href="/tutorial/">Tutorials</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
             <li><a href="mailto:hello@klemcad.com">Contact</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer-legal">
-        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
         <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
       </div>
     </div>

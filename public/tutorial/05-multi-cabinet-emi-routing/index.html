@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
   <title>Lesson 05: Multi-Cabinet Panels &amp; EMI Conduit Routing | KlemCAD Tutorials</title>
-  <meta name="description" content="Design linked power and PLC control cabinets in KlemCAD with EMI-segregated inter-panel conduits, independent per-cabinet thermal budgets, per-enclosure DXFs, and pull schedules.">
+  <meta name="description" content="Separate 480V VFD bays from 24VDC PLC, RIO, and 4-20 mA instrument cabinets in KlemCAD. Check EMI conduit segregation, per-bay heat load in W and BTU/hr, 1:1 door DXFs, and field pull lists for CSA C22.2 No. 14/286 and UL 508A panels.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/tutorial/05-multi-cabinet-emi-routing/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -30,12 +30,12 @@
       },
       {
         "@type": "HowTo",
-        "name": "Build a Multi-Cabinet Control System with EMI-Segregated Conduits",
-        "description": "Configure linked power and control enclosures, define allowed signal classes on inter-panel conduits, and export per-cabinet DXFs and pull schedules.",
+        "name": "Build a Multi-Bay VFD and PLC Control System with Segregated Conduits",
+        "description": "Separate power and control bays, block 480V VFD noise from 4-20 mA and PLC I/O conduits, verify heat load per bay, and export cabinet DXFs and field pull lists.",
         "step": [
-          { "@type": "HowToStep", "name": "Add and size secondary enclosures", "text": "Create a second enclosure such as CAB_CTRL alongside CAB_PWR and resize each enclosure's width, height, depth, and NEMA rating independently." },
-          { "@type": "HowToStep", "name": "Define EMI-segregated inter-panel conduits", "text": "Open Layout Manager Interconnects to create separate conduits for 24VDC control and shielded analog signals so VFD feeders never mix with sensitive I/O." },
-          { "@type": "HowToStep", "name": "Export per-enclosure DXFs and pull schedules", "text": "Download Door and Backplate DXFs for each cabinet individually plus the Inter-Panel Cable Pull Schedule CSV." }
+          { "@type": "HowToStep", "name": "Separate VFD power and PLC control bays", "text": "Add a dedicated control bay such as CAB_CTRL alongside CAB_PWR and set each cabinet's width, height, depth, NEMA/Type rating, and steel or stainless material independently." },
+          { "@type": "HowToStep", "name": "Set EMI rules on inter-panel conduits", "text": "Use Layout Manager Interconnects to assign separate conduits for 24VDC control and shielded 4-20 mA / 0-10V analog signals so 480V motor feeders never mix with sensitive I/O." },
+          { "@type": "HowToStep", "name": "Export per-bay DXFs and field pull schedules", "text": "Download 1:1 Door and Backplate DXFs for each cabinet individually plus the Inter-Panel Cable Pull Schedule CSV for shop and site electricians." }
         ]
       }
     ]
@@ -91,15 +91,15 @@
         </nav>
 
         <span class="eyebrow">Track B · Lesson 05 · 7 min</span>
-        <h1>Multi-Cabinet Panels &amp; Segregated Inter-Panel Conduits.</h1>
+        <h1>Multi-Bay VFD &amp; PLC Cabinets Without EMI Rework.</h1>
         <p class="lead">
-          Keep noisy 480V VFDs in their own power bay while isolating 24VDC PLC and analog signals in a clean control cabinet. KlemCAD routes wires across inter-panel conduits, checks EMI mixing, and calculates thermal headroom for each cabinet separately.
+          Keep noisy 480V VFD drives in their own power bay while isolating 24VDC PLC/RIO and 4-20 mA or 0-10V signals in a clean control cabinet. KlemCAD blocks EMI mixing across inter-panel conduits, checks per-bay heat load (W and BTU/hr), and exports ready-to-wire pull lists for CSA C22.2 No. 14 / 286, UL 508A, and CEC/NEC skids.
         </p>
 
         <div class="tut-meta-row">
           <span class="tut-badge is-live">Live Now</span>
-          <span class="tut-badge is-std">EMI Conduit Segregation</span>
-          <span class="tut-badge is-std">Per-Cabinet Thermal &amp; DXF</span>
+          <span class="tut-badge is-std">CSA C22.2 No. 14 / 286 &middot; UL 508A</span>
+          <span class="tut-badge is-std">IEC 60890 Thermal &middot; CEC Fill</span>
         </div>
       </div>
     </section>
@@ -108,10 +108,10 @@
       <aside class="tut-sidebar" aria-label="Lesson navigation">
         <div class="tut-sidebar-title">On this page</div>
         <ul class="tut-toc-list">
-          <li><a href="#dual-enclosures">1. Link power &amp; control cabinets</a></li>
-          <li><a href="#interconnects">2. Segregate inter-panel conduits</a></li>
-          <li><a href="#thermal-dxf">3. Per-cabinet thermal &amp; DXF</a></li>
-          <li><a href="#pull-schedule">4. Inter-panel pull schedule</a></li>
+          <li><a href="#dual-enclosures">1. Split power &amp; control bays</a></li>
+          <li><a href="#interconnects">2. Block EMI in conduits</a></li>
+          <li><a href="#thermal-dxf">3. Check heat load &amp; backplates</a></li>
+          <li><a href="#pull-schedule">4. Export bay DXFs &amp; pull lists</a></li>
         </ul>
 
         <div class="tut-sidebar-title">All live lessons</div>
@@ -129,13 +129,13 @@
       <article class="tut-article">
         <div class="tut-outcome">
           <strong>What you walk away with</strong>
-          <p>A verified multi-cabinet layout with zero EMI mixing across conduits, exact cross-cabinet wire cut lengths and bend radii, separate Door/Backplate CNC DXFs per cabinet, and a shop pull schedule.</p>
+          <p>Zero 480V noise in your analog and I/O conduits before FAT, per-bay thermal checks (W, BTU/hr, and temperature rise), exact cross-cabinet wire cut lengths, 1:1 CNC DXFs per enclosure, and a field pull list.</p>
         </div>
 
         <section id="dual-enclosures" class="tut-section" tabindex="-1">
-          <h2>1. Add and size linked enclosures</h2>
+          <h2>1. Split VFD power and PLC control into separate bays</h2>
           <p>
-            To explore a complete example immediately, open <strong>File &rarr; Load Dual-Cabinet EMI Example</strong>, or click the <strong>+</strong> button beside <strong>Enclosures</strong> in the left sidebar to add a secondary bay to your own project. Click any enclosure (<code>CAB_PWR</code> or <code>CAB_CTRL</code>) to edit its width, height, depth, NEMA rating, and wall material in the Inspector.
+            Put drives, line reactors, and main disconnects in <code>CAB_PWR</code>, and keep your PLC, RIO, and instrument marshalling in <code>CAB_CTRL</code> with its own NEMA/Type rating and dimensions. Open <strong>File &rarr; Load Dual-Cabinet EMI Example</strong> to inspect a ready-made forestry or process skid layout, or click <strong>+</strong> beside <strong>Enclosures</strong> in the left sidebar to add a second bay to your job. Select either cabinet to set its width, height, depth, NEMA rating, and enclosure material in the Inspector.
           </p>
 
           <figure class="tut-figure">
@@ -161,38 +161,38 @@
         </section>
 
         <section id="interconnects" class="tut-section" tabindex="-1">
-          <h2>2. Define EMI-segregated inter-panel conduits</h2>
+          <h2>2. Keep 480V feeders out of 24VDC and analog conduits</h2>
           <p>
-            Open <strong>Parts &rarr; Layout Manager</strong> and select the <strong>Interconnects</strong> tab. Each conduit, shielded tray, or bulkhead gland bridge declares its usable cross-sectional area, bridge length, and allowed signal classes (for example, <code>CONDUIT_CTRL_24V</code> for 24VDC control and <code>CONDUIT_ANALOG</code> for shielded low-voltage signals).
+            One mixed nipple between a drive bay and a PLC cabinet causes phantom 4-20 mA or 0-10V signal trips during FAT and forces field crews to repull cable. Open <strong>Parts &rarr; Layout Manager</strong> and select the <strong>Interconnects</strong> tab to set the usable bore area, run length, and allowed signal classes on each conduit, shielded tray, or bulkhead gland (such as <code>CONDUIT_CTRL_24V</code> for 24VDC control and <code>CONDUIT_ANALOG</code> for shielded low-voltage I/O).
           </p>
 
           <div class="tut-callout is-check">
-            <span class="tut-callout-title">Cross-cabinet checks enforced automatically</span>
+            <span class="tut-callout-title">Cross-cabinet checks enforced before release</span>
             <ul>
-              <li><strong>EMI mixing blocked (<code>DUCT-002</code>):</strong> If a 480V power conductor tries to share an analog or low-voltage conduit, Panel Checks flags <code>DUCT-002</code> and blocks clean pull-schedule exports until segregated.</li>
-              <li><strong>Cross-cabinet PE bonding (<code>ERC-005</code>):</strong> Ground bars and door studs across both enclosures are checked for continuous protective earth bonding.</li>
-              <li><strong>Conduit fill (<code>DUCT-001</code>):</strong> Every cross-cabinet wire contributes its real insulated diameter to the conduit fill percentage.</li>
+              <li><strong>EMI mixing blocked (<code>DUCT-002</code>):</strong> If a 480V motor or feeder wire gets routed through an analog or 24VDC conduit, Panel Checks flags <code>DUCT-002</code> and holds the clean pull schedule until you move it to a power raceway.</li>
+              <li><strong>Cross-cabinet PE bonding (<code>ERC-005</code>):</strong> Verifies continuous protective earth bonding across ground bars and door studs in both bays to meet CSA C22.2 No. 14, UL 508A, and NFPA 79 rules.</li>
+              <li><strong>Conduit fill (<code>DUCT-001</code>):</strong> Totals the real outer insulation diameter of every cross-cabinet conductor against CEC/NEC fill limits so nipples and glands do not jam on the shop floor.</li>
             </ul>
           </div>
         </section>
 
         <section id="thermal-dxf" class="tut-section" tabindex="-1">
-          <h2>3. Review per-cabinet thermal budgets and 2D surfaces</h2>
+          <h2>3. Check per-bay heat load (W / BTU/hr) and backplate layouts</h2>
           <p>
-            In the 2D pane header, use the enclosure dropdown to switch between <code>CAB_PWR</code> and <code>CAB_CTRL</code> in Backplate or Door mode. Each cabinet tracks its own heat dissipation, wall area, and internal temperature rise independently so a hot VFD bay never averages out against a cool PLC cabinet.
+            A hot 480V VFD bay should never average out against a cool PLC cabinet. KlemCAD calculates power dissipation (W and BTU/hr), surface area, and IEC 60890 internal temperature rise separately for each enclosure, so you catch whether <code>CAB_PWR</code> needs a filter fan or enclosure cooler before cutting steel. Use the enclosure dropdown in the 2D pane header to switch between <code>CAB_PWR</code> and <code>CAB_CTRL</code> in Backplate or Door mode.
           </p>
         </section>
 
         <section id="pull-schedule" class="tut-section" tabindex="-1">
-          <h2>4. Export per-enclosure CNC DXFs and pull schedules</h2>
+          <h2>4. Export per-bay CNC DXFs and field pull lists</h2>
           <ol class="tut-steps">
             <li>
               <strong>Per-cabinet Door and Backplate DXFs</strong>
-              <p>Select <code>CAB_PWR</code> or <code>CAB_CTRL</code> in the left sidebar and click <strong>Door DXF</strong> or <strong>Backplate DXF</strong> in the Inspector to export clean 1:1 cutout files scoped to that exact cabinet.</p>
+              <p>Select <code>CAB_PWR</code> or <code>CAB_CTRL</code> in the left sidebar and click <strong>Door DXF</strong> or <strong>Backplate DXF</strong> in the Inspector. Each file exports clean 1:1 cutouts for that single door or subpanel so the laser or punch table never mixes bay layouts.</p>
             </li>
             <li>
               <strong>Inter-Panel Cable Pull Schedule CSV</strong>
-              <p>Export the dedicated inter-panel pull list under <strong>File</strong> so field installers know every wire crossing each conduit, its exact length, gauge, color, and destination terminal in the adjoining cabinet.</p>
+              <p>Export the inter-panel pull list under <strong>File</strong> so shop wiremen and site electricians get every cross-cabinet conductor with its assigned conduit, exact cut length, gauge, color, and from/to terminal numbers.</p>
             </li>
           </ol>
         </section>
@@ -237,13 +237,14 @@
             <li><a href="/tutorial/">Tutorials</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
             <li><a href="mailto:hello@klemcad.com">Contact</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer-legal">
-        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
         <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
       </div>
     </div>

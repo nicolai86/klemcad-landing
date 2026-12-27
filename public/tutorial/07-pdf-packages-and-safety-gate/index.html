@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
-  <title>Lesson 07: Inspector-Ready Vector PDF Packages &amp; Production Gate | KlemCAD Tutorials</title>
-  <meta name="description" content="Configure CSA C22.2 No. 286 and UL 508A nameplate data, export bilingual English/French multi-page Vector PDF drawing packages, and use KlemCAD's fail-closed production safety gate.">
+  <title>Lesson 07: Inspector-Ready PDF Packages &amp; Shop Release Gate | KlemCAD Tutorials</title>
+  <meta name="description" content="Set CSA C22.2 No. 14 / No. 286, SPE-1000, and UL 508A nameplate data, export bilingual English/French vector PDF drawing packages, and lock unverified prints off the shop floor.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/tutorial/07-pdf-packages-and-safety-gate/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -35,7 +35,7 @@
         "step": [
           { "@type": "HowToStep", "name": "Fill out enclosure and nameplate settings", "text": "Select your enclosure, confirm thermal headroom and NEMA/IP rating, and enter nameplate voltage, phase, frequency, and FLA." },
           { "@type": "HowToStep", "name": "Clear blocking errors or export a watermarked draft", "text": "Verify Panel Checks shows 0 Errors for a clean production package, or use the draft override to stamp DRAFT / NOT FOR PRODUCTION on review prints." },
-          { "@type": "HowToStep", "name": "Download in English or French", "text": "Switch between EN and FR in the top bar and export the complete multi-page Vector PDF package for your customer and inspector." }
+          { "@type": "HowToStep", "name": "Download in English or French", "text": "Switch between EN and FR in the top bar and export the complete multi-page vector PDF package for your customer, FAT binder, and inspector." }
         ]
       }
     ]
@@ -91,9 +91,9 @@
         </nav>
 
         <span class="eyebrow">Track B · Lesson 07 · 6 min</span>
-        <h1>Inspector-Ready Vector PDF Packages &amp; Production Safety Gate.</h1>
+        <h1>Inspector-Ready PDF Packages &amp; Production Release Gate.</h1>
         <p class="lead">
-          Walk into CSA C22.2 No. 286, SPE-1000, or UL 508A inspection with every calculation traceable in one book. Export clean multi-page vector PDFs in English or French, backed by a hard gate that stops unverified drawings from slipping onto the shop floor.
+          Walk into FAT and CSA C22.2 No. 14 / No. 286, SPE-1000, or UL 508A inspection with every calculation traceable in one book. Export clean multi-page vector PDFs in English or French, backed by a hard release lock that keeps unverified drawings off the shop floor.
         </p>
 
         <div class="tut-meta-row">
@@ -108,9 +108,9 @@
       <aside class="tut-sidebar" aria-label="Lesson navigation">
         <div class="tut-sidebar-title">On this page</div>
         <ul class="tut-toc-list">
-          <li><a href="#nameplate">1. Fill enclosure &amp; nameplate data</a></li>
-          <li><a href="#pdf-contents">2. What goes into the PDF book</a></li>
-          <li><a href="#safety-gate">3. How the production gate works</a></li>
+          <li><a href="#nameplate">1. Thermal margin &amp; nameplate</a></li>
+          <li><a href="#pdf-contents">2. What goes in the PDF book</a></li>
+          <li><a href="#safety-gate">3. Lock unverified shop prints</a></li>
           <li><a href="#bilingual">4. Switch EN / FR in one click</a></li>
         </ul>
 
@@ -129,13 +129,13 @@
       <article class="tut-article">
         <div class="tut-outcome">
           <strong>What you walk away with</strong>
-          <p>A crisp, multi-page Vector PDF drawing package in English or French combining schematics, 1:1 layouts, terminal diagrams, SCCR/thermal/duct calculation workbooks, and panel nameplate data.</p>
+          <p>A complete multi-page vector PDF package in English or French with schematics, dimensioned cabinet layouts, terminal diagrams, SCCR/thermal/duct workbooks, nameplate ratings, and a hard block that stops unverified prints from reaching the bench.</p>
         </div>
 
         <section id="nameplate" class="tut-section" tabindex="-1">
           <h2>1. Confirm enclosure thermal margin and nameplate ratings</h2>
           <p>
-            Select your enclosure (such as <code>ENC1</code>) in the left sidebar. The Inspector shows live thermal headroom (raw heat, effective heat, and predicted internal temperature in degrees C), NEMA and IP ratings, direct Door/Backplate DXF export buttons, and an expandable <strong>Nameplate &amp; Sizing Settings</strong> block.
+            Confirm your cabinet will not overheat and verify its rating plate before you export a single drawing. Select your enclosure (such as <code>ENC1</code>) in the left sidebar to open the right-hand properties inspector, which displays live thermal margin (raw heat, effective heat, and predicted internal temperature in °C), NEMA and IP ratings, Door/Backplate DXF buttons, and an expandable <strong>Nameplate &amp; Sizing Settings</strong> section.
           </p>
 
           <figure class="tut-figure">
@@ -161,29 +161,29 @@
         </section>
 
         <section id="pdf-contents" class="tut-section" tabindex="-1">
-          <h2>2. What goes into every exported Vector PDF workbook</h2>
+          <h2>2. Everything your customer, wireman, and inspector need in one PDF book</h2>
           <div class="tut-callout is-check">
-            <span class="tut-callout-title">Complete package generated from one button</span>
+            <span class="tut-callout-title">One export covers submittal, FAT, and inspection</span>
             <ul>
-              <li><strong>Cover sheet &amp; Table of Contents:</strong> Project title, revision, and structured section index.</li>
-              <li><strong>Multi-sheet vector schematics:</strong> Crisp ANSI B / A3 ladder or IEC sheets with rung references, notes, and bay boundaries.</li>
+              <li><strong>Cover sheet &amp; Table of Contents:</strong> Project title, drawing revision, and sheet index.</li>
+              <li><strong>Multi-sheet vector schematics:</strong> Scaled ANSI B (11x17) or A3 ladder and IEC schematics with rung references, notes, and bay boundaries.</li>
               <li><strong>Per-enclosure 2D Backplate &amp; Door layouts:</strong> Scaled drawings with dimensions and cutout callouts for every cabinet.</li>
-              <li><strong>Terminal strip diagrams:</strong> Graphical internal vs. external termination plans showing comb jumpers and field tags.</li>
-              <li><strong>Traceable compliance workbooks:</strong> Weakest-link SCCR trace, IEC 60890 enclosure thermal budget, duct/conduit fill table, CSA C22.2 No. 286 / UL 508A nameplate summary, and pre-inspection checklist for engineer and AHJ review.</li>
+              <li><strong>Terminal strip diagrams:</strong> Internal vs. field-side termination plans showing comb jumpers and field wire tags.</li>
+              <li><strong>Traceable compliance workbooks:</strong> Weakest-link SCCR trace, IEC 60890 enclosure thermal budget, duct/conduit fill table, CSA C22.2 No. 14 / No. 286 and UL 508A nameplate summary, and pre-inspection checklist for engineer and AHJ review.</li>
             </ul>
           </div>
         </section>
 
         <section id="safety-gate" class="tut-section" tabindex="-1">
-          <h2>3. How the fail-closed production gate protects your shop</h2>
+          <h2>3. Stop unverified prints before they hit the bench</h2>
           <ol class="tut-steps">
             <li>
-              <strong>Clean production export requires 0 Errors</strong>
-              <p>If an undersized wire (<code>AMP-002</code>), closed-door clash (<code>PHYS-006</code>), EMI mix (<code>DUCT-002</code>), or tight bend radius (<code>DUCT-005</code>) is unresolved, production PDF, DXF, and wire-list exports refuse to generate a clean shop release.</p>
+              <strong>Clean shop releases lock until Panel Checks hit 0 Errors</strong>
+              <p>If an undersized wire (<code>AMP-002</code>), closed-door clash (<code>PHYS-006</code>), EMI mix (<code>DUCT-002</code>), or tight bend radius (<code>DUCT-005</code>) is unresolved, KlemCAD blocks clean production PDF, DXF, and wire-list exports so nobody cuts a door or pulls a harness from a bad print.</p>
             </li>
             <li>
-              <strong>Watermarked review drafts when you need them</strong>
-              <p>Need to send a work-in-progress print to a customer or colleague before final sign-off? Use the draft export override: KlemCAD stamps a translucent diagonal <code>DRAFT / NOT FOR PRODUCTION</code> watermark across every PDF page and adds a <code>DRAFT_WATERMARK</code> layer to DXFs so review prints are never confused with build releases.</p>
+              <strong>Stamp review prints with a draft watermark</strong>
+              <p>Need to send a work-in-progress package to a customer, engineer, or shop lead before final sign-off? Use the draft export override: KlemCAD stamps a diagonal <code>DRAFT / NOT FOR PRODUCTION</code> watermark across every PDF page and adds a <code>DRAFT_WATERMARK</code> layer to DXFs so review prints never get mixed up with issued-for-build releases.</p>
             </li>
           </ol>
         </section>
@@ -191,7 +191,7 @@
         <section id="bilingual" class="tut-section" tabindex="-1">
           <h2>4. Deliver in English or French with one click</h2>
           <p>
-            Building panels for Quebec, bilingual Canadian plants, or export customers? Click <strong>FR</strong> in the top-right header to switch the workspace, diagnostics, Bench Mode (<code>Mode établi câbleur</code>), and exported PDF workbook headings into plain shop-floor French instantly.
+            Building panels for Quebec, bilingual Canadian plants, or export jobs? Design the panel in English, then click <strong>FR</strong> in the top-right header to switch the workspace, error checks, Bench Mode (<code>Mode établi câbleur</code>), and exported PDF workbook headings into plain shop-floor French without redrawing a single sheet.
           </p>
         </section>
 
@@ -235,13 +235,14 @@
             <li><a href="/tutorial/">Tutorials</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
             <li><a href="mailto:hello@klemcad.com">Contact</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer-legal">
-        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
         <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
       </div>
     </div>

@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
   <title>Lesson 02: DIN-Rail Layout, Auto-Place &amp; Door Cutout DXFs | KlemCAD Tutorials</title>
-  <meta name="description" content="Lay out DIN rails, wire ducts, and door operators in KlemCAD. Run Auto-Place with manual locks, catch closed-door Z-depth clashes before cutting steel, and export 1:1 CNC DXFs.">
+  <meta name="description" content="Lay out DIN rails, wire ducts, and door operators in KlemCAD. Check CSA C22.2 No. 14/286 and UL 508A clearances, catch closed-door depth collisions before cutting steel, and export 1:1 CNC DXFs.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/tutorial/02-layout-and-door-cutouts/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -91,15 +91,15 @@
         </nav>
 
         <span class="eyebrow">Track A · Lesson 02 · 7 min</span>
-        <h1>Lay Out DIN Rails, Ducts &amp; Door Cutouts Before Cutting Steel.</h1>
+        <h1>Lay Out Backplates &amp; Door Cutouts Right on the First Cut.</h1>
         <p class="lead">
-          One HMI hitting a VFD when you swing the enclosure door shut can ruin an expensive NEMA 12 door. KlemCAD checks backplate spacing, VFD airflow zones, and closed-door depth live before letting you export 1:1 CNC cutouts.
+          One HMI hitting a VFD when the door swings shut can scrap an expensive NEMA 12 or 4X stainless enclosure. KlemCAD checks CSA C22.2 No. 14 / No. 286 and UL 508A clearances, VFD-to-PLC heat spacing, and closed-door depth live before exporting 1:1 CNC cutouts.
         </p>
 
         <div class="tut-meta-row">
           <span class="tut-badge is-live">Live Now</span>
           <span class="tut-badge is-std">1:1 CNC DXF R12</span>
-          <span class="tut-badge is-std">Closed-Door Z Check</span>
+          <span class="tut-badge is-std">Closed-Door Depth Check</span>
         </div>
       </div>
     </section>
@@ -129,23 +129,23 @@
       <article class="tut-article">
         <div class="tut-outcome">
           <strong>What you walk away with</strong>
-          <p>A clash-free backplate and door layout with verified airflow clearance around VFDs and power supplies, plus 1:1 layer-separated Door and Backplate DXF files ready for your laser, plasma, punch, or mill.</p>
+          <p>A collision-free backplate and door layout with verified CSA/UL airflow clearance keeping VFD heat away from PLCs, plus 1:1 layer-separated Door and Backplate DXF files ready for your laser, plasma, punch, or mill.</p>
         </div>
 
         <section id="rails-ducts" class="tut-section" tabindex="-1">
           <h2>1. Set up DIN rails and partitioned wire ducts</h2>
           <p>
-            Open <strong>Parts &rarr; Layout Manager</strong> and switch to the <strong>Rails &amp; Ducts</strong> tab. You can add standard <code>TS35x7.5</code>, <code>TS35x15</code>, or heavy-duty <code>G32</code> rails, plus horizontal and vertical slotted ducts with optional divider partitions to keep 480V power separated from 24VDC control wiring.
+            Keep 480V/600V power wiring separated from 24VDC control circuits to satisfy CEC/NEC, CSA C22.2 No. 14, and UL 508A rules right on the backplate. Open <strong>Parts &rarr; Layout Manager</strong> and switch to <strong>Rails &amp; Ducts</strong> to add standard <code>TS35x7.5</code>, <code>TS35x15</code>, or heavy-duty <code>G32</code> DIN rails, plus horizontal and vertical slotted wire ducts with divider partitions.
           </p>
 
           <ol class="tut-steps">
             <li>
               <strong>Place parts from the Unplaced Tray</strong>
-              <p>Any internal device without a physical position triggers <code>PHYS-005</code> and sits in the left sidebar Unplaced Tray. Click <strong>Place</strong> on an item, pick its rail and left offset in mm, or unplace an existing device from the Inspector at any time.</p>
+              <p>Mount every BOM device onto the backplate from the left sidebar Unplaced Tray (unmounted internal parts raise <code>PHYS-005</code> so nothing gets missed). Click <strong>Place</strong> on an item, pick its rail and left offset in mm, or remove it back to the tray from the Inspector anytime.</p>
             </li>
             <li>
               <strong>Slide or rotate parts directly in 3D</strong>
-              <p>Hold <kbd>Ctrl</kbd> and drag any rail-mounted device right in the 3D cabinet view to slide it along the rail, or press <kbd>R</kbd> to rotate 90 degrees. Every move records on the bottom timeline so <kbd>Ctrl</kbd>+<kbd>Z</kbd> steps cleanly back and forth.</p>
+              <p>Hold <kbd>Ctrl</kbd> and drag any rail-mounted device right in the 3D cabinet view to slide it along the rail, or press <kbd>R</kbd> to rotate 90 degrees. Every move tracks in the edit history so <kbd>Ctrl</kbd>+<kbd>Z</kbd> steps cleanly back and forth.</p>
             </li>
           </ol>
         </section>
@@ -153,7 +153,7 @@
         <section id="autoplace" class="tut-section" tabindex="-1">
           <h2>2. Lock fixed hardware and run Auto-Place</h2>
           <p>
-            When starting from an imported BOM or a fresh enclosure, you do not have to position 40 parts by hand. Pin the items whose locations are fixed by shop standard (like bottom field terminal strips or a top-right disconnect) and let Auto-Place lay out the rest.
+            Skip placing 40 parts by hand when starting from an imported BOM or a fresh enclosure. Lock the hardware fixed by your shop standard (like bottom field terminal strips or a top-right disconnect) and let Auto-Place lay out the rest.
           </p>
 
           <ol class="tut-steps">
@@ -163,7 +163,7 @@
             </li>
             <li>
               <strong>Run Parts &rarr; Auto-Place</strong>
-              <p>Auto-Place places high-heat loads like VFDs and power supplies in upper ventilated zones with full airflow clearance, groups connected devices to shorten wire runs, and leaves every locked part untouched. Undo in one click with <kbd>Ctrl</kbd>+<kbd>Z</kbd> if you want to adjust constraints.</p>
+              <p>Auto-Place puts high-heat VFDs and power supplies in upper ventilated zones with full airflow clearance, keeps VFD heat away from PLCs and sensitive I/O, groups wired devices to shorten runs, and leaves every locked part untouched. Hit <kbd>Ctrl</kbd>+<kbd>Z</kbd> in one click if you want to adjust your locks and re-run.</p>
             </li>
           </ol>
         </section>
@@ -171,7 +171,7 @@
         <section id="door-clash" class="tut-section" tabindex="-1">
           <h2>3. Catch closed-door interference before punching steel</h2>
           <p>
-            Switch the 2D pane to <strong>Door</strong> mode to inspect operator cutouts from outside the closed door at 1:1 scale. Every door device carries its real behind-the-door depth (internal protrusion), so KlemCAD checks whether an HMI, selector switch, or rotary handle hits any backplate component, rail, or duct when the door swings shut.
+            Make sure every HMI, selector switch, and rotary handle clears your backplate gear before you punch a single hole. Switch the 2D pane to <strong>Door</strong> mode to lay out operator cutouts from outside the closed door at 1:1 scale, using each device's real behind-the-door depth to catch interference against components, rails, and ducts.
           </p>
 
           <figure class="tut-figure">
@@ -199,15 +199,15 @@
         <section id="export-dxf" class="tut-section" tabindex="-1">
           <h2>4. Export 1:1 layer-separated CNC cutout DXFs</h2>
           <p>
-            Once you move <code>HMI1</code> clear of <code>VFD1</code> (using the <strong>Door Cutout Origin X / Y</strong> inputs in the Inspector) and Panel Checks drops to <code>0 Errors</code>, select your enclosure and click <strong>Door DXF</strong> or <strong>Backplate DXF</strong>.
+            Generate 1:1 CNC-ready DXF files straight for your laser, plasma, turret punch, or mill as soon as your clearances pass. Shift <code>HMI1</code> clear of <code>VFD1</code> using <strong>Door Cutout Origin X / Y</strong> in the Inspector until Panel Checks reads <code>0 Errors</code>, then select your enclosure and click <strong>Door DXF</strong> or <strong>Backplate DXF</strong>.
           </p>
 
           <div class="tut-callout is-check">
             <span class="tut-callout-title">What is inside every exported DXF R12 file</span>
             <ul>
               <li><strong>Clean CNC layers:</strong> <code>PANEL_OUTLINE</code>, <code>CUTOUT_PROFILE</code> (circles, rectangles with corner radii, and mounting holes), <code>DRILL_CENTERS</code>, <code>KEEPOUT_ZONES</code>, and <code>ETCH_LABELS</code>.</li>
-              <li><strong>Single source of truth:</strong> Cutouts come directly from each mounted device's footprint, so moving a pushbutton updates the cutout automatically.</li>
-              <li><strong>Production gate:</strong> If <code>PHYS-006</code> or any blocking clearance error is still active, clean DXF export refuses to run so bad steel never reaches the shop floor.</li>
+              <li><strong>No drawing drift:</strong> Cutouts pull straight from each mounted device's footprint, so moving a pushbutton or HMI updates the CNC profile automatically.</li>
+              <li><strong>Shop-floor safety lock:</strong> If <code>PHYS-006</code> or any clearance error is still active, KlemCAD blocks clean DXF export so bad steel never reaches the shop floor.</li>
             </ul>
           </div>
         </section>
@@ -252,13 +252,14 @@
             <li><a href="/tutorial/">Tutorials</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
             <li><a href="mailto:hello@klemcad.com">Contact</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer-legal">
-        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
         <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
       </div>
     </div>

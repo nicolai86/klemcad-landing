@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
   <title>Lesson 04: Terminal Strips, Comb Jumpers &amp; Wireman Bench Mode | KlemCAD Tutorials</title>
-  <meta name="description" content="Manage multi-level, fused, and PE terminal strips with comb jumpers, enforce NFPA 79 or CSA wire colors, export Brady/Phoenix/Weidmüller labels, and assemble panels from a tablet at /bench.">
+  <meta name="description" content="Lay out multi-level, fused, and PE terminal strips with comb jumpers, enforce CSA C22.2 No. 286 or UL 508A / NFPA 79 wire colors, print Brady, Phoenix Contact, and Weidmüller labels, and wire from a read-only tablet checklist at /bench.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/tutorial/04-terminals-and-bench-mode/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,9 +33,9 @@
         "name": "Configure Terminal Strips, Label Exports, and Tablet Wireman Bench Mode",
         "description": "Organize terminal strips with comb jumpers, switch wire color presets, export label CSVs, and wire the cabinet using /bench.",
         "step": [
-          { "@type": "HowToStep", "name": "Open the full Terminal Strips view", "text": "Inspect internal panel terminations beside external field wires, renumber positions inline, and add comb jumpers across bridge shafts." },
-          { "@type": "HowToStep", "name": "Enforce NFPA 79 or CSA wire colors", "text": "Select NFPA 79 / UL 508A or CSA C22.2 No. 286 and run Chain Net to convert shared nets into clamp-safe point-to-point wire chains." },
-          { "@type": "HowToStep", "name": "Wire the panel on a tablet at /bench", "text": "Open /bench on the panel stand to cut and land wires in batches by gauge and color with live checkoffs and a sticky Wire Route Map." }
+          { "@type": "HowToStep", "name": "Verify terminal strips and comb jumpers", "text": "Keep internal panel wires separate from external field terminals, renumber strips inline, and add comb jumpers across bridge shafts without double-counting wire clamps." },
+          { "@type": "HowToStep", "name": "Enforce CSA and UL/NFPA wire colors and clamp limits", "text": "Select CSA C22.2 No. 286 or NFPA 79 / UL 508A wire color rules and run Chain Net to turn shared 24V or 0V buses into clean daisy-chains within each clamp's wire rating." },
+          { "@type": "HowToStep", "name": "Cut, label, and wire from /bench", "text": "Export printer-ready labels and cut lists, then open /bench in Read-Only Shop mode to batch-wire by gauge and color with ferrule callouts, cut lengths, and live FAT checkoffs." }
         ]
       }
     ]
@@ -93,12 +93,12 @@
         <span class="eyebrow">Track A · Lesson 04 · 8 min</span>
         <h1>Terminal Strips, Comb Jumpers &amp; Wireman Bench Mode.</h1>
         <p class="lead">
-          Clean terminal plans and clear wire lists save hours at the bench. Manage internal versus field sides, add comb jumpers without double-counting wire clamps, export printer-ready labels, and hand your wireman a live tablet checklist at <code>/bench</code>.
+          Clean terminal plans and accurate cut lists save hours at the bench. Separate panel wiring from field landing points, count comb jumpers without faking wire lengths, print labels for Brady, Phoenix Contact, or Weidmüller, and wire straight from a read-only shop tablet at <code>/bench</code>.
         </p>
 
         <div class="tut-meta-row">
           <span class="tut-badge is-live">Live Now</span>
-          <span class="tut-badge is-std">NFPA 79 / CSA Colors</span>
+          <span class="tut-badge is-std">CSA C22.2 No. 14 &amp; 286 · UL 508A · NFPA 79</span>
           <span class="tut-badge is-std">Brady · Phoenix · Weidmüller</span>
         </div>
       </div>
@@ -110,7 +110,7 @@
         <ul class="tut-toc-list">
           <li><a href="#terminal-editor">1. Edit strips &amp; comb jumpers</a></li>
           <li><a href="#standards">2. Chain nets &amp; color standards</a></li>
-          <li><a href="#exports">3. Label &amp; vendor bridge exports</a></li>
+          <li><a href="#exports">3. Label printers &amp; shop exports</a></li>
           <li><a href="#bench-mode">4. Build faster in Bench Mode</a></li>
         </ul>
 
@@ -129,13 +129,13 @@
       <article class="tut-article">
         <div class="tut-outcome">
           <strong>What you walk away with</strong>
-          <p>A verified terminal strip table with comb-jumper BOM accessories, print-ready wire labels for Brady, Phoenix Contact, or Weidmüller, and a tablet-ready <code>/bench</code> assembly view synced live across shop screens.</p>
+          <p>A clean terminal plan with comb jumpers and end accessories on the BOM, printer-ready labels and cut lists for Brady, Phoenix Contact, or Weidmüller, and a read-only <code>/bench</code> screen showing cut lengths, ferrules, and live wire checkoffs.</p>
         </div>
 
         <section id="terminal-editor" class="tut-section" tabindex="-1">
-          <h2>1. Manage internal and field terminations side by side</h2>
+          <h2>1. Separate panel wiring from field terminals and count comb jumpers accurately</h2>
           <p>
-            Switch the right-hand table to <strong>Terminals</strong> or open the full-screen view (<code>/view/terminals</code>). Each row shows Position, editable Label, Block Kind (Feed-through, Multi-level, Fuse holder, Disconnect, or Ground PE), Internal (Panel) connection, Jumper bridge, and External (Field) connection.
+            Keep internal cabinet terminations separate from customer field landing points so wiremen never land a wire on the wrong side of a strip or bridge across a fuse holder. Open the <strong>Terminals</strong> tab or full-screen view (<code>/view/terminals</code>) to see Position, editable Label, Block Kind (Feed-through, Multi-level, Fuse holder, Disconnect, or Ground PE), Internal (Panel) wire, Jumper bridge, and External (Field) connection on one line.
           </p>
 
           <figure class="tut-figure">
@@ -155,44 +155,47 @@
               </div>
             </div>
             <figcaption>
-              <strong>Real bridge-bar physics:</strong> Comb jumpers (like Phoenix <code>FBS 3-5</code> across positions 1 to 3) ride in the center bridge shaft, so they never eat a wire clamp, never appear in wire cut lists, and still roll up automatically onto the BOM alongside end clamps and end plates.
+              <strong>No bogus jumper wires in the cut list:</strong> Comb jumpers (like Phoenix <code>FBS 3-5</code> across positions 1 to 3) ride in the center bridge shaft, so they never eat a wire clamp, never appear as cut wires, and still roll up automatically onto the BOM alongside end clamps and end plates.
             </figcaption>
           </figure>
 
           <ol class="tut-steps">
             <li>
-              <strong>Renumber terminals inline</strong>
-              <p>Type a new label directly into the <strong>Label</strong> column and press <kbd>Tab</kbd>. Changes commit straight to the timeline with full <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo.</p>
+              <strong>Renumber terminal labels inline</strong>
+              <p>Type a new tag directly into the <strong>Label</strong> column and press <kbd>Tab</kbd> so the strip matches your prints and marker strips. Every edit updates immediately with full <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo.</p>
             </li>
             <li>
-              <strong>Add line-side comb jumpers safely</strong>
-              <p>Click <strong>Add Jumper</strong>, pick start/end positions, level, side (<code>Internal</code>, <code>External</code>, or <code>Common</code>), and bridge part number. On fuse holders, an internal jumper bridges only the line side without shorting across the fuse.</p>
+              <strong>Add comb jumpers without double-counting clamps</strong>
+              <p>Click <strong>Add Jumper</strong>, pick start and end positions, level, side (<code>Internal</code>, <code>External</code>, or <code>Common</code>), and bridge part number. On fuse holders, an internal jumper bridges only the line side without shorting across the fuse.</p>
             </li>
           </ol>
         </section>
 
         <section id="standards" class="tut-section" tabindex="-1">
-          <h2>2. Chain nets and enforce NFPA 79 or CSA wire colors</h2>
+          <h2>2. Catch wrong wire colors and overstuffed clamps before printing labels</h2>
           <p>
-            Use <strong>Chain Net</strong> to turn a multi-drop logical net into an explicit point-to-point wire chain that stays within each terminal's maximum conductors per clamp. Above the terminal table, switch between <strong>NFPA 79 / UL 508A</strong> and <strong>CSA C22.2 No. 286</strong> wire color rules, and check <strong>Block export on mismatch</strong> if your shop requires strict enforcement before printing labels.
+            Stop double-landed terminals and wrong-color wires before anyone cuts a lead on the bench. Pick <strong>CSA C22.2 No. 286</strong> or <strong>NFPA 79 / UL 508A</strong> wire color rules above the terminal table, and check <strong>Block export on mismatch</strong> so bad colors cannot slip out to the label printer. When a shared 24V or 0V bus feeds several devices, click <strong>Chain Net</strong> to split it into a clean daisy-chain that stays within each terminal clamp's maximum wire count.
           </p>
         </section>
 
         <section id="exports" class="tut-section" tabindex="-1">
-          <h2>3. Export printer labels and vendor handoffs</h2>
+          <h2>3. Export printer-ready labels, cut lists, and vendor files</h2>
+          <p>
+            Send clean wire tags, terminal markers, and cut lengths straight to your shop label printers without re-typing spreadsheets.
+          </p>
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Shop-floor exports built in today</span>
             <ul>
-              <li><strong>Wire &amp; terminal label printers:</strong> Export clean CSVs formatted for <strong>Brady</strong>, <strong>Phoenix Contact</strong>, and <strong>Weidmüller</strong> printers, sorted by Wire ID, Gauge &amp; Color, or Terminal Strip.</li>
-              <li><strong>Vendor ecosystem bridges:</strong> Export terminal strip assemblies for <strong>Phoenix Contact PROJECT complete</strong> and component heat loads for <strong>Rittal RiTherm</strong>.</li>
+              <li><strong>Wire labels &amp; cut lists:</strong> Export CSVs formatted for <strong>Brady</strong>, <strong>Phoenix Contact</strong>, and <strong>Weidmüller</strong> label printers, sorted by Wire ID, Gauge &amp; Color, or Terminal Strip. Both <strong>Download Labels CSV</strong> and <strong>Download Cut List CSV</strong> are also one click away inside <code>/bench</code>.</li>
+              <li><strong>Panel-shop software exports:</strong> Export terminal strip assemblies for <strong>Phoenix Contact PROJECT complete</strong> and enclosure heat loads for <strong>Rittal RiTherm</strong>.</li>
             </ul>
           </div>
         </section>
 
         <section id="bench-mode" class="tut-section" tabindex="-1">
-          <h2>4. Wire the panel from a tablet in Wireman Bench Mode (/bench)</h2>
+          <h2>4. Cut, ferrule, and check off wires in Wireman Bench Mode (/bench)</h2>
           <p>
-            Open <code>/bench</code> on any tablet, laptop, or bench monitor on your local shop network (no extra per-station seat fee). Wires are grouped automatically by gauge, insulation, and color so a wireman can cut, ferrule, and land an entire batch in one pass.
+            Give the bench a live, <strong>Read-Only Shop</strong> build screen on any tablet, laptop, or monitor on your shop network with zero extra seat fees. Wires are grouped automatically by gauge, insulation, and color, showing exact cut length in millimeters, <code>From</code> and <code>To</code> terminals, ferrule part numbers, and duct paths so a wireman can prep and land an entire batch in one pass without risking accidental edits to the CAD layout.
           </p>
 
           <figure class="tut-figure">
@@ -212,7 +215,7 @@
               </div>
             </div>
             <figcaption>
-              <strong>Built for gloved hands on the shop floor:</strong> Tap any wire card to highlight its exact green Start to blue End path on the sticky Wire Route Map, read ferrule sizes and duct path, and check it off. Progress syncs live across multiple shop displays and supports one-click English/French switching.
+              <strong>Built for gloved hands and FAT checkoffs:</strong> Tap any wire card to see its exact cut length, ferrule callouts, duct routing, and green Start to blue End path on the <strong>Wire Route Map</strong>, then check it off. Landed counts (<code>2 / 36 landed</code>) sync live across shop screens, with dark/light themes and one-click English/French switching.
             </figcaption>
           </figure>
         </section>
@@ -257,13 +260,14 @@
             <li><a href="/tutorial/">Tutorials</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
             <li><a href="mailto:hello@klemcad.com">Contact</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer-legal">
-        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
         <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
       </div>
     </div>

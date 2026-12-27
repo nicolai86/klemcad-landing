@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
   <title>Lesson 03: 3D Wire Routing, Bend Radius &amp; Auto Wire Sizing | KlemCAD Tutorials</title>
-  <meta name="description" content="Inspect 3D wire routes, duct fill, and minimum bend radius in KlemCAD. Fix undersized conductors with one-click Auto-Size while keeping manual gauge locks intact.">
+  <meta name="description" content="Inspect 3D wire routes, duct fill, and minimum bend radius in KlemCAD. Size VFD feeders and control wires to CSA C22.2 No. 14 / No. 286, UL 508A, and CEC/NEC ampacity while keeping manual gauge locks intact.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/tutorial/03-3d-routing-and-wire-sizing/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
         "name": "Check 3D Wire Routing, Bend Radius, and Auto-Size Wire Gauges in KlemCAD",
         "description": "Use 3D viewport overlays to inspect duct fill and bend radius, then auto-size conductors by ampacity and voltage drop while honoring manual gauge locks.",
         "step": [
-          { "@type": "HowToStep", "name": "Toggle 3D inspection overlays", "text": "Use Duct Fill, Airflow, EMI, and Thermal buttons in the 3D Cabinet header to inspect routed wire lanes and clearances." },
+          { "@type": "HowToStep", "name": "Check full ducts and clearances in 3D", "text": "Use the Duct Fill, Airflow, EMI, and Thermal buttons in the 3D Cabinet header to check duct congestion, VFD heat clearances, and signal-to-power separation." },
           { "@type": "HowToStep", "name": "Inspect wire cut length, bend radius, and ampacity", "text": "Click any wire in 2D, 3D, or Panel Checks to view its exact routed cut length, minimum bend radius, design current, and derated ampacity." },
           { "@type": "HowToStep", "name": "Lock overrides and click Auto-Size", "text": "Click the lock icon on wires you want kept fixed, then click Auto-Size to upgrade undersized conductors automatically." }
         ]
@@ -91,15 +91,15 @@
         </nav>
 
         <span class="eyebrow">Track A · Lesson 03 · 7 min</span>
-        <h1>3D Wire Routing, Bend Radius Checks &amp; Automatic Wire Sizing.</h1>
+        <h1>Catch Undersized Feeders, Tight Bends, and Full Ducts Before Wiring Starts.</h1>
         <p class="lead">
-          Stop guessing wire cut lengths or catching undersized motor feeders during final QA. KlemCAD packs every wire inside its real duct cross-section, checks bend radii in 3D, and sizes gauges from live load current and routed length.
+          Stop guessing wire cut lengths or failing FAT and CSA/UL inspection over an undersized VFD feeder. KlemCAD routes every conductor through real duct cross-sections, checks 8 and 10 AWG bend radii in 3D, and sizes gauges to CSA C22.2 No. 14 / No. 286, UL 508A, and CEC/NEC ampacity.
         </p>
 
         <div class="tut-meta-row">
           <span class="tut-badge is-live">Live Now</span>
-          <span class="tut-badge is-std">CEC / NEC Ampacity</span>
-          <span class="tut-badge is-std">3D Bend Radius</span>
+          <span class="tut-badge is-std">CSA C22.2 No. 14 / 286 &amp; UL 508A</span>
+          <span class="tut-badge is-std">CEC / NEC Ampacity &amp; Bend Radius</span>
         </div>
       </div>
     </section>
@@ -108,10 +108,10 @@
       <aside class="tut-sidebar" aria-label="Lesson navigation">
         <div class="tut-sidebar-title">On this page</div>
         <ul class="tut-toc-list">
-          <li><a href="#overlays">1. Use 3D inspection overlays</a></li>
+          <li><a href="#overlays">1. Spot full ducts &amp; hot spots in 3D</a></li>
           <li><a href="#ampacity">2. Spot undersized wires &amp; Auto-Size</a></li>
           <li><a href="#bend-radius">3. Check bend radius &amp; duct fill</a></li>
-          <li><a href="#wire-tool">4. Draw wires directly in 2D</a></li>
+          <li><a href="#wire-tool">4. Route wires directly in 2D</a></li>
         </ul>
 
         <div class="tut-sidebar-title">All live lessons</div>
@@ -129,20 +129,20 @@
       <article class="tut-article">
         <div class="tut-outcome">
           <strong>What you walk away with</strong>
-          <p>Accurate wire cut lengths (in mm), verified minimum bend radii, verified duct fill percentages, and ampacity-checked gauges across every power and control wire in the panel.</p>
+          <p>A bench-ready wire cut list in mm, packed duct fill percentages that hold up during FAT, bend-radius clearances verified for heavy motor feeders, and CSA/UL/CEC/NEC ampacity-checked gauges across every wire in the enclosure.</p>
         </div>
 
         <section id="overlays" class="tut-section" tabindex="-1">
-          <h2>1. Inspect the cabinet with 3D viewport overlays</h2>
+          <h2>1. Spot full ducts, VFD heat, and EMI conflicts in 3D</h2>
           <p>
-            In the top bar of the <strong>3D Cabinet</strong> pane, toggle <strong>Duct Fill</strong>, <strong>Airflow</strong>, <strong>EMI</strong>, and <strong>Thermal</strong> lenses. Press <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to switch quickly between 2D focus, Split view, and 3D focus, or press <kbd>F</kbd> to re-center the camera.
+            Before printing labels or cutting wire, check for choked raceways and noisy cable runs right on the backplate model. Use the <strong>Duct Fill</strong>, <strong>Airflow</strong>, <strong>EMI</strong>, and <strong>Thermal</strong> buttons in the <strong>3D Cabinet</strong> header to inspect duct congestion, VFD heat clearances, and signal-to-power separation. Press <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to switch between 2D, Split, and 3D views, or press <kbd>F</kbd> to fit the cabinet to the screen.
           </p>
         </section>
 
         <section id="ampacity" class="tut-section" tabindex="-1">
-          <h2>2. Fix undersized conductors with one-click Auto-Size</h2>
+          <h2>2. Fix undersized feeders with one-click Auto-Size</h2>
           <p>
-            When a motor feeder or power wire carries more current than its derated ampacity allows (or exceeds voltage drop over its real routed cut length), KlemCAD raises <code>AMP-002</code> in Panel Checks and shows the recommended gauge directly in the Wire List.
+            Catching an undersized VFD feeder after the backplate is wired wastes copper and labor. When any power or control wire carries more current than its derated CEC/NEC ampacity allows (or exceeds voltage drop over its routed cut length), KlemCAD flags <code>AMP-002</code> in Panel Checks and shows the required gauge in the Wire List.
           </p>
 
           <figure class="tut-figure">
@@ -162,7 +162,7 @@
               </div>
             </div>
             <figcaption>
-              <strong>Exact sizing math in plain view:</strong> Wire <code>W006</code> (14 AWG) is carrying 17.5 A against a 15.0 A derated limit over a 1252 mm path. KlemCAD recommends 8 AWG right in the Inspector and Wire List.
+              <strong>Why 14 AWG fails on a 17.5 A VFD feed:</strong> Wire <code>W006</code> (<code>FU1:T1</code> to <code>VFD1:L1</code>) carries 17.5 A against a 15.0 A derated limit over a 1252 mm path, so KlemCAD recommends 8 AWG. Notice locked 10 AWG wires (<code>W001</code> to <code>W003</code>) in the Wire List stay untouched when you run Auto-Size.
             </figcaption>
           </figure>
 
@@ -173,7 +173,7 @@
             </li>
             <li>
               <strong>Click Auto-Size above the Wire List</strong>
-              <p>KlemCAD upgrades every unlocked undersized wire to the smallest conductor meeting ampacity, voltage drop, and terminal clamp limits in one step. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> anytime to compare before and after.</p>
+              <p>KlemCAD resizes every unlocked undersized wire to the smallest conductor that satisfies ampacity, voltage drop, and terminal clamp limits. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> anytime to compare before and after.</p>
             </li>
           </ol>
         </section>
@@ -181,23 +181,23 @@
         <section id="bend-radius" class="tut-section" tabindex="-1">
           <h2>3. Check bend radius and duct fill</h2>
           <p>
-            Heavy 8 AWG and 10 AWG conductors cannot make sharp 90-degree turns out of a narrow slot. Every wire Inspector displays its achieved <strong>Bend Radius</strong> next to the minimum required radius (for example, <code>17.5 mm (min 17.5 mm)</code>), along with its exact ferrule part numbers and duct path.
+            Heavy 8 AWG and 10 AWG feeders cannot make sharp 90-degree turns out of a narrow finger-duct slot. Click any wire to check its achieved <strong>Bend Radius</strong> in the Inspector beside the minimum required radius (for example, <code>17.5 mm (min 17.5 mm)</code>), along with ferrule part numbers and the exact duct path.
           </p>
 
           <div class="tut-callout is-check">
-            <span class="tut-callout-title">Automatic routing diagnostics</span>
+            <span class="tut-callout-title">Routing checks that catch shop rework early</span>
             <ul>
-              <li><strong>Tight bend radius (<code>DUCT-005</code>):</strong> Clicking the diagnostic row flies the 3D camera straight to the sharp bend and highlights the wire.</li>
-              <li><strong>Overfilled raceways (<code>DUCT-001</code>):</strong> Duct fill is calculated from packed insulated wire diameters, not a rough wire count.</li>
-              <li><strong>Unverified reference notes (<code>RULE-001</code>):</strong> Whenever a wire spec uses a placeholder bend-radius multiplier or nominal OD, KlemCAD reminds you to confirm against your stocked wire datasheet.</li>
+              <li><strong>Tight bend radius (<code>DUCT-005</code>):</strong> Click the Panel Checks row to zoom straight to the tight bend in 3D and highlight the wire.</li>
+              <li><strong>Overfilled raceways (<code>DUCT-001</code>):</strong> Duct fill is calculated from packed insulated wire ODs rather than a rough wire count, so power and control ducts pass NFPA 79, UL 508A, and CSA inspection.</li>
+              <li><strong>Unverified reference notes (<code>RULE-001</code>):</strong> When a rule relies on a default reference table (such as NFPA 79 bend-radius multipliers or UL 1063 / UL 83 nominal ODs), KlemCAD flags it so you can confirm against your shop's stocked wire datasheet.</li>
             </ul>
           </div>
         </section>
 
         <section id="wire-tool" class="tut-section" tabindex="-1">
-          <h2>4. Wire pin-to-pin directly on the 2D layout</h2>
+          <h2>4. Route jumpers and control wires right on the 2D layout</h2>
           <p>
-            Need to add a jumper or control wire quickly? Click <strong>Wire (W)</strong> in the 2D pane header (or press <kbd>W</kbd>), click a source terminal pin, then click the destination pin. KlemCAD routes the new wire through the nearest valid ducts in 3D, computes its cut length, and appends it to the Wire List immediately.
+            Need to add a jumper or control wire on the fly? Click <strong>Wire (W)</strong> in the 2D pane header (or press <kbd>W</kbd>), click the source terminal or device pin, then click the destination pin. KlemCAD routes the wire through the nearest valid ducts in 3D, calculates its cut length in mm, and adds it straight to the Wire List.
           </p>
         </section>
 
@@ -241,13 +241,14 @@
             <li><a href="/tutorial/">Tutorials</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
             <li><a href="mailto:hello@klemcad.com">Contact</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer-legal">
-        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
         <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
       </div>
     </div>

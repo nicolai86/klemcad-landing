@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
   <title>Lesson 06: Multi-Sheet Schematics, Cross-References &amp; 3D Wire Drag | KlemCAD Tutorials</title>
-  <meta name="description" content="Draft multi-sheet ANSI B 11x17 ladders or IEC 61082-1 grids in KlemCAD with live coil/contact cross-references, off-page arrows, annotations, Outline search, and live 3D wire dragging.">
+  <meta name="description" content="Draft multi-sheet ANSI B 11x17 ladders or IEC 61082-1 grids in KlemCAD with live coil/contact cross-references, off-page arrows, annotations, Outline search, and live 3D wire updates.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/tutorial/06-multi-sheet-schematics/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
         "name": "Draft Multi-Sheet Schematics with Live Cross-References and 3D Sync",
         "description": "Navigate sheets and groups in the Outline tree, draft annotated ladder or IEC schematics, auto-number tags, and drag components in 3D with live wire updates.",
         "step": [
-          { "@type": "HowToStep", "name": "Switch to Schematic mode and open the Outline tree", "text": "Click Schematic in the 2D header and switch the left sidebar to Outline to jump cleanly across sheets, functional groups, and off-page links." },
+          { "@type": "HowToStep", "name": "Switch to Schematic mode and open the Outline tree", "text": "Click Schematic in the 2D header and switch the left sidebar to Outline to jump directly across sheets, functional groups, and off-page links." },
           { "@type": "HowToStep", "name": "Draft, group, align, and annotate sheets", "text": "Use Select, Wire, Text, Dashed Box, Leader, Rev Cloud, Group (G), Align, and Duplicate (Ctrl+D) tools in the schematic drafting strip." },
           { "@type": "HowToStep", "name": "Auto-number and drag components live in 3D", "text": "Switch between NFPA / Rung and IEC 81346 auto-numbering, then Ctrl+Drag any rail device in 3D to see connected wires update in real time." }
         ]
@@ -93,7 +93,7 @@
         <span class="eyebrow">Track B · Lesson 06 · 8 min</span>
         <h1>Multi-Sheet Schematics, Live Cross-References &amp; 3D Wire Drag.</h1>
         <p class="lead">
-          Never chase broken relay contact references across a 12-sheet drawing book again. Draft multi-sheet ANSI B ladders or IEC grids with automatic coil/contact links, dashed motor bays, revision clouds, and real-time sync to the 3D cabinet.
+          Never chase broken relay contact references across a 12-sheet drawing set again. Draft multi-sheet ANSI B ladders or IEC grids for CSA, UL 508A, and NFPA 79 packages with automatic coil/contact links, dashed motor bays, revision clouds, and live sync to your 3D cabinet and wire cut list.
         </p>
 
         <div class="tut-meta-row">
@@ -129,13 +129,13 @@
       <article class="tut-article">
         <div class="tut-outcome">
           <strong>What you walk away with</strong>
-          <p>A clean multi-sheet schematic set with verified coil/contact counts, bidirectional off-page arrows, clear shop-floor notes and dashed sub-assembly boxes, and live 2D-to-3D highlight and editing.</p>
+          <p>A multi-sheet schematic package with verified coil/contact counts, linked source/destination off-page arrows, shop-floor torque notes and dashed sub-assembly boxes, and 3D cabinet wire routing that stays synced as you edit.</p>
         </div>
 
         <section id="outline" class="tut-section" tabindex="-1">
           <h2>1. Jump across sheets and groups with the Outline tree</h2>
           <p>
-            Click <strong>Schematic</strong> in the 2D pane header and switch the left sidebar from <strong>Devices</strong> to <strong>Outline</strong>. Every sheet (<code>S1</code>, <code>S2</code>, <code>S3</code>, <code>S4</code>), functional group (like <code>Incoming Disconnect</code> or <code>VFD-1 Motor Feeder</code>), symbol rung number, and off-page link is listed and searchable instantly from the top filter box or <kbd>Ctrl</kbd>+<kbd>K</kbd> (<strong>Project</strong> tab).
+            Click <strong>Schematic</strong> in the 2D pane header and switch the left sidebar from <strong>Devices</strong> to <strong>Outline</strong>. Jump straight to any sheet (<code>S1</code>, <code>S2</code>, <code>S3</code>, <code>S4</code>), functional group (such as <code>Incoming Disconnect</code> or <code>VFD-1 Motor Feeder</code>), device rung number, or off-page link using the top filter box or <kbd>Ctrl</kbd>+<kbd>K</kbd> (<strong>Project</strong> tab).
           </p>
 
           <figure class="tut-figure">
@@ -161,15 +161,15 @@
         </section>
 
         <section id="drafting" class="tut-section" tabindex="-1">
-          <h2>2. Draft, group, align, and annotate cleanly</h2>
+          <h2>2. Draft, align, and add shop-floor callouts</h2>
           <ol class="tut-steps">
             <li>
               <strong>Select multiple symbols, group, and align</strong>
-              <p>Box-select symbols on a sheet, press <kbd>G</kbd> to wrap them in a group (<kbd>Shift</kbd>+<kbd>G</kbd> to ungroup), use the 8 alignment and distribution buttons (Align Left/Right/Top/Bottom, Center, Distribute H/V), or press <kbd>Ctrl</kbd>+<kbd>D</kbd> to duplicate a clean rung section.</p>
+              <p>Box-select symbols on a sheet, press <kbd>G</kbd> to group them (<kbd>Shift</kbd>+<kbd>G</kbd> to ungroup), line them up with the 8 alignment and distribution buttons (Align Left/Right/Top/Bottom, Center, Distribute H/V), or press <kbd>Ctrl</kbd>+<kbd>D</kbd> to duplicate a motor starter or I/O rung.</p>
             </li>
             <li>
               <strong>Add shop-floor callouts directly on the sheet</strong>
-              <p>Use <strong>Text</strong> for torque or wiring notes (such as <code>TORQUE LUGS TO 2.5 N-m, 75C COPPER ONLY</code>), <strong>Dashed Box</strong> for functional bay boundaries (<code>+MOTOR BAY</code>), <strong>Leader</strong> for arrows, and <strong>Rev Cloud</strong> to highlight field revisions. Every edit undoes cleanly with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+              <p>Use <strong>Text</strong> for torque and wiring notes (such as <code>TORQUE LUGS TO 2.5 N-m, 75C COPPER ONLY</code>), <strong>Dashed Box</strong> to mark off sub-assemblies or enclosure bays (<code>+MOTOR BAY</code>), <strong>Leader</strong> for callout arrows, and <strong>Rev Cloud</strong> to flag field changes. Full undo works with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
             </li>
           </ol>
         </section>
@@ -177,14 +177,14 @@
         <section id="autonumber" class="tut-section" tabindex="-1">
           <h2>3. Automatic cross-references and one-click Auto-Number</h2>
           <p>
-            Choose <strong>NFPA / Rung</strong> (North American sheet-and-rung tags like <code>CR302</code>) or <strong>IEC 81346</strong> (<code>=P1-K1</code>) in the sheet bar and click <strong>Auto-Number</strong>. KlemCAD updates device tags, wire numbers, parent coil contact tables, and bidirectional off-page arrows (such as <code>480V L1 &rarr; 203</code>) across every sheet automatically.
+            Choose <strong>NFPA / Rung</strong> (North American sheet-and-rung tags like <code>CR302</code>) or <strong>IEC 81346</strong> (<code>=P1-K1</code>) in the sheet bar and click <strong>Auto-Number</strong>. KlemCAD updates device tags, wire numbers, coil contact cross-reference tables, and source/destination off-page arrows (such as <code>480V L1 &rarr; 203</code>) across every sheet in one pass.
           </p>
 
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Schematic checks running live as you draw</span>
             <ul>
-              <li><strong>Contact overload caught automatically:</strong> Place more NO or NC child contacts than the relay or contactor physically carries, and Panel Checks flags it immediately.</li>
-              <li><strong>Unmatched off-page arrows:</strong> Every Source arrow checks for matching Destination arrows on target sheets so no power rail or interlock signal dead-ends.</li>
+              <li><strong>Over-allocated contacts caught live:</strong> Place more NO or NC contacts than the physical relay or contactor carries, and Panel Checks flags it before it hits the bench.</li>
+              <li><strong>Unmatched off-page arrows:</strong> KlemCAD checks every Source arrow against matching Destination arrows across sheets so no power rail, E-stop loop, or interlock signal dead-ends.</li>
             </ul>
           </div>
         </section>
@@ -192,7 +192,7 @@
         <section id="live-3d" class="tut-section" tabindex="-1">
           <h2>4. Work split-screen and drag devices live in 3D</h2>
           <p>
-            Restore Split view (<kbd>2</kbd>) to keep your multi-sheet schematic open right beside the 3D cabinet. Click contactor <code>KM1</code> on sheet <code>S1</code> and watch it glow in 3D alongside its Inspector specs and cut lengths. Hold <kbd>Ctrl</kbd> and drag a component along its DIN rail in 3D to watch attached 3D wire splines follow smoothly while the far ends stay anchored.
+            Restore Split view (<kbd>2</kbd>) to keep your multi-sheet schematic open beside the 3D cabinet. Click contactor <code>KM1</code> on sheet <code>S1</code> to highlight it on the backplate alongside its Inspector specs and wire cut lengths. Hold <kbd>Ctrl</kbd> and slide a device along its DIN rail in 3D: routed wires follow through the wireway and cut lengths recalculate while the far ends stay terminated.
           </p>
 
           <figure class="tut-figure">
@@ -212,7 +212,7 @@
               </div>
             </div>
             <figcaption>
-              <strong>One model across every view:</strong> Selecting <code>KM1</code> in the schematic highlights its 3D body and routed wires, opens its Siemens <code>3RT2026-1BB40</code> specs, and keeps live SCCR, thermal, and duct fill telemetry green in the header.
+              <strong>One model across every view:</strong> Selecting <code>KM1</code> in the schematic highlights its 3D body and routed wires, opens its Siemens <code>3RT2026-1BB40</code> specs, and keeps live SCCR, heat rise, and wireway fill checks green in the header.
             </figcaption>
           </figure>
         </section>
@@ -257,13 +257,14 @@
             <li><a href="/tutorial/">Tutorials</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
             <li><a href="mailto:hello@klemcad.com">Contact</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer-legal">
-        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
         <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
       </div>
     </div>
