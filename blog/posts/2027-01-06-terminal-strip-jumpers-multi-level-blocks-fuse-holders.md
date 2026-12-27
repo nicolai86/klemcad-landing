@@ -29,8 +29,8 @@ related_tutorial_title: "Walkthrough: Terminal Strips, Jumpers & Labels"
 sample_url: "/samples/klemcad-sample-phoenix-labels.csv"
 sample_label: "Download Sample Phoenix Labels CSV"
 cta_heading: "Ditch manual Excel terminal schedules and clamp-count guesswork"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) tracks multi-level blocks, side-aware comb jumpers, BOM accessories, and direct Brady, Phoenix Contact, and Weidmüller label exports."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) tracks multi-level blocks, side-aware comb jumpers, BOM accessories, and direct Brady, Phoenix Contact, and Weidmüller label exports."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "Do comb jumpers consume a terminal wire clamp or show up on the wire cut list?"
 faq_1_a: "No. Plug-in comb jumpers (such as Phoenix Contact FBS bridge bars) sit in the terminal block's dedicated center bridge shaft. KlemCAD excludes them from per-clamp conductor limits and wire cut lists while rolling them onto the BOM alongside end clamps and end plates."
@@ -75,6 +75,6 @@ Once your terminal labels are numbered inline (edit a tag and press `Tab` with f
 
 ## Payback math and Day-1 adoption
 
-Eliminating 1.5 to 2 hours of manual Excel terminal numbering, label re-typing, and missing-jumper BOM fixes per cabinet saves $150 to $200 per build, paying back **KlemCAD Pro Shop ($499 one-time)** in 3 panels (or equip 5+ engineers with **Shop Team at $1,999** including 1 year of updates and phone support).
+Eliminating 1.5 to 2 hours of manual Excel terminal numbering, label re-typing, and missing-jumper BOM fixes per cabinet saves $150 to $200 per build, paying back **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** in 3 panels (or equip 5+ engineers with **Shop Team at $1,999** including 1 year of updates and phone support).
 
 To try it without migrating your existing schematics, import a recent job's BOM and wire list CSV via the [sidecar CSV workflow](/blog/audit-control-panel-without-switching-ecad/), organize your terminal rail in [Lesson 04: Terminals & Bench Mode](/tutorial/04-terminals-and-bench-mode/), and pair it with our [$0/station tablet Bench Mode](/blog/tablet-bench-mode-zero-dollar-station/) (or compare [KlemCAD vs. SEE Electrical](/compare/see-electrical/)).

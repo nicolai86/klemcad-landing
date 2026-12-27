@@ -28,8 +28,8 @@ related_tutorial_title: "Walkthrough: Terminal Strips & Wire Color Standards"
 sample_url: "/samples/klemcad-sample-brady-labels.csv"
 sample_label: "Download Sample Brady Labels CSV"
 cta_heading: "Stop stripping out wrong-color harnesses on cross-border jobs"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) enforces NFPA 79 and CSA wire color rules before label printing and blocks mismatched exports automatically."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) enforces NFPA 79 and CSA wire color rules before label printing and blocks mismatched exports automatically."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "What wire color is used for 24VDC ungrounded and 0V grounded common under NFPA 79?"
 faq_1_a: "Under NFPA 79 (2024 edition), ungrounded DC control conductors (+24VDC) use blue insulation (Section 13.2.4), and grounded DC control common conductors (0V) use white with a blue stripe (Section 13.2.3)."
@@ -80,7 +80,7 @@ KlemCAD is a **native, standalone desktop app (no AutoCAD runtime or cloud porta
 
 ## Payback math: one prevented cross-border rewire pays for the tool
 
-At $85 to $100/hr loaded shop labor, fixing a single mis-colored 24VDC or foreign-interlock harness during FAT costs $600 to $1,000 in labor and wasted material. Catching that error once before printing wire labels pays for **KlemCAD Pro Shop ($499 one-time)** on the spot.
+At $85 to $100/hr loaded shop labor, fixing a single mis-colored 24VDC or foreign-interlock harness during FAT costs $600 to $1,000 in labor and wasted material. Catching that error once before printing wire labels pays for **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** on the spot.
 
 ## How to check wire colors on Day 1 without redrawing schematics
 

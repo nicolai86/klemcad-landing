@@ -40,7 +40,7 @@ Only set `neon_reviewed: true` in the post's frontmatter after the `Gemini Neon 
 Every blog post MUST end with a specific, meaningful call-to-action linking directly to `https://klemcad.com/#buy-pro`, `https://klemcad.com/#buy-team`, `https://klemcad.com/#buy-maker`, or `https://klemcad.com/#pricing` (configured via frontmatter fields `cta_heading`, `cta_body`, `cta_button`, and `cta_url`):
 
 - Tie the CTA directly to the exact pain point solved in that post (for example, auditing an existing BOM/wire list, generating traceable SCCR workbooks, catching closed-door clashes before cutting steel, or running `$0/station` tablet Bench Mode), include a brief Day-1 low-friction adoption transition (no full schematic rewrite required), and pair the buy button with a real downloadable KlemCAD sample output (`sample_url` / `sample_label` from `public/samples/`) whenever applicable.
-- Use `https://klemcad.com/#buy-pro` for individual Pro Shop seats ($499 one-time), `https://klemcad.com/#buy-team` for 5+ seat shop teams ($1,999 one-time, 1 year updates + phone support), and `https://klemcad.com/#buy-maker` for single-cabinet maker/CNC builds ($99 one-time).
+- Use `https://klemcad.com/#buy-pro` for individual Pro Shop seats ($399 Founding Launch one-time, full $499 at v1.0), `https://klemcad.com/#buy-team` for 5+ seat shop teams ($1,999 one-time, 1 year updates + phone support), and `https://klemcad.com/#buy-maker` for single-cabinet maker/CNC builds ($49 Founding Launch one-time, full $99 at v1.0).
 - Never reuse generic boilerplate CTA copy across posts.
 
 ## 5. SEO & Conversion Requirements

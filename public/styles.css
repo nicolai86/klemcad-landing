@@ -1120,6 +1120,34 @@
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.15;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .price-strike {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: line-through;
+    opacity: 0.8;
+  }
+
+  .price-launch-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   }
 
   .price-note {

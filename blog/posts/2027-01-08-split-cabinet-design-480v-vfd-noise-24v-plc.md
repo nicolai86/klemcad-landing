@@ -24,8 +24,8 @@ related_tutorial_title: "Walkthrough: Multi-Cabinet Panels & Segregated Conduits
 sample_url: "/samples/klemcad-sample-backplate-cutouts.dxf"
 sample_label: "Download Real Backplate DXF Sample"
 cta_heading: "Engineer multi-bay VFD and PLC skids in one local project file"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) models unlimited enclosures in one job, blocks EMI mixing in conduits, checks per-bay thermal budgets, and exports per-cabinet DXFs plus inter-panel pull schedules."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) models unlimited enclosures in one job, blocks EMI mixing in conduits, checks per-bay thermal budgets, and exports per-cabinet DXFs plus inter-panel pull schedules."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "Why split 480V VFDs and 24VDC PLC racks into two enclosures instead of one larger box?"
 faq_1_a: "Splitting high-heat, high-dv/dt variable frequency drives into a dedicated power bay keeps hot exhaust away from sensitive PLC electronics, simplifies cooling sizing, and enforces physical steel and conduit separation between 480V motor leads and 4-20 mA or Fieldbus signals."
@@ -63,7 +63,7 @@ KlemCAD is a **native, standalone desktop ECAD app (no AutoCAD runtime or cloud 
 
 ## Payback math: skipping one FAT troubleshooting day pays for KlemCAD
 
-Tracking down a single EMI noise fault or repulling a mixed inter-cabinet conduit during FAT or field commissioning easily burns a full day of controls engineering and electrician labor ($1,000 to $1,600). Preventing one mixed conduit on a single multi-bay skid pays for **KlemCAD Pro Shop ($499 one-time)** more than twice over (and **Shop Team at $1,999** covers 5+ seats with 1 year of updates and direct phone support).
+Tracking down a single EMI noise fault or repulling a mixed inter-cabinet conduit during FAT or field commissioning easily burns a full day of controls engineering and electrician labor ($1,000 to $1,600). Preventing one mixed conduit on a single multi-bay skid pays for **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** more than twice over (and **Shop Team at $1,999** covers 5+ seats with 1 year of updates and direct phone support).
 
 ## Test dual-cabinet routing without rewriting your existing library
 

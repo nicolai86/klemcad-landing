@@ -24,8 +24,8 @@ related_tutorial_title: "Walkthrough: Multi-Sheet Schematics & Live 3D Drag"
 sample_url: "/samples/klemcad-sample-inspector-package.pdf"
 sample_label: "Download Real Sample PDF Package"
 cta_heading: "Draw crisp multi-sheet schematics that stay synced with your 3D cabinet"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) gives you unlimited ANSI B 11x17 and IEC 61082-1 sheets, automatic contact cross-references, and live 3D cabinet wiring with zero annual seat tax."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) gives you unlimited ANSI B 11x17 and IEC 61082-1 sheets, automatic contact cross-references, and live 3D cabinet wiring with zero annual seat tax."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "Does KlemCAD support both North American 11x17 ladder diagrams and IEC 61082-1 grids?"
 faq_1_a: "Yes. You can configure sheets as ANSI B (11x17), ANSI A, ISO A3, or ISO A4 with either North American ladder rungs (rung-based tags like CR304) or IEC 61082-1 column/row grids (IEC 81346 tags like =P1-K1)."
@@ -64,7 +64,7 @@ KlemCAD is a **native, standalone desktop ECAD app (no AutoCAD runtime required)
 
 ## Payback math: faster revisions and zero annual seat rental
 
-Saving 3 to 4 hours of cross-reference cleanup and manual sheet renumbering on a 10-sheet control package saves $300 to $400 per job, paying back **KlemCAD Pro Shop ($499 one-time)** in 2 jobs, while replacing $2,000+ per-seat annual AutoCAD Electrical renewals (see [KlemCAD vs. AutoCAD Electrical](/compare/autocad-electrical/) and [KlemCAD vs. WSCAD ELECTRIX](/compare/wscad-electrix/)). For teams of 5+ engineers, **Shop Team ($1,999 one-time)** adds 1 full year of updates and direct phone support.
+Saving 3 to 4 hours of cross-reference cleanup and manual sheet renumbering on a 10-sheet control package saves $300 to $400 per job, paying back **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** in 2 jobs, while replacing $2,000+ per-seat annual AutoCAD Electrical renewals (see [KlemCAD vs. AutoCAD Electrical](/compare/autocad-electrical/) and [KlemCAD vs. WSCAD ELECTRIX](/compare/wscad-electrix/)). For teams of 5+ engineers, **Shop Team ($1,999 one-time)** adds 1 full year of updates and direct phone support.
 
 ## Start on one new build or inspect a real PDF package
 

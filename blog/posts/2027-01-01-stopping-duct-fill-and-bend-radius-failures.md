@@ -30,8 +30,8 @@ related_tutorial_title: "Walkthrough: 3D Routing, Duct Fill & Bend Radius"
 sample_url: "/samples/klemcad-sample-wire-cut-list.csv"
 sample_label: "Download Real Sample Cut List CSV"
 cta_heading: "Verify duct fill and heavy-gauge bends before anyone pulls wire"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) packs real insulated wire ODs inside partitioned ducts, checks 3D bend radii live, and exports accurate millimeter cut lists."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) packs real insulated wire ODs inside partitioned ducts, checks 3D bend radii live, and exports accurate millimeter cut lists."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "What is the maximum wire duct fill allowed under NFPA 79?"
 faq_1_a: "NFPA 79 Section 13.5.2 (2021 and 2024 editions) limits the combined cross-sectional area of all conductors and cables to 50% of the interior cross-sectional area of a raceway or wireway, based on actual conductor outer diameters. Most shops target 40% during design to leave room for field service and future I/O."
@@ -78,7 +78,7 @@ KlemCAD is a **native, standalone desktop ECAD app (no AutoCAD runtime required)
 
 ## Payback math: skipping one duct tear-out pays for KlemCAD
 
-Unlanding and re-mounting one choked horizontal wire duct on a mid-size panel costs 4 to 6 hours of skilled bench labor ($350 to $600) and risks wiring errors during re-termination. Avoiding that rework on a single build pays for **KlemCAD Pro Shop ($499 one-time)** while giving your wiremen accurate millimeter cut lists (read how `/bench` pairs with 3D cut lengths in [Tablet Bench Mode for $0 per Station](/blog/tablet-bench-mode-zero-dollar-station/)).
+Unlanding and re-mounting one choked horizontal wire duct on a mid-size panel costs 4 to 6 hours of skilled bench labor ($350 to $600) and risks wiring errors during re-termination. Avoiding that rework on a single build pays for **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** while giving your wiremen accurate millimeter cut lists (read how `/bench` pairs with 3D cut lengths in [Tablet Bench Mode for $0 per Station](/blog/tablet-bench-mode-zero-dollar-station/)).
 
 ## Check duct fill on your next job without changing drafting tools
 

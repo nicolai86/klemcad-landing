@@ -146,7 +146,7 @@ test('GET /health and CORS preflight support klemcad.com and localhost', async (
   });
 });
 
-test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and renewals with Ed25519 checks', async () => {
+test('POST /checkout handles maker ($49), pro ($399), upgrade_pro ($350), and renewals with Ed25519 checks', async () => {
   const { privateKeyHex, publicKeyHex } = await generateOfflineKeyPair();
   const otherKeys = await generateOfflineKeyPair();
 
@@ -170,11 +170,11 @@ test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and re
     KLEMCAD_OFFLINE_PRIVATE_KEY_HEX: privateKeyHex,
     KLEMCAD_OFFLINE_PUBLIC_KEY_HEX: publicKeyHex,
     STRIPE_SECRET_KEY: 'sk_test_mock',
-    STRIPE_PRICE_PRO: 'price_provisioned_pro_499',
+    STRIPE_PRICE_PRO: 'price_provisioned_pro_399',
     SITE_ORIGIN: 'https://klemcad.com',
   };
 
-  // 1. Maker ($99 inline price_data fallback when STRIPE_PRICE_MAKER is unset)
+  // 1. Maker ($49 Founding Launch inline price_data fallback when STRIPE_PRICE_MAKER is unset)
   const makerRes = await worker.fetch(
     new Request('https://license.klemcad.com/checkout', {
       method: 'POST',
@@ -196,7 +196,7 @@ test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and re
   const makerForm = capturedStripeBodies[0];
   assert.equal(makerForm.get('mode'), 'payment');
   assert.equal(makerForm.get('customer_email'), 'builder@panelshop.ca');
-  assert.equal(makerForm.get('line_items[0][price_data][unit_amount]'), '9900');
+  assert.equal(makerForm.get('line_items[0][price_data][unit_amount]'), '4900');
   assert.equal(makerForm.get('line_items[0][price_data][product_data][tax_code]'), 'txcd_10202003');
   assert.equal(makerForm.get('metadata[sku]'), 'maker');
   assert.equal(makerForm.get('metadata[tier]'), 'maker');
@@ -206,7 +206,7 @@ test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and re
     'https://klemcad.com/?claim_session_id={CHECKOUT_SESSION_ID}#pricing'
   );
 
-  // 2. Pro Shop ($499 using provisioned STRIPE_PRICE_PRO + localhost returnUrl)
+  // 2. Pro Shop ($399 Founding Launch using provisioned STRIPE_PRICE_PRO + localhost returnUrl)
   const proRes = await worker.fetch(
     new Request('https://license.klemcad.com/checkout', {
       method: 'POST',
@@ -222,7 +222,7 @@ test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and re
   );
   assert.equal(proRes.status, 200);
   const proForm = capturedStripeBodies[1];
-  assert.equal(proForm.get('line_items[0][price]'), 'price_provisioned_pro_499');
+  assert.equal(proForm.get('line_items[0][price]'), 'price_provisioned_pro_399');
   assert.equal(
     proForm.get('success_url'),
     'http://localhost:8080/?claim_session_id={CHECKOUT_SESSION_ID}#pricing'
@@ -308,7 +308,7 @@ test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and re
   );
   assert.equal(upgOkRes.status, 200);
   const upgForm = capturedStripeBodies[2];
-  assert.equal(upgForm.get('line_items[0][price_data][unit_amount]'), '40000');
+  assert.equal(upgForm.get('line_items[0][price_data][unit_amount]'), '35000');
   assert.equal(upgForm.get('metadata[license_id]'), 'lic_existing1234');
   assert.equal(upgForm.get('metadata[previous_upgrade_until]'), '2027-06-26');
   assert.equal(upgForm.get('metadata[tier]'), 'pro');

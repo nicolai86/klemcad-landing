@@ -1050,7 +1050,7 @@ def render_post_page(
 
         <div class="blog-side-cta">
           <strong>Own KlemCAD forever</strong>
-          <p>Perpetual offline ECAD: $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
+          <p>Founding Launch perpetual ECAD: $49 Maker (reg. $99), $399 Pro Shop (reg. $499 at v1.0), or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
           <a class="btn btn-primary" href="{html.escape(post.cta_url, quote=True)}">{html.escape(post.cta_button)}</a>
           {f'<a class="btn btn-secondary" href="{html.escape(post.sample_url, quote=True)}" download>{html.escape(post.sample_label)}</a>' if post.sample_url and post.sample_label else ''}
         </div>

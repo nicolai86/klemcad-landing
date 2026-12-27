@@ -28,8 +28,8 @@ related_tutorial_title: "Walkthrough: Inspector PDF Packages & Safety Gate"
 sample_url: "/samples/klemcad-sample-inspector-package.pdf"
 sample_label: "Download Real Sample Inspector PDF"
 cta_heading: "Walk into your next CSA SPE-1000 or UL 508A inspection prepared"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) generates English or French Vector PDF inspection packages with traceable SCCR, IEC 60890 thermal math, nameplate data, and a pre-inspection checklist."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) generates English or French Vector PDF inspection packages with traceable SCCR, IEC 60890 thermal math, nameplate data, and a pre-inspection checklist."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "When is a CSA SPE-1000 special inspection used for an industrial control panel in Canada?"
 faq_1_a: "CSA SPE-1000 is the Canadian model code for field evaluation of limited-quantity or custom-built electrical equipment (such as one-off OEM control panels or imported machinery panels) by a Standards Council of Canada (SCC)-accredited inspection body (such as CSA Group, QPS, Intertek, LabTest, or ESA Field Evaluation in Ontario), whose serialized approval label provincial authorities like Technical Safety BC require before energization when full factory certification is not held."
@@ -79,7 +79,7 @@ Want to see exactly what an inspector sees? [Download a real KlemCAD Vector PDF 
 
 ## Payback math: avoiding one failed field evaluation
 
-A single failed SPE-1000 field evaluation or provincial electrical inspection costs $800 to $2,000+ in re-inspection fees, travel time, and delayed customer sign-off. Passing inspection cleanly on the first visit pays for **KlemCAD Pro Shop ($499 one-time)** on a single job (and **Shop Team at $1,999** covers 5+ seats with 1 year of updates and direct phone support).
+A single failed SPE-1000 field evaluation or provincial electrical inspection costs $800 to $2,000+ in re-inspection fees, travel time, and delayed customer sign-off. Passing inspection cleanly on the first visit pays for **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** on a single job (and **Shop Team at $1,999** covers 5+ seats with 1 year of updates and direct phone support).
 
 ## Prepare your next inspection pack without switching CAD software
 

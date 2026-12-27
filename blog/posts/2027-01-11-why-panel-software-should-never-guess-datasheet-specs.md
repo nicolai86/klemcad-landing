@@ -30,8 +30,8 @@ related_tutorial_title: "Walkthrough: Production Safety Gate & PDF Workbooks"
 sample_url: "/samples/klemcad-sample-inspector-package.pdf"
 sample_label: "Download Real Sample Inspector PDF"
 cta_heading: "Keep unverified prints and guessed ratings off your shop floor"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) enforces fail-closed rating checks, stamps draft exports automatically, and keeps every standard citation transparent for AHJ review."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) enforces fail-closed rating checks, stamps draft exports automatically, and keeps every standard citation transparent for AHJ review."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "What does fail-closed mean in control panel ECAD software?"
 faq_1_a: "Fail-closed means that whenever a critical rating such as component watt dissipation, SCCR, wire OD, or terminal clamp range is missing or unverified, the software raises an explicit diagnostic error or warning and blocks clean production export rather than silently assuming 0 W or a passing value."
@@ -73,7 +73,7 @@ KlemCAD is a **native, standalone desktop ECAD app (no AutoCAD runtime or cloud 
 
 ## Payback math: stopping one red-tag release pays for the license
 
-One mistaken shop release built from an unverified draft print (wrong nameplate SCCR, missing cooling fan, or unrated power component) easily costs $800 to $2,500 in rework and re-inspection delays. Locking clean production exports behind a zero-error gate pays for **KlemCAD Pro Shop ($499 one-time)** on a single prevented mistake.
+One mistaken shop release built from an unverified draft print (wrong nameplate SCCR, missing cooling fan, or unrated power component) easily costs $800 to $2,500 in rework and re-inspection delays. Locking clean production exports behind a zero-error gate pays for **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** on a single prevented mistake.
 
 ## Inspect the output and test fail-closed checks on a past BOM
 

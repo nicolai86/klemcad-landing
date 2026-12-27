@@ -28,8 +28,8 @@ related_tutorial_title: "Walkthrough: Multi-Sheet Schematics & Layout"
 sample_url: "/samples/klemcad-sample-wire-cut-list.csv"
 sample_label: "Download Real Sample Cut List CSV"
 cta_heading: "Generate multi-motor OEM cabinets in minutes without enterprise paywalls"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) includes parametric circuit macros, motor-size variant tables, and automatic SCCR grafting with zero annual Cogineer-style add-on fees."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) includes parametric circuit macros, motor-size variant tables, and automatic SCCR grafting with zero annual Cogineer-style add-on fees."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "What starter circuit macros ship built into KlemCAD?"
 faq_1_a: "KlemCAD ships with a built-in starter macro pack including a 480V VFD feeder (with 2.2 kW, 5.5 kW, and 7.5 kW motor-size variants), a 24VDC control power supply circuit, and a dual-channel safety E-stop relay macro, plus the ability to save your own shop selections as reusable .ecad_macro files."
@@ -68,7 +68,7 @@ KlemCAD is a **native, standalone desktop ECAD app (no AutoCAD runtime or cloud 
 
 ## Payback math: 8-motor OEM cabinets built in a fraction of the time
 
-Drafting, tagging, sizing, and cross-checking an 8-VFD OEM cabinet by hand typically takes 10 to 14 hours of schematic and BOM work. Stamping parametric macros from your shop's verified templates cuts 4 to 6 hours off every repeat skid ($400 to $600 saved per build), paying for **KlemCAD Pro Shop ($499 one-time)** on a single multi-motor project (and **Shop Team at $1,999** equips 5+ engineers with 1 year of upgrades and direct phone support).
+Drafting, tagging, sizing, and cross-checking an 8-VFD OEM cabinet by hand typically takes 10 to 14 hours of schematic and BOM work. Stamping parametric macros from your shop's verified templates cuts 4 to 6 hours off every repeat skid ($400 to $600 saved per build), paying for **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** on a single multi-motor project (and **Shop Team at $1,999** equips 5+ engineers with 1 year of upgrades and direct phone support).
 
 ## Test macros on one repeat skid without disrupting current jobs
 

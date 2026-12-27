@@ -31,9 +31,9 @@
   <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D industrial control panel layout viewport">
 
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="site.js?v=3" defer></script>
-  <script src="checkout.js?v=5" defer></script>
+  <script src="checkout.js?v=6" defer></script>
 
   <script type="application/ld+json">
   {
@@ -57,17 +57,17 @@
           },
           {
             "@type": "Offer",
-            "name": "Maker Desktop Perpetual License",
-            "price": "99",
+            "name": "Maker Desktop Perpetual License (Founding Launch)",
+            "price": "49",
             "priceCurrency": "USD",
-            "description": "One-time $99 perpetual offline license for macOS, Windows, and Linux (1 schematic sheet, up to 29 components, 1 enclosure) with 6 months of free upgrades and optional $49 6-month upgrade passes anytime."
+            "description": "Founding Launch pricing ($49 one-time, $50 off the $99 v1.0 price). Perpetual offline license for macOS, Windows, and Linux (1 schematic sheet, up to 29 components, 1 enclosure) with 6 months of free upgrades and optional $49 6-month upgrade passes anytime."
           },
           {
             "@type": "Offer",
-            "name": "Pro Shop Perpetual License",
-            "price": "499",
+            "name": "Pro Shop Perpetual License (Founding Launch)",
+            "price": "399",
             "priceCurrency": "USD",
-            "description": "One-time $499 perpetual offline license for macOS, Windows, and Linux with unlimited sheets, components, and enclosures, Auto-Place, EMI crosstalk, multi-zone thermal and PSU derating, macros, PLC sync, CNC/Komax/Perforex exports, and 6 months of free upgrades (optional $299 6-month upgrade passes anytime)."
+            "description": "Founding Launch pricing ($399 one-time, $100 off the $499 v1.0 price). Perpetual offline license for macOS, Windows, and Linux with unlimited sheets, components, and enclosures, Auto-Place, EMI crosstalk, multi-zone thermal and PSU derating, macros, PLC sync, CNC/Komax/Perforex exports, and 6 months of free upgrades (optional $299 6-month upgrade passes anytime)."
           },
           {
             "@type": "Offer",
@@ -96,7 +96,7 @@
             "name": "How does the one-time perpetual license work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You buy KlemCAD once ($99 Maker, $499 Pro Shop, or $1,999 Shop Team for 5+ seats) and own the version you purchase forever. Maker and Pro Shop include 6 months of free upgrades; Shop Team (5+ seats) includes 1 full year of free upgrades plus direct phone support. After your upgrade window ends, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you bought."
+              "text": "You buy KlemCAD once (Founding Launch: $49 Maker instead of $99, $399 Pro Shop instead of $499 until v1.0 ships, or $1,999 Shop Team for 5+ seats) and own the version you purchase forever. Maker and Pro Shop include 6 months of free upgrades; Shop Team (5+ seats) includes 1 full year of free upgrades plus direct phone support. After your upgrade window ends, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you bought."
             }
           },
           {
@@ -541,9 +541,9 @@
     <section id="pricing" class="section section-deferred" aria-labelledby="pricing-heading" tabindex="-1">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Simple perpetual licensing</span>
+          <span class="eyebrow">Founding Launch perpetual licensing</span>
           <h2 id="pricing-heading">Buy it once. Never rent access to your own drawings.</h2>
-          <p>Legacy panel suites lock teams into $2,000 to $10,000 USD per seat every year. KlemCAD sells perpetual licenses you keep forever, with a free browser edition for single-cabinet builders. All prices in USD.</p>
+          <p>Legacy panel suites lock teams into $2,000 to $10,000 USD per seat every year. KlemCAD sells perpetual licenses you keep forever. Founding Launch pricing takes $50 off Maker ($49 vs. $99) and $100 off Pro Shop ($399 vs. $499) until v1.0 ships, when both move to full price. All prices in USD.</p>
         </div>
 
         <div id="stripe-test-mode-banner" class="stripe-test-banner" hidden>
@@ -553,22 +553,24 @@
         <div class="pricing-grid">
           <article id="buy-maker" class="price-card">
             <span class="price-tier">Maker Desktop</span>
-            <div class="price-figure">$99 USD <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
-            <p class="price-note">Perpetual offline license + 6 months free upgrades. Optional $49 USD for another 6 months anytime. Free single-cabinet browser mode included.</p>
+            <span class="price-launch-badge">Founding Launch: $50 off until v1.0</span>
+            <div class="price-figure">$49 USD <s class="price-strike">$99</s> <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
+            <p class="price-note">Founding Launch price (full $99 USD at v1.0). Perpetual offline license + 6 months free upgrades. Optional $49 USD for another 6 months anytime.</p>
             <ul class="price-features">
               <li><span>+</span><span>Native macOS, Windows, and Linux apps</span></li>
               <li><span>+</span><span>1 schematic sheet, up to 29 components, 1 cabinet</span></li>
               <li><span>+</span><span>Core CSA, UL 508A, 3D clearance, duct &amp; thermal checks</span></li>
               <li><span>+</span><span>1:1 CNC DXF cutouts, BOM, wire lists &amp; PDF exports</span></li>
-              <li><span>+</span><span>Upgrade to Pro Shop later for the $400 USD difference</span></li>
+              <li><span>+</span><span>Upgrade to Pro Shop later for the $350 USD difference</span></li>
             </ul>
-            <a class="btn btn-secondary" href="#buy-maker" data-checkout-sku="maker" data-checkout-test-label="Test Maker Checkout ($99 USD)">Buy Maker ($99 USD)</a>
+            <a class="btn btn-secondary" href="#buy-maker" data-checkout-sku="maker" data-checkout-test-label="Test Maker Checkout ($49 USD)">Buy Maker ($49 USD)</a>
           </article>
 
           <article id="buy-pro" class="price-card price-recommended">
             <span class="price-tier">Pro Shop</span>
-            <div class="price-figure">$499 USD <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
-            <p class="price-note">Perpetual offline license + 6 months free upgrades. Optional $299 USD for another 6 months anytime, regardless of when you bought.</p>
+            <span class="price-launch-badge">Founding Launch: $100 off until v1.0</span>
+            <div class="price-figure">$399 USD <s class="price-strike">$499</s> <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
+            <p class="price-note">Founding Launch price (full $499 USD at v1.0). Perpetual offline license + 6 months free upgrades. Optional $299 USD for another 6 months anytime.</p>
             <ul class="price-features">
               <li><span>+</span><span>Unlimited multi-cabinet projects, sheets &amp; components</span></li>
               <li><span>+</span><span>Auto-Place, EMI crosstalk, multi-zone thermal &amp; PSU derating</span></li>
@@ -576,7 +578,7 @@
               <li><span>+</span><span>Brady, Phoenix, Weidmüller, Komax, Perforex &amp; nailboard</span></li>
               <li><span>+</span><span>Unlimited tablet Wireman Bench views + EN/FR PDF packs</span></li>
             </ul>
-            <a class="btn btn-primary" href="#buy-pro" data-checkout-sku="pro" data-checkout-test-label="Test Pro Shop Checkout ($499 USD)">Buy Pro Shop ($499 USD)</a>
+            <a class="btn btn-primary" href="#buy-pro" data-checkout-sku="pro" data-checkout-test-label="Test Pro Shop Checkout ($399 USD)">Buy Pro Shop ($399 USD)</a>
           </article>
 
           <article id="buy-team" class="price-card">
@@ -610,7 +612,7 @@
 
         <div id="pricing-checkout-subactions" class="pricing-subactions" hidden>
           <span>Already own a KlemCAD license?</span>
-          <a href="#buy-upgrade" data-checkout-sku="upgrade_pro">Upgrade Maker to Pro Shop ($400 USD)</a>
+          <a href="#buy-upgrade" data-checkout-sku="upgrade_pro">Upgrade Maker to Pro Shop ($350 USD)</a>
           <a href="#pricing" data-checkout-sku="renew_pro">Extend Upgrades +6 Months ($49 USD Maker / $299 USD Pro Shop)</a>
         </div>
 
@@ -628,8 +630,8 @@
             <tbody>
               <tr>
                 <th scope="row">Cost model</th>
-                <td>$99 USD one-time (+$49 USD / 6 mo optional)</td>
-                <td class="col-highlight">$499 USD one-time (or $1,999 USD for 5+ seats + 1 yr updates &amp; phone support)</td>
+                <td>$49 USD Founding Launch (reg. $99 at v1.0; +$49 / 6 mo optional)</td>
+                <td class="col-highlight">$399 USD Founding Launch (reg. $499 at v1.0; or $1,999 for 5+ seats + 1 yr updates &amp; phone support)</td>
                 <td>$2,095 to $10,000+ USD / seat / year</td>
               </tr>
               <tr>
@@ -679,7 +681,7 @@
           <details open>
             <summary>How does the one-time perpetual license work?</summary>
             <div class="faq-body">
-              <p>You buy KlemCAD once ($99 USD for Maker, $499 USD for Pro Shop, or $1,999 USD for a 5+ seat Shop Team license) and own the version you purchase forever. Maker and Pro Shop include 6 months of free upgrades; Shop Team (5+ seats) includes 1 full year of free upgrades plus direct phone support.</p>
+              <p>You buy KlemCAD once (Founding Launch pricing: $49 USD for Maker instead of $99, $399 USD for Pro Shop instead of $499 until v1.0 ships, or $1,999 USD for a 5+ seat Shop Team license) and own the version you purchase forever. Maker and Pro Shop include 6 months of free upgrades; Shop Team (5+ seats) includes 1 full year of free upgrades plus direct phone support.</p>
               <p>After your upgrade window ends, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, you pay a flat $49 USD (Maker) or $299 USD (Pro Shop) for another 6 months of upgrades, regardless of when you originally bought or how long ago your window ended.</p>
             </div>
           </details>
@@ -798,10 +800,10 @@
 
       <div id="lic-checkout-view">
         <div class="lic-tabs" role="group" aria-label="Select license plan">
-          <button type="button" class="lic-tab" data-plan="maker" aria-pressed="false">Maker ($99 USD)</button>
-          <button type="button" class="lic-tab is-active" data-plan="pro" aria-pressed="true">Pro Shop ($499 USD)</button>
+          <button type="button" class="lic-tab" data-plan="maker" aria-pressed="false">Maker ($49 USD)</button>
+          <button type="button" class="lic-tab is-active" data-plan="pro" aria-pressed="true">Pro Shop ($399 USD)</button>
           <button type="button" class="lic-tab" data-plan="team" aria-pressed="false">Shop Team 5+ ($1,999 USD)</button>
-          <button type="button" class="lic-tab" data-plan="upgrade_pro" aria-pressed="false">Upgrade ($400 USD)</button>
+          <button type="button" class="lic-tab" data-plan="upgrade_pro" aria-pressed="false">Upgrade ($350 USD)</button>
           <button type="button" class="lic-tab" data-plan="renew_pro" aria-pressed="false">+6 Mo Upgrades</button>
         </div>
 
@@ -812,10 +814,10 @@
 
         <div class="lic-summary" style="margin-block: 0.9rem;">
           <div>
-            <strong id="lic-summary-title">KlemCAD Pro Shop Perpetual License</strong>
-            <p id="lic-summary-desc">Unlimited multi-cabinet projects, sheets, and parts + Auto-Place, EMI, thermal TRN, macros, PLC sync, CNC/Komax exports, and 6 months of free upgrades.</p>
+            <strong id="lic-summary-title">KlemCAD Pro Shop Perpetual License (Founding Launch)</strong>
+            <p id="lic-summary-desc">Founding Launch pricing ($100 off $499 v1.0 price). Unlimited multi-cabinet projects, sheets, and parts + Auto-Place, EMI, thermal TRN, macros, PLC sync, CNC/Komax exports, and 6 months of free upgrades.</p>
           </div>
-          <span id="lic-summary-price" class="lic-summary-price">$499 USD</span>
+          <span id="lic-summary-price" class="lic-summary-price">$399 USD</span>
         </div>
 
         <form id="lic-checkout-form" class="lic-form" novalidate>
@@ -847,7 +849,7 @@
           </div>
 
           <button type="submit" id="lic-submit-btn" class="btn btn-primary" style="inline-size: 100%;">
-            Continue to Stripe Checkout ($499 USD)
+            Continue to Stripe Checkout ($399 USD)
           </button>
 
           <div id="lic-checkout-status" class="lic-status" role="status" aria-live="polite" hidden></div>

@@ -28,7 +28,7 @@ related_tutorial_title: "Walkthrough: Terminal Strips & Bench Mode"
 sample_url: "/samples/klemcad-sample-brady-labels.csv"
 sample_label: "Download Sample Brady Labels CSV"
 cta_heading: "Put Wireman Bench Mode on every build table for $0 per station"
-cta_body: "KlemCAD Pro Shop ($499 one-time) and Shop Team ($1,999 for 5+ seats with 1 year of updates and phone support) both include unlimited read-only /bench tablet stations on your local shop network, plus Brady, Phoenix Contact, and Weidmüller label exports."
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0) and Shop Team ($1,999 for 5+ seats with 1 year of updates and phone support) both include unlimited read-only /bench tablet stations on your local shop network, plus Brady, Phoenix Contact, and Weidmüller label exports."
 cta_button: "Buy KlemCAD Shop Team or Pro Shop"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "Do we need to buy a separate license for each tablet on the wiring bench?"
@@ -59,7 +59,7 @@ When you time a real cabinet build from stripped backplate to FAT power-up, wire
 
 Do the quick bench math on a typical 40-to-60-device control cabinet. If grouping wire prep by gauge and color and cutting from verified millimeter schedules saves just **2 to 3 hours per panel** at an **$85 to $100/hr** loaded shop labor rate, that is **$170 to $300 saved on every single build**.
 
-At that rate, **KlemCAD Pro Shop ($499 one-time) pays for itself in 2 to 3 cabinets**, before counting the recurring per-station add-on fees you avoid across four build benches. For larger shops with five or more controls engineers, **Shop Team ($1,999 one-time)** covers 5+ engineering seats, unlimited `/bench` tablets, 1 full year of upgrades, and direct phone support.
+At that rate, **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0) pays for itself in 2 to 3 cabinets**, before counting the recurring per-station add-on fees you avoid across four build benches. For larger shops with five or more controls engineers, **Shop Team ($1,999 one-time)** covers 5+ engineering seats, unlimited `/bench` tablets, 1 full year of upgrades, and direct phone support.
 
 ## How KlemCAD's `/bench` mode fixes the bench for $0 per station
 

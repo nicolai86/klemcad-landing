@@ -30,8 +30,8 @@ related_tutorial_title: "Walkthrough: 3D Routing & Auto Wire-Gauge Sizing"
 sample_url: "/samples/klemcad-sample-wire-cut-list.csv"
 sample_label: "Download Real Sample Cut List CSV"
 cta_heading: "Eliminate undersized feeders and bloated ducts on every panel"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) checks derated ampacity, real 3D voltage drop, and terminal clamp capacity live, then auto-sizes unlocked wires in one click."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) checks derated ampacity, real 3D voltage drop, and terminal clamp capacity live, then auto-sizes unlocked wires in one click."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "What basis temperature does KlemCAD use for internal control panel wire ampacity derating?"
 faq_1_a: "KlemCAD computes per-enclosure basis temperature as the maximum of your project's max ambient temperature and the enclosure's predicted passive internal temperature from the IEC 60890 thermal check, then applies NEC Table 310.15(B)(1) ambient correction."
@@ -70,7 +70,7 @@ KlemCAD is a **native, standalone ECAD tool (no AutoCAD runtime required)** that
 
 ## Payback math: avoiding one feeder re-pull and saving copper every build
 
-Re-pulling undersized 3-phase motor feeders on a wired cabinet after an inspector or engineer catches the derating mistake easily eats 3 to 5 hours of bench rework ($300 to $500 in labor plus scrapped copper and lugs). Catching that mistake on even one job pays back **KlemCAD Pro Shop ($499 one-time)** while keeping duct fill lower on every panel that follows.
+Re-pulling undersized 3-phase motor feeders on a wired cabinet after an inspector or engineer catches the derating mistake easily eats 3 to 5 hours of bench rework ($300 to $500 in labor plus scrapped copper and lugs). Catching that mistake on even one job pays back **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)** while keeping duct fill lower on every panel that follows.
 
 ## Try wire sizing on a finished job without switching CAD suites
 

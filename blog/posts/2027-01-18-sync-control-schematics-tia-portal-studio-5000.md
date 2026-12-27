@@ -28,8 +28,8 @@ related_tutorial_title: "Walkthrough: Multi-Sheet Schematics & Documentation"
 sample_url: "/samples/klemcad-sample-inspector-package.pdf"
 sample_label: "Download Real Sample PDF Package"
 cta_heading: "Keep panel drawings and PLC code aligned through commissioning"
-cta_body: "KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) includes split PLC schematic blocks, an inline I/O matrix editor, and bidirectional AutomationML (.aml) and Rockwell (.L5X) sync."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support) includes split PLC schematic blocks, an inline I/O matrix editor, and bidirectional AutomationML (.aml) and Rockwell (.L5X) sync."
+cta_button: "Buy KlemCAD Pro Shop ($399 Founding Launch)"
 cta_url: "https://klemcad.com/#buy-pro"
 faq_1_q: "Which PLC programming platforms work with KlemCAD's bidirectional I/O sync?"
 faq_1_a: "KlemCAD exports and re-imports deterministic PLC hardware and I/O tag files in AutomationML (IEC 62714 .aml) for Siemens TIA Portal and Rockwell .L5X XML (including alias tags) for Studio 5000."
@@ -65,7 +65,7 @@ KlemCAD is a **native, standalone desktop ECAD app (no AutoCAD runtime or cloud 
 
 ## Payback math: saving hours at FAT and eliminating as-built redline rework
 
-Reconciling hand-marked redlines between PLC code and as-built schematics after commissioning typically takes 4 to 8 hours per machine ($400 to $800 in controls engineering time). Closing that loop on a single automation cell pays back **KlemCAD Pro Shop ($499 one-time)**, while **Shop Team ($1,999 one-time)** covers 5+ controls engineers with 1 full year of updates and direct phone support.
+Reconciling hand-marked redlines between PLC code and as-built schematics after commissioning typically takes 4 to 8 hours per machine ($400 to $800 in controls engineering time). Closing that loop on a single automation cell pays back **KlemCAD Pro Shop ($399 Founding Launch, reg. $499 at v1.0)**, while **Shop Team ($1,999 one-time)** covers 5+ controls engineers with 1 full year of updates and direct phone support.
 
 ## Try PLC sync on your next machine cell without a risky migration
 
