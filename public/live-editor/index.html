@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0c1017">
 
   <title>KlemCAD Live Editor: Free Browser Control Panel CAD</title>
-  <meta name="description" content="Design, check, and export single-cabinet industrial control panels right in your browser. Live 2D schematic, 3D cabinet, PNG, Bench HTML, and STEP export.">
+  <meta name="description" content="Design, check, and export single-cabinet industrial control panels right in your browser. Live 2D schematic, 3D cabinet, SVG, Bench HTML, and STEP export.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://klemcad.com/live-editor/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://klemcad.com/live-editor/">
   <meta property="og:title" content="KlemCAD Live Editor: Free Browser Control Panel CAD">
-  <meta property="og:description" content="Edit panel text and see a live 2D schematic and 3D cabinet checked right in your browser via WebAssembly. Export schematic PNG, offline bench checklist HTML, and 3D STEP.">
+  <meta property="og:description" content="Edit panel text and see a live 2D schematic and 3D cabinet checked right in your browser via WebAssembly. Export schematic SVG, offline bench checklist HTML, and 3D STEP.">
   <meta property="og:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
@@ -25,16 +25,16 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="KlemCAD Live Editor: Free Browser Control Panel CAD">
-  <meta name="twitter:description" content="Free single-cabinet control panel builder running locally via WebAssembly. Export PNG schematics, offline Assembly Bench HTML, and 3D STEP assemblies.">
+  <meta name="twitter:description" content="Free single-cabinet control panel builder running locally via WebAssembly. Export SVG schematics, offline Assembly Bench HTML, and 3D STEP assemblies.">
   <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
 
   <link rel="stylesheet" href="live-editor.css?v=4">
   <script src="wasm-bridge.js?v=1" defer></script>
-  <script src="renderer-schematic.js?v=2" defer></script>
+  <script src="renderer-schematic.js?v=3" defer></script>
   <script src="renderer-cabinet.js?v=1" defer></script>
   <script src="bench-export.js?v=2" defer></script>
-  <script src="live-editor.js?v=3" defer></script>
+  <script src="live-editor.js?v=4" defer></script>
 
   <script type="application/ld+json">
   {
@@ -47,7 +47,7 @@
         "applicationCategory": "DesignApplication",
         "applicationSubCategory": "Browser Electrical CAD for Control Panels",
         "operatingSystem": "WebAssembly (Browser)",
-        "description": "Free browser-based single-cabinet control panel designer running locally in WebAssembly with live 2D schematic, 3D cabinet layout, 2D backplate view, PNG export, offline Assembly Bench HTML export, and AP214 STEP export.",
+        "description": "Free browser-based single-cabinet control panel designer running locally in WebAssembly with live 2D schematic, 3D cabinet layout, 2D backplate view, SVG export, offline Assembly Bench HTML export, and AP214 STEP export.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -114,7 +114,7 @@
 
       <div class="le-actions">
         <button type="button" id="btn-share" class="le-btn" title="Copy shareable link with panel text compressed in URL">Share</button>
-        <button type="button" id="btn-dl-schematic" class="le-btn" title="Download high-resolution schematic PNG">Download Schematic</button>
+        <button type="button" id="btn-dl-schematic" class="le-btn" title="Download standalone vector schematic SVG">Download Schematic</button>
         <button type="button" id="btn-dl-bench" class="le-btn" title="Download offline single-file Assembly Bench HTML checklist">Download Assembly Bench</button>
         <button type="button" id="btn-dl-cabinet" class="le-btn le-btn-primary" title="Download 3D cabinet assembly STEP file">Download Cabinet</button>
         <button type="button" id="btn-upgrade" class="le-btn" title="Compare Free Live Editor, Maker ($49 Founding Launch), and Pro Shop ($399 Founding Launch)">Upgrade</button>
@@ -217,7 +217,7 @@ cable CBL_X1 "X1 Motor" od 10.5 bend 20 double_shield clamp360 -&gt; PE_STAR {
                   <a href="docs/#editions" target="_blank" rel="noopener">Full matrix &rarr;</a>
                 </div>
                 <ul class="docs-editions-list">
-                  <li><strong>Free (Browser):</strong> 1 cabinet, up to 48 parts, <code>.klem</code> text format &amp; shareable URL links, live checks (ERC, 3D clearance, duct fill, bend radius, SCCR, thermal, and wire ampacity), PNG schematic, offline Assembly Bench HTML, and 3D STEP downloads.</li>
+                  <li><strong>Free (Browser):</strong> 1 cabinet, up to 48 parts, <code>.klem</code> text format &amp; shareable URL links, live checks (ERC, 3D clearance, duct fill, bend radius, SCCR, thermal, and wire ampacity), SVG schematic, offline Assembly Bench HTML, and 3D STEP downloads.</li>
                   <li><strong>Maker ($49 USD Founding Launch, reg. $99 at v1.0):</strong> Offline desktop app, saves <code>.ecad</code> files, 1 schematic sheet, 1 enclosure, up to 60 components, full drag-and-drop 2D/3D + Wireman Bench + basic FAT walkthrough, DXF cutouts, Schematic DXF (R12), BOM/wire lists, PDF shop drawings, and 1:1 connector pinout stickers.</li>
                   <li><strong>Pro Shop ($399 USD Founding Launch, reg. $499 at v1.0):</strong> Unlimited enclosures, sheets, and parts + Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, and AI / MCP automation (73 tools): generate, wire, and audit cabinets from prompts or spreadsheets.</li>
                 </ul>
@@ -357,7 +357,7 @@ cable CBL_X1 "X1 Motor" od 10.5 bend 20 double_shield clamp360 -&gt; PE_STAR {
           </tr>
           <tr>
             <th scope="row">Exports</th>
-            <td data-col="Free Browser">PNG schematic, offline Assembly Bench HTML, 3D STEP</td>
+            <td data-col="Free Browser">SVG schematic, offline Assembly Bench HTML, 3D STEP</td>
             <td data-col="Maker">DXF cutouts, Schematic DXF (R12), BOM/wire lists, PDF shop drawings, 1:1 connector pinout stickers</td>
             <td data-col="Pro Shop" class="is-pro">Komax, Perforex, ECLASS, RiTherm, label printers &amp; PLC sync</td>
           </tr>

@@ -1,4 +1,4 @@
-/* KlemCAD Live Editor: HiDPI 2D schematic canvas renderer and PNG exporter. */
+/* KlemCAD Live Editor: HiDPI 2D schematic canvas renderer, vector SVG and PNG exporter. */
 (function () {
   "use strict";
 
@@ -8,9 +8,405 @@
     Control: "#60a5fa", Io: "#93c5fd", PassThrough: "#cbd5e1",
   };
 
+  const SVG_MONO_FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+  const SVG_SANS_FONT = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+
+  function escXml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function fmtNum(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "0";
+    const r = Math.round(n * 100) / 100;
+    return Object.is(r, -0) ? "0" : String(r);
+  }
+
+  function fmtScale(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "1";
+    const r = Math.round(n * 10000) / 10000;
+    return Object.is(r, -0) ? "0" : String(r);
+  }
+
+  function fmtAlpha(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "1";
+    const r = Math.round(Math.max(0, Math.min(1, n)) * 1000) / 1000;
+    return String(r);
+  }
+
+  function parseSvgColor(raw) {
+    const s = String(raw == null ? "#000000" : raw).trim();
+    if (!s || s.toLowerCase() === "transparent" || s.toLowerCase() === "none") {
+      return { color: "none", alpha: 0 };
+    }
+    const rgba = s.match(/^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([0-9.]+)\s*\)$/i);
+    if (rgba) {
+      return { color: "rgb(" + rgba[1] + "," + rgba[2] + "," + rgba[3] + ")", alpha: Math.max(0, Math.min(1, parseFloat(rgba[4]))) };
+    }
+    return { color: s, alpha: 1 };
+  }
+
+  function parseCssFont(fontStr) {
+    const s = String(fontStr || "12px " + SVG_SANS_FONT);
+    const m = s.match(/^\s*(?:(italic|oblique|normal)\s+)?(?:(bold|bolder|lighter|\d{3})\s+)?(\d+(?:\.\d+)?)px\s+(.+)$/i);
+    if (!m) {
+      return { style: "normal", weight: "400", size: 12, family: SVG_SANS_FONT, isMono: false };
+    }
+    const style = m[1] ? m[1].toLowerCase() : "normal";
+    const weight = m[2] ? m[2].toLowerCase() : "400";
+    const size = parseFloat(m[3]) || 12;
+    const isMono = m[4].toLowerCase().includes("mono");
+    return { style, weight, size, family: isMono ? SVG_MONO_FONT : SVG_SANS_FONT, isMono };
+  }
+
+  function fallbackMeasureText(text, font) {
+    const str = String(text == null ? "" : text);
+    const wNum = parseInt(font.weight, 10);
+    const isBold = font.weight === "bold" || font.weight === "bolder" || (isFinite(wNum) && wNum >= 600);
+    if (font.isMono) {
+      return str.length * font.size * (isBold ? 0.62 : 0.60);
+    }
+    let width = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === " ") width += 0.28;
+      else if ("iIl1|.,:;!'`".includes(ch)) width += 0.30;
+      else if ("tfrj()[]-".includes(ch)) width += 0.38;
+      else if ("mMwW".includes(ch)) width += 0.85;
+      else if (ch >= "A" && ch <= "Z") width += 0.68;
+      else width += 0.55;
+    }
+    return width * font.size * (isBold ? 1.04 : 1.0);
+  }
+
+  function createSvgContext(width, height, titleText) {
+    const w = Math.max(1, Math.round(width || 2400));
+    const h = Math.max(1, Math.round(height || 1600));
+    const out = [];
+    let pathCmds = [];
+    let curX = 0, curY = 0, startX = 0, startY = 0, hasSubpath = false;
+    let measureCtx = null;
+
+    if (typeof document !== "undefined" && typeof document.createElement === "function") {
+      try {
+        const mc = document.createElement("canvas");
+        measureCtx = mc.getContext("2d");
+      } catch (_err) {
+        measureCtx = null;
+      }
+    }
+
+    const defaultState = () => ({
+      fillStyle: "#000000",
+      strokeStyle: "#000000",
+      lineWidth: 1,
+      lineCap: "butt",
+      lineJoin: "miter",
+      globalAlpha: 1,
+      font: "10px " + SVG_SANS_FONT,
+      textAlign: "start",
+      textBaseline: "alphabetic",
+      lineDash: [],
+      groupsOpen: 0,
+    });
+
+    let state = defaultState();
+    const stack = [];
+
+    function strokeAttrs() {
+      const parsed = parseSvgColor(state.strokeStyle);
+      if (parsed.color === "none" || parsed.alpha <= 0) return null;
+      const op = state.globalAlpha * parsed.alpha;
+      if (op <= 0) return null;
+      const attrs = [
+        'stroke="' + escXml(parsed.color) + '"',
+        'stroke-width="' + fmtNum(state.lineWidth) + '"',
+      ];
+      if (state.lineCap && state.lineCap !== "butt") attrs.push('stroke-linecap="' + escXml(state.lineCap) + '"');
+      if (state.lineJoin && state.lineJoin !== "miter") attrs.push('stroke-linejoin="' + escXml(state.lineJoin) + '"');
+      if (state.lineDash && state.lineDash.length > 0) {
+        attrs.push('stroke-dasharray="' + state.lineDash.map(fmtNum).join(" ") + '"');
+      }
+      if (op < 0.999) attrs.push('stroke-opacity="' + fmtAlpha(op) + '"');
+      return attrs.join(" ");
+    }
+
+    function fillAttrs() {
+      const parsed = parseSvgColor(state.fillStyle);
+      if (parsed.color === "none" || parsed.alpha <= 0) return null;
+      const op = state.globalAlpha * parsed.alpha;
+      if (op <= 0) return null;
+      const attrs = ['fill="' + escXml(parsed.color) + '"'];
+      if (op < 0.999) attrs.push('fill-opacity="' + fmtAlpha(op) + '"');
+      return attrs.join(" ");
+    }
+
+    function pushMoveTo(x, y) {
+      pathCmds.push("M" + fmtNum(x) + " " + fmtNum(y));
+      curX = x; curY = y; startX = x; startY = y; hasSubpath = true;
+    }
+
+    function pushLineTo(x, y) {
+      if (!hasSubpath) { pushMoveTo(x, y); return; }
+      pathCmds.push("L" + fmtNum(x) + " " + fmtNum(y));
+      curX = x; curY = y;
+    }
+
+    function appendArc(cx, cy, rx, ry, rotation, startAngle, endAngle, ccw) {
+      if (!(rx > 0) || !(ry > 0)) return;
+      const cosR = Math.cos(rotation || 0), sinR = Math.sin(rotation || 0);
+      const rotDeg = ((rotation || 0) * 180) / Math.PI;
+      const ptAt = (a) => {
+        const px = rx * Math.cos(a), py = ry * Math.sin(a);
+        return [cx + px * cosR - py * sinR, cy + px * sinR + py * cosR];
+      };
+      const rawDelta = endAngle - startAngle;
+      const isFull = Math.abs(rawDelta) >= Math.PI * 2 - 1e-6;
+      const p0 = ptAt(startAngle);
+      if (!hasSubpath) pushMoveTo(p0[0], p0[1]);
+      else pushLineTo(p0[0], p0[1]);
+
+      if (isFull) {
+        const midAngle = startAngle + (ccw ? -Math.PI : Math.PI);
+        const pm = ptAt(midAngle);
+        const sweep = ccw ? 0 : 1;
+        pathCmds.push("A" + fmtNum(rx) + " " + fmtNum(ry) + " " + fmtNum(rotDeg) + " 1 " + sweep + " " + fmtNum(pm[0]) + " " + fmtNum(pm[1]));
+        pathCmds.push("A" + fmtNum(rx) + " " + fmtNum(ry) + " " + fmtNum(rotDeg) + " 1 " + sweep + " " + fmtNum(p0[0]) + " " + fmtNum(p0[1]));
+        curX = p0[0]; curY = p0[1];
+        return;
+      }
+
+      let delta = rawDelta;
+      if (!ccw) {
+        while (delta < 0) delta += Math.PI * 2;
+        while (delta > Math.PI * 2) delta -= Math.PI * 2;
+      } else {
+        while (delta > 0) delta -= Math.PI * 2;
+        while (delta < -Math.PI * 2) delta += Math.PI * 2;
+      }
+      if (Math.abs(delta) < 1e-6) return;
+      const p1 = ptAt(endAngle);
+      const largeArc = Math.abs(delta) > Math.PI ? 1 : 0;
+      const sweep = ccw ? 0 : 1;
+      pathCmds.push("A" + fmtNum(rx) + " " + fmtNum(ry) + " " + fmtNum(rotDeg) + " " + largeArc + " " + sweep + " " + fmtNum(p1[0]) + " " + fmtNum(p1[1]));
+      curX = p1[0]; curY = p1[1];
+    }
+
+    function normalizeCornerRadii(radii, rw, rh) {
+      let tl = 0, tr = 0, br = 0, bl = 0;
+      if (typeof radii === "number") {
+        tl = tr = br = bl = Math.max(0, isFinite(radii) ? radii : 0);
+      } else if (Array.isArray(radii)) {
+        const num = (v) => Math.max(0, typeof v === "number" && isFinite(v) ? v : 0);
+        if (radii.length === 1) { tl = tr = br = bl = num(radii[0]); }
+        else if (radii.length === 2) { tl = br = num(radii[0]); tr = bl = num(radii[1]); }
+        else if (radii.length === 3) { tl = num(radii[0]); tr = bl = num(radii[1]); br = num(radii[2]); }
+        else if (radii.length >= 4) { tl = num(radii[0]); tr = num(radii[1]); br = num(radii[2]); bl = num(radii[3]); }
+      }
+      let scale = 1;
+      if (tl + tr > rw && tl + tr > 0) scale = Math.min(scale, rw / (tl + tr));
+      if (bl + br > rw && bl + br > 0) scale = Math.min(scale, rw / (bl + br));
+      if (tl + bl > rh && tl + bl > 0) scale = Math.min(scale, rh / (tl + bl));
+      if (tr + br > rh && tr + br > 0) scale = Math.min(scale, rh / (tr + br));
+      return [tl * scale, tr * scale, br * scale, bl * scale];
+    }
+
+    return {
+      get fillStyle() { return state.fillStyle; },
+      set fillStyle(v) { state.fillStyle = v; },
+      get strokeStyle() { return state.strokeStyle; },
+      set strokeStyle(v) { state.strokeStyle = v; },
+      get lineWidth() { return state.lineWidth; },
+      set lineWidth(v) { if (typeof v === "number" && isFinite(v) && v >= 0) state.lineWidth = v; },
+      get lineCap() { return state.lineCap; },
+      set lineCap(v) { state.lineCap = String(v); },
+      get lineJoin() { return state.lineJoin; },
+      set lineJoin(v) { state.lineJoin = String(v); },
+      get globalAlpha() { return state.globalAlpha; },
+      set globalAlpha(v) { if (typeof v === "number" && isFinite(v)) state.globalAlpha = Math.max(0, Math.min(1, v)); },
+      get font() { return state.font; },
+      set font(v) { state.font = String(v); },
+      get textAlign() { return state.textAlign; },
+      set textAlign(v) { state.textAlign = String(v); },
+      get textBaseline() { return state.textBaseline; },
+      set textBaseline(v) { state.textBaseline = String(v); },
+
+      save() {
+        stack.push({
+          fillStyle: state.fillStyle,
+          strokeStyle: state.strokeStyle,
+          lineWidth: state.lineWidth,
+          lineCap: state.lineCap,
+          lineJoin: state.lineJoin,
+          globalAlpha: state.globalAlpha,
+          font: state.font,
+          textAlign: state.textAlign,
+          textBaseline: state.textBaseline,
+          lineDash: state.lineDash.slice(),
+          groupsOpen: 0,
+        });
+      },
+      restore() {
+        for (let i = 0; i < state.groupsOpen; i++) out.push("</g>");
+        if (stack.length > 0) state = stack.pop();
+      },
+      translate(dx, dy) {
+        if (!isFinite(dx) || !isFinite(dy)) return;
+        out.push('<g transform="translate(' + fmtNum(dx) + "," + fmtNum(dy) + ')">');
+        state.groupsOpen += 1;
+      },
+      scale(sxv, syv) {
+        if (!isFinite(sxv) || !isFinite(syv)) return;
+        out.push('<g transform="scale(' + fmtScale(sxv) + "," + fmtScale(syv) + ')">');
+        state.groupsOpen += 1;
+      },
+      setLineDash(arr) {
+        state.lineDash = Array.isArray(arr) ? arr.map(Number).filter((n) => isFinite(n) && n >= 0) : [];
+      },
+      fillRect(x, y, rw, rh) {
+        if (!isFinite(x) || !isFinite(y) || !isFinite(rw) || !isFinite(rh) || rw === 0 || rh === 0) return;
+        const fa = fillAttrs();
+        if (!fa) return;
+        const rx = rw < 0 ? x + rw : x, ry = rh < 0 ? y + rh : y;
+        out.push('<rect x="' + fmtNum(rx) + '" y="' + fmtNum(ry) + '" width="' + fmtNum(Math.abs(rw)) + '" height="' + fmtNum(Math.abs(rh)) + '" ' + fa + "/>");
+      },
+      strokeRect(x, y, rw, rh) {
+        if (!isFinite(x) || !isFinite(y) || !isFinite(rw) || !isFinite(rh) || rw === 0 || rh === 0) return;
+        const sa = strokeAttrs();
+        if (!sa) return;
+        const rx = rw < 0 ? x + rw : x, ry = rh < 0 ? y + rh : y;
+        out.push('<rect x="' + fmtNum(rx) + '" y="' + fmtNum(ry) + '" width="' + fmtNum(Math.abs(rw)) + '" height="' + fmtNum(Math.abs(rh)) + '" fill="none" ' + sa + "/>");
+      },
+      beginPath() {
+        pathCmds = [];
+        hasSubpath = false;
+      },
+      closePath() {
+        if (hasSubpath) {
+          pathCmds.push("Z");
+          curX = startX; curY = startY;
+        }
+      },
+      moveTo(x, y) {
+        if (isFinite(x) && isFinite(y)) pushMoveTo(x, y);
+      },
+      lineTo(x, y) {
+        if (isFinite(x) && isFinite(y)) pushLineTo(x, y);
+      },
+      arc(cx, cy, r, startAngle, endAngle, ccw) {
+        if (isFinite(cx) && isFinite(cy) && isFinite(r) && isFinite(startAngle) && isFinite(endAngle)) {
+          appendArc(cx, cy, r, r, 0, startAngle, endAngle, Boolean(ccw));
+        }
+      },
+      ellipse(cx, cy, rx, ry, rotation, startAngle, endAngle, ccw) {
+        if (isFinite(cx) && isFinite(cy) && isFinite(rx) && isFinite(ry) && isFinite(startAngle) && isFinite(endAngle)) {
+          appendArc(cx, cy, rx, ry, rotation || 0, startAngle, endAngle, Boolean(ccw));
+        }
+      },
+      roundRect(x, y, rw, rh, radii) {
+        if (!isFinite(x) || !isFinite(y) || !isFinite(rw) || !isFinite(rh)) return;
+        const x0 = rw < 0 ? x + rw : x, y0 = rh < 0 ? y + rh : y;
+        const wAbs = Math.abs(rw), hAbs = Math.abs(rh);
+        if (wAbs === 0 || hAbs === 0) return;
+        const [tl, tr, br, bl] = normalizeCornerRadii(radii, wAbs, hAbs);
+        pushMoveTo(x0 + tl, y0);
+        pushLineTo(x0 + wAbs - tr, y0);
+        if (tr > 0) pathCmds.push("A" + fmtNum(tr) + " " + fmtNum(tr) + " 0 0 1 " + fmtNum(x0 + wAbs) + " " + fmtNum(y0 + tr));
+        pushLineTo(x0 + wAbs, y0 + hAbs - br);
+        if (br > 0) pathCmds.push("A" + fmtNum(br) + " " + fmtNum(br) + " 0 0 1 " + fmtNum(x0 + wAbs - br) + " " + fmtNum(y0 + hAbs));
+        pushLineTo(x0 + bl, y0 + hAbs);
+        if (bl > 0) pathCmds.push("A" + fmtNum(bl) + " " + fmtNum(bl) + " 0 0 1 " + fmtNum(x0) + " " + fmtNum(y0 + hAbs - bl));
+        pushLineTo(x0, y0 + tl);
+        if (tl > 0) pathCmds.push("A" + fmtNum(tl) + " " + fmtNum(tl) + " 0 0 1 " + fmtNum(x0 + tl) + " " + fmtNum(y0));
+        pathCmds.push("Z");
+        curX = x0 + tl; curY = y0; startX = curX; startY = curY;
+      },
+      fill() {
+        if (pathCmds.length === 0) return;
+        const fa = fillAttrs();
+        if (!fa) return;
+        out.push('<path d="' + pathCmds.join("") + '" ' + fa + ' stroke="none"/>');
+      },
+      stroke() {
+        if (pathCmds.length === 0) return;
+        const sa = strokeAttrs();
+        if (!sa) return;
+        out.push('<path d="' + pathCmds.join("") + '" fill="none" ' + sa + "/>");
+      },
+      measureText(text) {
+        const font = parseCssFont(state.font);
+        if (measureCtx) {
+          try {
+            measureCtx.font = state.font;
+            const m = measureCtx.measureText(String(text == null ? "" : text));
+            if (m && typeof m.width === "number" && isFinite(m.width)) return { width: m.width };
+          } catch (_err) {
+            // Fall through to deterministic metrics
+          }
+        }
+        return { width: fallbackMeasureText(text, font) };
+      },
+      fillText(text, x, y, maxWidth) {
+        const str = String(text == null ? "" : text);
+        if (!str || !isFinite(x) || !isFinite(y)) return;
+        const fa = fillAttrs();
+        if (!fa) return;
+        const font = parseCssFont(state.font);
+        let anchor = "start";
+        if (state.textAlign === "center") anchor = "middle";
+        else if (state.textAlign === "right" || state.textAlign === "end") anchor = "end";
+        let yOff = 0;
+        if (state.textBaseline === "top") yOff = font.size * 0.80;
+        else if (state.textBaseline === "hanging") yOff = font.size * 0.72;
+        else if (state.textBaseline === "middle") yOff = font.size * 0.35;
+        else if (state.textBaseline === "bottom") yOff = -font.size * 0.20;
+        else if (state.textBaseline === "ideographic") yOff = -font.size * 0.15;
+
+        const attrs = [
+          'x="' + fmtNum(x) + '"',
+          'y="' + fmtNum(y + yOff) + '"',
+          fa,
+          'font-family="' + escXml(font.family) + '"',
+          'font-size="' + fmtNum(font.size) + '"',
+        ];
+        if (font.weight && font.weight !== "400" && font.weight !== "normal") {
+          attrs.push('font-weight="' + escXml(font.weight) + '"');
+        }
+        if (font.style && font.style !== "normal") {
+          attrs.push('font-style="' + escXml(font.style) + '"');
+        }
+        if (anchor !== "start") attrs.push('text-anchor="' + anchor + '"');
+        if (str.includes("  ") || /^\s|\s$/.test(str)) attrs.push('xml:space="preserve"');
+        if (typeof maxWidth === "number" && isFinite(maxWidth) && maxWidth > 0) {
+          const measured = this.measureText(str).width;
+          if (measured > maxWidth) {
+            attrs.push('textLength="' + fmtNum(maxWidth) + '"');
+            attrs.push('lengthAdjust="spacingAndGlyphs"');
+          }
+        }
+        out.push("<text " + attrs.join(" ") + ">" + escXml(str) + "</text>");
+      },
+      toSvg() {
+        let closing = "";
+        for (let i = 0; i < state.groupsOpen; i++) closing += "</g>";
+        for (let j = stack.length - 1; j >= 0; j--) {
+          for (let k = 0; k < stack[j].groupsOpen; k++) closing += "</g>";
+        }
+        const labelAttr = titleText ? ' role="img" aria-label="' + escXml(titleText) + '"' : "";
+        return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '"' + labelAttr + ">\n" +
+          out.join("\n") + closing + "\n</svg>\n";
+      },
+    };
+  }
+
   function createSchematicRenderer(canvas, tooltipEl, callbacks) {
     const cb = callbacks || {};
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas && typeof canvas.getContext === "function" ? canvas.getContext("2d") : null;
     let data = null;
     let view = { scale: 2.2, tx: 20, ty: 20 };
     let cssW = 800, cssH = 420, rafId = 0;
@@ -144,10 +540,11 @@
     }
 
     function resize() {
+      if (!canvas || !ctx || typeof canvas.getBoundingClientRect !== "function") return;
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       cssW = rect.width; cssH = rect.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, 2);
       canvas.width = Math.round(cssW * dpr);
       canvas.height = Math.round(cssH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -913,8 +1310,11 @@
       for (const s of sch.symbols || []) drawSymbolCard(c, s, tx, ty, v, printMode, hasSel);
     }
 
-    function draw() { rafId = 0; drawScene(ctx, cssW, cssH, view, false); }
-    function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(draw); }
+    function draw() { rafId = 0; if (ctx) drawScene(ctx, cssW, cssH, view, false); }
+    function scheduleDraw() {
+      if (!ctx || typeof requestAnimationFrame !== "function") return;
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    }
 
     function distToSegment(px, py, x1, y1, x2, y2) {
       const dx = x2 - x1, dy = y2 - y1, lenSq = dx * dx + dy * dy;
@@ -993,51 +1393,52 @@
       tooltipEl.hidden = false;
     }
 
-    canvas.addEventListener("pointerdown", (e) => {
-      canvas.setPointerCapture(e.pointerId);
-      dragState = { id: e.pointerId, startX: e.clientX, startY: e.clientY, tx: view.tx, ty: view.ty, moved: false };
-    });
-    canvas.addEventListener("pointermove", (e) => {
-      if (dragState && dragState.id === e.pointerId) {
-        const dx = e.clientX - dragState.startX, dy = e.clientY - dragState.startY;
-        if (Math.abs(dx) + Math.abs(dy) > 3) dragState.moved = true;
-        view.tx = dragState.tx + dx; view.ty = dragState.ty + dy;
-        scheduleDraw(); return;
-      }
-      const hit = hitTest(e.clientX, e.clientY);
-      hovered = hit;
-      canvas.style.cursor = hit ? "pointer" : "grab";
-      updateTooltip(hit, e.clientX, e.clientY);
-      scheduleDraw();
-    });
-    canvas.addEventListener("pointerup", (e) => {
-      const wasClick = dragState && !dragState.moved;
-      dragState = null;
-      if (wasClick) {
-        selected = hitTest(e.clientX, e.clientY);
-        if (cb.onSelect) cb.onSelect(selected);
+    if (canvas && typeof canvas.addEventListener === "function") {
+      canvas.addEventListener("pointerdown", (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        dragState = { id: e.pointerId, startX: e.clientX, startY: e.clientY, tx: view.tx, ty: view.ty, moved: false };
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (dragState && dragState.id === e.pointerId) {
+          const dx = e.clientX - dragState.startX, dy = e.clientY - dragState.startY;
+          if (Math.abs(dx) + Math.abs(dy) > 3) dragState.moved = true;
+          view.tx = dragState.tx + dx; view.ty = dragState.ty + dy;
+          scheduleDraw(); return;
+        }
+        const hit = hitTest(e.clientX, e.clientY);
+        hovered = hit;
+        canvas.style.cursor = hit ? "pointer" : "grab";
+        updateTooltip(hit, e.clientX, e.clientY);
         scheduleDraw();
-      }
-    });
-    canvas.addEventListener("pointerleave", () => { hovered = null; if (tooltipEl) tooltipEl.hidden = true; scheduleDraw(); });
-    canvas.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      zoomBy(e.deltaY < 0 ? 1.14 : 0.88, e.clientX - rect.left, e.clientY - rect.top);
-    }, { passive: false });
+      });
+      canvas.addEventListener("pointerup", (e) => {
+        const wasClick = dragState && !dragState.moved;
+        dragState = null;
+        if (wasClick) {
+          selected = hitTest(e.clientX, e.clientY);
+          if (cb.onSelect) cb.onSelect(selected);
+          scheduleDraw();
+        }
+      });
+      canvas.addEventListener("pointerleave", () => { hovered = null; if (tooltipEl) tooltipEl.hidden = true; scheduleDraw(); });
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        zoomBy(e.deltaY < 0 ? 1.14 : 0.88, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+    }
 
     function setData(nextData, shouldFit) {
       data = nextData;
       const st = (nextData && nextData.stats) || {};
-      canvas.setAttribute("aria-label", "2D electrical schematic with " + (st.components || 0) + " components and " + (st.wires || 0) + " wires");
+      if (canvas && typeof canvas.setAttribute === "function") {
+        canvas.setAttribute("aria-label", "2D electrical schematic with " + (st.components || 0) + " components and " + (st.wires || 0) + " wires");
+      }
       if (shouldFit) fit(); else scheduleDraw();
     }
 
-    function renderPngCanvas() {
-      const outW = 2400, outH = 1600, titleH = 156, margin = 40;
-      const off = document.createElement("canvas");
-      off.width = outW; off.height = outH;
-      const oc = off.getContext("2d");
+    function drawPrintSheet(oc, outW, outH) {
+      const titleH = 156, margin = 40;
       const b = getBounds();
       const bw = Math.max(40, b.maxX - b.minX), bh = Math.max(30, b.maxY - b.minY);
       const areaW = outW - margin * 2, areaH = outH - margin * 2 - titleH;
@@ -1076,7 +1477,7 @@
       oc.strokeStyle = "#0f172a";
       oc.beginPath(); oc.moveTo(legX, tbY); oc.lineTo(legX, outH - 20); oc.stroke();
       oc.fillStyle = "#0f172a"; oc.font = "700 15px ui-sans-serif, system-ui, sans-serif";
-      oc.fillText("DIAGRAM SIGNAL COLORS (see Bench for wire color)", legX + 20, tbY + 16);
+      oc.fillText("SIGNAL COLOR LEGEND (see Bench for wire color)", legX + 20, tbY + 16);
       [
         ["#dc2626", "AC Power"],
         ["#d97706", "48VDC Power"],
@@ -1093,6 +1494,37 @@
         oc.font = "600 14px ui-monospace, monospace"; oc.fillStyle = "#1e293b";
         oc.fillText(item[1], lx + 36, ly - 7);
       });
+    }
+
+    function renderSchematicSvg() {
+      const outW = 2400, outH = 1600;
+      const enc = (data && data.enclosure) || {};
+      const svgCtx = createSvgContext(outW, outH, (enc.id || "PANEL") + " SCHEMATIC");
+      drawPrintSheet(svgCtx, outW, outH);
+      return svgCtx.toSvg();
+    }
+
+    function exportSvg(filename) {
+      const svgText = renderSchematicSvg();
+      if (typeof document !== "undefined" && typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+        const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename || "klemcad-schematic.svg";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+      return svgText;
+    }
+
+    function renderPngCanvas() {
+      const outW = 2400, outH = 1600;
+      const off = document.createElement("canvas");
+      off.width = outW; off.height = outH;
+      drawPrintSheet(off.getContext("2d"), outW, outH);
       return off;
     }
 
@@ -1110,8 +1542,10 @@
       });
     }
 
-    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
-    window.addEventListener("resize", resize);
+    if (typeof window !== "undefined") {
+      if ("ResizeObserver" in window && canvas) new ResizeObserver(resize).observe(canvas);
+      window.addEventListener("resize", resize);
+    }
     resize();
 
     return {
@@ -1120,10 +1554,14 @@
       fit,
       zoomIn: () => zoomBy(1.2),
       zoomOut: () => zoomBy(0.82),
+      renderSchematicSvg,
+      exportSvg,
       exportSchematicPng,
       resize,
     };
   }
 
-  window.KlemSchematicRenderer = { create: createSchematicRenderer };
+  const exportedApi = { create: createSchematicRenderer, createSvgContext };
+  if (typeof window !== "undefined") window.KlemSchematicRenderer = exportedApi;
+  if (typeof module !== "undefined" && module.exports) module.exports = exportedApi;
 })();

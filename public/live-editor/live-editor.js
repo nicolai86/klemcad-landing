@@ -477,14 +477,14 @@
   });
 
   // 3 Export buttons
-  document.getElementById("btn-dl-schematic").addEventListener("click", async () => {
+  document.getElementById("btn-dl-schematic").addEventListener("click", () => {
     if (!lastResult) return;
     try {
-      const fname = fileSlug() + "_schematic.png";
-      await schRenderer.exportSchematicPng(fname);
+      const fname = fileSlug() + "-schematic.svg";
+      schRenderer.exportSvg(fname);
       showToast("Downloaded " + fname);
     } catch (err) {
-      showToast("PNG export failed: " + (err && err.message ? err.message : "error"));
+      showToast("SVG export failed: " + (err && err.message ? err.message : "error"));
     }
   });
 
