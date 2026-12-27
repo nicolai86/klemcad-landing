@@ -600,6 +600,23 @@ test('License email copy has zero em-dashes and references klemcad.lic paths', (
   assert.ok(combined.includes('klemcad.lic'));
   assert.ok(combined.includes('contact@klemcad.com'));
   assert.ok(combined.includes('12560 Dome Creek Road, Dome Creek, BC V0J 1H0, Canada'));
+  assert.ok(combined.includes('https://klemcad.com/?claim_session_id=cs_live_123#pricing'));
+  assert.ok(!combined.includes('stripe_env=test'));
+
+  const testEmail = buildLicenseEmailContent({
+    payload: {
+      holder_name: 'Test Shop',
+      upgrade_until: '2027-06-26',
+      seats: 3,
+    },
+    token: 'KLC1.abc.def',
+    skuDef: SKU_CATALOG.pro,
+    sessionId: 'cs_test_999',
+    siteOrigin: 'https://klemcad.com',
+    isTestMode: true,
+  });
+  assert.ok(testEmail.text.includes('https://klemcad.com/?stripe_env=test&claim_session_id=cs_test_999#pricing'));
+  assert.ok(testEmail.html.includes('https://klemcad.com/?stripe_env=test&amp;claim_session_id=cs_test_999#pricing'));
 });
 
 test('Provisioner DNS helpers handle Resend relative names and RFC 1035 255-char DKIM TXT chunking', () => {
@@ -825,4 +842,60 @@ test('Maker vs Pro Shop capability flags and quotas match M6d specification', as
   assert.equal(proPayload.permissions.allowAutoPlace, true);
   assert.equal(proPayload.permissions.allowEmiCrosstalk, true);
   assert.equal(proPayload.permissions.allowMcpServer, true);
+});
+
+test('public/checkout.js ?stripe_env=test swaps worker origin, preserves return URLs, and decodes KLC1 tokens', async () => {
+  await import('../../public/checkout.js');
+  const helpers = globalThis.__KLEMCAD_CHECKOUT_HELPERS__;
+  assert.ok(helpers, 'checkout.js helpers exported');
+
+  // Default -> production worker
+  assert.deepEqual(
+    { isTest: helpers.resolveLicenseEnv('').isTest, apiBase: helpers.resolveLicenseEnv('').apiBase },
+    { isTest: false, apiBase: 'https://license.klemcad.com' }
+  );
+
+  // ?stripe_env=test -> Cloudflare test worker
+  assert.deepEqual(
+    {
+      isTest: helpers.resolveLicenseEnv('?stripe_env=test').isTest,
+      apiBase: helpers.resolveLicenseEnv('?stripe_env=test').apiBase,
+    },
+    { isTest: true, apiBase: 'https://license-test.klemcad.com' }
+  );
+
+  // Checkout return URLs preserve ?stripe_env=test
+  assert.deepEqual(helpers.buildCheckoutUrls('https://klemcad.com', '/', true), {
+    successUrl: 'https://klemcad.com/?stripe_env=test&claim_session_id={CHECKOUT_SESSION_ID}#pricing',
+    cancelUrl: 'https://klemcad.com/?stripe_env=test#pricing',
+  });
+  assert.deepEqual(helpers.buildCheckoutUrls('https://klemcad.com', '/', false), {
+    successUrl: 'https://klemcad.com/?claim_session_id={CHECKOUT_SESSION_ID}#pricing',
+    cancelUrl: 'https://klemcad.com/#pricing',
+  });
+
+  // Decodes a real worker-minted KLC1 token cleanly
+  const { privateKeyHex } = await generateOfflineKeyPair();
+  const { token } = await signOfflineLicensePayload(
+    {
+      schema_version: 1,
+      license_id: 'lic_front123456',
+      holder_name: 'Northern Controls Ltd.',
+      holder_email: 'controls@panelshop.ca',
+      tier: 'maker',
+      issued_at: '2026-12-26',
+      upgrade_until: '2027-06-26',
+      max_sheets: 1,
+      max_components: 29,
+      max_enclosures: 1,
+      seats: 2,
+      permissions: buildPermissionsForTier('maker'),
+    },
+    privateKeyHex
+  );
+  const decoded = helpers.decodeKlemcadLicensePayload(token);
+  assert.equal(decoded.holder_name, 'Northern Controls Ltd.');
+  assert.equal(decoded.tier, 'maker');
+  assert.equal(decoded.upgrade_until, '2027-06-26');
+  assert.equal(helpers.decodeKlemcadLicensePayload('not-a-token'), null);
 });

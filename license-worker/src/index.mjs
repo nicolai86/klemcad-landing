@@ -5,6 +5,7 @@ import {
   base64EncodeUtf8,
   buildDeterministicLicensePayloadFromStripeSession,
   derivePublicKeyHex,
+  isTestStripeSession,
   normalizeTier,
   resolveSkuFromStripeSession,
   signOfflineLicensePayload,
@@ -90,11 +91,12 @@ class HttpError extends Error {
   }
 }
 
-export function buildLicenseEmailContent({ payload, token, skuDef, sessionId, siteOrigin }) {
+export function buildLicenseEmailContent({ payload, token, skuDef, sessionId, siteOrigin, isTestMode = false }) {
   const displayTier = skuDef.displayTier;
   const stampPreview = `Licensed to: ${payload.holder_name} (${displayTier})`;
   const upgradeDate = String(payload.upgrade_until || '').slice(0, 10);
-  const claimUrl = `${siteOrigin.replace(/\/+$/, '')}/?claim_session_id=${encodeURIComponent(sessionId)}#pricing`;
+  const testQuery = isTestMode ? 'stripe_env=test&' : '';
+  const claimUrl = `${siteOrigin.replace(/\/+$/, '')}/?${testQuery}claim_session_id=${encodeURIComponent(sessionId)}#pricing`;
   const seatsLabel = `${payload.seats} shop computer${payload.seats === 1 ? '' : 's'}`;
 
   const subject = `Your ${displayTier} Perpetual Offline License (${LICENSE_FILENAME})`;
@@ -523,6 +525,7 @@ async function handleStripeWebhook(request, env, fetchImpl, options = {}) {
       skuDef,
       sessionId: session.id,
       siteOrigin,
+      isTestMode: isTestStripeSession(session),
     });
 
     const emailBody = {

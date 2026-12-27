@@ -23,8 +23,9 @@
   <meta name="twitter:title" content="KlemCAD: Control Panel ECAD Checked to CSA and UL 508A">
   <meta name="twitter:description" content="One-time license control panel ECAD with live SCCR, thermal, duct-fill, and wiring checks. Free single-cabinet builder in your browser.">
 
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="site.js?v=3" defer></script>
+  <script src="checkout.js?v=1" defer></script>
 
   <script type="application/ld+json">
   {
@@ -591,6 +592,10 @@
           <p>Legacy panel suites lock teams into $2,000 to $10,000 per seat every year. KlemCAD sells perpetual licenses you keep forever, with a free browser edition for single-cabinet builders.</p>
         </div>
 
+        <div id="stripe-test-mode-banner" class="stripe-test-banner" hidden>
+          <strong>Stripe Test Mode active (<code>?stripe_env=test</code>):</strong> Checkout and license claim requests route to <code>https://license-test.klemcad.com</code>. Test keys expire after 1 hour and use an isolated test signing key.
+        </div>
+
         <div class="pricing-grid">
           <article class="price-card">
             <span class="price-tier">Maker Desktop</span>
@@ -603,7 +608,7 @@
               <li><span>+</span><span>1:1 CNC DXF cutouts, BOM, wire lists &amp; PDF exports</span></li>
               <li><span>+</span><span>Upgrade to Pro Shop later for the $400 difference</span></li>
             </ul>
-            <a class="btn btn-secondary" href="#early-access">Get Maker License</a>
+            <a class="btn btn-secondary" href="#early-access" data-checkout-sku="maker">Get Maker License ($99)</a>
           </article>
 
           <article class="price-card price-recommended">
@@ -617,7 +622,7 @@
               <li><span>+</span><span>Brady, Phoenix, Weidmüller, Komax, Perforex &amp; nailboard</span></li>
               <li><span>+</span><span>Unlimited tablet Wireman Bench views + EN/FR PDF packs</span></li>
             </ul>
-            <a class="btn btn-primary" href="#early-access">Get Pro Shop License</a>
+            <a class="btn btn-primary" href="#early-access" data-checkout-sku="pro">Get Pro Shop License ($499)</a>
           </article>
 
           <article class="price-card">
@@ -633,6 +638,12 @@
             </ul>
             <a class="btn btn-secondary" href="#wasm-builder">How Browser Mode Works</a>
           </article>
+        </div>
+
+        <div class="pricing-subactions">
+          <span>Already own a KlemCAD license?</span>
+          <a href="#early-access" data-checkout-sku="upgrade_pro">Upgrade Maker to Pro Shop ($400)</a>
+          <a href="#early-access" data-checkout-sku="renew_pro">Extend Upgrades +6 Months ($49 Maker / $299 Pro Shop)</a>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
@@ -803,5 +814,104 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="license-modal" class="lic-dialog" closedby="any" aria-labelledby="lic-modal-title">
+    <div class="lic-dialog-head">
+      <h2 id="lic-modal-title">Get Your Perpetual Offline License</h2>
+      <button type="button" id="lic-modal-close" class="lic-close-btn" aria-label="Close license dialog">&times;</button>
+    </div>
+
+    <div class="lic-dialog-body">
+      <div id="lic-test-banner" class="lic-status is-warn" hidden>
+        <strong>Stripe Test Mode (<code>?stripe_env=test</code>):</strong> Connected to <code>https://license-test.klemcad.com</code>. Test payments mint 1-hour test keys signed with the isolated test keypair.
+      </div>
+
+      <div id="lic-checkout-view">
+        <div class="lic-tabs" role="group" aria-label="Select license plan">
+          <button type="button" class="lic-tab" data-plan="maker" aria-pressed="false">Maker ($99)</button>
+          <button type="button" class="lic-tab is-active" data-plan="pro" aria-pressed="true">Pro Shop ($499)</button>
+          <button type="button" class="lic-tab" data-plan="upgrade_pro" aria-pressed="false">Upgrade ($400)</button>
+          <button type="button" class="lic-tab" data-plan="renew_pro" aria-pressed="false">+6 Mo Upgrades</button>
+        </div>
+
+        <div id="lic-renew-subtoggle" class="lic-tabs" style="margin-block-start: 0.55rem;" hidden>
+          <button type="button" class="lic-tab" data-plan="renew_maker" aria-pressed="false">Maker Renewal ($49)</button>
+          <button type="button" class="lic-tab is-active" data-plan="renew_pro" aria-pressed="true">Pro Shop Renewal ($299)</button>
+        </div>
+
+        <div class="lic-summary" style="margin-block: 0.9rem;">
+          <div>
+            <strong id="lic-summary-title">KlemCAD Pro Shop Perpetual License</strong>
+            <p id="lic-summary-desc">Unlimited multi-cabinet projects, sheets, and parts + Auto-Place, EMI, thermal TRN, macros, PLC sync, CNC/Komax exports, and 6 months of free upgrades.</p>
+          </div>
+          <span id="lic-summary-price" class="lic-summary-price">$499</span>
+        </div>
+
+        <form id="lic-checkout-form" class="lic-form" novalidate>
+          <div id="lic-existing-group" class="lic-field" hidden>
+            <label for="lic-existing-token">
+              <span>Existing <code>klemcad.lic</code> key *</span>
+              <span class="lic-hint">Paste token or upload file</span>
+            </label>
+            <textarea id="lic-existing-token" class="lic-input is-mono" rows="3" placeholder="KLC1.eyJzY2hlbWFfdmVyc2lvbiI6MS..."></textarea>
+            <input type="file" id="lic-file-input" accept=".lic,.txt" aria-label="Upload existing klemcad.lic file">
+            <div id="lic-token-detected" class="lic-status is-ok" hidden></div>
+          </div>
+
+          <div class="lic-field">
+            <label for="lic-shop-name">
+              <span>Shop or Builder Name</span>
+              <span class="lic-hint">Shown in top-right KlemCAD license badge</span>
+            </label>
+            <input type="text" id="lic-shop-name" class="lic-input" autocomplete="organization" placeholder="Northern Controls Ltd." autofocus>
+            <div id="lic-stamp-preview" class="lic-stamp-preview">Your Shop Name · Pro Shop</div>
+          </div>
+
+          <div class="lic-field">
+            <label for="lic-email">
+              <span>Email Address *</span>
+              <span class="lic-hint">Stripe receipt &amp; backup klemcad.lic copy</span>
+            </label>
+            <input type="email" id="lic-email" class="lic-input" required autocomplete="email" placeholder="controls@yourpanelshop.com">
+          </div>
+
+          <button type="submit" id="lic-submit-btn" class="btn btn-primary" style="inline-size: 100%;">
+            Continue to Stripe Checkout ($499)
+          </button>
+
+          <div id="lic-checkout-status" class="lic-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+
+      <div id="lic-claim-view" hidden>
+        <div id="lic-claim-loading" style="padding-block: 1rem; text-align: center;">
+          <strong>Signing your offline <code>klemcad.lic</code> file...</strong>
+          <p style="margin-block-start: 0.35rem; font-size: var(--text-xs); color: var(--muted);">Confirming your Stripe Checkout session and minting your offline key.</p>
+        </div>
+
+        <div id="lic-claim-ready" class="lic-claim-ready" hidden>
+          <div class="lic-status is-ok">
+            <strong id="lic-claim-headline">Your offline license is ready</strong>
+            <p id="lic-claim-meta" style="margin-block-start: 0.2rem;"></p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="lic-download-btn" class="btn btn-primary">Download klemcad.lic</button>
+            <button type="button" id="lic-copy-btn" class="btn btn-secondary">Copy License Token</button>
+          </div>
+
+          <div id="lic-claim-token-text" class="lic-token-box"></div>
+
+          <ol class="lic-steps">
+            <li><strong>Save a backup copy</strong> of <code>klemcad.lic</code> alongside your shop project files.</li>
+            <li><strong>Activate offline:</strong> Place <code>klemcad.lic</code> next to the KlemCAD executable, in <code>%APPDATA%\KlemCAD\</code> (Windows) or <code>~/.config/KlemCAD/</code> (macOS/Linux), or paste the token into KlemCAD's License dialog.</li>
+            <li><strong>Keep running offline forever:</strong> Zero phone-home checks and zero account login required.</li>
+          </ol>
+        </div>
+
+        <div id="lic-claim-error" class="lic-status is-warn" hidden></div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
