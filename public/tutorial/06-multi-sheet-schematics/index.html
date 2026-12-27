@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Lesson 06: Multi-Sheet Schematics, Cross-References &amp; 3D Wire Drag | KlemCAD Tutorials</title>
+  <meta name="description" content="Draft multi-sheet ANSI B 11x17 ladders or IEC 61082-1 grids in KlemCAD with live coil/contact cross-references, off-page arrows, annotations, Outline search, and live 3D wire dragging.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/tutorial/06-multi-sheet-schematics/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KlemCAD", "item": "https://klemcad.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://klemcad.com/tutorial/" },
+          { "@type": "ListItem", "position": 3, "name": "Lesson 06: Multi-Sheet Schematics", "item": "https://klemcad.com/tutorial/06-multi-sheet-schematics/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Draft Multi-Sheet Schematics with Live Cross-References and 3D Sync",
+        "description": "Navigate sheets and groups in the Outline tree, draft annotated ladder or IEC schematics, auto-number tags, and drag components in 3D with live wire updates.",
+        "step": [
+          { "@type": "HowToStep", "name": "Switch to Schematic mode and open the Outline tree", "text": "Click Schematic in the 2D header and switch the left sidebar to Outline to jump cleanly across sheets, functional groups, and off-page links." },
+          { "@type": "HowToStep", "name": "Draft, group, align, and annotate sheets", "text": "Use Select, Wire, Text, Dashed Box, Leader, Rev Cloud, Group (G), Align, and Duplicate (Ctrl+D) tools in the schematic drafting strip." },
+          { "@type": "HowToStep", "name": "Auto-number and drag components live in 3D", "text": "Switch between NFPA / Rung and IEC 81346 auto-numbering, then Ctrl+Drag any rail device in 3D to see connected wires update in real time." }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#previews">Previews</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/tutorial/" aria-current="page" class="target-current">Tutorials</a></li>
+          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li aria-current="page">Lesson 06</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Track B · Lesson 06 · 8 min</span>
+        <h1>Multi-Sheet Schematics, Live Cross-References &amp; 3D Wire Drag.</h1>
+        <p class="lead">
+          Never chase broken relay contact references across a 12-sheet drawing book again. Draft multi-sheet ANSI B ladders or IEC grids with automatic coil/contact links, dashed motor bays, revision clouds, and real-time sync to the 3D cabinet.
+        </p>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-live">Live Now</span>
+          <span class="tut-badge is-std">ANSI B Ladder &amp; IEC 61082</span>
+          <span class="tut-badge is-std">NFPA Rung &amp; IEC 81346</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Lesson navigation">
+        <div class="tut-sidebar-title">On this page</div>
+        <ul class="tut-toc-list">
+          <li><a href="#outline">1. Navigate sheets &amp; groups</a></li>
+          <li><a href="#drafting">2. Draft, align &amp; annotate</a></li>
+          <li><a href="#autonumber">3. Live cross-refs &amp; Auto-Number</a></li>
+          <li><a href="#live-3d">4. Drag in 3D with live wires</a></li>
+        </ul>
+
+        <div class="tut-sidebar-title">All live lessons</div>
+        <ul class="tut-lesson-nav">
+          <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
+          <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
+          <li><a href="/tutorial/03-3d-routing-and-wire-sizing/">03. 3D Routing &amp; Wire Sizing</a></li>
+          <li><a href="/tutorial/04-terminals-and-bench-mode/">04. Terminals &amp; Bench Mode</a></li>
+          <li><a href="/tutorial/05-multi-cabinet-emi-routing/">05. Multi-Cabinet EMI</a></li>
+          <li><a href="/tutorial/06-multi-sheet-schematics/" aria-current="page">06. Multi-Sheet Schematics</a></li>
+          <li><a href="/tutorial/07-pdf-packages-and-safety-gate/">07. PDF Packages &amp; Gate</a></li>
+        </ul>
+      </aside>
+
+      <article class="tut-article">
+        <div class="tut-outcome">
+          <strong>What you walk away with</strong>
+          <p>A clean multi-sheet schematic set with verified coil/contact counts, bidirectional off-page arrows, clear shop-floor notes and dashed sub-assembly boxes, and live 2D-to-3D highlight and editing.</p>
+        </div>
+
+        <section id="outline" class="tut-section" tabindex="-1">
+          <h2>1. Jump across sheets and groups with the Outline tree</h2>
+          <p>
+            Click <strong>Schematic</strong> in the 2D pane header and switch the left sidebar from <strong>Devices</strong> to <strong>Outline</strong>. Every sheet (<code>S1</code>, <code>S2</code>, <code>S3</code>, <code>S4</code>), functional group (like <code>Incoming Disconnect</code> or <code>VFD-1 Motor Feeder</code>), symbol rung number, and off-page link is listed and searchable instantly from the top filter box or <kbd>Ctrl</kbd>+<kbd>K</kbd> (<strong>Project</strong> tab).
+          </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Multi-Sheet Schematic Drafting &amp; Outline Tree</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots.spec.mjs :: "8. Tutorial 06: Multi-Sheet Schematic Drafting & Outline Tree" :: fixtures/m4b-drafting-annotations/annotated_panel_4sheet.ecad -->
+                <a class="preview-zoom" href="/images/tutorial/tut-06-schematic-outline.png" target="_blank" rel="noopener" aria-label="Open full-size Multi-Sheet Schematic and Outline Tree screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-06-schematic-outline.webp">
+                    <img src="/images/tutorial/tut-06-schematic-outline.png" alt="KlemCAD focused 2D Multi-Sheet Schematic view showing left Outline tree across sheets S1 to S3, drafting toolbar with Select, Wire, Text, Dashed Box, Leader, Rev Cloud, Group, and Align tools, and sheet S1 ladder with dashed motor bay, off-page links 480V L1/L2, and lug torque note" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Drafting tools stay out of the way until you need them:</strong> The drafting strip appears only in Schematic mode and hides automatically when you switch back to Backplate or Door layout.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="drafting" class="tut-section" tabindex="-1">
+          <h2>2. Draft, group, align, and annotate cleanly</h2>
+          <ol class="tut-steps">
+            <li>
+              <strong>Select multiple symbols, group, and align</strong>
+              <p>Box-select symbols on a sheet, press <kbd>G</kbd> to wrap them in a group (<kbd>Shift</kbd>+<kbd>G</kbd> to ungroup), use the 8 alignment and distribution buttons (Align Left/Right/Top/Bottom, Center, Distribute H/V), or press <kbd>Ctrl</kbd>+<kbd>D</kbd> to duplicate a clean rung section.</p>
+            </li>
+            <li>
+              <strong>Add shop-floor callouts directly on the sheet</strong>
+              <p>Use <strong>Text</strong> for torque or wiring notes (such as <code>TORQUE LUGS TO 2.5 N-m, 75C COPPER ONLY</code>), <strong>Dashed Box</strong> for functional bay boundaries (<code>+MOTOR BAY</code>), <strong>Leader</strong> for arrows, and <strong>Rev Cloud</strong> to highlight field revisions. Every edit undoes cleanly with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="autonumber" class="tut-section" tabindex="-1">
+          <h2>3. Automatic cross-references and one-click Auto-Number</h2>
+          <p>
+            Choose <strong>NFPA / Rung</strong> (North American sheet-and-rung tags like <code>CR302</code>) or <strong>IEC 81346</strong> (<code>=P1-K1</code>) in the sheet bar and click <strong>Auto-Number</strong>. KlemCAD updates device tags, wire numbers, parent coil contact tables, and bidirectional off-page arrows (such as <code>480V L1 &rarr; 203</code>) across every sheet automatically.
+          </p>
+
+          <div class="tut-callout is-check">
+            <span class="tut-callout-title">Schematic checks running live as you draw</span>
+            <ul>
+              <li><strong>Contact overload caught automatically:</strong> Place more NO or NC child contacts than the relay or contactor physically carries, and Panel Checks flags it immediately.</li>
+              <li><strong>Unmatched off-page arrows:</strong> Every Source arrow checks for matching Destination arrows on target sheets so no power rail or interlock signal dead-ends.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="live-3d" class="tut-section" tabindex="-1">
+          <h2>4. Work split-screen and drag devices live in 3D</h2>
+          <p>
+            Restore Split view (<kbd>2</kbd>) to keep your multi-sheet schematic open right beside the 3D cabinet. Click contactor <code>KM1</code> on sheet <code>S1</code> and watch it glow in 3D alongside its Inspector specs and cut lengths. Hold <kbd>Ctrl</kbd> and drag a component along its DIN rail in 3D to watch attached 3D wire splines follow smoothly while the far ends stay anchored.
+          </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Synchronized 2D Schematic &amp; 3D Cabinet Split View</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots.spec.mjs :: "1. Landing: Studio 2D Schematic + 3D Cabinet Split View" :: fixtures/m4b-drafting-annotations/annotated_panel_4sheet.ecad -->
+                <a class="preview-zoom" href="/images/preview-studio-split-2d-3d.png" target="_blank" rel="noopener" aria-label="Open full-size synchronized 2D schematic and 3D cabinet screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/preview-studio-split-2d-3d.webp">
+                    <img src="/images/preview-studio-split-2d-3d.png" alt="KlemCAD Split View with sheet S1 ladder schematic on the left and 3D DIN-rail cabinet on the right, contactor KM1 highlighted in cyan across both views, and Inspector showing 65.0 kA SCCR and 9.0 W heat loss" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>One model across every view:</strong> Selecting <code>KM1</code> in the schematic highlights its 3D body and routed wires, opens its Siemens <code>3RT2026-1BB40</code> specs, and keeps live SCCR, thermal, and duct fill telemetry green in the header.
+            </figcaption>
+          </figure>
+        </section>
+
+        <nav class="tut-pager" aria-label="Lesson pagination">
+          <a href="/tutorial/05-multi-cabinet-emi-routing/">
+            <span>Previous Lesson</span>
+            <strong>&larr; 05. Multi-Cabinet EMI</strong>
+          </a>
+          <a class="is-next" href="/tutorial/07-pdf-packages-and-safety-gate/">
+            <span>Next Lesson</span>
+            <strong>07. PDF Packages &amp; Gate &rarr;</strong>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="mailto:hello@klemcad.com">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

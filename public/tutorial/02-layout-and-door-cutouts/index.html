@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Lesson 02: DIN-Rail Layout, Auto-Place &amp; Door Cutout DXFs | KlemCAD Tutorials</title>
+  <meta name="description" content="Lay out DIN rails, wire ducts, and door operators in KlemCAD. Run Auto-Place with manual locks, catch closed-door Z-depth clashes before cutting steel, and export 1:1 CNC DXFs.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/tutorial/02-layout-and-door-cutouts/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KlemCAD", "item": "https://klemcad.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://klemcad.com/tutorial/" },
+          { "@type": "ListItem", "position": 3, "name": "Lesson 02: Layout & Door Cutouts", "item": "https://klemcad.com/tutorial/02-layout-and-door-cutouts/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Lay Out DIN Rails, Check Closed-Door Clearance, and Export CNC Cutout DXFs",
+        "description": "Place control panel components on DIN rails, lock fixed parts during Auto-Place, resolve closed-door interference, and export 1:1 cutout DXF files.",
+        "step": [
+          { "@type": "HowToStep", "name": "Configure DIN rails and partitioned ducts", "text": "Open Parts then Layout Manager to add TS35 or G32 DIN rails and slotted wire ducts with divider partitions." },
+          { "@type": "HowToStep", "name": "Pin fixed parts and run Auto-Place", "text": "Set Placement Lock on fixed terminal blocks or disconnects, then run Auto-Place to keep high-heat VFDs separated from PLCs." },
+          { "@type": "HowToStep", "name": "Check closed-door clashes and export 1:1 DXF", "text": "Switch 2D to Door mode, clear any PHYS-006 closed-door depth collisions, and download layer-separated Door and Backplate DXFs." }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#previews">Previews</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/tutorial/" aria-current="page" class="target-current">Tutorials</a></li>
+          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li aria-current="page">Lesson 02</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Track A · Lesson 02 · 7 min</span>
+        <h1>Lay Out DIN Rails, Ducts &amp; Door Cutouts Before Cutting Steel.</h1>
+        <p class="lead">
+          One HMI hitting a VFD when you swing the enclosure door shut can ruin an expensive NEMA 12 door. KlemCAD checks backplate spacing, VFD airflow zones, and closed-door depth live before letting you export 1:1 CNC cutouts.
+        </p>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-live">Live Now</span>
+          <span class="tut-badge is-std">1:1 CNC DXF R12</span>
+          <span class="tut-badge is-std">Closed-Door Z Check</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Lesson navigation">
+        <div class="tut-sidebar-title">On this page</div>
+        <ul class="tut-toc-list">
+          <li><a href="#rails-ducts">1. Add DIN rails &amp; ducts</a></li>
+          <li><a href="#autoplace">2. Pin parts &amp; run Auto-Place</a></li>
+          <li><a href="#door-clash">3. Catch closed-door clashes</a></li>
+          <li><a href="#export-dxf">4. Export 1:1 CNC DXFs</a></li>
+        </ul>
+
+        <div class="tut-sidebar-title">All live lessons</div>
+        <ul class="tut-lesson-nav">
+          <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
+          <li><a href="/tutorial/02-layout-and-door-cutouts/" aria-current="page">02. Layout &amp; Door DXFs</a></li>
+          <li><a href="/tutorial/03-3d-routing-and-wire-sizing/">03. 3D Routing &amp; Wire Sizing</a></li>
+          <li><a href="/tutorial/04-terminals-and-bench-mode/">04. Terminals &amp; Bench Mode</a></li>
+          <li><a href="/tutorial/05-multi-cabinet-emi-routing/">05. Multi-Cabinet EMI</a></li>
+          <li><a href="/tutorial/06-multi-sheet-schematics/">06. Multi-Sheet Schematics</a></li>
+          <li><a href="/tutorial/07-pdf-packages-and-safety-gate/">07. PDF Packages &amp; Gate</a></li>
+        </ul>
+      </aside>
+
+      <article class="tut-article">
+        <div class="tut-outcome">
+          <strong>What you walk away with</strong>
+          <p>A clash-free backplate and door layout with verified airflow clearance around VFDs and power supplies, plus 1:1 layer-separated Door and Backplate DXF files ready for your laser, plasma, punch, or mill.</p>
+        </div>
+
+        <section id="rails-ducts" class="tut-section" tabindex="-1">
+          <h2>1. Set up DIN rails and partitioned wire ducts</h2>
+          <p>
+            Open <strong>Parts &rarr; Layout Manager</strong> and switch to the <strong>Rails &amp; Ducts</strong> tab. You can add standard <code>TS35x7.5</code>, <code>TS35x15</code>, or heavy-duty <code>G32</code> rails, plus horizontal and vertical slotted ducts with optional divider partitions to keep 480V power separated from 24VDC control wiring.
+          </p>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Place parts from the Unplaced Tray</strong>
+              <p>Any internal device without a physical position triggers <code>PHYS-005</code> and sits in the left sidebar Unplaced Tray. Click <strong>Place</strong> on an item, pick its rail and left offset in mm, or unplace an existing device from the Inspector at any time.</p>
+            </li>
+            <li>
+              <strong>Slide or rotate parts directly in 3D</strong>
+              <p>Hold <kbd>Ctrl</kbd> and drag any rail-mounted device right in the 3D cabinet view to slide it along the rail, or press <kbd>R</kbd> to rotate 90 degrees. Every move records on the bottom timeline so <kbd>Ctrl</kbd>+<kbd>Z</kbd> steps cleanly back and forth.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="autoplace" class="tut-section" tabindex="-1">
+          <h2>2. Lock fixed hardware and run Auto-Place</h2>
+          <p>
+            When starting from an imported BOM or a fresh enclosure, you do not have to position 40 parts by hand. Pin the items whose locations are fixed by shop standard (like bottom field terminal strips or a top-right disconnect) and let Auto-Place lay out the rest.
+          </p>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Set Placement Lock in the Inspector</strong>
+              <p>Select a device like <code>TB_MAIN</code>, set <strong>Placement Lock</strong> to <code>Pinned Exact</code> (keeps its exact rail and mm offset) or <code>Locked Rail</code> (keeps it on that rail but allows horizontal sliding), and click <strong>Apply Lock</strong>.</p>
+            </li>
+            <li>
+              <strong>Run Parts &rarr; Auto-Place</strong>
+              <p>Auto-Place places high-heat loads like VFDs and power supplies in upper ventilated zones with full airflow clearance, groups connected devices to shorten wire runs, and leaves every locked part untouched. Undo in one click with <kbd>Ctrl</kbd>+<kbd>Z</kbd> if you want to adjust constraints.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="door-clash" class="tut-section" tabindex="-1">
+          <h2>3. Catch closed-door interference before punching steel</h2>
+          <p>
+            Switch the 2D pane to <strong>Door</strong> mode to inspect operator cutouts from outside the closed door at 1:1 scale. Every door device carries its real behind-the-door depth (internal protrusion), so KlemCAD checks whether an HMI, selector switch, or rotary handle hits any backplate component, rail, or duct when the door swings shut.
+          </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Closed-Door Interference Check (PHYS-006)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots.spec.mjs :: "5. Tutorial 02: Door Cutouts & Closed-Door Interference (PHYS-006)" :: fixtures/m2-layout-dxf/door_interference.ecad -->
+                <a class="preview-zoom" href="/images/tutorial/tut-02-door-collision.png" target="_blank" rel="noopener" aria-label="Open full-size closed-door collision check screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-02-door-collision.webp">
+                    <img src="/images/tutorial/tut-02-door-collision.png" alt="KlemCAD showing 2D Door layout with HMI1 outlined in red, 3D Cabinet zoomed into the glowing red overlap between HMI1 and interior VFD1, and Panel Checks reporting PHYS-006 depth overlap 20.000 mm" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Caught before fabrication:</strong> Clicking the <code>PHYS-006</code> error in Panel Checks zooms the 3D view directly onto the 20 mm depth overlap between door-mounted <code>HMI1</code> (180 mm internal protrusion) and backplate-mounted <code>VFD1</code>.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="export-dxf" class="tut-section" tabindex="-1">
+          <h2>4. Export 1:1 layer-separated CNC cutout DXFs</h2>
+          <p>
+            Once you move <code>HMI1</code> clear of <code>VFD1</code> (using the <strong>Door Cutout Origin X / Y</strong> inputs in the Inspector) and Panel Checks drops to <code>0 Errors</code>, select your enclosure and click <strong>Door DXF</strong> or <strong>Backplate DXF</strong>.
+          </p>
+
+          <div class="tut-callout is-check">
+            <span class="tut-callout-title">What is inside every exported DXF R12 file</span>
+            <ul>
+              <li><strong>Clean CNC layers:</strong> <code>PANEL_OUTLINE</code>, <code>CUTOUT_PROFILE</code> (circles, rectangles with corner radii, and mounting holes), <code>DRILL_CENTERS</code>, <code>KEEPOUT_ZONES</code>, and <code>ETCH_LABELS</code>.</li>
+              <li><strong>Single source of truth:</strong> Cutouts come directly from each mounted device's footprint, so moving a pushbutton updates the cutout automatically.</li>
+              <li><strong>Production gate:</strong> If <code>PHYS-006</code> or any blocking clearance error is still active, clean DXF export refuses to run so bad steel never reaches the shop floor.</li>
+            </ul>
+          </div>
+        </section>
+
+        <nav class="tut-pager" aria-label="Lesson pagination">
+          <a href="/tutorial/01-import-bom-and-wire-list/">
+            <span>Previous Lesson</span>
+            <strong>&larr; 01. BOM, Wire CSV &amp; Parts</strong>
+          </a>
+          <a class="is-next" href="/tutorial/03-3d-routing-and-wire-sizing/">
+            <span>Next Lesson</span>
+            <strong>03. 3D Routing &amp; Wire Sizing &rarr;</strong>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="mailto:hello@klemcad.com">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

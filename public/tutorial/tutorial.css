@@ -1,0 +1,482 @@
+@layer components {
+  /* Tutorial Hub & Lesson Pages */
+  .tut-hero {
+    padding-block: clamp(2.5rem, 1.8rem + 2.5vw, 4.25rem) clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .tut-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    list-style: none;
+    margin-block-end: 1rem;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .tut-breadcrumbs li + li::before {
+    content: "/";
+    margin-inline-end: 0.45rem;
+    color: var(--border-strong);
+  }
+
+  .tut-breadcrumbs a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .tut-breadcrumbs a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .tut-hero h1 {
+    font-size: clamp(1.9rem, 1.35rem + 2.3vw, 3rem);
+    max-inline-size: 24ch;
+    margin-block: 0.4rem 0.85rem;
+  }
+
+  .tut-hero .lead {
+    font-size: var(--text-lg);
+    color: var(--muted);
+    max-inline-size: 64ch;
+  }
+
+  .tut-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 1.25rem;
+  }
+
+  .tut-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+
+  .tut-badge.is-live {
+    background-color: var(--ok-soft);
+    border-color: var(--ok);
+    color: var(--ok);
+  }
+
+  .tut-badge.is-planned {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-hover);
+  }
+
+  .tut-badge.is-std {
+    background-color: var(--info-soft);
+    border-color: var(--info);
+    color: var(--info);
+  }
+
+  /* Hub Track Cards */
+  .tut-track-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .tut-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.35rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    transition: border-color 150ms ease, transform 150ms ease;
+  }
+
+  .tut-card:hover {
+    border-color: var(--accent);
+  }
+
+  .tut-card.is-planned {
+    background-color: var(--surface-alt);
+    opacity: 0.92;
+  }
+
+  .tut-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tut-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--info);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tut-card h3 {
+    font-size: var(--text-h3);
+    margin: 0;
+  }
+
+  .tut-card h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .tut-card h3 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .tut-card p {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .tut-card-footer {
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .tut-card-link {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .tut-card-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
+  /* Lesson Two-Column Layout with Sticky Sidebar */
+  .tut-layout {
+    display: grid;
+    gap: 2.25rem;
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .tut-layout {
+      grid-template-columns: 16.5rem minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .tut-sidebar {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+
+  @media (min-width: 64rem) {
+    .tut-sidebar {
+      position: sticky;
+      inset-block-start: 5.5rem;
+      max-block-size: calc(100dvh - 6.75rem);
+      overflow-y: auto;
+    }
+  }
+
+  .tut-sidebar-title {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-block-end: 0.65rem;
+  }
+
+  .tut-toc-list {
+    scroll-target-group: auto;
+    list-style: none;
+    display: grid;
+    gap: 0.2rem;
+    margin-block-end: 1.15rem;
+  }
+
+  .tut-toc-list a {
+    display: block;
+    padding: 0.42rem 0.65rem;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.35;
+    transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .tut-toc-list a:hover {
+    color: var(--ink);
+    background-color: var(--surface-alt);
+  }
+
+  .tut-toc-list a:is(:target-current, .target-current) {
+    background-color: var(--accent-soft);
+    color: var(--accent-hover);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .tut-lesson-nav {
+    list-style: none;
+    display: grid;
+    gap: 0.25rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .tut-lesson-nav a {
+    display: block;
+    padding: 0.35rem 0.55rem;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .tut-lesson-nav a:hover {
+    color: var(--ink);
+    background-color: var(--surface-alt);
+  }
+
+  .tut-lesson-nav a[aria-current="page"] {
+    color: var(--accent-hover);
+    background-color: var(--accent-soft);
+    font-weight: 700;
+  }
+
+  /* Lesson Body */
+  .tut-article {
+    display: grid;
+    gap: 2.25rem;
+    min-inline-size: 0;
+  }
+
+  .tut-outcome {
+    padding: 1.25rem 1.4rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .tut-outcome strong {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .tut-section {
+    display: grid;
+    gap: 1rem;
+    scroll-margin-block-start: 5rem;
+  }
+
+  .tut-section h2 {
+    font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.8rem);
+  }
+
+  .tut-section p {
+    max-inline-size: 68ch;
+  }
+
+  .tut-steps {
+    list-style: none;
+    display: grid;
+    gap: 0.9rem;
+    counter-reset: tut-step;
+  }
+
+  .tut-steps li {
+    counter-increment: tut-step;
+    position: relative;
+    padding: 0.95rem 1.1rem 0.95rem 3.1rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .tut-steps li::before {
+    content: counter(tut-step);
+    position: absolute;
+    inset-inline-start: 0.9rem;
+    inset-block-start: 0.9rem;
+    inline-size: 1.65rem;
+    block-size: 1.65rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background-color: var(--accent-soft);
+    color: var(--accent-hover);
+    border: 1px solid var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+
+  .tut-steps strong {
+    display: block;
+    margin-block-end: 0.25rem;
+  }
+
+  .tut-steps p {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .tut-callout {
+    padding: 1.15rem 1.35rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--info);
+    background-color: var(--info-soft);
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .tut-callout.is-check {
+    border-color: var(--ok);
+    background-color: var(--ok-soft);
+  }
+
+  .tut-callout-title {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+
+  .tut-callout ul {
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+  }
+
+  .tut-figure {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .tut-figure figcaption {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .tut-figure figcaption strong {
+    color: var(--ink);
+  }
+
+  kbd {
+    display: inline-block;
+    padding: 0.1rem 0.42rem;
+    font-size: 0.82em;
+    font-weight: 700;
+    line-height: 1.35;
+    border-radius: 0.25rem;
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface-alt);
+    color: var(--ink);
+    box-shadow: inset 0 -1px 0 var(--border-strong);
+  }
+
+  .tut-pager {
+    display: grid;
+    gap: 1rem;
+    padding-block-start: 1.75rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 40rem) {
+    .tut-pager {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .tut-pager a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1.15rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .tut-pager a:hover {
+    border-color: var(--accent);
+  }
+
+  .tut-pager a.is-next {
+    text-align: end;
+  }
+
+  .tut-pager span {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .tut-pager strong {
+    font-size: var(--text-base);
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tut-card,
+    .tut-toc-list a {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tut-card,
+    .tut-sidebar,
+    .tut-outcome,
+    .tut-steps li,
+    .tut-callout,
+    .tut-pager a,
+    .tut-badge {
+      border: 1px solid CanvasText;
+    }
+  }
+}

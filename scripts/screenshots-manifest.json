@@ -1,0 +1,118 @@
+{
+  "generator": "scripts/recapture-screenshots.sh",
+  "parent_e2e_trigger": "CAPTURE_LANDING_SCREENSHOTS=1 make e2e",
+  "viewport": "1440x900@2x -> 1600x1000",
+  "screenshots": [
+    {
+      "id": "studio-split-2d-3d",
+      "png": "public/images/preview-studio-split-2d-3d.png",
+      "webp": "public/images/preview-studio-split-2d-3d.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "1. Landing: Studio 2D Schematic + 3D Cabinet Split View",
+      "fixture": "fixtures/m4b-drafting-annotations/annotated_panel_4sheet.ecad",
+      "route": "/",
+      "used_in": [
+        "public/index.html",
+        "public/tutorial/06-multi-sheet-schematics/index.html"
+      ]
+    },
+    {
+      "id": "multi-cabinet-emi-xray",
+      "png": "public/images/preview-multi-cabinet-emi-xray.png",
+      "webp": "public/images/preview-multi-cabinet-emi-xray.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "2. Landing & Tutorial 05: Multi-Enclosure Component Routing & EMI Segregation",
+      "fixture": "fixtures/m3b-multi-panel/dual_cabinet_emi_isolated.ecad",
+      "route": "/",
+      "used_in": [
+        "public/index.html",
+        "public/tutorial/05-multi-cabinet-emi-routing/index.html"
+      ]
+    },
+    {
+      "id": "wireman-bench-mode",
+      "png": "public/images/preview-wireman-bench-mode.png",
+      "webp": "public/images/preview-wireman-bench-mode.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "3. Landing & Tutorial 04: Wireman Bench Mode (/bench) Assembly & Wire Checkoff",
+      "fixture": "fixtures/reference-panel/sample.ecad (default RefPanel-480V-VFD-PLC)",
+      "route": "/bench",
+      "used_in": [
+        "public/index.html",
+        "public/tutorial/04-terminals-and-bench-mode/index.html"
+      ]
+    },
+    {
+      "id": "tut-01-starter-catalog",
+      "png": "public/images/tutorial/tut-01-starter-catalog.png",
+      "webp": "public/images/tutorial/tut-01-starter-catalog.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "4. Tutorial 01: Starter Catalog Library Browser",
+      "fixture": "catalog/starter/* (160 starter SKUs)",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/01-import-bom-and-wire-list/index.html"
+      ]
+    },
+    {
+      "id": "tut-02-door-collision",
+      "png": "public/images/tutorial/tut-02-door-collision.png",
+      "webp": "public/images/tutorial/tut-02-door-collision.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "5. Tutorial 02: Door Cutouts & Closed-Door Interference (PHYS-006)",
+      "fixture": "fixtures/m2-layout-dxf/door_interference.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/02-layout-and-door-cutouts/index.html"
+      ]
+    },
+    {
+      "id": "tut-03-ampacity-autosize",
+      "png": "public/images/tutorial/tut-03-ampacity-autosize.png",
+      "webp": "public/images/tutorial/tut-03-ampacity-autosize.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "6. Tutorial 03: Ampacity Fault (AMP-002), Locked Gauges & Auto-Size",
+      "fixture": "fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/03-3d-routing-and-wire-sizing/index.html"
+      ]
+    },
+    {
+      "id": "tut-04-terminal-strips",
+      "png": "public/images/tutorial/tut-04-terminal-strips.png",
+      "webp": "public/images/tutorial/tut-04-terminal-strips.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "7. Tutorial 04: Full Terminal Strip Editor (/view/terminals)",
+      "fixture": "fixtures/m3-terminal-strips/multi_level_tb.ecad",
+      "route": "/view/terminals",
+      "used_in": [
+        "public/tutorial/04-terminals-and-bench-mode/index.html"
+      ]
+    },
+    {
+      "id": "tut-06-schematic-outline",
+      "png": "public/images/tutorial/tut-06-schematic-outline.png",
+      "webp": "public/images/tutorial/tut-06-schematic-outline.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "8. Tutorial 06: Multi-Sheet Schematic Drafting & Outline Tree",
+      "fixture": "fixtures/m4b-drafting-annotations/annotated_panel_4sheet.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/06-multi-sheet-schematics/index.html"
+      ]
+    },
+    {
+      "id": "tut-07-nameplate-pdf",
+      "png": "public/images/tutorial/tut-07-nameplate-pdf.png",
+      "webp": "public/images/tutorial/tut-07-nameplate-pdf.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "9. Tutorial 07: Nameplate Data & Production PDF Package",
+      "fixture": "fixtures/m3c-ampacity-pdf/motor_sizing_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/07-pdf-packages-and-safety-gate/index.html"
+      ]
+    }
+  ]
+}

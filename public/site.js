@@ -77,52 +77,57 @@
   // Scrollspy: mirror native CSS scroll-target-group (:target-current) to
   // aria-current where supported, and provide an IntersectionObserver fallback
   // for browsers without scroll-target-group (Safari, Firefox).
-  const navLinks = Array.from(menu.querySelectorAll("a[href^='#']"));
-  if (navLinks.length === 0) return;
-
   const supportsScrollTargetGroup =
     typeof CSS !== "undefined" &&
     typeof CSS.supports === "function" &&
     CSS.supports("scroll-target-group", "auto");
 
-  let lastAriaLink;
+  function attachScrollspy(container, isPopoverMenu = false) {
+    if (!container) return;
+    const links = Array.from(container.querySelectorAll("a[href^='#']"));
+    if (links.length === 0) return;
 
-  function syncAriaCurrent(activeLink) {
-    if (activeLink === lastAriaLink) return;
-    lastAriaLink = activeLink;
-    for (const link of navLinks) {
-      link.setAttribute("aria-current", link === activeLink ? "true" : "false");
-    }
-  }
-
-  if (supportsScrollTargetGroup) {
-    let ariaRaf = 0;
-
-    const readNativeActive = () => {
-      ariaRaf = 0;
-      let currentLink = null;
-      try {
-        currentLink = menu.querySelector("a:target-current");
-      } catch {
-        currentLink = null;
+    let lastAriaLink;
+    function syncAriaCurrent(activeLink) {
+      if (activeLink === lastAriaLink) return;
+      lastAriaLink = activeLink;
+      for (const link of links) {
+        link.setAttribute("aria-current", link === activeLink ? "true" : "false");
       }
-      syncAriaCurrent(currentLink);
-    };
+    }
 
-    const scheduleNativeAriaSync = () => {
-      if (ariaRaf) cancelAnimationFrame(ariaRaf);
-      // Wait for post-scroll style recalc so :target-current reflects the final position.
-      ariaRaf = requestAnimationFrame(() => {
-        ariaRaf = requestAnimationFrame(readNativeActive);
-      });
-    };
+    if (supportsScrollTargetGroup) {
+      let ariaRaf = 0;
 
-    scheduleNativeAriaSync();
-    document.addEventListener("scrollend", scheduleNativeAriaSync, { passive: true });
-    window.addEventListener("hashchange", scheduleNativeAriaSync);
-    menu.addEventListener("toggle", scheduleNativeAriaSync);
-  } else {
-    const tracked = navLinks
+      const readNativeActive = () => {
+        ariaRaf = 0;
+        let currentLink = null;
+        try {
+          currentLink = container.querySelector("a:target-current");
+        } catch {
+          currentLink = null;
+        }
+        syncAriaCurrent(currentLink);
+      };
+
+      const scheduleNativeAriaSync = () => {
+        if (ariaRaf) cancelAnimationFrame(ariaRaf);
+        // Wait for post-scroll style recalc so :target-current reflects the final position.
+        ariaRaf = requestAnimationFrame(() => {
+          ariaRaf = requestAnimationFrame(readNativeActive);
+        });
+      };
+
+      scheduleNativeAriaSync();
+      document.addEventListener("scrollend", scheduleNativeAriaSync, { passive: true });
+      window.addEventListener("hashchange", scheduleNativeAriaSync);
+      if (isPopoverMenu) {
+        container.addEventListener("toggle", scheduleNativeAriaSync);
+      }
+      return;
+    }
+
+    const tracked = links
       .map((link) => {
         const id = link.getAttribute("href")?.slice(1);
         const section = id ? document.getElementById(id) : null;
@@ -160,7 +165,7 @@
       const nextActive = resolveActiveLink();
       if (nextActive === currentActive) return;
       currentActive = nextActive;
-      for (const link of navLinks) {
+      for (const link of links) {
         link.classList.toggle("target-current", link === nextActive);
       }
       syncAriaCurrent(nextActive);
@@ -186,4 +191,7 @@
     window.addEventListener("hashchange", scheduleSync);
     applyFallbackState();
   }
+
+  attachScrollspy(menu, true);
+  attachScrollspy(document.querySelector(".tut-toc-list"), false);
 })();

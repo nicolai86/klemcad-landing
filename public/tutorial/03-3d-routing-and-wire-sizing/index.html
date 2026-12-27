@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Lesson 03: 3D Wire Routing, Bend Radius &amp; Auto Wire Sizing | KlemCAD Tutorials</title>
+  <meta name="description" content="Inspect 3D wire routes, duct fill, and minimum bend radius in KlemCAD. Fix undersized conductors with one-click Auto-Size while keeping manual gauge locks intact.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/tutorial/03-3d-routing-and-wire-sizing/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KlemCAD", "item": "https://klemcad.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://klemcad.com/tutorial/" },
+          { "@type": "ListItem", "position": 3, "name": "Lesson 03: 3D Routing & Wire Sizing", "item": "https://klemcad.com/tutorial/03-3d-routing-and-wire-sizing/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Check 3D Wire Routing, Bend Radius, and Auto-Size Wire Gauges in KlemCAD",
+        "description": "Use 3D viewport overlays to inspect duct fill and bend radius, then auto-size conductors by ampacity and voltage drop while honoring manual gauge locks.",
+        "step": [
+          { "@type": "HowToStep", "name": "Toggle 3D inspection overlays", "text": "Use Duct Fill, Airflow, EMI, and Thermal buttons in the 3D Cabinet header to inspect routed wire lanes and clearances." },
+          { "@type": "HowToStep", "name": "Inspect wire cut length, bend radius, and ampacity", "text": "Click any wire in 2D, 3D, or Panel Checks to view its exact routed cut length, minimum bend radius, design current, and derated ampacity." },
+          { "@type": "HowToStep", "name": "Lock overrides and click Auto-Size", "text": "Click the lock icon on wires you want kept fixed, then click Auto-Size to upgrade undersized conductors automatically." }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#previews">Previews</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/tutorial/" aria-current="page" class="target-current">Tutorials</a></li>
+          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li aria-current="page">Lesson 03</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Track A · Lesson 03 · 7 min</span>
+        <h1>3D Wire Routing, Bend Radius Checks &amp; Automatic Wire Sizing.</h1>
+        <p class="lead">
+          Stop guessing wire cut lengths or catching undersized motor feeders during final QA. KlemCAD packs every wire inside its real duct cross-section, checks bend radii in 3D, and sizes gauges from live load current and routed length.
+        </p>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-live">Live Now</span>
+          <span class="tut-badge is-std">CEC / NEC Ampacity</span>
+          <span class="tut-badge is-std">3D Bend Radius</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Lesson navigation">
+        <div class="tut-sidebar-title">On this page</div>
+        <ul class="tut-toc-list">
+          <li><a href="#overlays">1. Use 3D inspection overlays</a></li>
+          <li><a href="#ampacity">2. Spot undersized wires &amp; Auto-Size</a></li>
+          <li><a href="#bend-radius">3. Check bend radius &amp; duct fill</a></li>
+          <li><a href="#wire-tool">4. Draw wires directly in 2D</a></li>
+        </ul>
+
+        <div class="tut-sidebar-title">All live lessons</div>
+        <ul class="tut-lesson-nav">
+          <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
+          <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
+          <li><a href="/tutorial/03-3d-routing-and-wire-sizing/" aria-current="page">03. 3D Routing &amp; Wire Sizing</a></li>
+          <li><a href="/tutorial/04-terminals-and-bench-mode/">04. Terminals &amp; Bench Mode</a></li>
+          <li><a href="/tutorial/05-multi-cabinet-emi-routing/">05. Multi-Cabinet EMI</a></li>
+          <li><a href="/tutorial/06-multi-sheet-schematics/">06. Multi-Sheet Schematics</a></li>
+          <li><a href="/tutorial/07-pdf-packages-and-safety-gate/">07. PDF Packages &amp; Gate</a></li>
+        </ul>
+      </aside>
+
+      <article class="tut-article">
+        <div class="tut-outcome">
+          <strong>What you walk away with</strong>
+          <p>Accurate wire cut lengths (in mm), verified minimum bend radii, verified duct fill percentages, and ampacity-checked gauges across every power and control wire in the panel.</p>
+        </div>
+
+        <section id="overlays" class="tut-section" tabindex="-1">
+          <h2>1. Inspect the cabinet with 3D viewport overlays</h2>
+          <p>
+            In the top bar of the <strong>3D Cabinet</strong> pane, toggle <strong>Duct Fill</strong>, <strong>Airflow</strong>, <strong>EMI</strong>, and <strong>Thermal</strong> lenses. Press <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to switch quickly between 2D focus, Split view, and 3D focus, or press <kbd>F</kbd> to re-center the camera.
+          </p>
+        </section>
+
+        <section id="ampacity" class="tut-section" tabindex="-1">
+          <h2>2. Fix undersized conductors with one-click Auto-Size</h2>
+          <p>
+            When a motor feeder or power wire carries more current than its derated ampacity allows (or exceeds voltage drop over its real routed cut length), KlemCAD raises <code>AMP-002</code> in Panel Checks and shows the recommended gauge directly in the Wire List.
+          </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Ampacity Check (AMP-002) &amp; Auto-Size Wires</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots.spec.mjs :: "6. Tutorial 03: Ampacity Fault (AMP-002), Locked Gauges & Auto-Size" :: fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad -->
+                <a class="preview-zoom" href="/images/tutorial/tut-03-ampacity-autosize.png" target="_blank" rel="noopener" aria-label="Open full-size ampacity fault and Auto-Size screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-03-ampacity-autosize.webp">
+                    <img src="/images/tutorial/tut-03-ampacity-autosize.png" alt="KlemCAD highlighting undersized wire W006 in 2D and 3D with Inspector showing 17.5 A design current vs 15.0 A derated ampacity, 1252 mm cut length, Recommended Gauge 8 AWG, Auto-Size button, and Panel Checks error AMP-002" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Exact sizing math in plain view:</strong> Wire <code>W006</code> (14 AWG) is carrying 17.5 A against a 15.0 A derated limit over a 1252 mm path. KlemCAD recommends 8 AWG right in the Inspector and Wire List.
+            </figcaption>
+          </figure>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Lock any wire gauge you want to keep fixed</strong>
+              <p>Click the padlock icon beside a wire in the right-hand Wire List (or click <strong>Lock gauge</strong> in the Inspector). Locked gauges are never overwritten by Auto-Size.</p>
+            </li>
+            <li>
+              <strong>Click Auto-Size above the Wire List</strong>
+              <p>KlemCAD upgrades every unlocked undersized wire to the smallest conductor meeting ampacity, voltage drop, and terminal clamp limits in one step. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> anytime to compare before and after.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="bend-radius" class="tut-section" tabindex="-1">
+          <h2>3. Check bend radius and duct fill</h2>
+          <p>
+            Heavy 8 AWG and 10 AWG conductors cannot make sharp 90-degree turns out of a narrow slot. Every wire Inspector displays its achieved <strong>Bend Radius</strong> next to the minimum required radius (for example, <code>17.5 mm (min 17.5 mm)</code>), along with its exact ferrule part numbers and duct path.
+          </p>
+
+          <div class="tut-callout is-check">
+            <span class="tut-callout-title">Automatic routing diagnostics</span>
+            <ul>
+              <li><strong>Tight bend radius (<code>DUCT-005</code>):</strong> Clicking the diagnostic row flies the 3D camera straight to the sharp bend and highlights the wire.</li>
+              <li><strong>Overfilled raceways (<code>DUCT-001</code>):</strong> Duct fill is calculated from packed insulated wire diameters, not a rough wire count.</li>
+              <li><strong>Unverified reference notes (<code>RULE-001</code>):</strong> Whenever a wire spec uses a placeholder bend-radius multiplier or nominal OD, KlemCAD reminds you to confirm against your stocked wire datasheet.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="wire-tool" class="tut-section" tabindex="-1">
+          <h2>4. Wire pin-to-pin directly on the 2D layout</h2>
+          <p>
+            Need to add a jumper or control wire quickly? Click <strong>Wire (W)</strong> in the 2D pane header (or press <kbd>W</kbd>), click a source terminal pin, then click the destination pin. KlemCAD routes the new wire through the nearest valid ducts in 3D, computes its cut length, and appends it to the Wire List immediately.
+          </p>
+        </section>
+
+        <nav class="tut-pager" aria-label="Lesson pagination">
+          <a href="/tutorial/02-layout-and-door-cutouts/">
+            <span>Previous Lesson</span>
+            <strong>&larr; 02. Layout &amp; Door DXFs</strong>
+          </a>
+          <a class="is-next" href="/tutorial/04-terminals-and-bench-mode/">
+            <span>Next Lesson</span>
+            <strong>04. Terminals &amp; Bench Mode &rarr;</strong>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="mailto:hello@klemcad.com">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 KlemCAD. All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

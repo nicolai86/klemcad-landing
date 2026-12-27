@@ -66,22 +66,21 @@ public/
    - Mode: **Full (strict)** once GitHub Pages issues the TLS certificate.
    - Optional: enable **Always Use HTTPS** and a redirect rule `www.klemcad.com/*` to `https://klemcad.com/$1` (`301`).
 
-## Future Playwright E2E Screenshot Drop-In Slots
+## Automated Playwright E2E Screenshot Recapture & Provenance
 
-Three preview frames in `public/index.html` contain explicit HTML marker comments where real Playwright E2E captures can replace the placeholder vector schematics:
+All live UI captures on `/` and `/tutorial/` are generated directly from the compiled `ecad-web` + `ecad-worker` binaries and real fixtures via Playwright, resized to `1600x1000` (16:10 2x retina), encoded to WebP + PNG, and tracked in `scripts/screenshots-manifest.json` (plus inline `<!-- E2E_SOURCE: ... -->` comments above every `<picture>` element).
 
-| Marker Comment | Target Asset Paths | Recommended Size | Aspect |
-| --- | --- | --- | --- |
-| `<!-- E2E_SCREENSHOT_SLOT: studio-split-2d-3d -->` | `public/images/preview-studio-split-2d-3d.{avif,webp,png}` | `1600x1000` (2x) | `16:10` |
-| `<!-- E2E_SCREENSHOT_SLOT: multi-cabinet-emi-xray -->` | `public/images/preview-multi-cabinet-emi-xray.{avif,webp,png}` | `1600x1000` (2x) | `16:10` |
-| `<!-- E2E_SCREENSHOT_SLOT: wireman-bench-mode -->` | `public/images/preview-wireman-bench-mode.{avif,webp,png}` | `1600x1000` (2x) | `16:10` |
+Recapture all landing and tutorial screenshots standalone:
 
-When swapping in real captures, wrap them in `<picture>` with explicit `width`/`height` attributes, `loading="lazy"`, and accurate `alt` descriptions:
-
-```html
-<picture>
-  <source type="image/avif" srcset="images/preview-studio-split-2d-3d.avif">
-  <source type="image/webp" srcset="images/preview-studio-split-2d-3d.webp">
-  <img src="images/preview-studio-split-2d-3d.png" alt="KlemCAD Studio showing synchronized 2D schematic ladder and 3D DIN-rail cabinet view" width="1600" height="1000" loading="lazy">
-</picture>
+```sh
+./scripts/recapture-screenshots.sh
 ```
+
+Or recapture them automatically at the end of the parent repository's E2E run via environment variable:
+
+```sh
+cd ..
+CAPTURE_LANDING_SCREENSHOTS=1 make e2e
+```
+
+(`UPDATE_LANDING_SCREENSHOTS=1 make e2e` is also accepted as an alias.)
