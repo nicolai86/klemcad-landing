@@ -40,52 +40,72 @@ Editorial backlog derived from the v1.0 industrial control panel roadmap and wri
 
 ---
 
-## Track 1: Passing CSA, UL 508A, NFPA 79 & IEC 60890 Inspection (Ready Now)
+## Track 1: Passing CSA, UL 508A, NFPA 79 & IEC 60890 Inspection (Scheduled Dec 2026 to Jan 2027)
 
 5. **NFPA 79 vs. CSA C22.2 No. 286 Wire Colors: Avoiding Rework on Cross-Border Builds**
+   - **Status:** Scheduled (`2026-12-28`, Mon)
+   - **Slug:** `nfpa-79-vs-csa-c22-2-no-286-wire-colors`
    - **Audience:** Canadian and US panel shops shipping cabinets across the border.
    - **Angle:** Practical bench reference on hot, neutral, `+24VDC`, `0V`, PE, and foreign-voltage interlock color rules, plus blocking label exports when conductor colors disagree with the active job standard.
 
 6. **Auto-Sizing Panel Conductors Without Blindly Over-Gauging Everything**
+   - **Status:** Scheduled (`2026-12-30`, Wed)
+   - **Slug:** `auto-sizing-panel-conductors-ampacity-voltage-drop`
    - **Audience:** Controls engineers sizing motor feeders and control branches.
    - **Angle:** Combine 125% continuous load factors, 75 C / 90 C ampacity tables, ambient/bundling derating, and real 3D cut-length voltage drop while locking critical gauges manually.
 
 7. **Stopping Duct-Fill and Bend-Radius Failures Before the Wireman Opens a Spool**
+   - **Status:** Scheduled (`2027-01-01`, Fri)
+   - **Slug:** `stopping-duct-fill-and-bend-radius-failures`
    - **Audience:** Panel designers and wiremen fighting crowded slotted ducts.
    - **Angle:** Why straight-line Manhattan estimates miss real wire length and hide jammed ducts, and how real lane packing and minimum bend-radius checks keep ducts under 40% fill.
 
 8. **How to Pass a Technical Safety BC or CSA SPE-1000 Field Inspection Without Paperwork Panic**
+   - **Status:** Scheduled (`2027-01-04`, Mon)
+   - **Slug:** `pass-technical-safety-bc-csa-spe-1000-inspection`
    - **Audience:** Independent Canadian builders and OEM machinery exporters.
    - **Angle:** Exactly what field inspectors ask for at the enclosure door: nameplate FLA/SCCR math, IEC 60890 thermal proof, terminal strip documentation, and a single traceable PDF workbook where missing nameplate fields never get silently guessed.
 
 ---
 
-## Track 2: Shop-Floor Productivity & Panel Architecture (Ready Now)
+## Track 2: Shop-Floor Productivity & Panel Architecture (Scheduled Jan 2027)
 
 9. **Terminal Strip Jumpers, Multi-Level Blocks, and Fuse Holders: Stopping Manual Clamp Math**
+   - **Status:** Scheduled (`2027-01-06`, Wed)
+   - **Slug:** `terminal-strip-jumpers-multi-level-blocks-fuse-holders`
    - **Audience:** Panel designers and wiremen building dense control terminal rails.
-   - **Angle:** Why spreadsheet terminal lists cause double-landed clamps and accidental shorts across fused disconnects. Cover comb jumpers in center bridge shafts, point-to-point wire chaining, and direct exports for Brady, Phoenix Contact, and Weidmuller printers.
+   - **Angle:** Why spreadsheet terminal lists cause unrated double-landed clamps and accidental shorts across fused disconnects. Cover comb jumpers in center bridge shafts, point-to-point wire chaining, and direct exports for Brady, Phoenix Contact, and Weidmuller printers.
 
 10. **Split-Cabinet Design: Keeping 480V VFD Noise Out of Your 24V PLC Cabinet**
+    - **Status:** Scheduled (`2027-01-08`, Fri)
+    - **Slug:** `split-cabinet-design-480v-vfd-noise-24v-plc`
     - **Audience:** Controls engineers building drive-and-PLC automation systems.
     - **Angle:** Separate dirty power bays from clean control enclosures with EMI-segregated interconnect conduits, cross-cabinet PE bonding, per-enclosure thermal budgets, separate CNC DXFs, and an inter-panel cable pull schedule.
 
 11. **Why Your Panel Layout Software Should Never Guess Missing Datasheet Specs**
+    - **Status:** Scheduled (`2027-01-11`, Mon)
+    - **Slug:** `why-panel-software-should-never-guess-datasheet-specs`
     - **Audience:** Engineering leads evaluating CAD tools for compliance work.
     - **Angle:** Silent defaults (treating missing watt loss as 0 W or unknown SCCR as passing) hide liabilities until field inspection. Explain fail-closed verification badges and automatic `DRAFT / NOT FOR PRODUCTION` watermarks on unverified prints.
 
 12. **Clean Schematics Without Modal Hell: Practical Habits for 11x17 Ladder Diagrams**
+    - **Status:** Scheduled (`2027-01-13`, Wed)
+    - **Slug:** `clean-11x17-ladder-schematics-without-modal-hell`
     - **Audience:** Controls engineers tired of clunky legacy drafting tools.
     - **Angle:** Automatic relay coil-to-contact maps, 1-to-many `+24VDC` off-page arrows, collapsible sheet groups, field boundary boxes, and revision clouds that stay in sync when a relay moves rungs.
 
 ---
 
-## Track 3: Upcoming Capabilities & Deep Dives (Publish With Milestones M5 to M7)
+## Track 3: Parametric Macros, PLC Sync & Upcoming Deep Dives
 
-13. **Stop Redrawing the Same 480V VFD Feeder Eight Times** *(Target: M5)*
-    - **Angle:** Parametric circuit macros that stamp a complete motor feeder from a power/voltage table while picking the matching breaker, contactor, wire gauge, and SCCR feeder connection automatically.
+13. **Stop Redrawing the Same 480V VFD Feeder Eight Times**
+    - **Status:** Scheduled (`2027-01-15`, Fri)
+    - **Slug:** `parametric-circuit-macros-480v-vfd-feeders`
+    - **Angle:** Parametric circuit macros that stamp a complete motor feeder from a power/voltage table while picking the matching breaker, contactor, VFD, and wire gauge plus SCCR feeder connection automatically.
 
-14. **Ending Spreadsheet Drift Between Control Schematics and TIA Portal / Studio 5000** *(Target: M5)*
+14. **Ending Spreadsheet Drift Between Control Schematics and TIA Portal / Studio 5000**
+    - **Status:** Scheduled (`2027-01-18`, Mon)
+    - **Slug:** `sync-control-schematics-tia-portal-studio-5000`
     - **Angle:** Split PLC schematic blocks paired with bidirectional AutomationML (`.aml`) and Rockwell `.L5X` diff sync so panel drawings and PLC tag tables match through commissioning.
 
 15. **Swapping an Out-of-Stock Contactor or VFD Without Rewiring Half Your Drawing** *(Target: M5b)*
