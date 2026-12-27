@@ -35,7 +35,16 @@ Every blog post MUST end with a specific, meaningful call-to-action linking dire
 - Use `https://klemcad.com/#buy-pro` for individual Pro Shop seats ($499 one-time), `https://klemcad.com/#buy-team` for 5+ seat shop teams ($1,999 one-time, 1 year updates + phone support), and `https://klemcad.com/#buy-maker` for single-cabinet maker/CNC builds ($99 one-time).
 - Never reuse generic boilerplate CTA copy across posts.
 
-## 5. Future-Dated Publishing, Author & Verification
+## 5. SEO & Conversion Requirements
+
+Because `klemcad.com/blog` is a search and conversion channel, every post MUST include:
+
+- **SERP-tuned title & meta description:** `seo_title` under 65 characters (including `| KlemCAD`) and `description` between 120 and 160 characters with the primary search keyword up front.
+- **Fast LCP WebP explainer:** Generate a `.webp` sibling alongside every `.jpg`/`.png` explainer in `public/images/blog/` (e.g., `cwebp -q 86 -m 6 input.jpg -o output.webp`).
+- **Search-intent FAQs:** Add 2 to 3 concise, factually accurate `faq_N_q` / `faq_N_a` entries in frontmatter so the generator outputs both an accessible FAQ section and valid `FAQPage` JSON-LD.
+- **Topic-cluster internal links:** Link naturally inside the article body to at least one sibling blog post, one matching `/tutorial/` lesson, and one relevant `/compare/` page.
+
+## 6. Future-Dated Publishing, Author & Verification
 
 - Set `author: "Raphael Randschau"` in frontmatter for every blog post (also the default in `scripts/build-blog.py`).
 - Store source posts as Markdown files in `blog/posts/YYYY-MM-DD-<slug>.md` with `date: YYYY-MM-DD`.

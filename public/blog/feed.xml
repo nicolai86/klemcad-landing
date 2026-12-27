@@ -11,29 +11,41 @@
       <title>Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists</title>
       <link>https://klemcad.com/blog/tablet-bench-mode-zero-dollar-station/</link>
       <guid isPermaLink="true">https://klemcad.com/blog/tablet-bench-mode-zero-dollar-station/</guid>
+      <author>contact@klemcad.com (Raphael Randschau)</author>
+      <category>Bench Ergonomics</category>
       <pubDate>Sun, 27 Dec 2026 13:00:00 +0000</pubDate>
-      <description>Why small panel shops skip expensive per-station wiring add-on licenses, and how KlemCAD&#x27;s read-only /bench tablet view turns exact 3D cut lengths, ferrule specs, and live wire checkoffs into a $0 shop-floor upgrade.</description>
+      <description>Replace highlighted paper wire lists and costly shop-floor add-ons with KlemCAD&#x27;s read-only /bench tablet view: 3D cut lengths, ferrules, and live checkoffs.</description>
+      <enclosure url="https://klemcad.com/images/blog/tablet-bench-mode-explainer.jpg" length="628745" type="image/jpeg"/>
     </item>
     <item>
       <title>Why Closed-Door Interference Still Ruins Finished Control Panels</title>
       <link>https://klemcad.com/blog/closed-door-interference-control-panels/</link>
       <guid isPermaLink="true">https://klemcad.com/blog/closed-door-interference-control-panels/</guid>
+      <author>contact@klemcad.com (Raphael Randschau)</author>
+      <category>Layout &amp; CNC</category>
       <pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
-      <description>An HMI bezel or deep selector switch colliding with a VFD or wire duct can scrap a $1,200 NEMA 4X stainless door. Here is how to catch closed-door Z-depth clashes before cutting steel.</description>
+      <description>Stop HMI bezels and selector switches from hitting VFDs or wire ducts when NEMA 12/4X doors close. Check 3D Z-depth and export 1:1 CNC DXF R12 cutouts.</description>
+      <enclosure url="https://klemcad.com/images/blog/closed-door-interference-explainer.jpg" length="604102" type="image/jpeg"/>
     </item>
     <item>
       <title>The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels</title>
       <link>https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/</link>
       <guid isPermaLink="true">https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/</guid>
+      <author>contact@klemcad.com (Raphael Randschau)</author>
+      <category>CSA &amp; UL 508A</category>
       <pubDate>Thu, 24 Dec 2026 13:00:00 +0000</pubDate>
-      <description>How a single 5 kA or unverified power-circuit component drags an entire 65 kA control panel nameplate down to 5 kA, and how a traceable SCCR workbook prevents red-tag inspection delays.</description>
+      <description>See how one 5 kA or unverified power component caps a 65 kA panel nameplate under UL 508A Supplement SB and CSA C22.2 No. 286, and how to fix it early.</description>
+      <enclosure url="https://klemcad.com/images/blog/weakest-link-sccr-explainer.jpg" length="551089" type="image/jpeg"/>
     </item>
     <item>
       <title>Audit Your Next Control Panel Without Switching ECAD Software</title>
       <link>https://klemcad.com/blog/audit-control-panel-without-switching-ecad/</link>
       <guid isPermaLink="true">https://klemcad.com/blog/audit-control-panel-without-switching-ecad/</guid>
+      <author>contact@klemcad.com (Raphael Randschau)</author>
+      <category>Shop Workflow</category>
       <pubDate>Wed, 23 Dec 2026 13:00:00 +0000</pubDate>
-      <description>Test KlemCAD as a zero-risk sidecar on a past job: drop in your existing BOM and From/To wire list CSVs to audit SCCR, heat load, clearances, and 1:1 CNC cutouts without redrawing schematics.</description>
+      <description>Run a CSA and UL 508A audit on a past control panel using BOM and wire list CSVs. Check SCCR, heat load, clearances, and CNC DXFs without redrawing.</description>
+      <enclosure url="https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg" length="572233" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

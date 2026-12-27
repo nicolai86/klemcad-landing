@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://klemcad.com/</loc>
     <lastmod>2026-12-26</lastmod>
@@ -132,23 +133,39 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://klemcad.com/images/blog/tablet-bench-mode-explainer.jpg</image:loc>
+      <image:title>Highlighted Paper Lists vs. Shop Tablet Bench Mode</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://klemcad.com/blog/closed-door-interference-control-panels/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://klemcad.com/images/blog/closed-door-interference-explainer.jpg</image:loc>
+      <image:title>Closed-Door Z-Depth &amp; Airflow Clearance Cross-Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://klemcad.com/images/blog/weakest-link-sccr-explainer.jpg</image:loc>
+      <image:title>Weakest-Link SCCR Propagation in a Control Panel</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://klemcad.com/blog/audit-control-panel-without-switching-ecad/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://klemcad.com/images/blog/sidecar-panel-audit-explainer.jpg</image:loc>
+      <image:title>Sidecar Panel Audit Flow (CSV to Shop Outputs)</image:title>
+    </image:image>
   </url>
 </urlset>

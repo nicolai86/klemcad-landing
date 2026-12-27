@@ -1,10 +1,12 @@
 ---
 title: "Audit Your Next Control Panel Without Switching ECAD Software"
+seo_title: "Audit Control Panels Without Switching ECAD | KlemCAD"
 slug: "audit-control-panel-without-switching-ecad"
 date: "2026-12-23"
-description: "Test KlemCAD as a zero-risk sidecar on a past job: drop in your existing BOM and From/To wire list CSVs to audit SCCR, heat load, clearances, and 1:1 CNC cutouts without redrawing schematics."
+description: "Run a CSA and UL 508A audit on a past control panel using BOM and wire list CSVs. Check SCCR, heat load, clearances, and CNC DXFs without redrawing."
 category: "Shop Workflow"
 standards: "CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79, IEC 60890"
+keywords: "control panel ECAD audit, AutoCAD Electrical alternative, EPLAN sidecar workflow, BOM CSV wire list import, CSA C22.2 No. 286, UL 508A software"
 reading_time: "6 min read"
 author: "Raphael Randschau"
 explainer_image: "/images/blog/sidecar-panel-audit-explainer.jpg"
@@ -20,9 +22,15 @@ screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "4. Tutorial 01:
 related_tutorial: "/tutorial/01-import-bom-and-wire-list/"
 related_tutorial_title: "Walkthrough: Import BOM & Wire CSVs"
 cta_heading: "Audit your next panel build without paying $5,000 a year"
-cta_body: "Buy KlemCAD Pro Shop once ($499 perpetual offline license) to import existing BOM and wire list CSVs, catch missing SCCR and watt-loss ratings early, and export 1:1 CNC DXFs and printer labels on macOS, Windows, or Linux."
+cta_body: "Buy KlemCAD Pro Shop once ($499 perpetual offline license, or $1,999 Shop Team for 5+ seats with 1 year of upgrades and direct phone support) to import existing BOM and wire list CSVs, catch missing SCCR and watt-loss ratings early, and export 1:1 CNC DXFs and printer labels on macOS, Windows, or Linux."
 cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
 cta_url: "https://klemcad.com/#buy-pro"
+faq_1_q: "Can I audit an AutoCAD Electrical or EPLAN panel in KlemCAD without redrawing schematics?"
+faq_1_a: "Yes. Export your Bill of Materials CSV and From/To Wire List CSV from AutoCAD Electrical, EPLAN, or Excel, then import both into KlemCAD to run SCCR, IEC 60890 thermal, 3D clearance, and duct-fill checks immediately."
+faq_2_q: "How does KlemCAD handle field motors and remote devices in a BOM CSV?"
+faq_2_a: "Set the Location column to Field for motors, limit switches, and remote pushbuttons. KlemCAD excludes Field devices from cabinet heat load, internal duct routing, and backplate placement while keeping them on the external side of your terminal strip plan."
+faq_3_q: "What happens if my BOM contains a custom part number not in the starter library?"
+faq_3_a: "KlemCAD creates a fail-closed placeholder with the pins referenced in your wire list and flags its missing terminal specs (CAT-001), unknown SCCR (SCCR-001), and missing watt loss (THERM-003) instead of silently assuming 0 W or passing ratings."
 draft: false
 neon_reviewed: true
 ---
@@ -37,7 +45,7 @@ Switching an entire shop's electrical CAD platform all at once carries real oper
 
 - **Template lock-in:** Your title blocks, wire-numbering habits, and repeat motor-starter circuits already ship on time.
 - **Library friction:** Waiting weeks for a vendor cloud portal to model one oddball breaker or specialty relay stalls paying work.
-- **Seat-cost anxiety:** Paying $2,000 to $10,000 per seat every year makes shops hesitant to add another tool unless it proves itself on a real cabinet first.
+- **Seat-cost anxiety:** Paying $2,000 to $10,000 per seat every year makes shops hesitant to add another tool unless it proves itself on a real cabinet first (see our side-by-side comparisons against [AutoCAD Electrical](/compare/autocad-electrical/) and [EPLAN Electric P8](/compare/eplan-electric-p8/)).
 
 Testing on a completed build removes the guesswork. You already know where the tight wire duct, awkward door cutout, or inspector question happened on that panel. Running the same BOM and wire list through a cleanroom audit lets you verify whether the software catches the exact issues your shop hit on the floor.
 
@@ -88,4 +96,4 @@ Once your parts are placed on DIN rails and any red errors are cleared, KlemCAD 
 
 ## Start with one past panel
 
-Pick one recently shipped 30-to-50-device cabinet where your shop spent too long chasing wire lengths, checking heat dissipation by hand, or fixing a tight door cutout. Run its BOM and wire list through the sidecar workflow first. Keep your existing schematic software running until the numbers on the bench earn your trust.
+Pick one recently shipped 30-to-50-device cabinet where your shop spent too long chasing wire lengths, checking heat dissipation by hand, or fixing a tight door cutout. Run its BOM and wire list through the sidecar workflow first (walk through the exact screens in [Lesson 01: Import BOM & Wire CSVs](/tutorial/01-import-bom-and-wire-list/), then read how KlemCAD catches [weakest-link SCCR traps](/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/) and [closed-door collisions](/blog/closed-door-interference-control-panels/)). Keep your existing schematic software running until the numbers on the bench earn your trust.

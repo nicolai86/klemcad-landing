@@ -4,7 +4,7 @@
 Reads Markdown posts with YAML-style frontmatter from blog/posts/*.md,
 filters out drafts and future-dated posts (date > --as-of / today UTC),
 generates public/blog/index.html, public/blog/<slug>/index.html,
-public/blog/feed.xml, and updates public/sitemap.xml.
+public/blog/feed.xml, and updates public/sitemap.xml (with image sitemap tags).
 """
 
 from __future__ import annotations
@@ -67,12 +67,14 @@ LOGO_SVG = """<svg aria-hidden="true" viewBox="0 0 64 64" width="{size}" height=
 class Post:
     source_path: Path
     title: str
+    seo_title: str
     slug: str
     date: dt.date
     updated: dt.date
     description: str
     category: str
     standards: list[str]
+    keywords: list[str]
     reading_time: str
     author: str
     explainer_image: str
@@ -91,11 +93,13 @@ class Post:
     cta_body: str
     cta_button: str
     cta_url: str
+    faqs: list[tuple[str, str]]
     draft: bool
     neon_reviewed: bool
     body_md: str
     body_html: str = ""
     toc: list[tuple[str, str]] = dataclasses.field(default_factory=list)
+    word_count: int = 0
 
 
 def slugify(text: str) -> str:
@@ -109,7 +113,6 @@ def format_human_date(d: dt.date) -> str:
 
 
 def format_rfc2822_date(d: dt.date) -> str:
-    # Publish timestamp at 13:00 UTC (matches scheduled GitHub Pages deploy)
     ts = dt.datetime(d.year, d.month, d.day, 13, 0, 0, tzinfo=dt.timezone.utc)
     return ts.strftime("%a, %d %b %Y %H:%M:%S +0000")
 
@@ -118,6 +121,16 @@ def parse_bool(value: str | None, default: bool = False) -> bool:
     if value is None:
         return default
     return value.strip().lower() in ("true", "yes", "1")
+
+
+def webp_sibling_url(image_url: str) -> str:
+    """Return matching .webp URL if a sibling .webp file exists under public/."""
+    rel = image_url.lstrip("/")
+    p = PUBLIC_DIR / rel
+    cand = p.with_suffix(".webp")
+    if cand.exists():
+        return "/" + cand.relative_to(PUBLIC_DIR).as_posix()
+    return ""
 
 
 def parse_frontmatter(raw: str, path: Path) -> tuple[dict[str, str], str]:
@@ -165,16 +178,29 @@ def load_post(path: Path) -> Post:
     pub_date = dt.date.fromisoformat(meta["date"])
     upd_date = dt.date.fromisoformat(meta["updated"]) if meta.get("updated") else pub_date
     standards = [s.strip() for s in meta.get("standards", "").split(",") if s.strip()]
+    keywords = [k.strip() for k in meta.get("keywords", "").split(",") if k.strip()]
+
+    faqs: list[tuple[str, str]] = []
+    for idx in range(1, 10):
+        q = meta.get(f"faq_{idx}_q", "").strip()
+        a = meta.get(f"faq_{idx}_a", "").strip()
+        if q and a:
+            faqs.append((q, a))
+
+    seo_title = meta.get("seo_title", "").strip() or f"{meta['title']} | KlemCAD"
+    word_count = len(re.findall(r"\b[\w'-]+\b", body_md))
 
     return Post(
         source_path=path,
         title=meta["title"],
+        seo_title=seo_title,
         slug=meta["slug"],
         date=pub_date,
         updated=upd_date,
         description=meta["description"],
         category=meta["category"],
         standards=standards,
+        keywords=keywords,
         reading_time=meta.get("reading_time", "6 min read"),
         author=meta.get("author", "Raphael Randschau"),
         explainer_image=meta["explainer_image"],
@@ -193,9 +219,11 @@ def load_post(path: Path) -> Post:
         cta_body=meta["cta_body"],
         cta_button=meta["cta_button"],
         cta_url=meta.get("cta_url", f"{SITE_URL}/#pricing"),
+        faqs=faqs,
         draft=parse_bool(meta.get("draft"), default=False),
         neon_reviewed=parse_bool(meta.get("neon_reviewed"), default=False),
         body_md=body_md,
+        word_count=word_count,
     )
 
 
@@ -208,13 +236,11 @@ def render_inline(text: str) -> str:
         placeholders.append(html_snippet)
         return f"\x00PH{idx}\x00"
 
-    # Inline code first so contents are escaped verbatim
     def repl_code(match: re.Match[str]) -> str:
         return stash(f"<code>{html.escape(match.group(1))}</code>")
 
     text = re.sub(r"`([^`]+)`", repl_code, text)
 
-    # Links [label](url)
     def repl_link(match: re.Match[str]) -> str:
         label = html.escape(match.group(1))
         url = html.escape(match.group(2), quote=True)
@@ -230,6 +256,30 @@ def render_inline(text: str) -> str:
     for idx, snippet in enumerate(placeholders):
         escaped = escaped.replace(f"\x00PH{idx}\x00", snippet)
     return escaped
+
+
+def render_explainer_picture(
+    image_url: str,
+    alt: str,
+    *,
+    loading: str = "lazy",
+    fetchpriority: str = "",
+) -> str:
+    webp_url = webp_sibling_url(image_url)
+    fp_attr = f' fetchpriority="{fetchpriority}"' if fetchpriority else ""
+    img_tag = (
+        f'<img src="{html.escape(image_url, quote=True)}" '
+        f'alt="{html.escape(alt, quote=True)}" '
+        f'width="1344" height="756" loading="{loading}" decoding="async"{fp_attr}>'
+    )
+    if webp_url:
+        return (
+            "<picture>\n"
+            f'                  <source type="image/webp" srcset="{html.escape(webp_url, quote=True)}">\n'
+            f"                  {img_tag}\n"
+            "                </picture>"
+        )
+    return img_tag
 
 
 def render_screenshot_figure(post: Post) -> str:
@@ -300,7 +350,6 @@ def render_markdown(md_text: str, post: Post) -> tuple[str, list[tuple[str, str]
             i += 1
             continue
 
-        # Fenced code block
         if stripped.startswith("```"):
             code_lines: list[str] = []
             i += 1
@@ -311,7 +360,6 @@ def render_markdown(md_text: str, post: Post) -> tuple[str, list[tuple[str, str]
             blocks.append(f"<pre><code>{html.escape(chr(10).join(code_lines))}</code></pre>")
             continue
 
-        # Headings
         if stripped.startswith("## "):
             heading = stripped[3:].strip()
             hid = unique_id(heading)
@@ -327,7 +375,6 @@ def render_markdown(md_text: str, post: Post) -> tuple[str, list[tuple[str, str]
             i += 1
             continue
 
-        # Markdown table
         if stripped.startswith("|") and i + 1 < n and re.match(r"^\|\s*[-:| ]+\|$", lines[i + 1].strip()):
             header_cells = [c.strip() for c in stripped.strip("|").split("|")]
             i += 2
@@ -345,7 +392,6 @@ def render_markdown(md_text: str, post: Post) -> tuple[str, list[tuple[str, str]
             )
             continue
 
-        # Blockquote / callout
         if stripped.startswith("> "):
             quote_lines: list[str] = []
             while i < n and lines[i].strip().startswith(">"):
@@ -357,7 +403,6 @@ def render_markdown(md_text: str, post: Post) -> tuple[str, list[tuple[str, str]
             blocks.append(f"<blockquote{cls}><p>{render_inline(joined)}</p></blockquote>")
             continue
 
-        # Unordered list
         if stripped.startswith("- "):
             items: list[str] = []
             while i < n and lines[i].strip().startswith("- "):
@@ -367,7 +412,6 @@ def render_markdown(md_text: str, post: Post) -> tuple[str, list[tuple[str, str]
             blocks.append(f"<ul>{li_html}</ul>")
             continue
 
-        # Ordered list
         if re.match(r"^\d+\.\s+", stripped):
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
@@ -377,7 +421,6 @@ def render_markdown(md_text: str, post: Post) -> tuple[str, list[tuple[str, str]
             blocks.append(f"<ol>{li_html}</ol>")
             continue
 
-        # Paragraph
         para_lines: list[str] = [stripped]
         i += 1
         while i < n:
@@ -425,7 +468,7 @@ def render_header(active_blog: bool = True) -> str:
           <li><a href="/tutorial/">Tutorials</a></li>
           <li><a href="/blog/"{blog_attr}>Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
-          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+          <li><a class="nav-cta" href="https://klemcad.com/#buy-pro">Buy Lifetime License</a></li>
         </ul>
       </nav>
     </div>
@@ -476,6 +519,18 @@ def render_footer() -> str:
 def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
     cards: list[str] = []
     item_list_elements = []
+    blog_post_ld = []
+
+    hub_og_image = (
+        f"{SITE_URL}{posts[0].explainer_image}"
+        if posts
+        else f"{SITE_URL}/images/preview-studio-split-2d-3d.png"
+    )
+    hub_og_alt = (
+        posts[0].explainer_alt
+        if posts
+        else "KlemCAD industrial control panel ECAD blog and engineering diagrams"
+    )
 
     for idx, post in enumerate(posts, start=1):
         url = f"/blog/{post.slug}/"
@@ -488,15 +543,31 @@ def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
                 "name": post.title,
             }
         )
+        blog_post_ld.append(
+            {
+                "@type": "BlogPosting",
+                "headline": post.title,
+                "url": full_url,
+                "datePublished": post.date.isoformat(),
+                "author": {"@type": "Person", "name": post.author},
+                "image": f"{SITE_URL}{post.explainer_image}",
+            }
+        )
         future_tag = (
             '<span class="tut-badge is-planned">Scheduled</span>'
             if post.date > as_of
             else f'<span class="tut-badge is-std">{html.escape(post.category)}</span>'
         )
+        pic_html = render_explainer_picture(
+            post.explainer_image,
+            post.explainer_alt,
+            loading="eager" if idx == 1 else "lazy",
+            fetchpriority="high" if idx == 1 else "",
+        )
         cards.append(
             f"""          <article class="blog-card">
             <a class="blog-card-media" href="{url}" aria-label="{html.escape(post.title, quote=True)}">
-              <img src="{html.escape(post.explainer_image, quote=True)}" alt="{html.escape(post.explainer_alt, quote=True)}" width="1344" height="756" loading="lazy" decoding="async">
+              {pic_html}
             </a>
             <div class="blog-card-body">
               <div class="blog-card-top">
@@ -506,7 +577,7 @@ def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
               <h2><a href="{url}">{html.escape(post.title)}</a></h2>
               <p>{html.escape(post.description)}</p>
               <div class="blog-card-footer">
-                <span>{html.escape(post.reading_time)}</span>
+                <span>{html.escape(post.author)} · {html.escape(post.reading_time)}</span>
                 <a class="tut-card-link" href="{url}">Read article &rarr;</a>
               </div>
             </div>
@@ -536,7 +607,14 @@ def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
                     "@type": "Blog",
                     "name": "KlemCAD Control Panel Engineering Blog",
                     "url": f"{SITE_URL}/blog/",
+                    "inLanguage": "en",
                     "description": "Shop-floor articles on CSA C22.2 No. 14/286, UL 508A, NFPA 79, SCCR audits, closed-door clearance, CNC cutouts, and cleanroom control panel ECAD.",
+                    "publisher": {
+                        "@type": "Organization",
+                        "name": "KlemCAD",
+                        "url": f"{SITE_URL}/",
+                    },
+                    "blogPost": blog_post_ld,
                 },
                 {
                     "@type": "ItemList",
@@ -557,26 +635,33 @@ def render_blog_index(posts: list[Post], as_of: dt.date) -> str:
   <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
-  <title>KlemCAD Blog: Control Panel Engineering, CSA &amp; UL 508A Notes</title>
-  <meta name="description" content="Practical control panel engineering articles for independent shops and wiremen: CSA C22.2 No. 14/286, UL 508A SCCR traces, closed-door CNC cutouts, and bench wiring workflows.">
-  <meta name="robots" content="index, follow">
+  <title>Control Panel Engineering Blog: CSA &amp; UL 508A | KlemCAD</title>
+  <meta name="description" content="Practical control panel engineering guides for shops and wiremen: CSA C22.2 No. 286, UL 508A SCCR traces, closed-door CNC cutouts, and bench wiring.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{SITE_URL}/blog/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="KlemCAD Blog RSS" href="{SITE_URL}/blog/feed.xml">
 
   <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:locale" content="en_CA">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{SITE_URL}/blog/">
-  <meta property="og:title" content="KlemCAD Blog: Control Panel Engineering, CSA &amp; UL 508A Notes">
+  <meta property="og:title" content="Control Panel Engineering Blog: CSA &amp; UL 508A | KlemCAD">
   <meta property="og:description" content="Plain-spoken notes for panel shops building to CSA C22.2 No. 14/286, UL 508A, NFPA 79, and IEC 60890.">
+  <meta property="og:image" content="{html.escape(hub_og_image, quote=True)}">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta property="og:image:alt" content="{html.escape(hub_og_alt, quote=True)}">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="KlemCAD Blog: Control Panel Engineering Notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Control Panel Engineering Blog: CSA &amp; UL 508A | KlemCAD">
   <meta name="twitter:description" content="Practical panel-shop guides on SCCR audits, door clearances, CNC cutouts, and bench wiring.">
+  <meta name="twitter:image" content="{html.escape(hub_og_image, quote=True)}">
+  <meta name="twitter:image:alt" content="{html.escape(hub_og_alt, quote=True)}">
 
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -641,13 +726,23 @@ def render_post_page(
 ) -> str:
     canonical = f"{SITE_URL}/blog/{post.slug}/"
     explainer_abs = f"{SITE_URL}{post.explainer_image}"
+    all_keywords = list(dict.fromkeys(post.standards + post.keywords))
 
     standards_badges = "\n          ".join(
         f'<span class="tut-badge is-std">{html.escape(std)}</span>' for std in post.standards
     )
 
+    article_tags_meta = "\n  ".join(
+        f'<meta property="article:tag" content="{html.escape(tag, quote=True)}">'
+        for tag in all_keywords
+    )
+
+    toc_entries = list(post.toc)
+    if post.faqs:
+        toc_entries.append(("frequently-asked-questions", "Frequently asked questions"))
+
     toc_items = "\n          ".join(
-        f'<li><a href="#{hid}">{html.escape(title)}</a></li>' for hid, title in post.toc
+        f'<li><a href="#{hid}">{html.escape(title)}</a></li>' for hid, title in toc_entries
     )
 
     recent_items = "\n          ".join(
@@ -666,6 +761,33 @@ def render_post_page(
         if post.explainer_caption
         else ""
     )
+
+    explainer_pic = render_explainer_picture(
+        post.explainer_image,
+        post.explainer_alt,
+        loading="eager",
+        fetchpriority="high",
+    )
+
+    faq_html = ""
+    if post.faqs:
+        details_blocks = []
+        for idx, (q, a) in enumerate(post.faqs):
+            open_attr = " open" if idx == 0 else ""
+            details_blocks.append(
+                f"""            <details{open_attr}>
+              <summary>{html.escape(q)}</summary>
+              <div class="faq-body">
+                <p>{render_inline(a)}</p>
+              </div>
+            </details>"""
+            )
+        faq_html = f"""        <section id="frequently-asked-questions" class="blog-faq" aria-labelledby="post-faq-heading">
+          <h2 id="post-faq-heading">Frequently asked questions</h2>
+          <div class="accordion">
+{chr(10).join(details_blocks)}
+          </div>
+        </section>"""
 
     prev_link = (
         f"""          <a href="/blog/{prev_post.slug}/">
@@ -691,33 +813,66 @@ def render_post_page(
           </a>"""
     )
 
-    json_ld = json.dumps(
+    graph: list[dict] = [
         {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [
-                        {"@type": "ListItem", "position": 1, "name": "KlemCAD", "item": f"{SITE_URL}/"},
-                        {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE_URL}/blog/"},
-                        {"@type": "ListItem", "position": 3, "name": post.title, "item": canonical},
-                    ],
-                },
-                {
-                    "@type": "BlogPosting",
-                    "headline": post.title,
-                    "description": post.description,
-                    "datePublished": post.date.isoformat(),
-                    "dateModified": post.updated.isoformat(),
-                    "author": {"@type": "Person", "name": post.author, "url": f"{SITE_URL}/"},
-                    "publisher": {"@type": "Organization", "name": "KlemCAD", "url": f"{SITE_URL}/"},
-                    "image": explainer_abs,
-                    "mainEntityOfPage": canonical,
-                },
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "KlemCAD", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE_URL}/blog/"},
+                {"@type": "ListItem", "position": 3, "name": post.title, "item": canonical},
             ],
         },
-        indent=2,
-    )
+        {
+            "@type": "BlogPosting",
+            "headline": post.title,
+            "description": post.description,
+            "inLanguage": "en",
+            "articleSection": post.category,
+            "keywords": ", ".join(all_keywords),
+            "wordCount": post.word_count,
+            "isAccessibleForFree": True,
+            "datePublished": f"{post.date.isoformat()}T13:00:00Z",
+            "dateModified": f"{post.updated.isoformat()}T13:00:00Z",
+            "author": {"@type": "Person", "name": post.author, "url": f"{SITE_URL}/"},
+            "publisher": {
+                "@type": "Organization",
+                "name": "KlemCAD",
+                "url": f"{SITE_URL}/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": f"{SITE_URL}/favicon.svg",
+                },
+            },
+            "image": {
+                "@type": "ImageObject",
+                "url": explainer_abs,
+                "width": 1344,
+                "height": 756,
+                "caption": post.explainer_title,
+            },
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": canonical,
+            },
+        },
+    ]
+
+    if post.faqs:
+        graph.append(
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in post.faqs
+                ],
+            }
+        )
+
+    json_ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2)
 
     return f"""<!doctype html>
 <html lang="en">
@@ -728,29 +883,39 @@ def render_post_page(
   <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
-  <title>{html.escape(post.title)} | KlemCAD Blog</title>
+  <title>{html.escape(post.seo_title)}</title>
   <meta name="description" content="{html.escape(post.description, quote=True)}">
-  <meta name="robots" content="index, follow">
+  <meta name="author" content="{html.escape(post.author, quote=True)}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="KlemCAD Blog RSS" href="{SITE_URL}/blog/feed.xml">
 
   <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:locale" content="en_CA">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{html.escape(post.title, quote=True)}">
   <meta property="og:description" content="{html.escape(post.description, quote=True)}">
   <meta property="og:image" content="{explainer_abs}">
-  <meta property="article:published_time" content="{post.date.isoformat()}">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta property="og:image:alt" content="{html.escape(post.explainer_alt, quote=True)}">
+  <meta property="article:published_time" content="{post.date.isoformat()}T13:00:00Z">
+  <meta property="article:modified_time" content="{post.updated.isoformat()}T13:00:00Z">
+  <meta property="article:author" content="{html.escape(post.author, quote=True)}">
+  <meta property="article:section" content="{html.escape(post.category, quote=True)}">
+  {article_tags_meta}
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html.escape(post.title, quote=True)}">
   <meta name="twitter:description" content="{html.escape(post.description, quote=True)}">
   <meta name="twitter:image" content="{explainer_abs}">
+  <meta name="twitter:image:alt" content="{html.escape(post.explainer_alt, quote=True)}">
 
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -797,6 +962,12 @@ def render_post_page(
         <ul class="tut-lesson-nav">
           {recent_items}
         </ul>
+
+        <div class="blog-side-cta">
+          <strong>Own KlemCAD forever</strong>
+          <p>Perpetual offline ECAD from $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
+          <a class="btn btn-primary" href="{html.escape(post.cta_url, quote=True)}">{html.escape(post.cta_button)}</a>
+        </div>
       </aside>
 
       <article class="blog-article">
@@ -810,7 +981,7 @@ def render_post_page(
             </div>
             <div class="blueprint-canvas is-explainer">
               <a class="preview-zoom" href="{html.escape(post.explainer_image, quote=True)}" target="_blank" rel="noopener" aria-label="Open full-size {html.escape(post.explainer_title, quote=True)} diagram">
-                <img src="{html.escape(post.explainer_image, quote=True)}" alt="{html.escape(post.explainer_alt, quote=True)}" width="1344" height="756" loading="eager" decoding="async">
+                {explainer_pic}
               </a>
             </div>
           </div>{explainer_caption}
@@ -819,6 +990,8 @@ def render_post_page(
         <div class="blog-prose">
           {post.body_html}
         </div>
+
+{faq_html}
 
         <section class="blog-cta-box" aria-label="Next steps">
           <h2>{html.escape(post.cta_heading)}</h2>
@@ -847,13 +1020,22 @@ def render_rss(posts: list[Post], as_of: dt.date) -> str:
     items: list[str] = []
     for post in posts:
         link = f"{SITE_URL}/blog/{post.slug}/"
+        img_file = PUBLIC_DIR / post.explainer_image.lstrip("/")
+        img_size = img_file.stat().st_size if img_file.exists() else 0
+        enclosure = (
+            f'\n      <enclosure url="{SITE_URL}{html.escape(post.explainer_image, quote=True)}" length="{img_size}" type="image/jpeg"/>'
+            if img_size > 0
+            else ""
+        )
         items.append(
             f"""    <item>
       <title>{html.escape(post.title)}</title>
       <link>{link}</link>
       <guid isPermaLink="true">{link}</guid>
+      <author>contact@klemcad.com ({html.escape(post.author)})</author>
+      <category>{html.escape(post.category)}</category>
       <pubDate>{format_rfc2822_date(post.date)}</pubDate>
-      <description>{html.escape(post.description)}</description>
+      <description>{html.escape(post.description)}</description>{enclosure}
     </item>"""
         )
 
@@ -878,7 +1060,12 @@ def update_sitemap(posts: list[Post], as_of: dt.date) -> None:
     if not SITEMAP_PATH.exists():
         return
     raw = SITEMAP_PATH.read_text(encoding="utf-8")
-    # Remove any previously generated blog <url> blocks so regeneration is idempotent
+    # Ensure Google Image Sitemap namespace is declared cleanly on <urlset>
+    if "xmlns:image=" not in raw:
+        raw = raw.replace(
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+        )
     cleaned = re.sub(
         r"\s*<url>\s*<loc>https://klemcad\.com/blog/[^<]*</loc>.*?</url>",
         "",
@@ -901,12 +1088,15 @@ def update_sitemap(posts: list[Post], as_of: dt.date) -> None:
     <lastmod>{post.updated.isoformat()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>{SITE_URL}{html.escape(post.explainer_image)}</image:loc>
+      <image:title>{html.escape(post.explainer_title)}</image:title>
+    </image:image>
   </url>"""
         )
 
     insertion = "\n" + "\n".join(blog_entries) + "\n</urlset>"
     updated = cleaned.replace("</urlset>", insertion)
-    # Collapse any accidental blank lines before </urlset> or between </url> tags
     updated = re.sub(r"\n{3,}", "\n", updated)
     SITEMAP_PATH.write_text(updated, encoding="utf-8")
 
@@ -919,9 +1109,17 @@ def verify_outputs(posts: list[Post]) -> list[str]:
             errors.append(f"{post.source_path}: neon_reviewed is not true (must pass Gemini Neon High review)")
         if not post.cta_url.startswith(f"{SITE_URL}/#"):
             errors.append(f"{post.source_path}: cta_url must deep-link to {SITE_URL}/#... (got {post.cta_url!r})")
+        if len(post.seo_title) > 68:
+            errors.append(f"{post.source_path}: seo_title too long for SERP ({len(post.seo_title)} chars; keep <= 68)")
+        if len(post.description) > 165:
+            errors.append(f"{post.source_path}: meta description too long for SERP ({len(post.description)} chars; keep <= 165)")
+        if len(post.description) < 90:
+            errors.append(f"{post.source_path}: meta description too short ({len(post.description)} chars; aim for 120-160)")
         img_rel = post.explainer_image.lstrip("/")
         if not (PUBLIC_DIR / img_rel).exists():
             errors.append(f"{post.source_path}: explainer_image not found at public/{img_rel}")
+        if not webp_sibling_url(post.explainer_image):
+            errors.append(f"{post.source_path}: missing WebP sibling for {post.explainer_image} (required for fast LCP)")
         if post.screenshot_image:
             shot_rel = post.screenshot_image.lstrip("/")
             if not (PUBLIC_DIR / shot_rel).exists():
@@ -936,16 +1134,13 @@ def verify_outputs(posts: list[Post]) -> list[str]:
         if len(lines) >= 2000:
             errors.append(f"{path}: exceeds 2,000-line limit ({len(lines)} lines)")
 
-        # Zero em-dashes anywhere in generated files
         for bad in ("\u2014", "&mdash;", "&#8212;"):
             if bad in text:
                 errors.append(f"{path}: contains forbidden em-dash token {bad!r}")
-        # Check for double-hyphen dash outside HTML comments
         no_comments = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
         if " -- " in no_comments:
             errors.append(f"{path}: contains ' -- ' em-dash substitute")
 
-        # Check visible text for banned buzzwords & internal jargon
         visible = re.sub(r"<script[^>]*>.*?</script>", " ", no_comments, flags=re.DOTALL)
         visible = re.sub(r"<[^>]+>", " ", visible)
         for word in BANNED_BUZZWORDS:
@@ -959,6 +1154,15 @@ def verify_outputs(posts: list[Post]) -> list[str]:
             h1_count = len(re.findall(r"<h1\b", text))
             if h1_count != 1:
                 errors.append(f"{path}: expected 1 <h1>, found {h1_count}")
+            for ld_match in re.finditer(
+                r'<script type="application/ld\+json">\s*(.*?)\s*</script>',
+                text,
+                flags=re.DOTALL,
+            ):
+                try:
+                    json.loads(ld_match.group(1))
+                except json.JSONDecodeError as exc:
+                    errors.append(f"{path}: invalid JSON-LD ({exc})")
 
     for xml_path in (BLOG_OUT_DIR / "feed.xml", SITEMAP_PATH):
         if xml_path.exists():
@@ -995,16 +1199,13 @@ def build(as_of: dt.date, include_future: bool, verify: bool) -> int:
         post.body_html, post.toc = render_markdown(post.body_md, post)
         published.append(post)
 
-    # Newest first; tie-break by slug descending for deterministic output
     published.sort(key=lambda p: (p.date, p.slug), reverse=True)
 
-    # Remove stale/future generated post directories so unpublished posts never leak into public/
     active_slugs = {p.slug for p in published}
     for entry in BLOG_OUT_DIR.iterdir():
         if entry.is_dir() and entry.name not in active_slugs:
             shutil.rmtree(entry)
 
-    # Write individual post pages
     for idx, post in enumerate(published):
         newer = published[idx - 1] if idx > 0 else None
         older = published[idx + 1] if idx + 1 < len(published) else None
@@ -1015,7 +1216,6 @@ def build(as_of: dt.date, include_future: bool, verify: bool) -> int:
             encoding="utf-8",
         )
 
-    # Write hub index, RSS feed, and update sitemap
     (BLOG_OUT_DIR / "index.html").write_text(render_blog_index(published, as_of), encoding="utf-8")
     (BLOG_OUT_DIR / "feed.xml").write_text(render_rss(published, as_of), encoding="utf-8")
     update_sitemap(published, as_of)
@@ -1025,7 +1225,7 @@ def build(as_of: dt.date, include_future: bool, verify: bool) -> int:
         f"{len(published)} published, {len(skipped_future)} scheduled for future, {len(skipped_drafts)} drafts."
     )
     for post in published:
-        print(f"  [PUBLISHED] {post.date.isoformat()}  /blog/{post.slug}/")
+        print(f"  [PUBLISHED] {post.date.isoformat()}  /blog/{post.slug}/ ({post.word_count} words)")
     for post in skipped_future:
         print(f"  [SCHEDULED] {post.date.isoformat()}  {post.slug} (not written to public/)")
 
@@ -1036,7 +1236,10 @@ def build(as_of: dt.date, include_future: bool, verify: bool) -> int:
             for err in errors:
                 print(f"  - {err}", file=sys.stderr)
             return 1
-        print("Blog verification PASSED (0 em-dashes, 0 banned words, valid XML, all images present).")
+        print(
+            "Blog verification PASSED (0 em-dashes, 0 banned words, valid JSON-LD/XML, "
+            "SERP lengths OK, WebP explainers present)."
+        )
 
     return 0
 
@@ -1055,7 +1258,7 @@ def main() -> int:
     parser.add_argument(
         "--verify",
         action="store_true",
-        help="Verify zero em-dashes, clean copy rules, valid XML, and required images.",
+        help="Verify zero em-dashes, clean copy rules, SEO metadata, JSON-LD, XML, and images.",
     )
     args = parser.parse_args()
 

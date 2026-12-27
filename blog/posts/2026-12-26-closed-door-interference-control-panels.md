@@ -1,10 +1,12 @@
 ---
 title: "Why Closed-Door Interference Still Ruins Finished Control Panels"
+seo_title: "Closed-Door Interference & CNC Cutout DXFs for Panels | KlemCAD"
 slug: "closed-door-interference-control-panels"
 date: "2026-12-26"
-description: "An HMI bezel or deep selector switch colliding with a VFD or wire duct can scrap a $1,200 NEMA 4X stainless door. Here is how to catch closed-door Z-depth clashes before cutting steel."
+description: "Stop HMI bezels and selector switches from hitting VFDs or wire ducts when NEMA 12/4X doors close. Check 3D Z-depth and export 1:1 CNC DXF R12 cutouts."
 category: "Layout & CNC"
 standards: "CSA C22.2 No. 14 / No. 286, UL 508A, NEMA 12 / 4X"
+keywords: "control panel closed door interference, enclosure door cutout DXF, NEMA 4X door clash, HMI depth clearance VFD, CNC panel cutout software, PHYS-006"
 reading_time: "6 min read"
 author: "Raphael Randschau"
 explainer_image: "/images/blog/closed-door-interference-explainer.jpg"
@@ -20,9 +22,15 @@ screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "5. Tutorial 02:
 related_tutorial: "/tutorial/02-layout-and-door-cutouts/"
 related_tutorial_title: "Walkthrough: Backplate Layout & 1:1 Door DXFs"
 cta_heading: "Catch your next door crash before the laser or punch press starts"
-cta_body: "One saved NEMA 4X stainless door pays for KlemCAD Pro Shop ($499 one-time, or $99 Maker for single-cabinet builds) twice over. Check closed-door 3D clearances live and export 1:1 CNC DXF R12 cutouts straight from placed parts."
+cta_body: "One saved NEMA 4X stainless door pays for KlemCAD Pro Shop ($499 one-time, $99 Maker for single-cabinet builds, or $1,999 Shop Team for 5+ seats with 1 year of updates and phone support). Check closed-door 3D clearances live and export 1:1 CNC DXF R12 cutouts straight from placed parts."
 cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
 cta_url: "https://klemcad.com/#buy-pro"
+faq_1_q: "How deep do door-mounted HMIs and 22 mm selector switches typically protrude inside a control cabinet?"
+faq_1_a: "A 10-inch HMI with rear Ethernet and 24V power connectors commonly protrudes 60 to 85 mm behind the inside door face, and a 22 mm selector switch or E-stop with stacked contact blocks often reaches 55 to 75 mm."
+faq_2_q: "What DXF format and layers does KlemCAD export for CNC lasers, plasma tables, and turret punches?"
+faq_2_a: "KlemCAD exports cleanroom 1:1 millimeter ASCII DXF R12 (AC1009) files separated into PANEL_OUTLINE, CUTOUT_PROFILE (lines, arcs, and circles), DRILL_CENTERS, KEEPOUT_ZONES (bezel clearance envelopes), ETCH_LABELS, and DRAFT_WATERMARK on unverified drafts."
+faq_3_q: "Does KlemCAD check door devices against VFD airflow keep-out zones?"
+faq_3_a: "Yes. Alongside direct closed-door physical collisions (PHYS-006), KlemCAD checks door-mounted rear protrusions against VFD, power supply, and transformer airflow keep-out envelopes (PHYS-003)."
 draft: false
 neon_reviewed: true
 ---
@@ -33,7 +41,7 @@ Now you are looking at either a scrapped $1,200 stainless enclosure door, a deep
 
 ## Why 2D drafting lets door crashes slip through
 
-Traditional 2D electrical CAD separates the backplate drawing from the door layout drawing onto two flat sheets. Both drawings look clean on paper because 2D blocks do not carry real Z-depth geometry:
+Traditional 2D electrical CAD (see [KlemCAD vs. AutoCAD Electrical](/compare/autocad-electrical/) and [KlemCAD vs. Capital X Panel Designer](/compare/capital-x-panel-designer/)) separates the backplate drawing from the door layout drawing onto two flat sheets. Both drawings look clean on paper because 2D blocks do not carry real Z-depth geometry:
 
 - **Internal door protrusion is rarely checked against backplate depth.** A 10-inch HMI with its Ethernet cable and 24V power plug easily protrudes 60 to 85 mm behind the inside face of the door. Stacked contact blocks on a 22 mm selector switch or E-stop add another 55 to 75 mm.
 - **Backplate hardware is taller than its mounting footprint suggests.** Subpanel standoffs plus a 15 mm DIN rail plus a VFD or transformer can consume 180 to 240 mm of a 250 mm or 300 mm deep enclosure before you even count the door stiffener rails or latch mechanism.
@@ -77,6 +85,6 @@ When the layout passes with zero clearance errors, export **1:1 ASCII DXF R12** 
 - **`KEEPOUT_ZONES`:** Bezel clearance envelopes around panel cutouts.
 - **`ETCH_LABELS`:** Clean device tags ready for laser etching or fabrication reference.
 
-If an unresolved `PHYS-006` door collision or unplaced part remains, KlemCAD blocks production DXF export by default. You can still pull a review copy by explicitly allowing an unverified draft, which places a clear `DRAFT_WATERMARK` layer across the DXF so nobody loads an unapproved file onto the CNC bed by accident.
+If an unresolved `PHYS-006` door collision or unplaced part remains, KlemCAD blocks production DXF export by default. You can still pull a review copy by explicitly allowing an unverified draft, which places a clear `DRAFT_WATERMARK` layer across the DXF so nobody loads an unapproved file onto the CNC bed by accident. For the full hands-on sequence, follow [Lesson 02: Layout & Door DXFs](/tutorial/02-layout-and-door-cutouts/), or see how shops run these checks on existing jobs via the [sidecar CSV audit workflow](/blog/audit-control-panel-without-switching-ecad/).
 
 > **Check:** Before sending any enclosure door to the laser or punch, verify three numbers together: `enclosure_internal_depth`, `subpanel_standoff + rail + tallest_backplate_device`, and `door_device_internal_protrusion` (including plugged-in cables and stacked contact blocks). Let the layout check prove the gap in 3D instead of eyeballing two flat drawings.

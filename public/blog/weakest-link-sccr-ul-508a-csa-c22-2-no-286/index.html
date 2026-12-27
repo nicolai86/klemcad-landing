@@ -7,29 +7,46 @@
   <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
-  <title>The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels | KlemCAD Blog</title>
-  <meta name="description" content="How a single 5 kA or unverified power-circuit component drags an entire 65 kA control panel nameplate down to 5 kA, and how a traceable SCCR workbook prevents red-tag inspection delays.">
-  <meta name="robots" content="index, follow">
+  <title>UL 508A &amp; CSA C22.2 No. 286 Weakest-Link SCCR Guide | KlemCAD</title>
+  <meta name="description" content="See how one 5 kA or unverified power component caps a 65 kA panel nameplate under UL 508A Supplement SB and CSA C22.2 No. 286, and how to fix it early.">
+  <meta name="author" content="Raphael Randschau">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="KlemCAD Blog RSS" href="https://klemcad.com/blog/feed.xml">
 
   <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:locale" content="en_CA">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">
   <meta property="og:title" content="The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels">
-  <meta property="og:description" content="How a single 5 kA or unverified power-circuit component drags an entire 65 kA control panel nameplate down to 5 kA, and how a traceable SCCR workbook prevents red-tag inspection delays.">
+  <meta property="og:description" content="See how one 5 kA or unverified power component caps a 65 kA panel nameplate under UL 508A Supplement SB and CSA C22.2 No. 286, and how to fix it early.">
   <meta property="og:image" content="https://klemcad.com/images/blog/weakest-link-sccr-explainer.jpg">
-  <meta property="article:published_time" content="2026-12-24">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta property="og:image:alt" content="Technical circuit tree diagram showing a 65 kA main feeder supplying three branch circuits where one unverified 5 kA auxiliary component drags the overall control panel SCCR nameplate down to 5 kA, alongside a protected branch showing upstream current-limiting protection.">
+  <meta property="article:published_time" content="2026-12-24T13:00:00Z">
+  <meta property="article:modified_time" content="2026-12-24T13:00:00Z">
+  <meta property="article:author" content="Raphael Randschau">
+  <meta property="article:section" content="CSA &amp; UL 508A">
+  <meta property="article:tag" content="CSA C22.2 No. 286">
+  <meta property="article:tag" content="CSA C22.2 No. 14">
+  <meta property="article:tag" content="UL 508A Supplement SB">
+  <meta property="article:tag" content="UL 508A SCCR calculation">
+  <meta property="article:tag" content="CSA C22.2 No. 286 SCCR">
+  <meta property="article:tag" content="Table SB4.1 default SCCR">
+  <meta property="article:tag" content="SB4.3.1 transformer">
+  <meta property="article:tag" content="control panel nameplate SCCR">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels">
-  <meta name="twitter:description" content="How a single 5 kA or unverified power-circuit component drags an entire 65 kA control panel nameplate down to 5 kA, and how a traceable SCCR workbook prevents red-tag inspection delays.">
+  <meta name="twitter:description" content="See how one 5 kA or unverified power component caps a 65 kA panel nameplate under UL 508A Supplement SB and CSA C22.2 No. 286, and how to fix it early.">
   <meta name="twitter:image" content="https://klemcad.com/images/blog/weakest-link-sccr-explainer.jpg">
+  <meta name="twitter:image:alt" content="Technical circuit tree diagram showing a 65 kA main feeder supplying three branch circuits where one unverified 5 kA auxiliary component drags the overall control panel SCCR nameplate down to 5 kA, alongside a protected branch showing upstream current-limiting protection.">
 
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -62,9 +79,14 @@
     {
       "@type": "BlogPosting",
       "headline": "The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels",
-      "description": "How a single 5 kA or unverified power-circuit component drags an entire 65 kA control panel nameplate down to 5 kA, and how a traceable SCCR workbook prevents red-tag inspection delays.",
-      "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "description": "See how one 5 kA or unverified power component caps a 65 kA panel nameplate under UL 508A Supplement SB and CSA C22.2 No. 286, and how to fix it early.",
+      "inLanguage": "en",
+      "articleSection": "CSA & UL 508A",
+      "keywords": "CSA C22.2 No. 286, CSA C22.2 No. 14, UL 508A Supplement SB, UL 508A SCCR calculation, CSA C22.2 No. 286 SCCR, Table SB4.1 default SCCR, SB4.3.1 transformer, control panel nameplate SCCR",
+      "wordCount": 1138,
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-24T13:00:00Z",
+      "dateModified": "2026-12-24T13:00:00Z",
       "author": {
         "@type": "Person",
         "name": "Raphael Randschau",
@@ -73,10 +95,52 @@
       "publisher": {
         "@type": "Organization",
         "name": "KlemCAD",
-        "url": "https://klemcad.com/"
+        "url": "https://klemcad.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://klemcad.com/favicon.svg"
+        }
       },
-      "image": "https://klemcad.com/images/blog/weakest-link-sccr-explainer.jpg",
-      "mainEntityOfPage": "https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/"
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://klemcad.com/images/blog/weakest-link-sccr-explainer.jpg",
+        "width": 1344,
+        "height": 756,
+        "caption": "Weakest-Link SCCR Propagation in a Control Panel"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does one 5 kA component lower an entire UL 508A control panel's SCCR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under UL 508A Supplement SB and CSA C22.2 No. 286, the overall panel SCCR is limited by the lowest-rated component in the power circuit unless that branch is protected by a qualifying current-limiting feeder device (SB4.3.2 or SB4.3.3), a tested series combination, or an isolating transformer (SB4.3.1)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a UL 1077 supplementary protector be used for branch-circuit SCCR protection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. UL 1077 supplementary protectors are not rated for feeder or branch-circuit overcurrent protection. Branch and feeder protection require qualifying UL 489 circuit breakers or branch-rated fuses such as Class J or Class CC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does KlemCAD certify my panel for UL 508A or CSA C22.2 No. 286 automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. KlemCAD generates traceable engineering calculation workbooks (weakest-link SCCR trace, IEC 60890 thermal budget, duct fill, and nameplate summary) to speed up engineer and AHJ inspection review, while formal certification remains with the certifying body and AHJ."
+          }
+        }
+      ]
     }
   ]
 }
@@ -115,7 +179,7 @@
           <li><a href="/tutorial/">Tutorials</a></li>
           <li><a href="/blog/" aria-current="page" class="target-current">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
-          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+          <li><a class="nav-cta" href="https://klemcad.com/#buy-pro">Buy Lifetime License</a></li>
         </ul>
       </nav>
     </div>
@@ -134,7 +198,7 @@
 
         <span class="eyebrow">CSA &amp; UL 508A · 7 min read</span>
         <h1>The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels</h1>
-        <p class="lead">How a single 5 kA or unverified power-circuit component drags an entire 65 kA control panel nameplate down to 5 kA, and how a traceable SCCR workbook prevents red-tag inspection delays.</p>
+        <p class="lead">See how one 5 kA or unverified power component caps a 65 kA panel nameplate under UL 508A Supplement SB and CSA C22.2 No. 286, and how to fix it early.</p>
 
         <div class="blog-meta-bar">
           <span class="blog-date">By Raphael Randschau</span>
@@ -156,6 +220,7 @@
           <li><a href="#raising-a-weak-branch-without-redesigning-the-whole-cabinet">Raising a weak branch without redesigning the whole cabinet</a></li>
           <li><a href="#why-fail-closed-software-matters-for-sccr-math">Why fail-closed software matters for SCCR math</a></li>
           <li><a href="#walk-into-inspection-with-the-trace-in-hand">Walk into inspection with the trace in hand</a></li>
+          <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
         </ul>
 
         <div class="tut-sidebar-title">More on the blog</div>
@@ -165,6 +230,12 @@
           <li><a href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/" aria-current="page">The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels</a></li>
           <li><a href="/blog/audit-control-panel-without-switching-ecad/">Audit Your Next Control Panel Without Switching ECAD Software</a></li>
         </ul>
+
+        <div class="blog-side-cta">
+          <strong>Own KlemCAD forever</strong>
+          <p>Perpetual offline ECAD from $99 Maker, $499 Pro Shop, or $1,999 Shop Team (5+ seats, 1 yr updates &amp; phone support).</p>
+          <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Pro Shop ($499 one-time)</a>
+        </div>
       </aside>
 
       <article class="blog-article">
@@ -178,7 +249,10 @@
             </div>
             <div class="blueprint-canvas is-explainer">
               <a class="preview-zoom" href="/images/blog/weakest-link-sccr-explainer.jpg" target="_blank" rel="noopener" aria-label="Open full-size Weakest-Link SCCR Propagation in a Control Panel diagram">
-                <img src="/images/blog/weakest-link-sccr-explainer.jpg" alt="Technical circuit tree diagram showing a 65 kA main feeder supplying three branch circuits where one unverified 5 kA auxiliary component drags the overall control panel SCCR nameplate down to 5 kA, alongside a protected branch showing upstream current-limiting protection." width="1344" height="756" loading="eager" decoding="async">
+                <picture>
+                  <source type="image/webp" srcset="/images/blog/weakest-link-sccr-explainer.webp">
+                  <img src="/images/blog/weakest-link-sccr-explainer.jpg" alt="Technical circuit tree diagram showing a 65 kA main feeder supplying three branch circuits where one unverified 5 kA auxiliary component drags the overall control panel SCCR nameplate down to 5 kA, alongside a protected branch showing upstream current-limiting protection." width="1344" height="756" loading="eager" decoding="async" fetchpriority="high">
+                </picture>
               </a>
             </div>
           </div>
@@ -212,7 +286,7 @@
 
           <h2 id="why-fail-closed-software-matters-for-sccr-math">Why fail-closed software matters for SCCR math</h2>
 
-          <p>Many legacy drafting tools ignore SCCR altogether or let you type a nameplate rating into a title block with zero connection to the BOM. Even worse, spreadsheet calculators often skip rows with blank ratings, quietly turning an unverified 5 kA part into an invisible pass.</p>
+          <p>Many legacy drafting tools ignore SCCR altogether (see how KlemCAD stacks up in <a href="/compare/autocad-electrical/">KlemCAD vs. AutoCAD Electrical</a> and <a href="/compare/skycad-electrical/">KlemCAD vs. SkyCAD Electrical</a>) or let you type a nameplate rating into a title block with zero connection to the BOM. Even worse, spreadsheet calculators often skip rows with blank ratings, quietly turning an unverified 5 kA part into an invisible pass. If you want to test SCCR tracing on a finished job before switching drafting software, start with the <a href="/blog/audit-control-panel-without-switching-ecad/">BOM and wire list sidecar audit workflow</a>.</p>
 
           <p>KlemCAD is built as a <strong>cleanroom implementation</strong> from published electrical standards (with zero reverse-engineered legacy tools or copied vendor databases) and enforces a strict fail-closed rule:</p>
 
@@ -239,14 +313,38 @@
 
           <h2 id="walk-into-inspection-with-the-trace-in-hand">Walk into inspection with the trace in hand</h2>
 
-          <p>When your panel is ready for FAT, CSA SPE-1000 field evaluation, or UL 508A shop inspection, KlemCAD includes the full <strong>SCCR Weakest-Link Trace</strong> and <strong>Panel Nameplate Data Summary</strong> directly inside the multi-page Vector PDF package (in English or French). Every single component in the power circuit is accounted for, the weakest link is called out clearly, and any missing nameplate entry prints as <code>UNSPECIFIED / ENGINEER TO VERIFY</code> instead of a silent guess.</p>
+          <p>When your panel is ready for FAT, CSA SPE-1000 field evaluation, or UL 508A shop inspection, KlemCAD includes the full <strong>SCCR Weakest-Link Trace</strong> and <strong>Panel Nameplate Data Summary</strong> directly inside the multi-page Vector PDF package (in English or French; see <a href="/tutorial/07-pdf-packages-and-safety-gate/">Lesson 07: PDF Packages &amp; Safety Gate</a>). Every single component in the power circuit is accounted for, the weakest link is called out clearly, and any missing nameplate entry prints as <code>UNSPECIFIED / ENGINEER TO VERIFY</code> instead of a silent guess.</p>
 
           <blockquote class="is-check"><p><strong>Takeaway:</strong> Never wait for a customer spec sheet or field inspector to expose a 5 kA bottleneck. Trace every power-circuit device back to the main feeder while the panel is still in design, and lock production prints behind a zero-error release gate.</p></blockquote>
         </div>
 
+        <section id="frequently-asked-questions" class="blog-faq" aria-labelledby="post-faq-heading">
+          <h2 id="post-faq-heading">Frequently asked questions</h2>
+          <div class="accordion">
+            <details open>
+              <summary>Why does one 5 kA component lower an entire UL 508A control panel&#x27;s SCCR?</summary>
+              <div class="faq-body">
+                <p>Under UL 508A Supplement SB and CSA C22.2 No. 286, the overall panel SCCR is limited by the lowest-rated component in the power circuit unless that branch is protected by a qualifying current-limiting feeder device (SB4.3.2 or SB4.3.3), a tested series combination, or an isolating transformer (SB4.3.1).</p>
+              </div>
+            </details>
+            <details>
+              <summary>Can a UL 1077 supplementary protector be used for branch-circuit SCCR protection?</summary>
+              <div class="faq-body">
+                <p>No. UL 1077 supplementary protectors are not rated for feeder or branch-circuit overcurrent protection. Branch and feeder protection require qualifying UL 489 circuit breakers or branch-rated fuses such as Class J or Class CC.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Does KlemCAD certify my panel for UL 508A or CSA C22.2 No. 286 automatically?</summary>
+              <div class="faq-body">
+                <p>No. KlemCAD generates traceable engineering calculation workbooks (weakest-link SCCR trace, IEC 60890 thermal budget, duct fill, and nameplate summary) to speed up engineer and AHJ inspection review, while formal certification remains with the certifying body and AHJ.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
         <section class="blog-cta-box" aria-label="Next steps">
           <h2>Generate traceable SCCR workbooks before your next UL 508A or CSA inspection</h2>
-          <p>Own KlemCAD Pro Shop ($499 one-time, zero annual seat fees) to catch orphaned power devices and 5 kA bottlenecks live, then export English or French PDF compliance workbooks and nameplate summaries straight from your local .ecad file.</p>
+          <p>Own KlemCAD Pro Shop ($499 one-time, or $1,999 Shop Team for 5+ seats with 1 year of updates and direct phone support) to catch orphaned power devices and 5 kA bottlenecks live, then export English or French PDF compliance workbooks straight from your local .ecad file.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="https://klemcad.com/#buy-pro">Buy KlemCAD Pro Shop ($499 one-time)</a>
             <a class="btn btn-secondary" href="/tutorial/07-pdf-packages-and-safety-gate/">Walkthrough: Inspector PDF Packages &amp; Safety Gate</a>

@@ -1,10 +1,12 @@
 ---
 title: "Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists"
+seo_title: "Tablet Bench Mode for Panel Wiring ($0/Station) | KlemCAD"
 slug: "tablet-bench-mode-zero-dollar-station"
 date: "2026-12-27"
-description: "Why small panel shops skip expensive per-station wiring add-on licenses, and how KlemCAD's read-only /bench tablet view turns exact 3D cut lengths, ferrule specs, and live wire checkoffs into a $0 shop-floor upgrade."
+description: "Replace highlighted paper wire lists and costly shop-floor add-ons with KlemCAD's read-only /bench tablet view: 3D cut lengths, ferrules, and live checkoffs."
 category: "Bench Ergonomics"
 standards: "CSA C22.2 No. 14 / No. 286, UL 508A, NFPA 79"
+keywords: "control panel wiring tablet, EPLAN Smart Wiring alternative, wireman bench mode, panel shop wire cut list, Brady Phoenix Weidmuller wire labels"
 reading_time: "6 min read"
 author: "Raphael Randschau"
 explainer_image: "/images/blog/tablet-bench-mode-explainer.jpg"
@@ -20,16 +22,22 @@ screenshot_source: 'scripts/capture_e2e_screenshots.spec.mjs :: "3. Landing & Tu
 related_tutorial: "/tutorial/04-terminals-and-bench-mode/"
 related_tutorial_title: "Walkthrough: Terminal Strips & Bench Mode"
 cta_heading: "Put Wireman Bench Mode on every build table for $0 per station"
-cta_body: "KlemCAD Pro Shop ($499 one-time perpetual license) includes unlimited read-only /bench tablet stations on your local shop network, plus Brady, Phoenix Contact, and Weidmüller label exports and exact 3D cut lists."
-cta_button: "Buy KlemCAD Pro Shop ($499 one-time)"
+cta_body: "KlemCAD Pro Shop ($499 one-time) and Shop Team ($1,999 for 5+ seats with 1 year of updates and phone support) both include unlimited read-only /bench tablet stations on your local shop network, plus Brady, Phoenix Contact, and Weidmüller label exports."
+cta_button: "Buy KlemCAD Shop Team or Pro Shop"
 cta_url: "https://klemcad.com/#buy-pro"
+faq_1_q: "Do we need to buy a separate license for each tablet on the wiring bench?"
+faq_1_a: "No. Wireman Bench Mode (/bench) is included at $0 per shop station over your local shop network. Any tablet, laptop, or benchtop monitor can view the build checklist and check off landed wires in Read-Only Shop mode."
+faq_2_q: "Can a wireman accidentally edit the schematic or move a DIN rail from /bench?"
+faq_2_a: "No. Bench Mode is strictly read-only for CAD geometry and electrical nets. Wiremen can inspect From/To paths, collapse or expand gauge/color batches, download Labels or Cut List CSVs, and check off completed wires without modifying the project design."
+faq_3_q: "How are terminal block comb jumpers handled in the cut list?"
+faq_3_a: "Comb jumpers such as Phoenix Contact FBS bridge bars sit in the terminal block's center bridge shaft. KlemCAD counts them on the BOM alongside end clamps and end plates while keeping them completely out of the physical wire cut list."
 draft: false
 neon_reviewed: true
 ---
 
 Walk onto almost any 10-to-50-person control panel shop floor and you will see the same sight at the build bench: a binder of 11x17 schematics, a printed Excel wire list covered in yellow highlighter streaks, and a wireman pulling wire off a spool by hand to estimate length before crimping ferrules.
 
-Enterprise CAD vendors sell digital shop-floor wiring assistants (like EPLAN Smart Wiring or SEE 3D Shop Floor), but they typically require a separate expensive license for every workstation on the bench. For a small shop running four to eight build tables, paying thousands per station every year is a non-starter.
+Enterprise CAD vendors sell digital shop-floor wiring assistants (like EPLAN Smart Wiring or SEE 3D Shop Floor; compare [KlemCAD vs. EPLAN Electric P8](/compare/eplan-electric-p8/) and [KlemCAD vs. SEE Electrical](/compare/see-electrical/)), but they typically require a separate expensive license for every workstation on the bench. For a small shop running four to eight build tables, paying thousands per station every year is a non-starter.
 
 ## Where bench hours actually disappear
 
@@ -73,6 +81,6 @@ From the main export bar, KlemCAD exports cleanroom CSV files formatted directly
 
 ## Offline and cleanroom on your own shop LAN
 
-Panel shops often run air-gapped or local-only networks for customer confidentiality. KlemCAD is a ground-up **cleanroom implementation** that runs locally on macOS, Windows, and Linux with plain local `.ecad` files. Opening `/bench` on a shop tablet talks only to your local machine on the shop LAN, with zero internet connection, zero cloud account, and zero per-seat subscription tax.
+Panel shops often run air-gapped or local-only networks for customer confidentiality. KlemCAD is a ground-up **cleanroom implementation** that runs locally on macOS, Windows, and Linux with plain local `.ecad` files. Opening `/bench` on a shop tablet talks only to your local machine on the shop LAN, with zero internet connection, zero cloud account, and zero per-seat subscription tax. Walk through terminal strips and `/bench` step by step in [Lesson 04: Terminals & Bench Mode](/tutorial/04-terminals-and-bench-mode/), or read how to bring an existing job straight into `/bench` with the [sidecar CSV workflow](/blog/audit-control-panel-without-switching-ecad/).
 
 > **Takeaway:** You do not need an enterprise software suite to run a digital wiring bench. Give your wiremen grouped gauge/color batches, accurate millimeter cut lengths, a highlighted wire path mini-map, and direct printer labels on any tablet you already own.
