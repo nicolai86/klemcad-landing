@@ -816,6 +816,44 @@ html, body {
   color: var(--le-muted);
 }
 
+/* Compact legal / design aid disclaimer bar */
+.le-legal-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.65rem;
+  padding: 0.3rem 0.65rem;
+  border-top: 1px solid var(--le-border);
+  background: #0e1420;
+  color: var(--le-muted);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.le-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.le-legal-links a {
+  color: var(--le-cyan);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.le-legal-links a:hover {
+  color: var(--le-ink);
+}
+
+.le-legal-links a:focus-visible {
+  outline: 2px solid var(--le-cyan);
+  outline-offset: 2px;
+}
+
 /* Right horizontal split panes */
 .pane-schematic {
   height: 50%;

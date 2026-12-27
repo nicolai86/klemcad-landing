@@ -128,7 +128,7 @@
       category: d.category || "",
       surface: d.surface || "backplate",
       watts: typeof d.watts === "number" ? d.watts : 0,
-      cutout: cutoutMap.get(d.tag) || "—",
+      cutout: cutoutMap.get(d.tag) || "-",
       box: d.box,
     }));
 
@@ -181,6 +181,8 @@
       ".btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}",
       ".progress-track{height:6px;background:var(--surface2);border-bottom:1px solid var(--border);}",
       ".progress-fill{height:100%;width:0%;background:var(--ok);transition:width 140ms ease;}",
+      ".design-aid-banner{padding:0.5rem 1rem;background:#fef3c7;color:#451a03;border-bottom:2px solid #d97706;font-size:12px;line-height:1.4;}",
+      'body:not([data-theme="light"]) .design-aid-banner{background:#2d2006;color:#fde68a;border-bottom-color:#f59e0b;}',
       ".bench-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,0.85fr);gap:1rem;padding:0.9rem 1rem 2rem;align-items:start;}",
       ".filters{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.8rem;padding:0.65rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);}",
       ".filter-group{display:inline-flex;gap:0.25rem;}",
@@ -231,7 +233,7 @@
       ".active-detail strong{font-size:13px;}",
       ".empty-msg{padding:1.25rem;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:8px;}",
       "@media (max-width:920px){.bench-layout{grid-template-columns:1fr;}.map-col{order:-1;position:sticky;top:4.4rem;z-index:15;}.map-wrap{aspect-ratio:16/9;max-height:32vh;}}",
-      "@media print{body{background:#fff !important;color:#000 !important;}.topbar,.filters,.map-col,.progress-track{position:static !important;}.actions,.filters{display:none !important;}.bench-layout{grid-template-columns:1fr !important;padding:0;}.wire-card,.section-card{break-inside:avoid;border-color:#94a3b8;background:#fff !important;color:#000 !important;}.map-panel{box-shadow:none;page-break-before:always;}}",
+      "@media print{body{background:#fff !important;color:#000 !important;}.topbar,.filters,.map-col,.progress-track{position:static !important;}.actions,.filters{display:none !important;}.design-aid-banner{background:#fef3c7 !important;color:#000 !important;border:2px solid #92400e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:block !important;margin-bottom:0.75rem;}.bench-layout{grid-template-columns:1fr !important;padding:0;}.wire-card,.section-card{break-inside:avoid;border-color:#94a3b8;background:#fff !important;color:#000 !important;}.map-panel{box-shadow:none;page-break-before:always;}}",
     ].join("\n");
 
     const benchJs = `(function(){
@@ -290,9 +292,9 @@
 
   function wireMapColor(rawHex, isLight) {
     const lc = String(rawHex || "").toLowerCase();
-    // Keep black readable on dark background (#cbd5e1 light slate — never cyan #38bdf8!)
+    // Keep black readable on dark background (#cbd5e1 light slate - never cyan #38bdf8!)
     if (!isLight && (lc === "#1f2937" || lc === "#111827" || lc === "#000000")) return "#cbd5e1";
-    // Keep white readable on light print background (#475569 slate — never invisible white!)
+    // Keep white readable on light print background (#475569 slate - never invisible white!)
     if (isLight && (lc === "#f1f5f9" || lc === "#ffffff" || lc === "#e2e8f0")) return "#475569";
     return rawHex || (isLight ? "#1e293b" : "#cbd5e1");
   }
@@ -555,7 +557,7 @@
     while (bomBody.firstChild) bomBody.removeChild(bomBody.firstChild);
     for (const dev of DATA.devices) {
       const tr = document.createElement("tr");
-      const cells = [dev.tag, dev.label, dev.category || "—", dev.surface, dev.watts > 0 ? dev.watts + " W" : "0 W", dev.cutout];
+      const cells = [dev.tag, dev.label, dev.category || "-", dev.surface, dev.watts > 0 ? dev.watts + " W" : "0 W", dev.cutout];
       cells.forEach((val, idx) => {
         const td = document.createElement("td");
         if (idx === 0 || idx === 4) td.className = "mono";
@@ -581,7 +583,7 @@
       const st = document.createElement("strong");
       st.className = "mono";
       st.textContent = "[" + d.code + "]";
-      row.append(st, document.createTextNode(d.title + (d.detail ? " — " + d.detail : "")));
+      row.append(st, document.createTextNode(d.title + (d.detail ? " - " + d.detail : "")));
       diagEl.appendChild(row);
     }
   }
@@ -638,6 +640,9 @@
     </div>
   </header>
   <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+  <div class="design-aid-banner" role="note">
+    <strong>ENGINEERING DESIGN AID ONLY</strong> - Not a UL/CSA certification or PE/P.Eng. stamp. Independent verification by a qualified engineer / licensed electrician is required prior to fabrication or energization.
+  </div>
 
   <main class="bench-layout">
     <section>

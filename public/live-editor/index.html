@@ -29,11 +29,11 @@
   <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
 
-  <link rel="stylesheet" href="live-editor.css?v=2">
+  <link rel="stylesheet" href="live-editor.css?v=3">
   <script src="wasm-bridge.js?v=1" defer></script>
   <script src="renderer-schematic.js?v=1" defer></script>
   <script src="renderer-cabinet.js?v=1" defer></script>
-  <script src="bench-export.js?v=1" defer></script>
+  <script src="bench-export.js?v=2" defer></script>
   <script src="live-editor.js?v=2" defer></script>
 
   <script type="application/ld+json">
@@ -220,6 +220,14 @@ cable CBL_X1 "X1 Motor" od 10.5 bend 20 double_shield clamp360 -&gt; PE_STAR {
           <summary>Sample Panels</summary>
           <div id="samples-grid" class="samples-grid"></div>
         </details>
+
+        <footer class="le-legal-bar" aria-label="Design aid disclaimer">
+          <span>Design aid only: not a UL/CSA certification or PE stamp. Verify before build.</span>
+          <span class="le-legal-links">
+            <a href="/terms/" target="_blank" rel="noopener">Terms &amp; EULA</a>
+            <a href="/impressum/" target="_blank" rel="noopener">Impressum</a>
+          </span>
+        </footer>
       </section>
 
       <div

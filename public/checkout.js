@@ -161,6 +161,7 @@
   const form = document.getElementById('lic-checkout-form');
   const shopInput = document.getElementById('lic-shop-name');
   const emailInput = document.getElementById('lic-email');
+  const acceptTermsInput = document.getElementById('lic-accept-terms');
   const existingGroup = document.getElementById('lic-existing-group');
   const existingInput = document.getElementById('lic-existing-token');
   const fileInput = document.getElementById('lic-file-input');
@@ -204,6 +205,9 @@
     el.className = `lic-status ${kind ? `is-${kind}` : ''}`.trim();
     el.hidden = !text;
     el.textContent = text || '';
+    if (!text && acceptTermsInput && acceptTermsInput.getAttribute('aria-describedby') === el.id) {
+      acceptTermsInput.removeAttribute('aria-describedby');
+    }
   }
 
   function updateStampPreview() {
@@ -335,6 +339,16 @@
 
   existingInput?.addEventListener('input', handleExistingTokenInput);
 
+  acceptTermsInput?.addEventListener('change', () => {
+    if (acceptTermsInput.checked) {
+      acceptTermsInput.setAttribute('aria-invalid', 'false');
+      acceptTermsInput.removeAttribute('aria-describedby');
+      if (statusBox && !statusBox.hidden && statusBox.classList.contains('is-error')) {
+        setStatus(statusBox, '', '');
+      }
+    }
+  });
+
   fileInput?.addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
@@ -364,6 +378,18 @@
     if (meta.needsExisting && !existingLic) {
       setStatus(statusBox, 'error', 'Paste or upload your existing klemcad.lic key to upgrade or extend upgrades.');
       existingInput?.focus();
+      return;
+    }
+
+    if (acceptTermsInput && !acceptTermsInput.checked) {
+      acceptTermsInput.setAttribute('aria-invalid', 'true');
+      acceptTermsInput.setAttribute('aria-describedby', 'lic-checkout-status');
+      setStatus(
+        statusBox,
+        'error',
+        'Please agree to the Terms & EULA and confirm you understand KlemCAD is a design verification aid before continuing to Stripe Checkout.'
+      );
+      acceptTermsInput.focus();
       return;
     }
 
