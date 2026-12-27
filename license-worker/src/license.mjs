@@ -80,7 +80,7 @@ export const SKU_CATALOG = Object.freeze({
     priceEnvVar: 'STRIPE_PRICE_RENEW_MAKER',
     productName: 'KlemCAD Maker: +6 Months of Software Upgrades',
     description:
-      'Extends your perpetual KlemCAD Maker license for 6 additional months of new releases.',
+      'Adds 6 more months of KlemCAD Maker software upgrades anytime, regardless of when you bought or if your prior upgrade window expired.',
     displayTier: 'KlemCAD Maker',
     needsExisting: true,
     requiredExistingTier: 'maker',
@@ -93,11 +93,11 @@ export const SKU_CATALOG = Object.freeze({
     maxSheets: null,
     maxComponents: null,
     maxEnclosures: null,
-    amountCents: 14900,
+    amountCents: 29900,
     priceEnvVar: 'STRIPE_PRICE_RENEW_PRO',
     productName: 'KlemCAD Pro Shop: +6 Months of Software Upgrades',
     description:
-      'Extends your perpetual KlemCAD Pro Shop license for 6 additional months of new releases.',
+      'Adds 6 more months of KlemCAD Pro Shop software upgrades anytime, regardless of when you bought or if your prior upgrade window expired.',
     displayTier: 'KlemCAD Pro Shop',
     needsExisting: true,
     requiredExistingTier: 'pro',

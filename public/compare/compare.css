@@ -1,0 +1,254 @@
+@layer components {
+  /* Comparison Hub & Head-to-Head Pages */
+  .cmp-verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+
+  .cmp-stat-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  .cmp-stat-card.is-klemcad {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .cmp-stat-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .cmp-stat-value {
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .cmp-stat-note {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .cmp-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.15rem;
+  }
+
+  .cmp-box {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.3rem 1.4rem;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .cmp-box.is-klemcad {
+    border-inline-start: 4px solid var(--ok);
+  }
+
+  .cmp-box.is-competitor {
+    border-inline-start: 4px solid var(--info);
+  }
+
+  .cmp-box h3 {
+    font-size: var(--text-h3);
+    margin: 0;
+  }
+
+  .cmp-box ul {
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .cmp-box li strong {
+    color: var(--ink);
+  }
+
+  /* Responsive 2-column Head-to-Head Table (@container-aware) */
+  .vs-table {
+    --label-2: "KlemCAD Pro Shop";
+    --label-3: "Competitor";
+  }
+
+  .vs-table tbody td:nth-child(2) {
+    color: var(--ink);
+    background-color: var(--accent-soft);
+  }
+
+  .vs-table thead th:nth-child(2) {
+    color: var(--ink);
+    background-color: var(--accent-soft);
+  }
+
+  @container (width < 42rem) {
+    .vs-table,
+    .vs-table thead,
+    .vs-table tbody,
+    .vs-table tr,
+    .vs-table th,
+    .vs-table td {
+      display: block;
+    }
+
+    .vs-table thead {
+      display: none;
+    }
+
+    .vs-table caption {
+      display: block;
+    }
+
+    .vs-table tbody tr {
+      margin: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .vs-table tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background-color: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .vs-table tbody td {
+      padding: 0.65rem 1rem;
+    }
+
+    .vs-table tbody td:nth-child(2)::before {
+      content: var(--label-2) ": ";
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .vs-table tbody td:nth-child(3)::before {
+      content: var(--label-3) ": ";
+      font-weight: 700;
+      color: var(--ink);
+    }
+  }
+
+  /* Hub Matrix Table */
+  .hub-table {
+    --label-2: "2026 Pricing & Model";
+    --label-3: "Platform";
+    --label-4: "Core Strength";
+    --label-5: "Main Gap vs. KlemCAD";
+  }
+
+  @container (width < 48rem) {
+    .hub-table,
+    .hub-table thead,
+    .hub-table tbody,
+    .hub-table tr,
+    .hub-table th,
+    .hub-table td {
+      display: block;
+    }
+
+    .hub-table thead {
+      display: none;
+    }
+
+    .hub-table caption {
+      display: block;
+    }
+
+    .hub-table tbody tr {
+      margin: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .hub-table tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background-color: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .hub-table tbody td {
+      padding: 0.65rem 1rem;
+    }
+
+    .hub-table tbody td:nth-child(2)::before {
+      content: var(--label-2) ": ";
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hub-table tbody td:nth-child(3)::before {
+      content: var(--label-3) ": ";
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hub-table tbody td:nth-child(4)::before {
+      content: var(--label-4) ": ";
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hub-table tbody td:nth-child(5)::before {
+      content: var(--label-5) ": ";
+      font-weight: 700;
+      color: var(--ink);
+    }
+  }
+
+  .cmp-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.4rem 1.5rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+  }
+
+  .cmp-cta p {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    max-inline-size: 56ch;
+    margin-block-start: 0.3rem;
+  }
+
+  .cmp-note {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  @media (forced-colors: active) {
+    .cmp-stat-card,
+    .cmp-box,
+    .cmp-cta {
+      border: 1px solid CanvasText;
+    }
+  }
+}

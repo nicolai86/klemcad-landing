@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>KlemCAD vs. WSCAD ELECTRIX (2026 Comparison) | KlemCAD</title>
+  <meta name="description" content="Compare KlemCAD ($99 Maker / $499 Pro Shop one-time) to WSCAD ELECTRIX (quote-gated Windows subscription). Transparent pricing, native macOS/Linux/Windows, CSA/UL 508A + IEC compliance, and deterministic 3D physics.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/compare/wscad-electrix/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://klemcad.com/compare/wscad-electrix/">
+  <meta property="og:title" content="KlemCAD vs. WSCAD ELECTRIX (2026 Comparison)">
+  <meta property="og:description" content="Self-serve $499 one-time license built for CSA/UL 508A and IEC panel shops vs. Windows-only, quote-gated multi-discipline subscriptions.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="KlemCAD vs. WSCAD ELECTRIX (2026 Comparison)">
+  <meta name="twitter:description" content="Compare transparent one-time licensing, cross-platform support, and deterministic CSA/UL 508A physics.">
+
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/compare/compare.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <style>
+    .vs-table {
+      --label-2: "KlemCAD Pro Shop";
+      --label-3: "WSCAD ELECTRIX";
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KlemCAD", "item": "https://klemcad.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Compare", "item": "https://klemcad.com/compare/" },
+          { "@type": "ListItem", "position": 3, "name": "KlemCAD vs. WSCAD ELECTRIX", "item": "https://klemcad.com/compare/wscad-electrix/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does KlemCAD use AI for electrical compliance checks like WSCAD ELECTRIX AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. KlemCAD keeps every electrical, clearance, SCCR, thermal, EMI, and wire-sizing check 100% deterministic math backed by verified standard tables, never probabilistic guesses. For teams that want agentic automation, KlemCAD Pro Shop includes a local MCP server where external assistants can drive the same fail-closed compiler."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is KlemCAD built for North American CSA and UL 508A panels or European IEC panels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both. KlemCAD leads with CSA C22.2 No. 14/286, UL 508A, NFPA 79, CEC/NEC ampacity, and ANSI B 11x17 ladder sheets, while also supporting IEC 61082-1 grids, IEC 81346 device tags, IEC 60890 thermal modeling, and BMEcat/ECLASS vendor catalogs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/compare/" aria-current="page" class="target-current">Compare</a></li>
+          <li><a href="/tutorial/">Tutorials</a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a class="nav-cta" href="/#early-access">Get v1.0 Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li aria-current="page">WSCAD ELECTRIX</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">ECAD Comparison (2026)</span>
+        <h1>KlemCAD vs. WSCAD ELECTRIX</h1>
+        <p class="lead">
+          WSCAD ELECTRIX covers six engineering disciplines (electrical, cabinet, P&amp;ID, fluid, building automation, and piping) with a heavy focus on European/DACH workflows and AI-assisted features. If you are a North American control panel shop looking for transparent one-time pricing, native CSA/UL 508A checks, and deterministic physics on macOS, Windows, or Linux, KlemCAD cuts straight to what gets panels wired and inspected.
+        </p>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-live">KlemCAD: $99 Maker / $499 Pro Shop (one-time)</span>
+          <span class="tut-badge">WSCAD: Quote-based sub (~$84+/mo entry)</span>
+          <span class="tut-badge is-std">Deterministic CSA/UL + IEC Engine</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Comparison sections">
+        <div class="tut-sidebar-title">On this page</div>
+        <ul class="tut-toc-list">
+          <li><a href="#verdict">Bottom Line</a></li>
+          <li><a href="#feature-table">Feature Comparison</a></li>
+          <li><a href="#pricing-tco">Pricing &amp; Automation</a></li>
+          <li><a href="#honest-fit">When to Pick Which</a></li>
+          <li><a href="#sidecar">Zero-Risk Sidecar Trial</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="tut-sidebar-title">Other comparisons</div>
+        <ul class="tut-lesson-nav">
+          <li><a href="/compare/autocad-electrical/">AutoCAD Electrical</a></li>
+          <li><a href="/compare/skycad-electrical/">SkyCAD Electrical</a></li>
+          <li><a href="/compare/capital-x-panel-designer/">Capital X Panel Designer</a></li>
+          <li><a href="/compare/eplan-electric-p8/">EPLAN Electric P8</a></li>
+          <li><a href="/compare/solidworks-electrical/">SOLIDWORKS Electrical</a></li>
+          <li><a href="/compare/see-electrical/">SEE Electrical</a></li>
+          <li><a href="/compare/wscad-electrix/" aria-current="page">WSCAD ELECTRIX</a></li>
+          <li><a href="/compare/zuken-e3-series/">Zuken E3.series</a></li>
+        </ul>
+      </aside>
+
+      <article class="tut-article">
+        <section id="verdict" class="tut-section" tabindex="-1">
+          <h2>Bottom line for panel builders</h2>
+          <div class="tut-outcome">
+            <strong>Short answer</strong>
+            <p>
+              Pick WSCAD ELECTRIX if you are a European/DACH engineering house that needs building automation, fluid power, and P&amp;ID inside one Windows suite. Pick KlemCAD if your focus is industrial control panels built to CSA C22.2 No. 14/286, UL 508A, or IEC 60890, and you want transparent $499 one-time licensing, native macOS/Windows/Linux builds, and strictly deterministic physics checks.
+            </p>
+          </div>
+
+          <div class="cmp-verdict-grid">
+            <div class="cmp-stat-card is-klemcad">
+              <span class="cmp-stat-label">KlemCAD Pro Shop</span>
+              <span class="cmp-stat-value">$499 one-time</span>
+              <span class="cmp-stat-note">6 mo free upgrades; optional $299 for +6 mo anytime. No sales calls or discipline add-ons.</span>
+            </div>
+            <div class="cmp-stat-card">
+              <span class="cmp-stat-label">WSCAD ELECTRIX</span>
+              <span class="cmp-stat-value">Quote-gated sub</span>
+              <span class="cmp-stat-note">Entry modules start ~$84/mo and scale steeply across cabinet, fluid, and automation disciplines.</span>
+            </div>
+            <div class="cmp-stat-card">
+              <span class="cmp-stat-label">Automation Approach</span>
+              <span class="cmp-stat-value">Deterministic + MCP</span>
+              <span class="cmp-stat-note">Zero AI guesswork inside compliance math; optional local MCP server for safe agent workflows.</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="feature-table" class="tut-section" tabindex="-1">
+          <h2>Head-to-head feature comparison</h2>
+          <div tabindex="0" role="region" aria-labelledby="vs-wscad-caption" class="table-wrapper">
+            <table class="vs-table">
+              <caption id="vs-wscad-caption">KlemCAD Pro Shop vs. WSCAD ELECTRIX</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">KlemCAD Pro Shop</th>
+                  <th scope="col">WSCAD ELECTRIX</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Pricing &amp; ownership</th>
+                  <td>Published one-time pricing: $99 Maker / $499 Pro Shop (6 mo free upgrades; optional $49 / $299 for +6 mo anytime).</td>
+                  <td>Quote-based subscription (heavily pushed over perpetual); entry modules start ~$84/mo and multiply as disciplines are added.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Operating systems</th>
+                  <td>Native macOS, Windows, and Linux (+ free single-cabinet browser showcase).</td>
+                  <td>Windows only.</td>
+                </tr>
+                <tr>
+                  <th scope="row">North American CSA/UL 508A focus</th>
+                  <td>First-class CSA C22.2 No. 14/286, UL 508A, NFPA 79, CEC/NEC ampacity sizing, SCCR weakest-link trace, nameplate summary, and ANSI B 11x17 ladders (plus IEC 61082 &amp; IEC 60890).</td>
+                  <td>Strong European/DACH DIN &amp; IEC roots; North American UL 508A/CSA workflows are secondary.</td>
+                </tr>
+                <tr>
+                  <th scope="row">3D cabinet routing &amp; physics</th>
+                  <td>3D spline wire routing, duct circle-packing, bend-radius checks, closed-door depth collisions, EMI crosstalk auto-router, multi-zone thermal/fan sizing, PSU derating, and rear-backplate CNC routing.</td>
+                  <td>Cabinet Engineering discipline adds 3D panel layout and wire routing as a paid discipline module.</td>
+                </tr>
+                <tr>
+                  <th scope="row">AI vs. deterministic engineering</th>
+                  <td>100% deterministic math for ERC, clearances, SCCR, thermal, and EMI (flags missing ratings rather than guessing). Local MCP server lets AI assistants drive the compiler safely.</td>
+                  <td>Promotes integrated ELECTRIX AI workflows inside the Windows suite.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Multi-discipline scope</th>
+                  <td>Purpose-built for industrial control panels (schematics, 3D cabinets, multi-cabinet conduits, harnesses, PLC sync, CNC/bench exports). No P&amp;ID or building HVAC.</td>
+                  <td>6 disciplines: Electrical, Cabinet, Fluid/Hydraulics, P&amp;ID, Building Automation, and Piping.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Shop-floor exports &amp; Bench Mode</th>
+                  <td>Unlimited tablet Wireman Bench Mode views ($0/station), 1:1 CNC DXF R12 cutouts, Brady/Phoenix/Weidmüller labels, Komax/Schleuniger, Rittal Perforex NC, and 1:1 nailboards.</td>
+                  <td>Cabinet AR app and NC/wire machine exports available through paid WSCAD modules.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="pricing-tco" class="tut-section" tabindex="-1">
+          <h2>Transparent pricing and predictable math</h2>
+          <p>
+            Panel builders should never have to sit through sales discovery calls just to find out what cabinet layout costs, or worry about an AI feature silently inventing a short-circuit rating. KlemCAD publishes exact prices ($99 Maker / $499 Pro Shop one-time) and fails closed whenever a part is missing a datasheet SCCR or watt-loss figure.
+          </p>
+        </section>
+
+        <section id="honest-fit" class="tut-section" tabindex="-1">
+          <h2>Honest fit: when to stay vs. when to switch</h2>
+          <div class="cmp-split">
+            <div class="cmp-box is-competitor">
+              <h3>Stay with WSCAD ELECTRIX if:</h3>
+              <ul>
+                <li><strong>You need P&amp;ID, hydraulics, and building automation in one package:</strong> WSCAD's multi-discipline architecture covers plant-wide non-panel drawings KlemCAD intentionally excludes.</li>
+                <li><strong>Your team works in DACH / European building controls:</strong> WSCAD's local German support and wscaduniverse.com portal are built for that market.</li>
+              </ul>
+            </div>
+            <div class="cmp-box is-klemcad">
+              <h3>Switch to KlemCAD if:</h3>
+              <ul>
+                <li><strong>You build CSA / UL 508A industrial control panels:</strong> Native North American and IEC compliance workbooks, 3D spline cut lengths, and closed-door checks right out of the box.</li>
+                <li><strong>You want zero quote friction and zero recurring lock-in:</strong> $499 once on macOS, Windows, or Linux with full offline ownership forever.</li>
+                <li><strong>You want clean automation through MCP and Git:</strong> Plain local <code>.ecad</code> text files plus a local MCP server backed by deterministic compiler checks.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="sidecar" class="tut-section" tabindex="-1">
+          <h2>Test KlemCAD beside WSCAD</h2>
+          <p>
+            Import your BMEcat/ECLASS parts and a CSV BOM + wire list from a completed panel build into KlemCAD to compare 3D routing, thermal budgets, and CNC cutout DXFs directly against your shop floor results.
+          </p>
+
+          <div class="cmp-cta">
+            <div>
+              <strong>Run a sidecar comparison on two real panels</strong>
+              <p>Test deterministic CSA/UL 508A and IEC 60890 checks, 1:1 DXFs, and tablet Bench Mode without disrupting active jobs.</p>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="mailto:contact@klemcad.com?subject=KlemCAD%20vs%20WSCAD%20Pilot">Email contact@klemcad.com</a>
+              <a class="btn btn-secondary" href="/tutorial/06-multi-sheet-schematics/">See Multi-Sheet Schematics</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" class="tut-section" tabindex="-1">
+          <h2>Common questions from WSCAD users</h2>
+          <div class="accordion">
+            <details open>
+              <summary>Can KlemCAD export German and French PDF drawing sets for export panels?</summary>
+              <div class="faq-body">
+                <p>Yes. KlemCAD supports bilingual EN/FR natively in the workspace and includes deterministic technical dictionary translation across EN, FR, DE, and ES when emitting Vector PDF drawing packages.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Does KlemCAD import ECLASS and BMEcat part catalogs?</summary>
+              <div class="faq-body">
+                <p>Yes. KlemCAD imports BMEcat 2005 and ECLASS 14.0 XML / <code>.edz</code> vendor packages directly into your local library.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:contact@klemcad.com">contact@klemcad.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p>WSCAD and WSCAD ELECTRIX are trademarks of WSCAD GmbH. Pricing reflects 2026 published entry-module estimates and quote-gated tiers.</p>
+        <p class="footer-origin">Made with love in Canada.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

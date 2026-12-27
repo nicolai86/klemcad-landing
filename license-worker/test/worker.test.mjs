@@ -349,7 +349,7 @@ test('POST /checkout handles maker ($99), pro ($499), upgrade_pro ($400), and re
     env
   );
   assert.equal(okRenewPro.status, 200);
-  assert.equal(capturedStripeBodies[3].get('line_items[0][price_data][unit_amount]'), '14900');
+  assert.equal(capturedStripeBodies[3].get('line_items[0][price_data][unit_amount]'), '29900');
 });
 
 test('GET /claim & POST /webhook/stripe mint identical deterministic klemcad.lic and send Resend attachment', async () => {
@@ -549,6 +549,38 @@ test('GET /claim & POST /webhook/stripe mint identical deterministic klemcad.lic
   assert.equal(renewJson.payload.max_sheets, 1);
   assert.equal(renewJson.payload.max_components, 29);
   assert.equal(renewJson.payload.upgrade_until, '2027-12-26');
+
+  // 6. Renewal after an expired window starts a fresh 6-month window from issued_at (no back-billing)
+  const renewExpiredSession = {
+    id: 'cs_live_renew_expired',
+    livemode: true,
+    created: 1798243200, // 2026-12-26
+    payment_status: 'paid',
+    customer_email: 'controls@panelshop.ca',
+    metadata: {
+      sku: 'renew_pro',
+      license_id: 'lic_pro99999999',
+      shop_name: 'Northern Controls Ltd.',
+      previous_upgrade_until: '2025-06-01',
+    },
+  };
+  const workerRenewExpired = createWorkerHandler({
+    fetchImpl: async () =>
+      new Response(JSON.stringify(renewExpiredSession), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+  });
+  const renewExpiredRes = await workerRenewExpired.fetch(
+    new Request('https://license.klemcad.com/claim?session_id=cs_live_renew_expired'),
+    env
+  );
+  assert.equal(renewExpiredRes.status, 200);
+  const renewExpiredJson = await renewExpiredRes.json();
+  assert.equal(renewExpiredJson.payload.license_id, 'lic_pro99999999');
+  assert.equal(renewExpiredJson.payload.tier, 'pro');
+  assert.equal(renewExpiredJson.payload.issued_at, '2026-12-26');
+  assert.equal(renewExpiredJson.payload.upgrade_until, '2027-06-26');
 });
 
 test('License email copy has zero em-dashes and references klemcad.lic paths', () => {

@@ -44,13 +44,21 @@
             "name": "Maker Browser Edition (Single Cabinet)",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "Free in-browser single-cabinet control panel builder running locally via WebAssembly with no account and no server uploads."
+            "description": "Free in-browser single-cabinet control panel showcase running locally via WebAssembly with no account and no server uploads."
           },
           {
             "@type": "Offer",
-            "name": "Desktop Pro Perpetual License",
-            "availability": "https://schema.org/PreOrder",
-            "description": "One-time purchase with a lifetime license and 1 year of free upgrades for macOS, Windows, and Linux. Final price announced at v1.0 launch."
+            "name": "Maker Desktop Perpetual License",
+            "price": "99",
+            "priceCurrency": "USD",
+            "description": "One-time $99 perpetual offline license for macOS, Windows, and Linux (1 schematic sheet, up to 29 components, 1 enclosure) with 6 months of free upgrades and optional $49 6-month upgrade passes anytime."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Shop Perpetual License",
+            "price": "499",
+            "priceCurrency": "USD",
+            "description": "One-time $499 perpetual offline license for macOS, Windows, and Linux with unlimited sheets, components, and enclosures, Auto-Place, EMI crosstalk, multi-zone thermal and PSU derating, macros, PLC sync, CNC/Komax/Perforex exports, and 6 months of free upgrades (optional $299 6-month upgrade passes anytime)."
           }
         ],
         "featureList": [
@@ -72,7 +80,7 @@
             "name": "How does the one-time perpetual license work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You buy KlemCAD once and own the version you purchase forever. Every desktop license includes 1 year of free upgrades and new rule updates. After that year, your software keeps working offline with no lockout and no forced subscription. Renew upgrades only when a new release saves your shop time."
+              "text": "You buy KlemCAD once ($99 Maker or $499 Pro Shop) and own the version you purchase forever. Every desktop license includes 6 months of free upgrades and new rule updates. After those 6 months, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you bought or how long ago your window ended."
             }
           },
           {
@@ -151,6 +159,7 @@
           <li><a href="#previews">Previews</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="/compare/">Compare</a></li>
           <li><a href="/tutorial/">Tutorials</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
           <li><a class="nav-cta" href="#early-access">Get v1.0 Updates</a></li>
@@ -584,83 +593,83 @@
 
         <div class="pricing-grid">
           <article class="price-card">
-            <span class="price-tier">Maker Browser</span>
-            <div class="price-figure">$0 forever</div>
-            <p class="price-note">For individual makers, hobbyists, and CNC builders working on one cabinet.</p>
+            <span class="price-tier">Maker Desktop</span>
+            <div class="price-figure">$99 <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
+            <p class="price-note">Perpetual offline license + 6 months free upgrades. Optional $49 for another 6 months anytime. Free single-cabinet browser mode included.</p>
             <ul class="price-features">
-              <li><span>+</span><span>Runs in your browser via WebAssembly</span></li>
-              <li><span>+</span><span>1 full control enclosure</span></li>
-              <li><span>+</span><span>Live wire, thermal, duct &amp; short checks</span></li>
-              <li><span>+</span><span>PDF schematic, BOM &amp; DXF cutout export</span></li>
-              <li><span>+</span><span>No login, no server uploads</span></li>
+              <li><span>+</span><span>Native macOS, Windows, and Linux apps</span></li>
+              <li><span>+</span><span>1 schematic sheet, up to 29 components, 1 cabinet</span></li>
+              <li><span>+</span><span>Core CSA, UL 508A, 3D clearance, duct &amp; thermal checks</span></li>
+              <li><span>+</span><span>1:1 CNC DXF cutouts, BOM, wire lists &amp; PDF exports</span></li>
+              <li><span>+</span><span>Upgrade to Pro Shop later for the $400 difference</span></li>
             </ul>
-            <a class="btn btn-secondary" href="#wasm-builder">How Browser Mode Works</a>
+            <a class="btn btn-secondary" href="#early-access">Get Maker License</a>
           </article>
 
           <article class="price-card price-recommended">
-            <span class="price-tier">Desktop Pro</span>
-            <div class="price-figure">One-time license</div>
-            <p class="price-note">Lifetime license + 1 year free upgrades. Final GA price published at v1.0 launch.</p>
+            <span class="price-tier">Pro Shop</span>
+            <div class="price-figure">$499 <span style="font-size: 0.95rem; font-weight: 600; color: var(--muted);">one-time</span></div>
+            <p class="price-note">Perpetual offline license + 6 months free upgrades. Optional $299 for another 6 months anytime, regardless of when you bought.</p>
             <ul class="price-features">
-              <li><span>+</span><span>Native macOS, Windows, and Linux apps</span></li>
-              <li><span>+</span><span>Unlimited multi-cabinet projects &amp; sheets</span></li>
-              <li><span>+</span><span>CSA, UL 508A, NFPA 79, CEC/NEC &amp; IEC 60890</span></li>
-              <li><span>+</span><span>Brady, Phoenix, Weidmüller &amp; Komax/Perforex</span></li>
-              <li><span>+</span><span>AutomationML / L5X PLC sync + EN/FR packs</span></li>
+              <li><span>+</span><span>Unlimited multi-cabinet projects, sheets &amp; components</span></li>
+              <li><span>+</span><span>Auto-Place, EMI crosstalk, multi-zone thermal &amp; PSU derating</span></li>
+              <li><span>+</span><span>Parametric macros, variant tables &amp; TIA/Studio 5000 PLC sync</span></li>
+              <li><span>+</span><span>Brady, Phoenix, Weidmüller, Komax, Perforex &amp; nailboard</span></li>
+              <li><span>+</span><span>Unlimited tablet Wireman Bench views + EN/FR PDF packs</span></li>
             </ul>
-            <a class="btn btn-primary" href="#early-access">Get Launch Pricing Notice</a>
+            <a class="btn btn-primary" href="#early-access">Get Pro Shop License</a>
           </article>
 
           <article class="price-card">
-            <span class="price-tier">Shop Team</span>
-            <div class="price-figure">Per-seat perpetual</div>
-            <p class="price-note">Volume one-time seats for 5+ designers and wiremen sharing local libraries.</p>
+            <span class="price-tier">Maker Browser</span>
+            <div class="price-figure">$0 forever</div>
+            <p class="price-note">Try real electrical checks in your browser on one cabinet with zero install, zero login, and zero server uploads.</p>
             <ul class="price-features">
-              <li><span>+</span><span>Everything in Desktop Pro</span></li>
-              <li><span>+</span><span>Shared Git / network <code>.ecad_cat</code> library</span></li>
-              <li><span>+</span><span>Unlimited tablet Wireman Bench views</span></li>
-              <li><span>+</span><span>Priority onboarding for top vendor parts</span></li>
-              <li><span>+</span><span>Perpetual fallback on every seat you buy</span></li>
+              <li><span>+</span><span>Runs locally in your browser via WebAssembly</span></li>
+              <li><span>+</span><span>1 enclosure (up to 20 components)</span></li>
+              <li><span>+</span><span>Live wire, thermal, duct &amp; short-circuit checks</span></li>
+              <li><span>+</span><span>PDF schematic, BOM &amp; DXF cutout export</span></li>
+              <li><span>+</span><span>Local .ecad files stay on your own drive</span></li>
             </ul>
-            <a class="btn btn-secondary" href="#early-access">Ask About Shop Pilots</a>
+            <a class="btn btn-secondary" href="#wasm-builder">How Browser Mode Works</a>
           </article>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
           <table class="cmp-table">
-            <caption id="compare-caption">KlemCAD vs. typical legacy ECAD licensing</caption>
+            <caption id="compare-caption">KlemCAD vs. typical legacy ECAD licensing (<a href="/compare/">see all 8 head-to-head comparisons</a>)</caption>
             <thead>
               <tr>
                 <th scope="col">What matters to your shop</th>
-                <th scope="col">KlemCAD Maker (WASM)</th>
-                <th scope="col" class="col-highlight">KlemCAD Desktop Pro</th>
+                <th scope="col">KlemCAD Maker</th>
+                <th scope="col" class="col-highlight">KlemCAD Pro Shop</th>
                 <th scope="col">Legacy ECAD Suites</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Cost model</th>
-                <td>Free forever</td>
-                <td class="col-highlight">One-time buy + 1 yr upgrades</td>
-                <td>$2,000 to $10,000 / seat / year</td>
+                <td>$99 one-time (+$49 / 6 mo optional)</td>
+                <td class="col-highlight">$499 one-time (+$299 / 6 mo optional)</td>
+                <td>$2,095 to $10,000+ / seat / year</td>
               </tr>
               <tr>
                 <th scope="row">If you stop paying</th>
-                <td>Still free</td>
+                <td>Keeps running offline forever</td>
                 <td class="col-highlight">Keeps running offline forever</td>
-                <td>Software locks out</td>
+                <td>Software locks out or drops support</td>
               </tr>
               <tr>
                 <th scope="row">Operating systems</th>
-                <td>Any modern browser</td>
+                <td>macOS, Windows, Linux (+ free browser)</td>
                 <td class="col-highlight">macOS, Windows, Linux</td>
-                <td>Windows only (often heavy VM)</td>
+                <td>Windows only (often heavy VM / SQL)</td>
               </tr>
               <tr>
-                <th scope="row">Enclosures per job</th>
-                <td>1 cabinet</td>
-                <td class="col-highlight">Unlimited multi-cabinet</td>
-                <td>Often extra paid modules</td>
+                <th scope="row">Enclosures &amp; scale</th>
+                <td>1 cabinet, 1 sheet, up to 29 parts</td>
+                <td class="col-highlight">Unlimited multi-cabinet, sheets &amp; parts</td>
+                <td>Often extra paid add-on modules</td>
               </tr>
               <tr>
                 <th scope="row">Project file format</th>
@@ -670,9 +679,9 @@
               </tr>
               <tr>
                 <th scope="row">Shop-floor wire exports</th>
-                <td>CSV cut list &amp; DXF</td>
-                <td class="col-highlight">Brady, Phoenix, Komax, Perforex</td>
-                <td>Paid add-on licenses</td>
+                <td>CSV cut list, BOM, PDF &amp; DXF</td>
+                <td class="col-highlight">Brady, Phoenix, Komax, Perforex, nailboard</td>
+                <td>Paid add-on licenses per station</td>
               </tr>
             </tbody>
           </table>
@@ -691,8 +700,8 @@
           <details open>
             <summary>How does the one-time perpetual license work?</summary>
             <div class="faq-body">
-              <p>You buy KlemCAD once and own the version you purchase forever. Every desktop license includes 1 year of free upgrades and new rule updates.</p>
-              <p>After that year, your software keeps working offline with no lockout and no forced subscription. You only pay for another upgrade year when new features save your shop real time.</p>
+              <p>You buy KlemCAD once ($99 for Maker or $499 for Pro Shop) and own the version you purchase forever. Every desktop license includes 6 months of free upgrades and new rule updates.</p>
+              <p>After those 6 months, your software keeps working offline with no lockout and no forced subscription. Whenever you want newer releases later, you pay a flat $49 (Maker) or $299 (Pro Shop) for another 6 months of upgrades, regardless of when you originally bought or how long ago your window ended.</p>
             </div>
           </details>
 
@@ -777,6 +786,7 @@
             <li><a href="#features">Features</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="/compare/">Compare</a></li>
             <li><a href="/tutorial/">Tutorials</a></li>
             <li><a href="/changelog.html">Changelog</a></li>
             <li><a href="/impressum/">Impressum &amp; Legal</a></li>
