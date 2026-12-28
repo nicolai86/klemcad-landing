@@ -21,6 +21,9 @@ const DEFAULT_FROM_EMAIL = 'KlemCAD Licenses <licenses@klemcad.com>';
 const DEFAULT_BCC_EMAIL = 'contact@klemcad.com';
 const DEFAULT_REPLY_TO_EMAIL = 'contact@klemcad.com';
 const STRIPE_API_BASE = 'https://api.stripe.com/v1';
+const STRIPE_CHECKOUT_API_VERSION = '2025-09-30.clover';
+const CHECKOUT_BRAND_DISPLAY_NAME = 'KlemCAD';
+const CHECKOUT_STATEMENT_DESCRIPTOR_SUFFIX = 'KLEMCAD';
 const RESEND_API_URL = 'https://api.resend.com/emails';
 
 async function resolvePublicKeyHex(env) {
@@ -351,6 +354,13 @@ async function handleCheckout(request, env, fetchImpl) {
     params.set('line_items[0][price_data][product_data][tax_code]', STRIPE_SOFTWARE_TAX_CODE);
   }
 
+  params.set('branding_settings[display_name]', CHECKOUT_BRAND_DISPLAY_NAME);
+  if (skuDef.checkoutSummary) {
+    params.set('custom_text[submit][message]', skuDef.checkoutSummary);
+  }
+  params.set('payment_intent_data[description]', skuDef.productName);
+  params.set('payment_intent_data[statement_descriptor_suffix]', CHECKOUT_STATEMENT_DESCRIPTOR_SUFFIX);
+
   params.set('metadata[product]', PRODUCT_ID);
   params.set('metadata[sku]', skuDef.sku);
   params.set('metadata[tier]', skuDef.tier);
@@ -378,6 +388,7 @@ async function handleCheckout(request, env, fetchImpl) {
     headers: {
       Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
       'Content-Type': 'application/x-www-form-urlencoded',
+      'Stripe-Version': STRIPE_CHECKOUT_API_VERSION,
     },
     body: params.toString(),
   });

@@ -198,6 +198,13 @@ test('POST /checkout handles maker ($49), pro ($399), upgrade_pro ($350), and re
   assert.equal(makerForm.get('customer_email'), 'builder@panelshop.ca');
   assert.equal(makerForm.get('line_items[0][price_data][unit_amount]'), '4900');
   assert.equal(makerForm.get('line_items[0][price_data][product_data][tax_code]'), 'txcd_10202003');
+  assert.equal(makerForm.get('branding_settings[display_name]'), 'KlemCAD');
+  assert.match(makerForm.get('custom_text[submit][message]') || '', /KlemCAD Maker.*6 months of free updates/i);
+  assert.equal(
+    makerForm.get('payment_intent_data[description]'),
+    'KlemCAD Maker (Perpetual License, 6 Months Updates)'
+  );
+  assert.equal(makerForm.get('payment_intent_data[statement_descriptor_suffix]'), 'KLEMCAD');
   assert.equal(makerForm.get('metadata[sku]'), 'maker');
   assert.equal(makerForm.get('metadata[tier]'), 'maker');
   assert.equal(makerForm.get('metadata[shop_name]'), 'Northern Controls Ltd.');
@@ -223,6 +230,12 @@ test('POST /checkout handles maker ($49), pro ($399), upgrade_pro ($350), and re
   assert.equal(proRes.status, 200);
   const proForm = capturedStripeBodies[1];
   assert.equal(proForm.get('line_items[0][price]'), 'price_provisioned_pro_399');
+  assert.equal(proForm.get('branding_settings[display_name]'), 'KlemCAD');
+  assert.match(proForm.get('custom_text[submit][message]') || '', /KlemCAD Pro Shop.*6 months of free updates/i);
+  assert.equal(
+    proForm.get('payment_intent_data[description]'),
+    'KlemCAD Pro Shop (Perpetual License, 6 Months Updates)'
+  );
   assert.equal(
     proForm.get('success_url'),
     'http://localhost:8080/?claim_session_id={CHECKOUT_SESSION_ID}#pricing'

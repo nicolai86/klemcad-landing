@@ -57,9 +57,11 @@ export const SKU_CATALOG = Object.freeze({
     maxEnclosures: 1,
     amountCents: 4900,
     priceEnvVar: 'STRIPE_PRICE_MAKER',
-    productName: 'KlemCAD Maker Perpetual License (Founding Launch)',
+    productName: 'KlemCAD Maker (Perpetual License, 6 Months Updates)',
     description:
-      'Founding Launch pricing ($50 off $99 v1.0 price). One-time perpetual offline license (1 schematic sheet, up to 29 components, 1 enclosure). Includes 6 months of free software upgrades.',
+      'Founding Launch pricing ($50 off $99 v1.0). One-time perpetual offline license (2 seats, 1 schematic sheet, 1 enclosure). Includes 6 months of free software updates.',
+    checkoutSummary:
+      'KlemCAD Maker: perpetual offline license (2 seats, 6 months of free updates). Instant klemcad.lic download after payment.',
     displayTier: 'KlemCAD Maker',
     needsExisting: false,
     requiredExistingTier: null,
@@ -75,9 +77,11 @@ export const SKU_CATALOG = Object.freeze({
     maxEnclosures: null,
     amountCents: 39900,
     priceEnvVar: 'STRIPE_PRICE_PRO',
-    productName: 'KlemCAD Pro Shop Perpetual License (Founding Launch)',
+    productName: 'KlemCAD Pro Shop (Perpetual License, 6 Months Updates)',
     description:
-      'Founding Launch pricing ($100 off $499 v1.0 price). One-time perpetual offline license with unlimited sheets, components, and multi-cabinet layouts, Auto-Place, EMI crosstalk, multi-zone thermal TRN, macros, PLC sync, CNC/Komax/Perforex exports, and MCP. Includes 6 months of free software upgrades.',
+      'Founding Launch pricing ($100 off $499 v1.0). One-time perpetual offline license (3 seats) with unlimited sheets, components, and multi-cabinet layouts, Auto-Place, EMI crosstalk, multi-zone thermal TRN, macros, PLC sync, CNC/Komax/Perforex exports, and MCP. Includes 6 months of free software updates.',
+    checkoutSummary:
+      'KlemCAD Pro Shop: perpetual offline license (3 seats, unlimited cabinets, 6 months of free updates). Instant klemcad.lic download after payment.',
     displayTier: 'KlemCAD Pro Shop',
     needsExisting: false,
     requiredExistingTier: null,
@@ -93,9 +97,11 @@ export const SKU_CATALOG = Object.freeze({
     maxEnclosures: null,
     amountCents: 199900,
     priceEnvVar: 'STRIPE_PRICE_TEAM',
-    productName: 'KlemCAD Shop Team (5+ Seats) Perpetual License',
+    productName: 'KlemCAD Shop Team, 5+ Seats (Perpetual License, 12 Months Updates)',
     description:
-      'One-time perpetual offline license for 5+ engineering seats with everything in Pro Shop, 1 full year of free software upgrades, and direct phone support.',
+      'One-time perpetual offline license for 5+ engineering seats with everything in Pro Shop, 1 full year of free software updates, and direct phone support.',
+    checkoutSummary:
+      'KlemCAD Shop Team (5+ seats): perpetual offline license, 12 months of free updates, and direct phone support. Instant klemcad.lic download after payment.',
     displayTier: 'KlemCAD Shop Team (5+ Seats)',
     needsExisting: false,
     requiredExistingTier: null,
@@ -111,9 +117,11 @@ export const SKU_CATALOG = Object.freeze({
     maxEnclosures: null,
     amountCents: 35000,
     priceEnvVar: 'STRIPE_PRICE_UPGRADE_PRO',
-    productName: 'KlemCAD Upgrade: Maker to Pro Shop Perpetual License (Founding Launch)',
+    productName: 'KlemCAD Upgrade: Maker to Pro Shop (6 Months Updates)',
     description:
       'Founding Launch upgrade difference ($350 USD) from Maker to Pro Shop. Unlocks unlimited sheets, components, multi-cabinet layouts, Auto-Place, EMI crosstalk, multi-zone thermal TRN, macros, PLC sync, CNC/Komax/Perforex exports, and MCP.',
+    checkoutSummary:
+      'Upgrade Maker to KlemCAD Pro Shop: perpetual offline license (3 seats, 6 months of free updates). Instant updated klemcad.lic download after payment.',
     displayTier: 'KlemCAD Pro Shop',
     needsExisting: true,
     requiredExistingTier: 'maker',
@@ -129,9 +137,11 @@ export const SKU_CATALOG = Object.freeze({
     maxEnclosures: 1,
     amountCents: 4900,
     priceEnvVar: 'STRIPE_PRICE_RENEW_MAKER',
-    productName: 'KlemCAD Maker: +6 Months of Software Upgrades',
+    productName: 'KlemCAD Maker (+6 Months Software Updates)',
     description:
-      'Adds 6 more months of KlemCAD Maker software upgrades anytime, regardless of when you bought or if your prior upgrade window expired.',
+      'Adds 6 more months of KlemCAD Maker software updates anytime, regardless of when you bought or if your prior update window expired.',
+    checkoutSummary:
+      'KlemCAD Maker renewal: adds +6 months of software updates. Instant updated klemcad.lic download after payment.',
     displayTier: 'KlemCAD Maker',
     needsExisting: true,
     requiredExistingTier: 'maker',
@@ -147,9 +157,11 @@ export const SKU_CATALOG = Object.freeze({
     maxEnclosures: null,
     amountCents: 29900,
     priceEnvVar: 'STRIPE_PRICE_RENEW_PRO',
-    productName: 'KlemCAD Pro Shop: +6 Months of Software Upgrades',
+    productName: 'KlemCAD Pro Shop (+6 Months Software Updates)',
     description:
-      'Adds 6 more months of KlemCAD Pro Shop software upgrades anytime, regardless of when you bought or if your prior upgrade window expired.',
+      'Adds 6 more months of KlemCAD Pro Shop software updates anytime, regardless of when you bought or if your prior update window expired.',
+    checkoutSummary:
+      'KlemCAD Pro Shop renewal: adds +6 months of software updates. Instant updated klemcad.lic download after payment.',
     displayTier: 'KlemCAD Pro Shop',
     needsExisting: true,
     requiredExistingTier: 'pro',

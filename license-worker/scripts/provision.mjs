@@ -671,6 +671,12 @@ async function provisionStripeCatalogAndWebhook({
         'metadata[klemcad_sku]': def.sku,
       });
       console.log(`  + Created Stripe product [${def.sku}]: ${product.id}`);
+    } else if (product.name !== def.productName || product.description !== def.description) {
+      product = await stripeRequest(stripeSecretKey, 'POST', `/products/${encodeURIComponent(product.id)}`, {
+        name: def.productName,
+        description: def.description,
+      });
+      console.log(`  + Updated Stripe product [${def.sku}]: ${product.id} -> "${def.productName}"`);
     } else {
       console.log(`  + Found Stripe product   [${def.sku}]: ${product.id}`);
     }
