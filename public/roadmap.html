@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Post-1.0 Roadmap: v1.1 to v1.4 Planned Releases | KlemCAD</title>
+  <meta name="description" content="Planned post-1.0 KlemCAD milestones sequenced by target version (v1.1 to v1.4): industrial networks, bayed enclosures, ISA-5.4 loops, HazLoc, pneumatics, HVAC/BMS DDC, and legacy importers.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://klemcad.com/roadmap.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <style>
+    @layer components {
+      .rm-series-head {
+        display: grid;
+        gap: 0.25rem;
+        padding-block-end: 0.5rem;
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .rm-list-wrap {
+        display: grid;
+        gap: 1.1rem;
+      }
+
+      .rm-release {
+        display: grid;
+        gap: 0.85rem;
+        padding: 1.25rem 1.35rem;
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        scroll-margin-block-start: 5.25rem;
+      }
+
+      .rm-release-head {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .rm-release-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--muted);
+      }
+
+      .rm-version {
+        font-weight: 800;
+        font-size: var(--text-sm);
+        color: var(--ink);
+        padding: 0.14rem 0.55rem;
+        border-radius: var(--radius-sm);
+        background-color: var(--surface-alt);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .rm-release h3 {
+        font-size: var(--text-h3);
+        margin: 0;
+      }
+
+      .rm-features {
+        list-style: none;
+        display: grid;
+        gap: 0.75rem;
+        padding-block-start: 0.75rem;
+        border-block-start: 1px solid var(--border-subtle);
+        font-size: var(--text-sm);
+        line-height: 1.58;
+      }
+
+      .rm-features li {
+        display: grid;
+        gap: 0.2rem;
+        max-inline-size: 72ch;
+      }
+
+      .rm-feature-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--ink);
+      }
+
+      .rm-features p {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .rm-tag {
+        display: inline-block;
+        padding: 0.08rem 0.45rem;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border: 1px solid var(--accent);
+        background-color: var(--accent-soft);
+        color: var(--accent-hover);
+      }
+
+      .rm-note {
+        padding: 1.15rem 1.35rem;
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-inline-start: 4px solid var(--info);
+        border-radius: var(--radius-md);
+        display: grid;
+        gap: 0.4rem;
+        font-size: var(--text-sm);
+      }
+
+      .rm-note strong {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--info);
+      }
+
+      .rm-note p {
+        color: var(--muted);
+        margin: 0;
+        max-inline-size: 68ch;
+      }
+
+      .rm-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.35rem 1.5rem;
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-inline-start: 4px solid var(--accent);
+        border-radius: var(--radius-md);
+      }
+
+      .rm-cta p {
+        color: var(--muted);
+        font-size: var(--text-sm);
+        max-inline-size: 54ch;
+        margin: 0;
+      }
+
+      @media (forced-colors: active) {
+        .rm-release,
+        .rm-version,
+        .rm-tag,
+        .rm-note,
+        .rm-cta {
+          border: 1px solid CanvasText;
+        }
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "KlemCAD",
+      "item": "https://klemcad.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Roadmap",
+      "item": "https://klemcad.com/roadmap.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/tutorial/">Tutorials</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a href="/roadmap.html" aria-current="page" class="target-current">Roadmap</a></li>
+          <li><a class="nav-cta" href="/download/thank-you.html">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Roadmap</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Post-1.0 Roadmap</span>
+        <h1>What comes after v1.0, sequenced by target release.</h1>
+        <p class="lead">
+          Two focused capabilities per target version from v1.1 through v1.4, keeping KlemCAD fast, deterministic, and grounded in real panel-shop workflows.
+        </p>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-planned">Target: v1.1 to v1.4</span>
+          <span class="tut-badge is-std">2 Features per Release</span>
+          <span class="tut-badge">Sequenced by Version Only</span>
+        </div>
+
+        <div class="btn-row" style="margin-block-start: 1.5rem;">
+          <a class="btn btn-primary" href="/download/thank-you.html">Download Desktop</a>
+          <a class="btn btn-secondary" href="/changelog.html">See What's Shipped</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Target version navigation">
+        <div class="tut-sidebar-title">Target versions</div>
+        <ul class="tut-toc-list">
+          <li><a href="#v1-1">Target v1.1 · Networks &amp; Multi-Bay</a></li>
+          <li><a href="#v1-2">Target v1.2 · Process Loops &amp; HazLoc</a></li>
+          <li><a href="#v1-3">Target v1.3 · Pneumatic Hybrid Panels</a></li>
+          <li><a href="#v1-4">Target v1.4 · HVAC/BMS &amp; Importers</a></li>
+        </ul>
+        <ul class="tut-lesson-nav">
+          <li><a href="/">Home</a></li>
+          <li><a href="/download/thank-you.html">Download Desktop</a></li>
+          <li><a href="/changelog.html">See What's Shipped</a></li>
+          <li><a href="/tutorial/">Step-by-Step Tutorials</a></li>
+        </ul>
+      </aside>
+
+      <article class="tut-article">
+        <div class="rm-note" role="note">
+          <strong>Sequencing note</strong>
+          <p>Target versions reflect engineering sequencing, not fixed calendar dates. Scope may shift based on panel-shop feedback and real build priorities.</p>
+        </div>
+
+        <section id="v1-1" class="tut-section" tabindex="-1">
+          <div class="rm-series-head">
+            <span class="eyebrow">Target v1.1</span>
+            <h2>Industrial Networks &amp; Multi-Bay Panels</h2>
+          </div>
+          <div class="rm-list-wrap">
+            <article class="rm-release" aria-labelledby="v1-1-title">
+              <header class="rm-release-head">
+                <div class="rm-release-meta">
+                  <span class="rm-version">Target v1.1</span>
+                  <span class="tut-badge is-planned">Planned</span>
+                </div>
+                <h3 id="v1-1-title">OT topology checks and bayed enclosure line-ups</h3>
+              </header>
+              <ul class="rm-features">
+                <li>
+                  <div class="rm-feature-title">
+                    <span class="rm-tag">01</span>
+                    <strong>Industrial Network / OT Topology, IP/Port Map &amp; IO-Link</strong>
+                  </div>
+                  <p>Support for EtherNet/IP, PROFINET, Modbus TCP, BACnet/IP, RS-485/MS-TP, and IO-Link (IEC 61131-9). Includes automated duplicate-IP, subnet, VLAN, switch-port, PoE, and EOL-resistor checks, plus Network Topology PDF/DXF/SVG and IP/MAC/Port Schedule CSV exports.</p>
+                </li>
+                <li>
+                  <div class="rm-feature-title">
+                    <span class="rm-tag">02</span>
+                    <strong>Bayed Multi-Section Enclosures, MCC Line-Ups &amp; Marshalling Cabinets</strong>
+                  </div>
+                  <p>Adjacent bayed cabinets with shared horizontal busbars, side-wall pass-through cutouts, and high-density marshalling terminal-strip auto-layout.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="v1-2" class="tut-section" tabindex="-1">
+          <div class="rm-series-head">
+            <span class="eyebrow">Target v1.2</span>
+            <h2>Process Loops &amp; Hazardous Locations (HazLoc)</h2>
+          </div>
+          <div class="rm-list-wrap">
+            <article class="rm-release" aria-labelledby="v1-2-title">
+              <header class="rm-release-head">
+                <div class="rm-release-meta">
+                  <span class="rm-version">Target v1.2</span>
+                  <span class="tut-badge is-planned">Planned</span>
+                </div>
+                <h3 id="v1-2-title">ISA-5.4 instrument loops and HazLoc separation audits</h3>
+              </header>
+              <ul class="rm-features">
+                <li>
+                  <div class="rm-feature-title">
+                    <span class="rm-tag">01</span>
+                    <strong>ISA-5.4 Instrument Loop Sheets &amp; 4-20 mA Loop Budgets</strong>
+                  </div>
+                  <p>End-to-end tracing from field transmitter to junction box to marshalling terminal to PLC AI/AO channels, 24V loop-resistance and compliance-voltage budgets, intrinsic-safety Zener barrier checks, 1-loop-per-page ISA-5.4 Loop Diagram PDF/DXF, and ISA-5.1 Instrument Index CSV exports.</p>
+                </li>
+                <li>
+                  <div class="rm-feature-title">
+                    <span class="rm-tag">02</span>
+                    <strong>Hazardous Locations (HazLoc) for UL 698A / CSA C22.2 No. 213 / Class I Div 2</strong>
+                  </div>
+                  <p>Physical 50 mm IS vs. Non-IS separation checks per UL 698A and CEC Sec. 18, blue IS wire rules, NFPA 496 Type X/Y/Z purge and pressurization interlocks, and C1D2/Zone 2 component-rating audits.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="v1-3" class="tut-section" tabindex="-1">
+          <div class="rm-series-head">
+            <span class="eyebrow">Target v1.3</span>
+            <h2>Pneumatic &amp; Fluid-Power Hybrid Panels</h2>
+          </div>
+          <div class="rm-list-wrap">
+            <article class="rm-release" aria-labelledby="v1-3-title">
+              <header class="rm-release-head">
+                <div class="rm-release-meta">
+                  <span class="rm-version">Target v1.3</span>
+                  <span class="tut-badge is-planned">Planned</span>
+                </div>
+                <h3 id="v1-3-title">Valve islands, electrical interlocks, and bulkhead routing</h3>
+              </header>
+              <ul class="rm-features">
+                <li>
+                  <div class="rm-feature-title">
+                    <span class="rm-tag">01</span>
+                    <strong>Pneumatic Valve-Island Catalog &amp; Electrical Interlock Checks</strong>
+                  </div>
+                  <p>Festo VTUG/CPX, SMC SY/EX600, and Parker multi-pin and IO-Link blocks, PLC DO/DI-to-solenoid and reed-switch cross-referencing, 24VDC vs. 120VAC coil voltage ERC, and ISO 13849-1 Cat 3 safe-exhaust air-dump interlock checks.</p>
+                </li>
+                <li>
+                  <div class="rm-feature-title">
+                    <span class="rm-tag">02</span>
+                    <strong>3D Pneumatic Bulkheads &amp; Unified Manifold Schedule</strong>
+                  </div>
+                  <p>3D enclosure pneumatic bulkhead cutouts, tubing keep-out clearance checks, and unified Electrical + Pneumatic Manifold Schedule PDF/DXF exports.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="v1-4" class="tut-section" tabindex="-1">
+          <div class="rm-series-head">
+            <span class="eyebrow">Target v1.4</span>
+            <h2>HVAC / BMS DDC Panels &amp; Extended Legacy Importers</h2>
+          </div>
+          <div class="rm-list-wrap">
+            <article class="rm-release" aria-labelledby="v1-4-title">
+              <header class="rm-release-head">
+                <div class="rm-release-meta">
+                  <span class="rm-version">Target v1.4</span>
+                  <span class="tut-badge is-planned">Planned</span>
+                </div>
+                <h3 id="v1-4-title">Building-automation DDC panels and broader ECAD migration</h3>
+              </header>
+              <ul class="rm-features">
+                <li>
+                  <div class="rm-feature-title">
+                    <span class="rm-tag">01</span>
+                    <strong>HVAC / BMS DDC Panels</strong>
+                  </div>
+                  <p>NEC 725 / UL 508A 100 VA Class 2 transformer VA sizing, universal input (0-10V, 10k Ohm NTC, dry-contact) checks, BACnet/IP and MS-TP Point List CSV/EDE round-trip, and a Belimo/RIB/DDC starter catalog.</p>
+                </li>
+                <li>
+                  <div class="rm-feature-title">
+                    <span class="rm-tag">02</span>
+                    <strong>Remaining 4 Legacy ECAD Importers</strong>
+                  </div>
+                  <p>Importers for Capital X Panel Designer, SEE Electrical, WSCAD ELECTRIX, and Zuken E3.series, building on v1.0's AutoCAD Electrical, EPLAN Electric P8, SOLIDWORKS Electrical, and SkyCAD importers.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <div class="rm-cta">
+          <div>
+            <strong>Have a shop workflow we should prioritize?</strong>
+            <p>Try the current release on a real cabinet or send feedback to <a href="mailto:contact@klemcad.com">contact@klemcad.com</a> to help shape the post-1.0 order.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/download/thank-you.html">Download Desktop</a>
+            <a class="btn btn-secondary" href="/changelog.html">See What's Shipped</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/download/thank-you.html">Download</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/roadmap.html" aria-current="page">Roadmap</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:contact@klemcad.com">contact@klemcad.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>&copy; 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p class="footer-origin">Made with love in Canada.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
