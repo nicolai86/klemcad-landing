@@ -46,6 +46,10 @@
   let evalTimer = 0;
   let toastTimer = 0;
   let isFirstEval = true;
+  let editGen = 0;
+  let evalGen = 0;
+  let lastLineCount = 0;
+  let isApplyingFix = false;
 
   const schRenderer = window.KlemSchematicRenderer.create(
     document.getElementById("schematic-canvas"),
@@ -66,30 +70,163 @@
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2800);
   }
 
+  function lineColToUtf16Offset(text, line, col) {
+    const targetLine = Number(line);
+    const targetCol = Number(col);
+    if (!Number.isInteger(targetLine) || !Number.isInteger(targetCol) || targetLine < 1 || targetCol < 1) {
+      return -1;
+    }
+    let idx = 0;
+    let curLine = 1;
+    while (curLine < targetLine) {
+      const nl = text.indexOf("\n", idx);
+      if (nl === -1) return -1;
+      idx = nl + 1;
+      curLine++;
+    }
+    let curCol = 1;
+    while (curCol < targetCol) {
+      if (idx >= text.length || text.charCodeAt(idx) === 10) return -1;
+      const cp = text.codePointAt(idx);
+      idx += cp > 0xFFFF ? 2 : 1;
+      curCol++;
+    }
+    return idx;
+  }
+
   function updateLineNumbers() {
-    const count = editor.value.split("\n").length;
-    const nums = [];
-    for (let i = 1; i <= count; i++) nums.push(String(i));
-    gutter.textContent = nums.join("\n");
+    let count = 1;
+    const val = editor.value;
+    for (let i = 0; i < val.length; i++) {
+      if (val.charCodeAt(i) === 10) count++;
+    }
+    if (count !== lastLineCount) {
+      if (count > lastLineCount) {
+        const frag = document.createDocumentFragment();
+        for (let i = lastLineCount + 1; i <= count; i++) {
+          const row = document.createElement("div");
+          row.className = "gutter-line";
+          row.dataset.line = String(i);
+          const dot = document.createElement("span");
+          dot.className = "gutter-dot";
+          const num = document.createElement("span");
+          num.className = "gutter-num";
+          num.textContent = String(i);
+          row.append(dot, num);
+          frag.appendChild(row);
+        }
+        gutter.appendChild(frag);
+      } else {
+        while (gutter.childElementCount > count) {
+          gutter.removeChild(gutter.lastElementChild);
+        }
+      }
+      lastLineCount = count;
+    }
     gutter.scrollTop = editor.scrollTop;
   }
 
-  function jumpToLineCol(line, col) {
-    const lines = editor.value.split("\n");
-    const targetLine = Math.max(1, Math.min(lines.length, Number(line) || 1));
-    const targetCol = Math.max(1, Number(col) || 1);
-    let offset = 0;
-    for (let i = 0; i < targetLine - 1; i++) {
-      offset += lines[i].length + 1;
+  function updateGutterDiagnostics(diags) {
+    const rows = gutter.children;
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      if (row.classList.contains("has-err") || row.classList.contains("has-warn")) {
+        row.classList.remove("has-err", "has-warn");
+        row.removeAttribute("title");
+      }
     }
-    const start = Math.min(editor.value.length, offset + targetCol - 1);
-    const end = Math.min(editor.value.length, offset + lines[targetLine - 1].length);
+    if (!Array.isArray(diags) || diags.length === 0) return;
+
+    const byLine = new Map();
+    for (const d of diags) {
+      const line = Number(d && d.line);
+      if (!Number.isInteger(line) || line < 1 || line > rows.length) continue;
+      const isErr = d.severity === "error";
+      const msg = ((d.code ? d.code + " " : "") + (d.title || "") + (d.detail ? ": " + d.detail : "")).trim();
+      const prev = byLine.get(line);
+      if (!prev || (isErr && !prev.isErr)) {
+        byLine.set(line, { isErr, title: msg });
+      }
+    }
+
+    for (const [line, info] of byLine.entries()) {
+      const row = rows[line - 1];
+      if (!row) continue;
+      row.classList.add(info.isErr ? "has-err" : "has-warn");
+      if (info.title) row.title = info.title;
+    }
+  }
+
+  function jumpToLineCol(line, col) {
+    const text = editor.value;
+    const lines = text.split("\n");
+    const targetLine = Math.max(1, Math.min(lines.length, Number(line) || 1));
+    const lineStart = lineColToUtf16Offset(text, targetLine, 1);
+    if (lineStart < 0) return;
+    const lineEnd = lineStart + lines[targetLine - 1].length;
+    const targetCol = Math.max(1, Number(col) || 1);
+    const computedStart = lineColToUtf16Offset(text, targetLine, targetCol);
+    const start = computedStart >= 0 ? Math.min(lineEnd, computedStart) : lineEnd;
     selectTab("tab-code", false);
     editor.focus();
-    editor.setSelectionRange(start, Math.max(start, end));
-    const lh = parseFloat(getComputedStyle(editor).lineHeight) || 18.2;
+    editor.setSelectionRange(start, Math.max(start, lineEnd));
+    const lh = parseFloat(getComputedStyle(editor).lineHeight) || 18;
     editor.scrollTop = Math.max(0, (targetLine - 4) * lh);
     gutter.scrollTop = editor.scrollTop;
+  }
+
+  function applyQuickFix(fix) {
+    if (!fix || typeof fix.replacement !== "string") return;
+    if (editGen !== evalGen) {
+      clearTimeout(evalTimer);
+      runEval();
+      showToast("Diagnostics refreshed \u2014 click Fix again");
+      return;
+    }
+    const text = editor.value;
+    const start = lineColToUtf16Offset(text, fix.line, fix.col);
+    const end = lineColToUtf16Offset(text, fix.end_line, fix.end_col);
+    if (start < 0 || end < start || end > text.length) {
+      clearTimeout(evalTimer);
+      runEval();
+      showToast("Diagnostics refreshed \u2014 click Fix again");
+      return;
+    }
+    const expected = text.slice(0, start) + fix.replacement + text.slice(end);
+    selectTab("tab-code", false);
+    editor.focus();
+    isApplyingFix = true;
+    try {
+      editor.setSelectionRange(start, end);
+      let replaced = false;
+      try {
+        replaced = typeof document.execCommand === "function" && document.execCommand("insertText", false, fix.replacement);
+      } catch (_err) {
+        replaced = false;
+      }
+      if (!replaced && editor.value === text) {
+        editor.setRangeText(fix.replacement, start, end, "select");
+      }
+      if (editor.value !== expected) {
+        editor.value = expected;
+      }
+      editor.setSelectionRange(start, start + fix.replacement.length);
+      const lh = parseFloat(getComputedStyle(editor).lineHeight) || 18;
+      const targetLine = Number(fix.line) || 1;
+      const targetTop = Math.max(0, (targetLine - 4) * lh);
+      if (targetTop < editor.scrollTop || targetTop > editor.scrollTop + editor.clientHeight - 2 * lh) {
+        editor.scrollTop = targetTop;
+      }
+      gutter.scrollTop = editor.scrollTop;
+    } finally {
+      isApplyingFix = false;
+    }
+    markActiveSample("");
+    updateLineNumbers();
+    editGen++;
+    clearTimeout(evalTimer);
+    runEval();
+    showToast("Applied fix: " + fix.replacement);
   }
 
   function handleCanvasSelect(hit, source) {
@@ -202,6 +339,8 @@
     const normalizedId = String(id || "").replace(/_/g, "-");
     const s = samples.find((x) => x.id === id || x.id === normalizedId);
     if (!s) return;
+    clearTimeout(evalTimer);
+    editGen++;
     markActiveSample(s.id);
     if (updateUrl !== false) syncSampleUrlParam(s.id);
     editor.value = s.code;
@@ -240,6 +379,9 @@
     selectTab("tab-code", false);
     editor.focus();
     editor.setSelectionRange(newPos, newPos);
+    clearTimeout(evalTimer);
+    editGen++;
+    markActiveSample("");
     updateLineNumbers();
     runEval();
     showToast("Inserted snippet into editor");
@@ -311,8 +453,9 @@
   }
 
   function renderDiagnostics(diags) {
-    while (diagList.firstChild) diagList.removeChild(diagList.firstChild);
     const list = Array.isArray(diags) ? diags : [];
+    updateGutterDiagnostics(list);
+    while (diagList.firstChild) diagList.removeChild(diagList.firstChild);
     diagSummary.textContent = list.length === 0 ? "Checks: All clear" : "Checks (" + list.length + ")";
     if (list.length === 0) {
       const ok = document.createElement("div");
@@ -323,6 +466,9 @@
     }
 
     for (const d of list) {
+      const row = document.createElement("div");
+      row.className = "diag-row";
+
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "diag-item " + (d.severity === "error" ? "is-error" : "is-warning");
@@ -347,11 +493,26 @@
       loc.textContent = "L" + (d.line || 1) + ":" + (d.col || 1);
 
       btn.append(badge, msg, loc);
-      diagList.appendChild(btn);
+      row.appendChild(btn);
+
+      if (d.fix && typeof d.fix.replacement === "string") {
+        const fix = d.fix;
+        const fixLabel = fix.label || ("Fix: " + fix.replacement);
+        const fixBtn = document.createElement("button");
+        fixBtn.type = "button";
+        fixBtn.className = "diag-fix-btn";
+        fixBtn.textContent = fixLabel;
+        fixBtn.setAttribute("aria-label", fixLabel + " at line " + (fix.line || d.line || 1));
+        fixBtn.addEventListener("click", () => applyQuickFix(fix));
+        row.appendChild(fixBtn);
+      }
+
+      diagList.appendChild(row);
     }
   }
 
   function runEval() {
+    evalGen = editGen;
     try {
       const res = window.KlemWasm.evalDsl(editor.value);
       lastResult = res;
@@ -375,7 +536,15 @@
   }
 
   // Editor events
+  gutter.addEventListener("click", (e) => {
+    const row = e.target.closest(".gutter-line");
+    if (!row || !gutter.contains(row)) return;
+    const line = parseInt(row.dataset.line, 10);
+    if (line >= 1) jumpToLineCol(line, 1);
+  });
   editor.addEventListener("input", () => {
+    if (isApplyingFix) return;
+    editGen++;
     markActiveSample("");
     updateLineNumbers();
     scheduleEval();
@@ -396,6 +565,8 @@
       const en = editor.selectionEnd;
       editor.value = editor.value.slice(0, s) + "  " + editor.value.slice(en);
       editor.setSelectionRange(s + 2, s + 2);
+      editGen++;
+      markActiveSample("");
       updateLineNumbers();
       scheduleEval();
     }
