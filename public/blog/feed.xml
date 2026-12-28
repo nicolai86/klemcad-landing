@@ -5,8 +5,18 @@
     <link>https://klemcad.com/blog/</link>
     <description>Control panel engineering notes for independent shops building to CSA C22.2 No. 14/286, UL 508A, NFPA 79, and IEC 60890.</description>
     <language>en-ca</language>
-    <lastBuildDate>Sun, 27 Dec 2026 13:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 13:00:00 +0000</lastBuildDate>
     <atom:link href="https://klemcad.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NFPA 79 vs. CSA C22.2 No. 286 Wire Colors: Avoiding Rework on Cross-Border Builds</title>
+      <link>https://klemcad.com/blog/nfpa-79-vs-csa-c22-2-no-286-wire-colors/</link>
+      <guid isPermaLink="true">https://klemcad.com/blog/nfpa-79-vs-csa-c22-2-no-286-wire-colors/</guid>
+      <author>contact@klemcad.com (Raphael Randschau)</author>
+      <category>CSA &amp; UL 508A</category>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 +0000</pubDate>
+      <description>Practical wire color reference for US and Canadian control panels: hot, neutral, +24VDC, 0V, PE, and foreign interlocks under NFPA 79 and CSA C22.2 No. 286.</description>
+      <enclosure url="https://klemcad.com/images/blog/nfpa-79-vs-csa-wire-colors-explainer.jpg" length="702423" type="image/jpeg"/>
+    </item>
     <item>
       <title>Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists</title>
       <link>https://klemcad.com/blog/tablet-bench-mode-zero-dollar-station/</link>

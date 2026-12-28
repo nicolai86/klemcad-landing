@@ -20,16 +20,16 @@
   <meta property="og:url" content="https://klemcad.com/blog/">
   <meta property="og:title" content="Control Panel Engineering Blog: CSA &amp; UL 508A | KlemCAD">
   <meta property="og:description" content="Plain-spoken notes for panel shops building to CSA C22.2 No. 14/286, UL 508A, NFPA 79, and IEC 60890.">
-  <meta property="og:image" content="https://klemcad.com/images/blog/tablet-bench-mode-explainer.jpg">
+  <meta property="og:image" content="https://klemcad.com/images/blog/nfpa-79-vs-csa-wire-colors-explainer.jpg">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="756">
-  <meta property="og:image:alt" content="Split technical comparison diagram showing a chaotic highlighted paper wire list and hand-measured wire spool on the left versus a clean shop tablet Bench Mode screen on the right displaying gauge/color wire batches, exact millimeter cut lengths, ferrule specs, highlighted cabinet duct path, and live wire checkoffs.">
+  <meta property="og:image:alt" content="Technical blueprint reference chart comparing NFPA 79:2024 (US) on the left (black AC power, red 120VAC control, blue 24VDC control, white with blue stripe 0V DC common, orange foreign voltage, green/yellow PE) and CSA C22.2 No. 286 (Canada) on the right (CEC red/black/blue 3-phase feeder order note, red AC control, blue DC control, white/grey grounded neutral and common rules, yellow/orange foreign voltage warning, green/yellow protective bonding), with a KlemCAD ERC-008 check bar below.">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Control Panel Engineering Blog: CSA &amp; UL 508A | KlemCAD">
   <meta name="twitter:description" content="Practical panel-shop guides on SCCR audits, door clearances, CNC cutouts, and bench wiring.">
-  <meta name="twitter:image" content="https://klemcad.com/images/blog/tablet-bench-mode-explainer.jpg">
-  <meta name="twitter:image:alt" content="Split technical comparison diagram showing a chaotic highlighted paper wire list and hand-measured wire spool on the left versus a clean shop tablet Bench Mode screen on the right displaying gauge/color wire batches, exact millimeter cut lengths, ferrule specs, highlighted cabinet duct path, and live wire checkoffs.">
+  <meta name="twitter:image" content="https://klemcad.com/images/blog/nfpa-79-vs-csa-wire-colors-explainer.jpg">
+  <meta name="twitter:image:alt" content="Technical blueprint reference chart comparing NFPA 79:2024 (US) on the left (black AC power, red 120VAC control, blue 24VDC control, white with blue stripe 0V DC common, orange foreign voltage, green/yellow PE) and CSA C22.2 No. 286 (Canada) on the right (CEC red/black/blue 3-phase feeder order note, red AC control, blue DC control, white/grey grounded neutral and common rules, yellow/orange foreign voltage warning, green/yellow protective bonding), with a KlemCAD ERC-008 check bar below.">
 
   <link rel="stylesheet" href="/styles.css?v=7">
   <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
@@ -69,6 +69,17 @@
         "url": "https://klemcad.com/"
       },
       "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NFPA 79 vs. CSA C22.2 No. 286 Wire Colors: Avoiding Rework on Cross-Border Builds",
+          "url": "https://klemcad.com/blog/nfpa-79-vs-csa-c22-2-no-286-wire-colors/",
+          "datePublished": "2026-12-28",
+          "author": {
+            "@type": "Person",
+            "name": "Raphael Randschau"
+          },
+          "image": "https://klemcad.com/images/blog/nfpa-79-vs-csa-wire-colors-explainer.jpg"
+        },
         {
           "@type": "BlogPosting",
           "headline": "Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists",
@@ -122,24 +133,30 @@
         {
           "@type": "ListItem",
           "position": 1,
+          "url": "https://klemcad.com/blog/nfpa-79-vs-csa-c22-2-no-286-wire-colors/",
+          "name": "NFPA 79 vs. CSA C22.2 No. 286 Wire Colors: Avoiding Rework on Cross-Border Builds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "url": "https://klemcad.com/blog/tablet-bench-mode-zero-dollar-station/",
           "name": "Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists"
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "url": "https://klemcad.com/blog/closed-door-interference-control-panels/",
           "name": "Why Closed-Door Interference Still Ruins Finished Control Panels"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "url": "https://klemcad.com/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/",
           "name": "The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "url": "https://klemcad.com/blog/audit-control-panel-without-switching-ecad/",
           "name": "Audit Your Next Control Panel Without Switching ECAD Software"
         }
@@ -205,7 +222,7 @@
         </p>
 
         <div class="blog-meta-bar">
-          <span class="tut-badge is-live">4 Published Articles</span>
+          <span class="tut-badge is-live">5 Published Articles</span>
           <span class="tut-badge is-std">CSA C22.2 No. 14 &amp; 286</span>
           <span class="tut-badge is-std">UL 508A · NFPA 79 · IEC 60890</span>
           <a class="blog-rss-pill" href="/blog/feed.xml">RSS Feed</a>
@@ -221,10 +238,31 @@
       <div class="container blog-grid-wrap">
         <div class="blog-grid">
           <article class="blog-card">
+            <a class="blog-card-media" href="/blog/nfpa-79-vs-csa-c22-2-no-286-wire-colors/" aria-label="NFPA 79 vs. CSA C22.2 No. 286 Wire Colors: Avoiding Rework on Cross-Border Builds">
+              <picture>
+                  <source type="image/webp" srcset="/images/blog/nfpa-79-vs-csa-wire-colors-explainer.webp">
+                  <img src="/images/blog/nfpa-79-vs-csa-wire-colors-explainer.jpg" alt="Technical blueprint reference chart comparing NFPA 79:2024 (US) on the left (black AC power, red 120VAC control, blue 24VDC control, white with blue stripe 0V DC common, orange foreign voltage, green/yellow PE) and CSA C22.2 No. 286 (Canada) on the right (CEC red/black/blue 3-phase feeder order note, red AC control, blue DC control, white/grey grounded neutral and common rules, yellow/orange foreign voltage warning, green/yellow protective bonding), with a KlemCAD ERC-008 check bar below." width="1344" height="756" loading="eager" decoding="async" fetchpriority="high">
+                </picture>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-top">
+                <time class="blog-date" datetime="2026-12-28">December 28, 2026</time>
+                <span class="tut-badge is-std">CSA &amp; UL 508A</span>
+              </div>
+              <h2><a href="/blog/nfpa-79-vs-csa-c22-2-no-286-wire-colors/">NFPA 79 vs. CSA C22.2 No. 286 Wire Colors: Avoiding Rework on Cross-Border Builds</a></h2>
+              <p>Practical wire color reference for US and Canadian control panels: hot, neutral, +24VDC, 0V, PE, and foreign interlocks under NFPA 79 and CSA C22.2 No. 286.</p>
+              <div class="blog-card-footer">
+                <span>Raphael Randschau · 6 min read</span>
+                <a class="tut-card-link" href="/blog/nfpa-79-vs-csa-c22-2-no-286-wire-colors/">Read article &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card">
             <a class="blog-card-media" href="/blog/tablet-bench-mode-zero-dollar-station/" aria-label="Tablet Bench Mode for $0 per Station: Ditching Highlighted Paper Wire Lists">
               <picture>
                   <source type="image/webp" srcset="/images/blog/tablet-bench-mode-explainer.webp">
-                  <img src="/images/blog/tablet-bench-mode-explainer.jpg" alt="Split technical comparison diagram showing a chaotic highlighted paper wire list and hand-measured wire spool on the left versus a clean shop tablet Bench Mode screen on the right displaying gauge/color wire batches, exact millimeter cut lengths, ferrule specs, highlighted cabinet duct path, and live wire checkoffs." width="1344" height="756" loading="eager" decoding="async" fetchpriority="high">
+                  <img src="/images/blog/tablet-bench-mode-explainer.jpg" alt="Split technical comparison diagram showing a chaotic highlighted paper wire list and hand-measured wire spool on the left versus a clean shop tablet Bench Mode screen on the right displaying gauge/color wire batches, exact millimeter cut lengths, ferrule specs, highlighted cabinet duct path, and live wire checkoffs." width="1344" height="756" loading="lazy" decoding="async">
                 </picture>
             </a>
             <div class="blog-card-body">
