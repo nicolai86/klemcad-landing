@@ -15,9 +15,9 @@
     published_at: '2026-12-28',
     prerelease: true,
     assets: [
-      { name: 'KlemCAD-macOS-v1.0.0-rc.1.dmg', os: 'macos', arch: 'arm64', size: 39174270 },
-      { name: 'KlemCAD-Windows-v1.0.0-rc.1.zip', os: 'windows', arch: 'x64', size: 36914507 },
-      { name: 'KlemCAD-Linux-v1.0.0-rc.1.zip', os: 'linux', arch: 'x64', size: 37634486 },
+      { name: 'KlemCAD-macOS-v1.0.0-rc.1.dmg', os: 'macos', arch: 'arm64', size: 39181093 },
+      { name: 'KlemCAD-Windows-v1.0.0-rc.1.zip', os: 'windows', arch: 'x64', size: 36924296 },
+      { name: 'KlemCAD-Linux-v1.0.0-rc.1.zip', os: 'linux', arch: 'x64', size: 37644173 },
       { name: 'SHA256SUMS.txt', os: 'checksums', size: 290 },
     ],
   };
