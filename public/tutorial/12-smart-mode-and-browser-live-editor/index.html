@@ -52,7 +52,7 @@
         "step": [
           { "@type": "HowToStep", "name": "Review Smart Mode proposals", "text": "Open Smart Mode from the bottom-right status bar to inspect targeted fixes for ferrules, ePTFE breather-drains, 24V breakers, high-speed PLC inputs, and connector pinouts." },
           { "@type": "HowToStep", "name": "Apply fixes and export Torque Schedule CSV", "text": "Click Apply Fix on any proposal (each runs as one undoable step) and click Torque Schedule CSV to hand exact Nm and in-lb values to the wireman." },
-          { "@type": "HowToStep", "name": "Open the free browser Live Editor", "text": "Visit /live-editor/ to edit the 4-axis CNC plasma sample cabinet directly in your browser via WebAssembly, then download Schematic PNG, Assembly Bench HTML, or 3D Cabinet STEP." }
+          { "@type": "HowToStep", "name": "Open the free browser Live Editor", "text": "Visit /live-editor/ to edit the 4-axis CNC plasma sample cabinet directly in your browser via WebAssembly with named pin labels and real-time fuzzy syntax lint, then download Schematic SVG, Assembly Bench HTML, or 3D Cabinet STEP." }
         ]
       }
     ]
@@ -134,7 +134,7 @@
           <li><a href="#next-steps">4. Choose your tier</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 12 live lessons</div>
+        <div class="tut-sidebar-title">All 16 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -148,6 +148,10 @@
           <li><a href="/tutorial/10-revisions-harnesses-shop-exports/">10. Revisions &amp; Harnesses</a></li>
           <li><a href="/tutorial/11-pro-physics-emi-thermal-autolayout/">11. Pro Physics &amp; Thermal</a></li>
           <li><a href="/tutorial/12-smart-mode-and-browser-live-editor/" aria-current="page">12. Smart Mode &amp; Live Editor</a></li>
+          <li><a href="/tutorial/13-dxf-dwg-and-legacy-ecad-import/">13. DXF/DWG &amp; Legacy Import</a></li>
+          <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
+          <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
+          <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
         </ul>
       </aside>
 
@@ -213,18 +217,18 @@
               </div>
             </div>
             <figcaption>
-              <strong>Zero install, real checks, real exports:</strong> The default 4-axis CNC plasma cabinet loads with <code>24 parts</code>, <code>0 errors</code>, <code>136 W</code> heat load, <code>SCCR 5 kA</code>, and <code>Duct 14%</code>. Switch between 3D Cabinet and 2D Backplate views right inside the pane.
+              <strong>Zero install, real checks, real exports:</strong> The default 4-axis CNC plasma cabinet loads with <code>31 parts</code>, <code>0 errors</code>, <code>145 W</code> heat load, <code>SCCR 5 kA</code>, and <code>Duct 17%</code>. Switch between 3D Cabinet and 2D Backplate views right inside the pane.
             </figcaption>
           </figure>
 
           <ol class="tut-steps">
             <li>
-              <strong>Edit panel text and watch checks update live</strong>
-              <p>Pick a sample panel in the bottom-left corner (<strong>4-Axis CNC Plasma Cabinet</strong>, <strong>480V 3-Phase VFD Starter</strong>, or <strong>24VDC Safety Relay Box</strong>). Tweak enclosure dimensions, rail positions, or wire labels and see the 2D schematic and 3D cabinet redraw immediately.</p>
+              <strong>Edit panel text with named pin labels and real-time lint</strong>
+              <p>Pick a sample panel in the bottom-left corner (<strong>4-Axis CNC Plasma Cabinet</strong>, <strong>480V 3-Phase VFD Starter</strong>, or <strong>24VDC Safety Relay Box</strong>). Reference real named pin labels (such as <code>ARC_OK_P</code> and <code>ENABLE</code>) alongside pin numbers while real-time <strong>&quot;did you mean&quot;</strong> fuzzy syntax and semantic lint highlights typos with line-gutter error/warning dots and <strong>1-click Quick Fix</strong> buttons.</p>
             </li>
             <li>
               <strong>Download ready-to-use files with no account</strong>
-              <p>Click <strong>Share</strong> for a self-contained link, <strong>Download Schematic</strong> for a crisp PNG, <strong>Download Assembly Bench</strong> for an offline single-file HTML checklist on your tablet, or <strong>Download Cabinet</strong> for a 3D STEP assembly.</p>
+              <p>Click <strong>Share</strong> for a self-contained link, <strong>Download Schematic</strong> for a crisp vector SVG schematic, <strong>Download Assembly Bench</strong> for an offline single-file HTML checklist on your tablet, or <strong>Download Cabinet</strong> for a 3D STEP assembly.</p>
             </li>
           </ol>
         </section>
@@ -234,8 +238,8 @@
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Straightforward pricing in USD</span>
             <ul>
-              <li><strong>Browser Live Editor (Free):</strong> Single-cabinet text editor right in the browser with 2D schematic, 3D cabinet, PNG, offline Bench HTML, and STEP export.</li>
-              <li><strong>Maker ($49 USD Founding Launch, reg. $99 at v1.0):</strong> Desktop app for 1 sheet and up to 29 components, including ductless looms, hinge flex, ferrule checks, and torque schedules.</li>
+              <li><strong>Browser Live Editor (Free):</strong> Single-cabinet text editor right in the browser with 2D schematic, 3D cabinet, vector SVG, offline Bench HTML, and STEP export.</li>
+              <li><strong>Maker ($49 USD Founding Launch, reg. $99 at v1.0):</strong> Desktop app for 1 sheet and up to 60 components, including ductless looms, hinge flex, ferrule checks, and torque schedules.</li>
               <li><strong>Pro Shop ($399 USD Founding Launch, reg. $499 at v1.0):</strong> Unlimited sheets and parts plus Auto-Place, 2,445 catalog SKUs, Circuit Macros, Part Swaps, PLC Sync, Rear Routing, Revisions, Harnesses, CNC machine exports, and Pro Physics.</li>
             </ul>
           </div>
@@ -247,9 +251,9 @@
             <span>Previous Lesson</span>
             <strong>&larr; 11. Pro Physics &amp; Thermal</strong>
           </a>
-          <a class="is-next" href="/tutorial/">
-            <span>Completed All 12 Lessons</span>
-            <strong>Back to Tutorial Hub &rarr;</strong>
+          <a class="is-next" href="/tutorial/13-dxf-dwg-and-legacy-ecad-import/">
+            <span>Next Lesson</span>
+            <strong>13. DXF/DWG &amp; Legacy Import &rarr;</strong>
           </a>
         </nav>
       </article>

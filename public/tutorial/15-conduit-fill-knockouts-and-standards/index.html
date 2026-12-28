@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+
+  <title>Lesson 15: Field Conduit Fill, Knockouts &amp; Regional Standards | KlemCAD</title>
+  <meta name="description" content="Calculate NEC Chapter 9 and CEC Table 8-9 field conduit fill, 3-conductor bend jam ratios, watertight hub knockouts, and switch live across NFPA 79, CSA C22.2 No. 286, and IEC 60204-1 / DIN VDE 0113-1 wire colors in EN, FR, DE, or ES.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://klemcad.com/tutorial/15-conduit-fill-knockouts-and-standards/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:site_name" content="KlemCAD">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://klemcad.com/tutorial/15-conduit-fill-knockouts-and-standards/">
+  <meta property="og:title" content="Lesson 15: Field Conduit Fill, Knockouts &amp; Regional Standards | KlemCAD">
+  <meta property="og:description" content="Size EMT, RMC, IMC, LFMC, and PVC conduits (1/2 to 4 inch) with jam-ratio and EMI checks, sync wall knockouts to 2D/3D DXFs, and toggle USA, Canada, and EU wire color standards live.">
+  <meta property="og:image" content="https://klemcad.com/images/tutorial-15-conduit-fill.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="KlemCAD Field Conduit Fill and Wall Knockouts modal showing EMT, LFMC, and RMC conduit runs with fill percentages, nipple 60 percent limit, and matched knockout punches">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lesson 15: Field Conduit Fill, Knockouts &amp; Regional Standards | KlemCAD">
+  <meta name="twitter:description" content="Verify NEC/CEC field conduit fill, bend jam ratios, watertight hub clearances, and regional NFPA 79 / CSA / IEC 60204-1 wire colors across EN, FR, DE, and ES.">
+  <meta name="twitter:image" content="https://klemcad.com/images/tutorial-15-conduit-fill.png">
+  <meta name="twitter:image:alt" content="KlemCAD Field Conduit Fill and Wall Knockouts modal showing EMT, LFMC, and RMC conduit runs with fill percentages, nipple 60 percent limit, and matched knockout punches">
+
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <script src="/site.js?v=3" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KlemCAD", "item": "https://klemcad.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://klemcad.com/tutorial/" },
+          { "@type": "ListItem", "position": 3, "name": "Lesson 15: Field Conduit Fill, Knockouts & Regional Standards", "item": "https://klemcad.com/tutorial/15-conduit-fill-knockouts-and-standards/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Size Field Conduits, Sync Wall Knockouts, and Switch Regional Wire Color Standards",
+        "description": "Compute NEC Chapter 9 / CEC Table 8-9 conduit fill and jam ratios, push matched knockout punches to 2D/3D DXF surfaces, and switch between USA, Canada, and EU wire color rules and interface languages.",
+        "step": [
+          { "@type": "HowToStep", "name": "Configure field conduit runs and verify fill limits", "text": "Open Field Conduit Fill & Wall Knockouts on conduit_panel.ecad to inspect EMT, RMC, IMC, LFMC, and PVC runs from 1/2 to 4 inches against 53/31/40/60 percent fill limits, 3-conductor bend jam ratio, and EMI separation." },
+          { "@type": "HowToStep", "name": "Sync wall knockouts and export conduit schedules", "text": "Click Sync Wall Knockouts to place watertight-hub-cleared punches onto the 2D/3D cabinet walls and DXF output, then click Export Conduit CSV (or PDF package) for the field electrician." },
+          { "@type": "HowToStep", "name": "Switch regional wire colors and UI language", "text": "Select USA (NFPA 79), Canada (CSA C22.2 No. 286), or EU (IEC 60204-1 / DIN VDE 0113-1 §13.2) color presets alongside the live EN, FR, DE, or ES header switcher." }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="KlemCAD home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">
+          <rect fill="#0e1116" width="64" height="64" rx="14"/>
+          <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+          <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+          <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+          <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+        </svg>
+        <span>Klem<span class="logo-cad">CAD</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/#pillars">Why KlemCAD</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#previews">Previews</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/tutorial/" aria-current="page" class="target-current">Tutorials</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a class="nav-cta" href="/download/thank-you.html">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="tut-breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li aria-current="page">Lesson 15</li>
+          </ol>
+        </nav>
+
+        <span class="eyebrow">Track D · Lesson 15 · 7 min</span>
+        <h1>Field Conduit Fill, Knockouts &amp; Regional Standards.</h1>
+        <p class="lead">
+          Size every incoming feeder conduit, LFMC motor whip, and short chase nipple before punching a hole in the cabinet wall. Then toggle wire color rules across USA (NFPA 79), Canada (CSA C22.2 No. 286), and Europe (IEC 60204-1 / DIN VDE 0113-1) alongside live <strong>EN | FR | DE | ES</strong> UI and PDF translation.
+        </p>
+
+        <div class="tut-meta-row">
+          <span class="tut-badge is-live">Live in v1.0</span>
+          <span class="tut-badge is-std">NEC Ch. 9 / CEC T8-9</span>
+          <span class="tut-badge is-std">NFPA 79 · CSA · IEC 60204-1</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container tut-layout">
+      <aside class="tut-sidebar" aria-label="Lesson navigation">
+        <div class="tut-sidebar-title">On this page</div>
+        <ul class="tut-toc-list">
+          <li><a href="#conduit-fill">1. Field conduit fill &amp; jam ratio</a></li>
+          <li><a href="#knockout-sync">2. Sync knockouts &amp; schedule</a></li>
+          <li><a href="#regional-colors">3. Regional wire color standards</a></li>
+          <li><a href="#multilingual">4. EN / FR / DE / ES output</a></li>
+        </ul>
+
+        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <ul class="tut-lesson-nav">
+          <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
+          <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
+          <li><a href="/tutorial/03-3d-routing-and-wire-sizing/">03. 3D Routing &amp; Wire Sizing</a></li>
+          <li><a href="/tutorial/04-terminals-and-bench-mode/">04. Terminals &amp; Bench Mode</a></li>
+          <li><a href="/tutorial/05-multi-cabinet-emi-routing/">05. Multi-Cabinet EMI</a></li>
+          <li><a href="/tutorial/06-multi-sheet-schematics/">06. Multi-Sheet Schematics</a></li>
+          <li><a href="/tutorial/07-pdf-packages-and-safety-gate/">07. PDF Packages &amp; Gate</a></li>
+          <li><a href="/tutorial/08-macros-part-swaps-plc-sync/">08. Macros, Swaps &amp; PLC Sync</a></li>
+          <li><a href="/tutorial/09-rear-routing-looms-bulkheads/">09. Rear Routing &amp; Looms</a></li>
+          <li><a href="/tutorial/10-revisions-harnesses-shop-exports/">10. Revisions &amp; Harnesses</a></li>
+          <li><a href="/tutorial/11-pro-physics-emi-thermal-autolayout/">11. Pro Physics &amp; Thermal</a></li>
+          <li><a href="/tutorial/12-smart-mode-and-browser-live-editor/">12. Smart Mode &amp; Live Editor</a></li>
+          <li><a href="/tutorial/13-dxf-dwg-and-legacy-ecad-import/">13. DXF/DWG &amp; Legacy Import</a></li>
+          <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
+          <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/" aria-current="page">15. Conduit Fill &amp; Standards</a></li>
+          <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+        </ul>
+      </aside>
+
+      <article class="tut-article">
+        <div class="tut-outcome">
+          <strong>What you walk away with</strong>
+          <p>Verified field conduit trade sizes with matched wall knockouts synced to 2D/3D and DXF outputs, a field pull schedule CSV/PDF, and wire color compliance checked for North America or Europe in four interface languages.</p>
+        </div>
+
+        <section id="conduit-fill" class="tut-section" tabindex="-1">
+          <h2>1. Check NEC Chapter 9 / CEC Table 8-9 fill &amp; bend jam ratio</h2>
+          <p>
+            Open <code>conduit_panel.ecad</code> and launch <strong>Field Conduit Fill &amp; Wall Knockouts</strong>. KlemCAD calculates real cross-sectional area across discrete wires and jacketed cables inside <strong>EMT, RMC, IMC, LFMC, and PVC</strong> runs from <strong>1/2&quot; to 4&quot;</strong> (M16 to M103).
+          </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Field Conduit Fill &amp; Wall Knockouts (conduit_panel.ecad)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial-15-conduit-fill.png" target="_blank" rel="noopener" aria-label="Open full-size Field Conduit Fill and Wall Knockouts modal screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial-15-conduit-fill.webp">
+                    <img src="/images/tutorial-15-conduit-fill.png" alt="KlemCAD Field Conduit Fill and Wall Knockouts modal on ConduitPanel-480V-v094 showing 4 passing runs: CON-CTRL EMT 1/2 at 22.54/53.00%, CON-FEED EMT 1 at 12.45/40.00%, CON-MTR1 LFMC 3/4 at 14.76/40.00%, and CON-NIP1 RMC 1/2 nipple at 14.92/60.00% with Sync Wall Knockouts and Export Conduit CSV buttons" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Every code rule visible on one row:</strong> KlemCAD automatically applies <code>53%</code> (1 conductor), <code>31%</code> (2 conductors), <code>40%</code> (3+ conductors), and <code>60%</code> (short chase nipple, like <code>CON-NIP1</code>), warns on 3-conductor bend jam ratio, and flags mixed power/analog EMI inside a shared conduit. Always verify final trade sizes and Greenlee knockout punches against your adopted code edition.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="knockout-sync" class="tut-section" tabindex="-1">
+          <h2>2. Sync watertight hub knockouts straight to 2D, 3D &amp; DXF</h2>
+          <ol class="tut-steps">
+            <li>
+              <strong>Right-size oversized runs in one click</strong>
+              <p>If a feeder or motor whip has room to step down cleanly (for instance, <code>CON-FEED</code> showing <strong>Apply 1/2&quot; (M16)</strong>), click the recommended chip to resize while keeping matched hub clearance.</p>
+            </li>
+            <li>
+              <strong>Sync wall knockouts with obstacle avoidance</strong>
+              <p>Click <strong>Sync Wall Knockouts</strong> to write every matched bore (such as <code>22.5 mm</code>, <code>28.3 mm</code>, or <code>34.6 mm</code>) onto the enclosure's bottom, left, right, or top wall with watertight hub spacing respected across the 2D layout, 3D cabinet, and 1:1 Cutout DXF.</p>
+            </li>
+            <li>
+              <strong>Export Conduit Schedule CSV &amp; PDF</strong>
+              <p>Click <strong>Export Conduit CSV</strong> (or include the schedule in your multi-page PDF workbook) so the installing electrician sees every trade size, entry wall, conductor count, and fill percentage on site.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="regional-colors" class="tut-section" tabindex="-1">
+          <h2>3. Switch wire color standards across USA, Canada &amp; EU</h2>
+          <p>
+            Exporting North American panels to Europe or building dual-market machinery? Switch your project's active wire color rules in seconds without redrawing a wire or rebuilding your parts list.
+          </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>German UI (DE) with IEC 60204-1 / DIN VDE 0113-1 Wire Colors</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial-15-eu-standards-de.png" target="_blank" rel="noopener" aria-label="Open full-size German UI with IEC 60204-1 wire color preset screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial-15-eu-standards-de.webp">
+                    <img src="/images/tutorial-15-eu-standards-de.png" alt="KlemCAD interface switched to German (DE) showing 2D-SCHALTPLAN, 3D-SCHALTSCHRANK, the Klemmen inspector tab with IEC 60204-1 / DIN VDE 0113-1 (EU) selected and Anwenden button, TB_CTRL jumper rows, and Adernorm timeline confirmation" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>One switch, real regional rule checks:</strong> Switching the <code>Klemmen</code> inspector dropdown to <code>IEC 60204-1 / DIN VDE 0113-1 (EU)</code> updates wire-color validation immediately (note <code>Adernorm: IEC 60204-1 / DIN VDE 0113-1 (EU)</code> on the timeline bar) while keeping your underlying schematic, 3D cabinet, and <code>TB_CTRL</code> terminal wiring untouched.
+            </figcaption>
+          </figure>
+
+          <div class="tut-callout is-check">
+            <span class="tut-callout-title">Built-in regional wire color presets</span>
+            <ul>
+              <li><strong>USA (NFPA 79):</strong> Black AC power/line, red AC control, blue DC control, white/gray neutral, green or green/yellow PE.</li>
+              <li><strong>Canada (CSA C22.2 No. 286):</strong> Matches Canadian industrial control panel conventions including red/blue/black assignments and grounded conductors.</li>
+              <li><strong>EU (IEC 60204-1 / DIN VDE 0113-1 §13.2):</strong> Black AC/DC power, red AC control, dark blue DC control, light blue neutral, orange excepted/external circuits, green/yellow PE.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="multilingual" class="tut-section" tabindex="-1">
+          <h2>4. Live EN | FR | DE | ES interface &amp; translated PDFs</h2>
+          <p>
+            Use the <strong>EN | FR | DE | ES</strong> switcher in the top header bar anytime to flip menus, diagnostics, terminal headers, and dialogs between English, French, German, and Spanish. When you export a Drawing Package PDF, pick the language matching your customer or AHJ while keeping identical checksums across every translated edition.
+          </p>
+        </section>
+
+        <nav class="tut-pager" aria-label="Lesson pagination">
+          <a href="/tutorial/14-shop-handover-lamacoids-spe1000/">
+            <span>Previous Lesson</span>
+            <strong>&larr; 14. Shop Handover &amp; SPE-1000</strong>
+          </a>
+          <a class="is-next" href="/tutorial/16-fat-commissioning-and-modbus-bench/">
+            <span>Next Lesson</span>
+            <strong>16. FAT Deck &amp; Live Modbus &rarr;</strong>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo" href="/" aria-label="KlemCAD home">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+              <rect fill="#0e1116" width="64" height="64" rx="14"/>
+              <rect x="7" y="27" width="50" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect fill="#f5a524" x="18" y="12" width="8" height="40" rx="2"/>
+              <path fill="#f5a524" d="M26 30 43 13h9L33 32l20 19h-9L26 34z"/>
+              <circle fill="#eef2f6" cx="22" cy="18" r="2.2"/>
+              <circle fill="#eef2f6" cx="22" cy="46" r="2.2"/>
+            </svg>
+            <span>Klem<span class="logo-cad">CAD</span></span>
+          </a>
+          <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
+            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/download/thank-you.html">Download</a></li>
+            <li><a href="/tutorial/">Tutorials</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/roadmap.html">Roadmap</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/impressum/">Impressum &amp; Legal</a></li>
+            <li><a href="mailto:contact@klemcad.com">contact@klemcad.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 Raphael Randschau (KlemCAD). All rights reserved.</p>
+        <p>Regulatory notice: Automated checks assist engineering review and do not replace formal certification. Always verify final compliance against published CSA, UL, NFPA, CEC/NEC, or IEC standards and your local authority having jurisdiction (AHJ).</p>
+        <p class="footer-origin">Made with love in Canada.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
   <title>Lesson 10: Revisions, Harnesses &amp; CNC Exports | KlemCAD</title>
-  <meta name="description" content="Manage shielded cables, freeze revision snapshots with diffs, and export 1:1 nailboards, Komax WPCS wire files, and Rittal Perforex NC programs.">
+  <meta name="description" content="Manage shielded cables, freeze revision snapshots with diffs, and export 1:1 nailboards, Komax WPCS wire files, and ISO 6983 3-axis CNC backplate G-code.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://klemcad.com/tutorial/10-revisions-harnesses-shop-exports/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://klemcad.com/tutorial/10-revisions-harnesses-shop-exports/">
   <meta property="og:title" content="Lesson 10: Revisions, Harnesses &amp; CNC Exports | KlemCAD">
-  <meta property="og:description" content="Group wires into shielded cables, freeze release revisions with readable diffs, and drive Komax wire machines and Rittal Perforex machining centers directly.">
+  <meta property="og:description" content="Group wires into shielded cables, freeze release revisions with readable diffs, and drive Komax wire machines and 3-axis CNC backplate mills directly.">
   <meta property="og:image" content="https://klemcad.com/images/tutorial-10-revisions-harnesses.png">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lesson 10: Revisions, Harnesses &amp; CNC Exports | KlemCAD">
-  <meta name="twitter:description" content="Define shielded harnesses, freeze revision snapshots with clear diffs, and export nailboard DXF, Komax WPCS, and Rittal Perforex NC files.">
+  <meta name="twitter:description" content="Define shielded harnesses, freeze revision snapshots with clear diffs, and export nailboard DXF, Komax WPCS, and ISO 3-Axis CNC G-code files.">
   <meta name="twitter:image" content="https://klemcad.com/images/tutorial-10-revisions-harnesses.png">
   <meta name="twitter:image:alt" content="KlemCAD Revisions and Semantic Diff modal showing REV-B compared to current working state with added shielded cable CBL_SENS_1">
 
@@ -48,11 +48,11 @@
       {
         "@type": "HowTo",
         "name": "Manage Multi-Conductor Cables, Freeze Revisions, and Export Shop Machine Files",
-        "description": "Group individual wires into shielded cables, compare released snapshots against working edits, and export nailboards, Komax WPCS, and Rittal Perforex NC.",
+        "description": "Group individual wires into shielded cables, compare released snapshots against working edits, and export nailboards, Komax WPCS, and ISO 6983 3-axis CNC backplate G-code.",
         "step": [
           { "@type": "HowToStep", "name": "Define shielded cables and harnesses", "text": "Open File then Cables & Harnesses to group wires with outer jacket diameter, minimum bend radius, 360-degree shield clamps, and braided sleeving." },
           { "@type": "HowToStep", "name": "Freeze a revision and compare edits", "text": "Open File then Revisions, freeze a named snapshot like REV-B with author and release notes, then compare any baseline against Current working state." },
-          { "@type": "HowToStep", "name": "Export nailboards and shop machine files", "text": "Export 1:1 Harness Nailboard DXF and PDF, Komax WPCS (.wpcs) wire processing lists, and Rittal Perforex NC (.nc) programs plus translated EN/FR/DE/ES PDFs." }
+          { "@type": "HowToStep", "name": "Export nailboards and shop machine files", "text": "Export 1:1 Harness Nailboard DXF and PDF, Komax WPCS (.wpcs) wire processing lists, and ISO 6983 3-axis CNC backplate G-code (.nc) plus 1:1 Cutout DXF for Rittal Perforex centers and translated EN/FR/DE/ES PDFs." }
         ]
       }
     ]
@@ -113,13 +113,13 @@
         <span class="eyebrow">Track C · Lesson 10 · 7 min</span>
         <h1>Revisions, Harnesses &amp; Shop Automation Exports.</h1>
         <p class="lead">
-          Never lose track of what changed between Rev A and Rev B on the shop floor. Group individual conductors into shielded cables, run readable diffs against frozen snapshots, and send cut lengths straight to Komax, Schleuniger, and Rittal Perforex machines.
+          Never lose track of what changed between Rev A and Rev B on the shop floor. Group individual conductors into shielded cables, run readable diffs against frozen snapshots, and send cut lengths and hole patterns straight to Komax, Schleuniger, and 3-axis CNC backplate machines.
         </p>
 
         <div class="tut-meta-row">
           <span class="tut-badge is-live">Live Now</span>
           <span class="tut-badge is-std">Komax WPCS</span>
-          <span class="tut-badge is-std">Rittal Perforex NC</span>
+          <span class="tut-badge is-std">ISO 3-Axis CNC G-code</span>
         </div>
       </div>
     </section>
@@ -134,7 +134,7 @@
           <li><a href="#checks">4. What KlemCAD checks</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 12 live lessons</div>
+        <div class="tut-sidebar-title">All 16 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -148,6 +148,10 @@
           <li><a href="/tutorial/10-revisions-harnesses-shop-exports/" aria-current="page">10. Revisions &amp; Harnesses</a></li>
           <li><a href="/tutorial/11-pro-physics-emi-thermal-autolayout/">11. Pro Physics &amp; Thermal</a></li>
           <li><a href="/tutorial/12-smart-mode-and-browser-live-editor/">12. Smart Mode &amp; Live Editor</a></li>
+          <li><a href="/tutorial/13-dxf-dwg-and-legacy-ecad-import/">13. DXF/DWG &amp; Legacy Import</a></li>
+          <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
+          <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
+          <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
         </ul>
       </aside>
 
@@ -218,7 +222,7 @@
             <ul>
               <li><strong>Harness Nailboard DXF &amp; PDF:</strong> 1:1 trunk and branch geometry with Ø6 mm nail circles on a dedicated breakout layer so wiremen build repeatable looms off the bench.</li>
               <li><strong>Komax WPCS (<code>.wpcs</code>):</strong> Every routed internal wire exports with exact cut length, strip lengths, and ferrule codes for automated cutting and crimping.</li>
-              <li><strong>Rittal Perforex NC (<code>.nc</code>):</strong> Clean metric <code>G21 G90</code> tool tables (<code>T1..T5</code>), drill cycles (<code>G81</code>), and tool-radius compensated cutouts.</li>
+              <li><strong>ISO 6983 3-Axis CNC Backplate G-Code (<code>.nc</code>):</strong> Under <strong>Machines &amp; PLC</strong>, export safe <code>G54</code>/<code>G43</code>/<code>G98</code> modal cycles, steel drill breakthrough depth, coolant shutoffs, and serpentine hole ordering. For Rittal Perforex machining centers, export the <strong>1:1 Cutout DXF</strong> under <strong>CNC &amp; Labels &rarr; Enclosure CNC Cutouts</strong>.</li>
               <li><strong>Multi-language PDF packages (<code>EN / FR / DE / ES</code>):</strong> Export identical drawings and revision blocks across English, French, German, and Spanish without changing a single wire or part.</li>
             </ul>
           </div>
@@ -236,7 +240,7 @@
               <p>Every translated PDF package prints the exact same snapshot checksum on its cover sheet so an inspector reading the French copy knows it matches the English master file.</p>
             </li>
           </ol>
-          <p class="tut-note">All harness, revision diff, and machine exports (Komax WPCS and Rittal Perforex NC) are included in <a href="https://klemcad.com/#pricing">KlemCAD Pro Shop ($399 USD Founding Launch, reg. $499 at v1.0)</a>.</p>
+          <p class="tut-note">All harness, revision diff, and machine exports (Komax WPCS and ISO 3-Axis CNC G-code) are included in <a href="https://klemcad.com/#pricing">KlemCAD Pro Shop ($399 USD Founding Launch, reg. $499 at v1.0)</a>.</p>
         </section>
 
         <nav class="tut-pager" aria-label="Lesson pagination">

@@ -40,7 +40,7 @@ optimize_png() {
 }
 
 shopt -s nullglob
-for img in public/images/preview-*.png public/images/tutorial/tut-*.png; do
+for img in public/images/preview-*.png public/images/tutorial-*.png public/images/tutorial/tut-*.png; do
   optimize_png "${img}"
 done
 

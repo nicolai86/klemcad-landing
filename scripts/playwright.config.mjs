@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -20,6 +21,27 @@ const workerBin =
   path.resolve(__dirname, '../../bazel-bin/crates/ecad-worker/ecad-worker');
 
 const quoteArg = (val) => JSON.stringify(val);
+
+// Mint an ephemeral test Pro Shop Ed25519 license for dev ecad-web captures so all Pro features are unlocked.
+const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+const spki = publicKey.export({ type: 'spki', format: 'der' });
+const testPubHex = spki.subarray(spki.length - 32).toString('hex');
+const payloadB64 = Buffer.from(
+  JSON.stringify({
+    schema_version: 1,
+    license_id: 'LIC-SCREENSHOT-PRO',
+    holder_name: 'KlemCAD Demo Shop',
+    holder_email: 'demo@klemcad.com',
+    tier: 'pro',
+    issued_at: '2026-01-01',
+    upgrade_until: '2035-12-31',
+  }),
+  'utf8',
+).toString('base64url');
+const sigB64 = crypto
+  .sign(null, Buffer.from(`KLC1.${payloadB64}`, 'utf8'), privateKey)
+  .toString('base64url');
+const testLicenseToken = `KLC1.${payloadB64}.${sigB64}`;
 
 export default defineConfig({
   testDir: __dirname,
@@ -44,5 +66,12 @@ export default defineConfig({
     url: `${baseURL}/health`,
     reuseExistingServer: false,
     timeout: 20_000,
+    env: {
+      ...process.env,
+      KLEMCAD_NO_PERSIST: '1',
+      KLEMCAD_MODBUS_ALLOW_LOOPBACK: '1',
+      KLEMCAD_TEST_PUBLIC_KEY_HEX: testPubHex,
+      KLEMCAD_LICENSE_TOKEN: testLicenseToken,
+    },
   },
 });

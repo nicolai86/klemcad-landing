@@ -48,7 +48,7 @@
       "webp": "public/images/tutorial/tut-01-starter-catalog.webp",
       "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
       "test_name": "4. Tutorial 01: Starter Catalog Library Browser",
-      "fixture": "catalog/starter/* (160 starter SKUs)",
+      "fixture": "catalog/starter/* (2,445 North American SKUs)",
       "route": "/",
       "used_in": [
         "public/tutorial/01-import-bom-and-wire-list/index.html"
@@ -112,6 +112,222 @@
       "route": "/",
       "used_in": [
         "public/tutorial/07-pdf-packages-and-safety-gate/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-08-macros-plc-sync",
+      "png": "public/images/tutorial-08-macros-plc-sync.png",
+      "webp": "public/images/tutorial-08-macros-plc-sync.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "10. Tutorial 08: PLC Tag & Address Sync AutomationML Preview Diff",
+      "fixture": "fixtures/m5-macros-plc/split_plc_16pt.ecad + sample_tia_portal.aml",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/08-macros-part-swaps-plc-sync/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-08-part-swap",
+      "png": "public/images/tutorial-08-part-swap.png",
+      "webp": "public/images/tutorial-08-part-swap.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "11. Tutorial 08: Guided Part Replacement with Pin Reassignment",
+      "fixture": "fixtures/m5b-part-swap/vfd_swap_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/08-macros-part-swaps-plc-sync/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-09-rear-routing-looms",
+      "png": "public/images/tutorial-09-rear-routing-looms.png",
+      "webp": "public/images/tutorial-09-rear-routing-looms.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "12. Tutorial 09: 2D Backplate Grommet Cutouts & 3D Rear Cavity View",
+      "fixture": "fixtures/m6a-rear-routing/hybrid_rear_routed_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/09-rear-routing-looms-bulkheads/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-09-loom-hinge-flex",
+      "png": "public/images/tutorial-09-loom-hinge-flex.png",
+      "webp": "public/images/tutorial-09-loom-hinge-flex.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "13. Tutorial 09: Ductless Tie-Mount Looms & Door-Hinge Flex",
+      "fixture": "fixtures/m8b-loom-flex/ductless_cnc_hinge_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/09-rear-routing-looms-bulkheads/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-10-cables-harnesses",
+      "png": "public/images/tutorial-10-cables-harnesses.png",
+      "webp": "public/images/tutorial-10-cables-harnesses.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "14. Tutorial 10: Cables & Harnesses Manager",
+      "fixture": "fixtures/m6-harness-revisions/panel_rev_a.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/10-revisions-harnesses-shop-exports/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-10-revisions-harnesses",
+      "png": "public/images/tutorial-10-revisions-harnesses.png",
+      "webp": "public/images/tutorial-10-revisions-harnesses.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "15. Tutorial 10: Revisions & Semantic Diff Table",
+      "fixture": "fixtures/m6-harness-revisions/panel_rev_a.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/10-revisions-harnesses-shop-exports/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-11-pro-physics-emi",
+      "png": "public/images/tutorial-11-pro-physics-emi.png",
+      "webp": "public/images/tutorial-11-pro-physics-emi.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "16. Tutorial 11: Pro Physics EMI Crosstalk Analysis",
+      "fixture": "fixtures/m6b-pro-physics/cnc_vfd_thermal_emi_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/11-pro-physics-emi-thermal-autolayout/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-11-pro-physics-autolayout",
+      "png": "public/images/tutorial-11-pro-physics-autolayout.png",
+      "webp": "public/images/tutorial-11-pro-physics-autolayout.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "17. Tutorial 11: Pro Physics Thermal & Fan Sizing Advisor",
+      "fixture": "fixtures/m6b-pro-physics/cnc_vfd_thermal_emi_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/11-pro-physics-emi-thermal-autolayout/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-12-smart-mode",
+      "png": "public/images/tutorial-12-smart-mode.png",
+      "webp": "public/images/tutorial-12-smart-mode.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "18. Tutorial 12: Smart Mode Assistant 1-Click Fixes",
+      "fixture": "fixtures/m8a-smart-mode/pro_smart_multipanel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/12-smart-mode-and-browser-live-editor/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-12-live-editor",
+      "png": "public/images/tutorial-12-live-editor.png",
+      "webp": "public/images/tutorial-12-live-editor.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "19. Tutorial 12: Free Browser Live Editor (4-Axis CNC Plasma + Named Pins)",
+      "fixture": "fixtures/m7-live-editor/cnc_plasma.klem",
+      "route": "/live-editor/",
+      "used_in": [
+        "public/tutorial/12-smart-mode-and-browser-live-editor/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-13-legacy-import",
+      "png": "public/images/tutorial-13-legacy-import.png",
+      "webp": "public/images/tutorial-13-legacy-import.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "20. Tutorial 13: Legacy Electrical CAD Import Preview (AutoCAD Electrical)",
+      "fixture": "fixtures/v1_0_0-legacy-importers/acade/*",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/13-dxf-dwg-and-legacy-ecad-import/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-13-dxf-dwg-import",
+      "png": "public/images/tutorial-13-dxf-dwg-import.png",
+      "webp": "public/images/tutorial-13-dxf-dwg-import.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "21. Tutorial 13: Native Binary DWG & DXF Cutout Import Preview",
+      "fixture": "fixtures/v0_9_3-dwg-dxf/control_panel_r2018.dwg",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/13-dxf-dwg-and-legacy-ecad-import/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-14-export-modal",
+      "png": "public/images/tutorial-14-export-modal.png",
+      "webp": "public/images/tutorial-14-export-modal.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "22. Tutorial 14: Unified Export Modal (Lamacoid, SLD, SPE-1000, QR, CNC)",
+      "fixture": "fixtures/reference-panel/sample.ecad (default RefPanel-480V-VFD-PLC)",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/14-shop-handover-lamacoids-spe1000/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-14-handover-branding",
+      "png": "public/images/tutorial-14-handover-branding.png",
+      "webp": "public/images/tutorial-14-handover-branding.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "23. Tutorial 14: White-Label Branding & Smart Mode Handover Proposals",
+      "fixture": "fixtures/reference-panel/sample.ecad (default RefPanel-480V-VFD-PLC)",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/14-shop-handover-lamacoids-spe1000/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-15-conduit-fill",
+      "png": "public/images/tutorial-15-conduit-fill.png",
+      "webp": "public/images/tutorial-15-conduit-fill.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "24. Tutorial 15: NEC Ch. 9 / CEC Field Conduit Fill & Wall Knockouts",
+      "fixture": "fixtures/v0_9_4-conduit-fill/conduit_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/15-conduit-fill-knockouts-and-standards/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-15-eu-standards-de",
+      "png": "public/images/tutorial-15-eu-standards-de.png",
+      "webp": "public/images/tutorial-15-eu-standards-de.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "25. Tutorial 15: German UI (DE) & IEC 60204-1 Wire Color Standard",
+      "fixture": "fixtures/m3-terminal-strips/multi_level_tb.ecad",
+      "route": "/?lang=de",
+      "used_in": [
+        "public/tutorial/15-conduit-fill-knockouts-and-standards/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-16-fat-deck",
+      "png": "public/images/tutorial-16-fat-deck.png",
+      "webp": "public/images/tutorial-16-fat-deck.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "26. Tutorial 16: Swipeable FAT Commissioning Deck & PE Continuity",
+      "fixture": "fixtures/reference-panel/sample.ecad (default RefPanel-480V-VFD-PLC)",
+      "route": "/bench?mode=fat",
+      "used_in": [
+        "public/tutorial/16-fat-commissioning-and-modbus-bench/index.html"
+      ]
+    },
+    {
+      "id": "tutorial-16-modbus-live",
+      "png": "public/images/tutorial-16-modbus-live.png",
+      "webp": "public/images/tutorial-16-modbus-live.webp",
+      "test_file": "scripts/capture_e2e_screenshots.spec.mjs",
+      "test_name": "27. Tutorial 16: Stage 6 Live Modbus TCP I/O Verification & STO Safety Lock",
+      "fixture": "fixtures/v0_9_2-modbus-fat/brx_modbus_fat_skid.ecad",
+      "route": "/bench?mode=fat",
+      "used_in": [
+        "public/tutorial/16-fat-commissioning-and-modbus-bench/index.html"
       ]
     }
   ]
