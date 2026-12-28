@@ -10,13 +10,15 @@
   // Verified live S3 release fallback used when /releases/latest.json 302-redirects to S3
   // without CORS headers. Still triggers strict same-origin /releases/<tag>/<filename> navigation.
   const FALLBACK_MANIFEST = {
-    tag_name: 'v0.9.0',
-    name: 'KlemCAD v0.9.0',
+    tag_name: 'v0.9.2',
+    name: 'KlemCAD v0.9.2',
+    published_at: '2026-12-28',
     prerelease: false,
     assets: [
-      { name: 'KlemCAD-macOS-v0.9.0.dmg', os: 'macos', arch: 'arm64', size: 36040162 },
-      { name: 'KlemCAD-Windows-v0.9.0.zip', os: 'windows', arch: 'x64', size: 34120143 },
-      { name: 'KlemCAD-Linux-v0.9.0.zip', os: 'linux', arch: 'x64', size: 34731281 },
+      { name: 'KlemCAD-macOS-v0.9.2.dmg', os: 'macos', arch: 'arm64', size: 37344851 },
+      { name: 'KlemCAD-Windows-v0.9.2.zip', os: 'windows', arch: 'x64', size: 35295399 },
+      { name: 'KlemCAD-Linux-v0.9.2.zip', os: 'linux', arch: 'x64', size: 35960106 },
+      { name: 'SHA256SUMS.txt', os: 'checksums', size: 275 },
     ],
   };
 
@@ -39,7 +41,7 @@
       stepsHeading: 'Install on Windows in 3 steps',
       steps: [
         ['Right-click the downloaded ', '.zip', ' archive and select Extract All.'],
-        ['Open the extracted folder and double-click ', 'klemcad.exe', '.'],
+        ['Open the extracted folder and double-click ', 'KlemCAD.exe', '.'],
         ['Work locally in your browser tab. Close the KlemCAD launcher when done to stop all background helpers cleanly.'],
       ],
     },

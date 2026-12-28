@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
-  <title>Changelog: v0.2.0 to v0.9.0 Release History | KlemCAD</title>
-  <meta name="description" content="Six months of public KlemCAD updates from v0.2.0 to the v0.9.0 release candidate: CSA C22.2 No. 14/286 and UL 508A checks, 2D/3D cabinet layout, CNC DXF exports, terminal strips, multi-sheet schematics, PLC sync, and shop-floor fixes.">
+  <title>Changelog: v0.2.0 to v0.9.2 Release History | KlemCAD</title>
+  <meta name="description" content="Public KlemCAD updates from v0.2.0 to v0.9.2: CSA/UL 508A checks, live Modbus TCP FAT loop-check, PLC hardware bridges, 2D/3D layout, and CNC DXF exports.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/changelog.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -227,13 +227,13 @@
         <span class="eyebrow">Release History</span>
         <h1>Six months of KlemCAD updates, bench fix by bench fix.</h1>
         <p class="lead">
-          Every feature, standard check, export format, and real-world shop fix shipped from v0.2.0 through the v0.9.0 release candidate for v1.0.
+          Every feature, standard check, export format, and real-world shop fix shipped from v0.2.0 through the v0.9.2 release candidate for v1.0.
         </p>
 
         <div class="tut-meta-row">
-          <span class="tut-badge is-live">Latest: v0.9.0 (v1.0 RC)</span>
-          <span class="tut-badge is-std">38 Releases</span>
-          <span class="tut-badge">Jun 29 to Dec 27, 2026</span>
+          <span class="tut-badge is-live">Latest: v0.9.2 (v1.0 RC)</span>
+          <span class="tut-badge is-std">40 Releases</span>
+          <span class="tut-badge">Jun 29 to Dec 28, 2026</span>
           <span class="tut-badge">CSA C22.2 No. 14/286 &amp; UL 508A</span>
         </div>
       </div>
@@ -266,6 +266,52 @@
             <h2>v1.0 Release Candidate</h2>
           </div>
           <div class="cl-list-wrap">
+          <article id="v0-9-2" class="cl-release" aria-labelledby="v0-9-2-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.9.2</span>
+                <time datetime="2026-12-28">Dec 28, 2026</time>
+                <span class="tut-badge is-live">v1.0 RC</span>
+              </div>
+              <h3 id="v0-9-2-title">Live Modbus TCP FAT I/O loop-check and bilingual Stage 6 FAT certificate</h3>
+              <p class="cl-summary">Test wired PLC inputs and outputs live during Factory Acceptance Testing with read-only defaults, dead-man output pulsing, safety-channel blocking, and a signed bilingual certificate PDF.</p>
+              <div class="btn-row" style="margin-block-start: 0.45rem;">
+                <a class="btn btn-primary" href="/download/thank-you.html?os=macos">macOS Apple Silicon (.dmg)</a>
+                <a class="btn btn-secondary" href="/download/thank-you.html?os=windows">Windows x64 (.zip)</a>
+                <a class="btn btn-secondary" href="/download/thank-you.html?os=linux">Linux x64 (.zip)</a>
+              </div>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Live Modbus TCP FAT I/O loop-check (Stage 6 in <code>/bench?mode=fat</code>):</strong> Walk through live PLC commissioning inside Wireman Bench Mode (Pro Shop) with read/write Modbus TCP support for 5-digit and 6-digit Modicon addressing plus AutomationDirect CLICK and Do-more BRX prefixes (<code>X</code>, <code>Y</code>, <code>C</code>, <code>WX</code>, <code>WY</code>, <code>N</code>, <code>D</code>, <code>DF</code>).</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Read-only default, dead-man output pulse, and safety-channel blocking:</strong> Connections start read-only by default. Momentary coil pulses (100 to 2,000 ms cap) require typing <code>UNLOCK-OUTPUTS</code> (5-minute window) with automatic retry-verified off confirmation. Emergency <code>ALL OFF / LOCK</code> stays reachable at all times, local private-network IP guards block non-LAN addresses, and safety-rated devices plus E-Stop and STO channels are blocked from pulsing.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Bilingual Stage 6 FAT Certificate PDF (EN &amp; FR):</strong> Appends a multi-page I/O loop-check table to the signed Factory Acceptance Test certificate PDF showing <code>PASS</code>, <code>FAIL</code>, <code>NOT RUN</code>, and <code>[SAFETY BLOCKED]</code> / <code>[SÉCURITÉ BLOQUÉE]</code> with repeating page headers and automatic stale-drawing protection.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-changed">Changed</span> <strong>Faster release builds and panel compilation:</strong> Streamlined cross-platform release packaging and trimmed extra string copies during text-panel compilation with zero slowdown on existing checks.</li>
+              </ul>
+          </article>
+          <article id="v0-9-1" class="cl-release" aria-labelledby="v0-9-1-title">
+            <header class="cl-release-head">
+              <div class="cl-release-meta">
+                <span class="cl-version">v0.9.1</span>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
+              </div>
+              <h3 id="v0-9-1-title">Tier 1 PLC hardware bridge, electrical rack checks, Desktop .klem import, and in-app updates</h3>
+              <p class="cl-summary">Exchange tags with AutomationDirect, PLCopen, LinuxCNC, CSMIO/IP, and MASSO controllers, verify rack power and sinking/sourcing polarity, open browser .klem files directly on desktop, and check for signed updates in-app.</p>
+            </header>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-added">Added</span> <strong>Tier 1 PLC hardware bridge:</strong> Round-trip import and export for AutomationDirect CLICK CSV, Do-more BRX and C-more HMI CSV, Productivity Suite CSV, and PLCopen TC6 XML (CODESYS, Beckhoff TwinCAT, and OpenPLC), plus one-click pinout exports for LinuxCNC Mesa 7i76e and 7i96s, CS-Lab CSMIO/IP, and MASSO G3 (with 5V TTL and 3 to 5 mA safety callouts).</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Live PLC electrical and backplane checks:</strong> Deterministic checks for sinking (NPN) vs. sourcing (PNP) <code>COM</code> bank polarity, independent 5V and 24V rack backplane current budgets and slot collisions, and 2-wire loop-powered vs. 4-wire self-powered 4 to 20 mA analog loops (97 bilingual diagnostic codes and 74 Pro MCP tools).</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Native <code>.klem</code> Live Editor file import in Desktop:</strong> Open <code>.klem</code> files saved from the browser editor via <strong>File &rarr; Open</strong> to compile 3D layout, schematics, and PLC pinouts while honoring tier device caps.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Manual in-app Check for Updates:</strong> Zero-telemetry update card in the About dialog that respects your perpetual upgrade window and checks installer SHA-256 checksums on download and again before launch.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Native app icons &amp; single-root Windows bundle:</strong> Bundled native KlemCAD icons for macOS and Windows, and cleaned up the Windows zip to a single root <code>KlemCAD.exe</code> with signed helpers inside <code>bin/</code>.</li>
+              </ul>
+              <ul class="cl-list">
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Desktop auto-layout schematic routing:</strong> Synthesized power rails, rail stub flags, and multi-pin terminal blocks now connect onto schematic sheets with zero dropped routes and zero floating wire ends.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Expanded schematic PDF and DXF borders:</strong> Oversized and auto-generated sheets now scale cleanly in both PDF and AutoCAD R12 DXF borders without clipping.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Grommet counts and wire insulation labels:</strong> Rear-routing pass-through grommets now match 1:1 between <code>bom.csv</code> and <code>eclass.xml</code>, and shielded twisted-pair insulation prints cleanly as <code>STP</code>.</li>
+              </ul>
+          </article>
           <article id="v0-9-0" class="cl-release" aria-labelledby="v0-9-0-title">
             <header class="cl-release-head">
               <div class="cl-release-meta">
@@ -275,11 +321,6 @@
               </div>
               <h3 id="v0-9-0-title">Schematic DXF export, drive safety, FAT commissioning, 30-day Pro trial, and v1.0 RC</h3>
               <p class="cl-summary">Export 1:1 AutoCAD R12 schematics, run drive-safety and FAT commissioning checks, test pre-1.0 desktop builds with a 30-day Pro Shop trial, and get 60 components on Maker Desktop.</p>
-              <div class="btn-row" style="margin-block-start: 0.45rem;">
-                <a class="btn btn-primary" href="/download/thank-you.html?os=macos">macOS Apple Silicon (.dmg)</a>
-                <a class="btn btn-secondary" href="/download/thank-you.html?os=windows">Windows x64 (.zip)</a>
-                <a class="btn btn-secondary" href="/download/thank-you.html?os=linux">Linux x64 (.zip)</a>
-              </div>
             </header>
               <ul class="cl-list">
                 <li><span class="cl-tag is-added">Added</span> <strong>Layered 1:1 ASCII DXF R12 schematic export:</strong> Export multi-sheet or auto-generated electrical schematics to 1:1 metric AutoCAD R12 (<code>.dxf</code>) with 14 semantic layers, rotated symbols, full coil-contact cross-reference tables, French-accent ASCII transliteration, and Pro MCP export support (73 tools total).</li>
