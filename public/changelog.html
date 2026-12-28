@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 
   <title>Changelog: v0.2.0 to v1.0.0-rc.1 Release History | KlemCAD</title>
-  <meta name="description" content="Public KlemCAD updates from v0.2.0 to v1.0.0-rc.1: CSA/UL 508A checks, NEC/CEC conduit fill and wall knockouts, EN/FR/DE/ES localization, IEC 60204-1 wire colors, native DXF and binary .dwg import, live Modbus TCP FAT loop-check, PLC bridges, 2D/3D layout, and CNC DXF exports.">
+  <meta name="description" content="Public KlemCAD updates from v0.2.0 to v1.0.0-rc.1: CSA/UL 508A checks, NEC/CEC conduit fill and wall knockouts, EN/FR/DE/ES localization, IEC 60204-1 wire colors, native DXF and .dwg import, live Modbus TCP FAT loop-check, PLC bridges, 2D/3D layout, and CNC DXF exports.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://klemcad.com/changelog.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -275,7 +275,7 @@
                 <span class="tut-badge is-live">v1.0 RC1</span>
               </div>
               <h3 id="v1-0-0-rc-1-title">NEC/CEC conduit fill, EN/FR/DE/ES localization, IEC 60204-1 wire colors, DXF/DWG reader, live Modbus TCP FAT, and v1.0.0-rc.1</h3>
-              <p class="cl-summary">Grouped weekly release covering v0.9.0, v0.9.1, v0.9.2, v0.9.3, and v1.0.0-rc.1: NEC Chapter 9 / CEC Table 8-9 field conduit fill and wall knockouts, full-stack German and Spanish localization (EN | FR | DE | ES), IEC 60204-1 / EN 60204-1 / DIN VDE 0113-1 §13.2 European wire colors, 2D backplate and 3D cabinet cutout rendering, Pro MCP Tool #76, native DXF/DWG import, live Modbus TCP FAT loop-check, PLC bridges, and a 30-day Pro Shop trial.</p>
+              <p class="cl-summary">Grouped weekly release covering v0.9.0, v0.9.1, v0.9.2, v0.9.3, and v1.0.0-rc.1: NEC Chapter 9 / CEC Table 8-9 field conduit fill and wall knockouts, full German and Spanish localization (EN | FR | DE | ES), IEC 60204-1 / EN 60204-1 / DIN VDE 0113-1 §13.2 European wire colors, 2D backplate and 3D cabinet cutout rendering, AI/MCP conduit fill auditing, native DXF/DWG import, live Modbus TCP FAT loop-check, PLC bridges, and a 30-day Pro Shop trial.</p>
               <div class="btn-row" style="margin-block-start: 0.45rem;">
                 <a class="btn btn-primary" href="/download/thank-you.html?os=macos">macOS Apple Silicon (.dmg)</a>
                 <a class="btn btn-secondary" href="/download/thank-you.html?os=windows">Windows x64 (.zip)</a>
@@ -283,25 +283,25 @@
               </div>
             </header>
               <ul class="cl-list">
-                <li><span class="cl-tag is-added">Added</span> <strong>v1.0.0-rc.1 NEC Chapter 9 / CEC Table 8-9 field conduit fill &amp; wall knockouts:</strong> Deterministic field conduit fill verification and wall knockout checks for multi-conductor and mixed-gauge runs, paired with Pro MCP Tool #76 (<code>audit_conduit_fill</code>) for AI-assisted panel auditing.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>v1.0.0-rc.1 Full-stack German (<code>de</code>) and Spanish (<code>es</code>) localization (<code>EN | FR | DE | ES</code>):</strong> Complete desktop interface, diagnostics, schedules, and exports localized across English, French, German, and Spanish.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v1.0.0-rc.1 NEC Chapter 9 / CEC Table 8-9 field conduit fill &amp; wall knockouts:</strong> Field conduit fill verification and wall knockout checks for multi-conductor and mixed-gauge runs, plus AI/MCP conduit fill auditing for automated panel reviews.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v1.0.0-rc.1 Full German and Spanish localization (EN | FR | DE | ES):</strong> Complete desktop interface, diagnostics, schedules, and exports localized across English, French, German, and Spanish.</li>
                 <li><span class="cl-tag is-added">Added</span> <strong>v1.0.0-rc.1 IEC 60204-1 / EN 60204-1 / DIN VDE 0113-1 §13.2 European wire color standard:</strong> Added the European machine-safety wire color preset alongside NFPA 79 / UL 508A and CSA C22.2 No. 286 with live color-compliance checking.</li>
                 <li><span class="cl-tag is-added">Added</span> <strong>v1.0.0-rc.1 2D Backplate &amp; 3D Cabinet cutout rendering:</strong> Renders enclosure knockouts and wall cutouts directly on the 2D backplate layout and inside the 3D cabinet viewport so hole placement and clearances are verified before CNC cutting.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.3 Native DXF and binary <code>.dwg</code> reader:</strong> Built-in CAD parser for ASCII DXF (R12 to R2018) and binary <code>.dwg</code> (AC1015, AC1018, AC1024, AC1027, and AC1032) supporting layers, blocks, inserts with attributes, lines, polylines (including bulges and 2-vertex circular cutouts), circles, arcs, text, and multiline text (including mirrored blocks and pre-R2018 Windows text encodings).</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.3 Interactive CAD cutout and device import modal (<code>File &rarr; Import DXF / DWG</code>):</strong> Bilingual EN and FR preview showing detected file format, version, units, layers, skipped-object transparency, extracted device candidates (<code>TAG1</code>, <code>MFG</code>, <code>CAT</code>, <code>DESC1</code>), and validated enclosure cutouts (surface bounds and 0.5 mm circular-ligament checks) committed cleanly to the undoable project timeline.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.3 Optional local ODA File Converter bridge &amp; Pro MCP Tool #75:</strong> Automatically detects a user-installed local ODA File Converter for legacy or unsupported <code>.dwg</code> dialects (AC1009, AC1012, AC1014, AC1021) and Binary DXF inside an isolated temp folder, plus adds Pro MCP tool #75 (<code>inspect_cad_drawing</code>) so AI agents can inspect layers, cutouts, device tags, skipped objects, and warnings from <code>.dxf</code> and <code>.dwg</code> drawings.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.2 Live Modbus TCP FAT I/O loop-check (Stage 6 in <code>/bench?mode=fat</code>):</strong> Walk through live PLC commissioning inside Wireman Bench Mode (Pro Shop) with 5-digit and 6-digit Modicon addressing plus AutomationDirect CLICK and Do-more BRX prefixes (<code>X</code>, <code>Y</code>, <code>C</code>, <code>WX</code>, <code>WY</code>, <code>N</code>, <code>D</code>, <code>DF</code>). Read-only by default; momentary output pulses (100 to 2,000 ms cap) require typing <code>UNLOCK-OUTPUTS</code> (5-minute window) with retry-verified off confirmation, always-reachable emergency <code>ALL OFF / LOCK</code>, local-network IP guards, safety-channel blocking, and a multi-page bilingual EN/FR Stage 6 FAT Certificate PDF.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.1 Tier 1 PLC hardware bridge &amp; rack verification:</strong> Round-trip import and export for AutomationDirect CLICK CSV, Do-more BRX and C-more HMI CSV, Productivity Suite CSV, and PLCopen TC6 XML (CODESYS, Beckhoff TwinCAT, OpenPLC), plus pinout exports for LinuxCNC Mesa 7i76e/7i96s, CS-Lab CSMIO/IP, and MASSO G3 (5V TTL, 3 to 5 mA callouts). Added deterministic checks for sinking (NPN) vs. sourcing (PNP) <code>COM</code> bank polarity, 5V and 24V rack backplane budgets and slot collisions, and 2-wire vs. 4-wire 4 to 20 mA analog loops (97 bilingual diagnostic codes).</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.1 Desktop <code>.klem</code> import, manual in-app updater &amp; native icons:</strong> Open <code>.klem</code> files from the browser Live Editor directly in Desktop via <strong>File &rarr; Open</strong>, check for signed updates manually in the About dialog (respecting perpetual upgrade windows and verifying SHA-256 checksums), and install native macOS/Windows icons with a single root <code>KlemCAD.exe</code>.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.0 Schematic DXF (R12), drive safety, FAT bench, 1:1 stickers &amp; 30-day Pro trial:</strong> Export 1:1 metric AutoCAD R12 schematics with 14 semantic layers and cross-reference tables. Added drive-safety checks, VDMA 66413 XML import, Star-Ground and Megger FAT walkthrough with USB foot-pedal capture, 1:1 printable external and mirrored internal connector stickers, IEEE 1584/519 and UL RU CoA reporting, NECA/MTM-1 labor quoting, offline QR service HTML, ductless tie-mount looms, door-hinge flex, 3D tool-access checks, creepage checks, 3D STEP wires, 12 internal self-checks with diagnostics <code>.zip</code>, two-stroke keyboard chords with Which-Key HUD, atomic guided part replacement, and a 30-day offline-signed Pro Shop trial for pre-1.0 desktop downloads.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.3 Native DXF and <code>.dwg</code> reader:</strong> Built-in CAD importer for ASCII DXF (AutoCAD R12 to R2018) and <code>.dwg</code> (AutoCAD R2000, R2004, R2010, R2013, and R2018) supporting layers, blocks, inserts with attributes, lines, polylines (including arcs, curves, and circular cutouts), circles, arcs, text, and multiline text (including mirrored blocks and older Windows text encodings).</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.3 Interactive CAD cutout and device import modal (<code>File &rarr; Import DXF / DWG</code>):</strong> Bilingual EN and FR preview showing detected file format, version, units, layers, skipped-object transparency, extracted device block attributes (<code>TAG1</code>, <code>MFG</code>, <code>CAT</code>, <code>DESC1</code>), and validated enclosure cutouts (surface bounds and 0.5 mm circular-ligament checks) added cleanly to your undoable project history.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.3 Optional local ODA File Converter bridge &amp; AI/MCP CAD drawing inspection:</strong> Automatically detects a user-installed local ODA File Converter to open older or R2007 <code>.dwg</code> drawings (AutoCAD R11 to R14 and R2007) and binary DXF files locally on your machine, plus adds AI/MCP CAD drawing inspection so connected assistants can review layers, cutouts, device tags, skipped objects, and warnings from <code>.dxf</code> and <code>.dwg</code> files.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.2 Live Modbus TCP FAT I/O loop-check (Stage 6 in Wireman Bench Mode, FAT view):</strong> Walk through live PLC commissioning inside Wireman Bench Mode (Pro Shop) with 5-digit and 6-digit Modicon addressing plus AutomationDirect CLICK and Do-more BRX prefixes (<code>X</code>, <code>Y</code>, <code>C</code>, <code>WX</code>, <code>WY</code>, <code>N</code>, <code>D</code>, <code>DF</code>). Read-only by default; momentary output pulses (100 to 2,000 ms cap) require typing <code>UNLOCK-OUTPUTS</code> (5-minute window) with retry-verified off confirmation, always-reachable emergency <code>ALL OFF / LOCK</code>, local-network IP guards, safety-channel blocking, and a multi-page bilingual EN/FR Stage 6 FAT Certificate PDF.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.1 Tier 1 PLC hardware bridge &amp; rack verification:</strong> Import and export for AutomationDirect CLICK CSV, Do-more BRX and C-more HMI CSV, Productivity Suite CSV, and PLCopen TC6 XML (CODESYS, Beckhoff TwinCAT, OpenPLC), plus pinout exports for LinuxCNC Mesa 7i76e/7i96s, CS-Lab CSMIO/IP, and MASSO G3 (5V TTL, 3 to 5 mA callouts). Added checks for sinking (NPN) vs. sourcing (PNP) <code>COM</code> bank polarity, 5V and 24V rack backplane budgets and slot collisions, and 2-wire vs. 4-wire 4 to 20 mA analog loops.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.1 Desktop <code>.klem</code> import, manual in-app updater &amp; native icons:</strong> Open <code>.klem</code> files from the browser Live Editor directly in Desktop via <strong>File &rarr; Open</strong>, check for signed updates manually in the About dialog (respecting perpetual upgrade windows and verifying SHA-256 checksums), and install native macOS/Windows icons with a clean top-level <code>KlemCAD.exe</code>.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>v0.9.0 Schematic DXF (R12), drive safety, FAT bench, 1:1 stickers &amp; 30-day Pro trial:</strong> Export 1:1 metric AutoCAD R12 schematics with 14 organized layers and cross-reference tables. Added drive-safety checks, VDMA 66413 XML import, Star-Ground and Megger FAT walkthrough with USB foot-pedal capture, 1:1 printable external and mirrored internal connector stickers, IEEE 1584/519 and UL RU CoA reporting, NECA/MTM-1 labor quoting, offline QR service HTML, ductless tie-mount looms, door-hinge flex, 3D tool-access checks, creepage checks, 3D wire paths in STEP exports, a downloadable diagnostics bundle (<code>.zip</code>) for support troubleshooting, keyboard shortcut chords with an on-screen key hint bar, guided part replacement that updates wiring and layout in one step, and a 30-day Pro Shop trial (works offline) for pre-1.0 desktop downloads.</li>
               </ul>
               <ul class="cl-list">
                 <li><span class="cl-tag is-changed">Changed</span> <strong>Maker Desktop device limit raised (29 to 60):</strong> Projects built in the 48-part free browser Live Editor now always have headroom when upgrading to Maker ($49 USD Founding Launch, reg. $99 at v1.0) alongside Pro Shop ($399 USD Founding Launch, reg. $499 at v1.0).</li>
-                <li><span class="cl-tag is-changed">Changed</span> <strong>Faster release builds, panel compilation &amp; cleaner auto-schematics:</strong> Streamlined cross-platform release packaging, trimmed extra string copies during text-panel compilation, added a no-route-below-component schematic rule, and tightened startup readiness and clean exit teardown across macOS, Windows, and Linux.</li>
+                <li><span class="cl-tag is-changed">Changed</span> <strong>Faster panel compilation &amp; cleaner auto-schematics:</strong> Faster panel compilation, cleaner auto-routed schematics that avoid routing wires underneath components, and quicker startup with clean shutdown across macOS, Windows, and Linux.</li>
               </ul>
               <ul class="cl-list">
-                <li><span class="cl-tag is-fixed">Fixed</span> <strong>v0.9.3 Standalone CAD cutout DXF etch labels &amp; cutout centering:</strong> Standalone imported enclosure cutouts without a matching logical device now etch their clean tag alone on CNC DXF exports instead of appending <code>UNKNOWN</code>. Centered door and sidewall pushbutton cutouts inside their keepout zones for <code>.klem</code> designs and added ECLASS identifiers for duct and grommet BOM lines.</li>
-                <li><span class="cl-tag is-fixed">Fixed</span> <strong>v0.9.1 Auto-layout schematic routing, borders &amp; grommet counts:</strong> Connected synthesized power rails, rail stub flags, and multi-pin terminal blocks onto schematic sheets with zero dropped routes or floating wire ends; scaled oversized PDF and DXF R12 borders without clipping; matched pass-through grommets 1:1 between <code>bom.csv</code> and <code>eclass.xml</code>; and printed shielded twisted-pair insulation cleanly as <code>STP</code>.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>v0.9.3 Standalone CAD cutout DXF etch labels &amp; cutout centering:</strong> Standalone imported enclosure cutouts without a matching device now etch their clean tag alone on CNC DXF exports instead of appending <code>UNKNOWN</code>. Centered door and sidewall pushbutton cutouts inside their keepout zones for <code>.klem</code> designs and added ECLASS identifiers for duct and grommet BOM lines.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>v0.9.1 Auto-layout schematic routing, borders &amp; grommet counts:</strong> Connected generated power rails, rail stub flags, and multi-pin terminal blocks onto schematic sheets with zero dropped routes or floating wire ends; scaled oversized PDF and DXF R12 borders without clipping; matched pass-through grommets 1:1 between <code>bom.csv</code> and <code>eclass.xml</code>; and printed shielded twisted-pair insulation cleanly as <code>STP</code>.</li>
                 <li><span class="cl-tag is-fixed">Fixed</span> <strong>v0.9.0 Disclaimers, bench checkoffs &amp; French PDF draft banner:</strong> Clarified bilingual Design Verification Aid notices across PDF covers and the About dialog, fixed rare missed tablet checkoff refreshes when switching sheets, and centered the localized DRAFT banner on 11x17 French PDFs.</li>
               </ul>
           </article>
@@ -312,15 +312,15 @@
                 <time datetime="2026-12-22">Dec 22, 2026</time>
                 <span class="tut-badge is-planned">Beta</span>
               </div>
-              <h3 id="v0-9-0-beta-1-title">Cross-platform desktop launcher and signed release pipeline</h3>
-              <p class="cl-summary">First v1.0 beta package bringing single-binary installs for macOS, Windows, and Linux with clean process shutdown.</p>
+              <h3 id="v0-9-0-beta-1-title">Signed desktop apps for macOS, Windows, and Linux</h3>
+              <p class="cl-summary">First v1.0 beta desktop downloads for macOS, Windows, and Linux with signed installers and clean exit behavior.</p>
             </header>
               <ul class="cl-list">
-                <li><span class="cl-tag is-added">Added</span> <strong>Single-binary <code>klemcad</code> desktop launcher:</strong> Shipped a single local launcher for macOS (Apple Silicon), Windows (x64), and Linux (x64) that opens your browser to the local workspace and stops all background processes cleanly on exit or forced termination.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>Signed release packaging:</strong> Added manual release builds with macOS Developer ID notarization, Windows Authenticode signing, smoke checks, and SHA-256 checksum manifests.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Desktop app for macOS, Windows, and Linux:</strong> Added native downloads for macOS (Apple Silicon), Windows (x64), and Linux (x64) that open straight into your local workspace and shut down cleanly when you close KlemCAD.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Signed and notarized desktop downloads:</strong> Signed and notarized macOS, Windows, and Linux desktop downloads with SHA-256 checksums for verified installation.</li>
               </ul>
               <ul class="cl-list">
-                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Port collision fallback on restart:</strong> Ensured relaunching KlemCAD after an unexpected close picks a clean local port without leaving stray background helpers running.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Reliable relaunch after unexpected close:</strong> Relaunching KlemCAD after a crash or forced quit now opens cleanly even if the previous session did not exit normally.</li>
               </ul>
           </article>
           </div>
@@ -365,7 +365,7 @@
                 <li><span class="cl-tag is-added">Added</span> <strong>Inline PLC I/O matrix editor:</strong> Edit tag names, descriptions, wire labels, and terminal references across an entire card directly in a tabular sheet editor.</li>
               </ul>
               <ul class="cl-list">
-                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Multi-net distribution strip clamp guard:</strong> Fixed repeated parametric macro stamps from double-assigning the same power distribution clamp across separate branch nets.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Multi-net distribution strip clamp guard:</strong> Fixed repeated circuit macros from double-assigning the same power distribution clamp across separate branch nets.</li>
                 <li><span class="cl-tag is-fixed">Fixed</span> <strong>PLC power block subtitle on 24VDC CPU sheets:</strong> Corrected the subtitle printed under 24VDC CPU power header blocks on IEC 61082 multi-sheet exports.</li>
               </ul>
           </article>
@@ -451,7 +451,7 @@
               <p class="cl-summary">Fixes discovered during heavy multi-sheet schematic drafting.</p>
             </header>
               <ul class="cl-list">
-                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Stale source group IDs on cross-sheet paste:</strong> Pasted assemblies now receive fresh target-sheet group IDs so ungrouping or moving a copy never pulls symbols on the original sheet.</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>Independent groups after cross-sheet paste:</strong> Pasted assemblies now get their own group on the destination sheet so ungrouping or moving a copy never pulls symbols on the original sheet.</li>
                 <li><span class="cl-tag is-fixed">Fixed</span> <strong>Corner wire spacing during group drag:</strong> Kept parallel orthogonal wires evenly spaced at 1 grid step when dragging multi-part motor branches together.</li>
               </ul>
           </article>
@@ -556,7 +556,7 @@
               <p class="cl-summary">Let KlemCAD suggest balanced DIN-rail layouts while pinning heavy drives and field disconnects exactly where you want them.</p>
             </header>
               <ul class="cl-list">
-                <li><span class="cl-tag is-added">Added</span> <strong>Thermal-aware auto-placement:</strong> Added deterministic backplate placement that balances heat-producing drives, transformers, and power supplies across open rail space to reduce hot spots.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Thermal-aware auto-placement:</strong> Added automatic backplate placement that balances heat-producing drives, transformers, and power supplies across open rail space to reduce hot spots.</li>
                 <li><span class="cl-tag is-added">Added</span> <strong>Exact-pin and DIN-rail locks:</strong> Lock individual components to an exact coordinate or specific DIN rail so re-running auto-placement never shuffles fixed shop layouts.</li>
               </ul>
           </article>
@@ -733,7 +733,7 @@
             </header>
               <ul class="cl-list">
                 <li><span class="cl-tag is-added">Added</span> <strong>3D X-Ray inspection lenses:</strong> Toggle live cabinet overlays for thermal watt-loss concentration, wire duct fill percentage, and SCCR weakest-link fault path.</li>
-                <li><span class="cl-tag is-added">Added</span> <strong>Hardware-accelerated WebGPU with WebGL2 fallback:</strong> Renders large cabinets smoothly on modern shop laptops while falling back automatically to WebGL2 on older workstations.</li>
+                <li><span class="cl-tag is-added">Added</span> <strong>Smooth hardware-accelerated 3D rendering:</strong> Renders large cabinets smoothly on modern shop laptops with automatic compatibility fallback for older workstations.</li>
               </ul>
           </article>
           <article id="v0-4-3" class="cl-release" aria-labelledby="v0-4-3-title">
@@ -844,11 +844,11 @@
                 <time datetime="2026-07-30">Jul 30, 2026</time>
                 
               </div>
-              <h3 id="v0-3-2-title">Windows CRLF and quoted CSV import fix</h3>
+              <h3 id="v0-3-2-title">Windows line endings and quoted CSV import fix</h3>
               <p class="cl-summary">Reliable BOM imports straight from Excel exports on Windows shop PCs.</p>
             </header>
               <ul class="cl-list">
-                <li><span class="cl-tag is-fixed">Fixed</span> <strong>BOM CSV trailing CRLF and quoted descriptions:</strong> Fixed sidecar CSV import stumbling on Windows CRLF line endings and part descriptions containing quoted commas (such as <code>24VDC, 10A, DIN Rail</code>).</li>
+                <li><span class="cl-tag is-fixed">Fixed</span> <strong>BOM CSV Windows line endings and quoted descriptions:</strong> Fixed sidecar CSV import stumbling on Excel exports saved on Windows and part descriptions containing quoted commas (such as <code>24VDC, 10A, DIN Rail</code>).</li>
               </ul>
           </article>
           <article id="v0-3-1" class="cl-release" aria-labelledby="v0-3-1-title">
@@ -993,7 +993,7 @@
             <span>Klem<span class="logo-cad">CAD</span></span>
           </a>
           <p style="margin-block-start: 0.65rem; max-inline-size: 46ch;">
-            Local-first industrial control panel ECAD for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
+            Local-first industrial control panel design software for macOS, Windows, Linux, and single-cabinet browser builds. Zero trackers. Zero cookies.
           </p>
         </div>
 
