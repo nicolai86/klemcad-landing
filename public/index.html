@@ -33,7 +33,7 @@
 
   <link rel="stylesheet" href="styles.css?v=10">
   <script src="site.js?v=3" defer></script>
-  <script src="checkout.js?v=11" defer></script>
+  <script src="checkout.js?v=12" defer></script>
 
   <script type="application/ld+json">
   {
@@ -67,7 +67,7 @@
             "name": "Pro Shop Perpetual License (Founding Launch)",
             "price": "399",
             "priceCurrency": "USD",
-            "description": "Founding Launch pricing ($399 one-time, $100 off the $499 v1.0 price). Perpetual offline license for macOS, Windows, and Linux with unlimited sheets, components, and enclosures, Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, AI / MCP automation (75 tools), and 6 months of free upgrades (optional $299 6-month upgrade passes anytime)."
+            "description": "Founding Launch pricing ($399 one-time, $100 off the $499 v1.0 price). Perpetual offline license for macOS, Windows, and Linux with unlimited sheets, components, and enclosures, Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, AI / MCP automation (76 tools), and 6 months of free upgrades (optional $299 6-month upgrade passes anytime)."
           },
           {
             "@type": "Offer",
@@ -78,14 +78,14 @@
           }
         ],
         "featureList": [
-          "Pre-inspection checks aligned with CSA C22.2 No. 14/286, UL 508A, NFPA 79, CEC/NEC, and IEC 60890",
+          "Pre-inspection checks aligned with CSA C22.2 No. 14/286, UL 508A, NFPA 79, CEC/NEC (including conduit fill and wall knockouts), IEC 60204-1 wire colors, and IEC 60890",
           "SCCR weakest-link trace, enclosure thermal load budget, and wire ampacity sizing",
           "3D cabinet layout, duct-fill checks, bend-radius checks, and door interference checks",
           "Multi-level terminal strips with comb-jumper checks and point-to-point wire chaining",
           "1:1 CNC backplate and door cutout DXFs, Schematic DXF (R12) export, native DXF and binary .dwg import, label exports for Brady, Phoenix Contact, and Weidmüller",
           "Wire processing exports for Komax, Schleuniger, and Rittal Perforex NC",
           "AutomationML and Rockwell L5X PLC synchronization",
-          "Review-ready multi-page vector PDF workbooks and bilingual English/French output"
+          "Review-ready multi-page vector PDF workbooks and multilingual English, French, German, and Spanish output"
         ]
       },
       {
@@ -112,7 +112,7 @@
             "name": "Which electrical standards does KlemCAD check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "KlemCAD checks UL 508A (Supplement SB SCCR and Table 28.1 ampacity), NFPA 79:2024 (wire colors, control ampacity, and duct fill), NEC 2023 conductor derating with CEC Rule 8-102 voltage-drop limits, CSA C22.2 No. 286 wire-color and PE-bonding hooks, and IEC 60890 enclosure thermal rise as you draw. Missing catalog ratings such as watt loss, SCCR, or wire OD are flagged fail-closed (and unverified placeholder tables raise an explicit RULE-001 reminder) instead of silently assuming zero. Always confirm final compliance and certification against the active CSA, UL, or CEC/NEC edition with your AHJ or certifying body."
+              "text": "KlemCAD checks UL 508A (Supplement SB SCCR and Table 28.1 ampacity), NFPA 79:2024 (wire colors, control ampacity, and duct fill), NEC 2023 conductor derating with CEC Rule 8-102 voltage-drop limits, NEC Chapter 9 and CEC Table 8-9 field conduit fill, CSA C22.2 No. 286 wire-color and PE-bonding hooks, IEC 60204-1 / EN 60204-1 / DIN VDE 0113-1 §13.2 European wire colors, and IEC 60890 enclosure thermal rise as you draw. Missing catalog ratings such as watt loss, SCCR, or wire OD are flagged fail-closed (and unverified placeholder tables raise an explicit RULE-001 reminder) instead of silently assuming zero. Always confirm final compliance and certification against the active CSA, UL, or CEC/NEC edition with your AHJ or certifying body."
             }
           },
           {
@@ -218,7 +218,7 @@
             </li>
             <li>
               <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-              <span>English &amp; French out of the box</span>
+              <span>EN, FR, DE &amp; ES out of the box</span>
             </li>
             <li>
               <svg class="trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
@@ -381,12 +381,12 @@
               <div>
                 <span class="feature-kicker">01 · Design Verification &amp; Checks</span>
                 <h3>Catch code issues before you drill a single hole.</h3>
-                <p>Built for shops shipping both Canadian and US skids plus export machinery. Pre-inspection checks run live aligned with CSA C22.2 No. 14 and No. 286, UL 508A, NFPA 79, CEC/NEC wire ampacity, and IEC 60890 thermal rules.</p>
+                <p>Built for shops shipping both Canadian and US skids plus export machinery. Pre-inspection checks run live aligned with CSA C22.2 No. 14 and No. 286, UL 508A, NFPA 79, CEC/NEC wire ampacity and conduit fill, IEC 60204-1 wire colors, and IEC 60890 thermal rules.</p>
               </div>
               <ul class="feature-list">
                 <li><strong>SCCR weakest-link trace:</strong> instantly highlights which feeder, breaker, or starter pulls your panel rating down.</li>
                 <li><strong>Thermal load budget (W / BTU):</strong> flags hot spots and sizes fans or A/C units before enclosure metal gets ordered.</li>
-                <li><strong>Auto wire-gauge sizing:</strong> checks ampacity and real routed-length voltage drop, not guessed estimates.</li>
+                <li><strong>Auto wire-gauge sizing &amp; conduit fill:</strong> checks ampacity, routed-length voltage drop, and NEC Chapter 9 / CEC Table 8-9 field conduit fill with wall knockouts.</li>
                 <li><strong>Missing data flagged openly:</strong> blank watt-loss, SCCR, or wire OD fields show clear warnings instead of silently passing as zero.</li>
                 <li><strong>Airflow and electrical checks:</strong> catches shorted nets, floating pins, and blocked VFD keep-out zones automatically.</li>
                 <li><strong>Smart Mode Autopilot:</strong> checks strain-relief and EMC gland sizing, 24V breaker vs. PSU trip coordination, connector pinout optimization, termination reliability, and torque schedules.</li>
@@ -404,6 +404,7 @@
                 <li><strong>2D circle-packed duct fill:</strong> checks real wire bundle cross-section and minimum bend radius inside every duct.</li>
                 <li><strong>Closed-door clash checks:</strong> flags operator pushbuttons, HMIs, or handles hitting internal parts.</li>
                 <li><strong>Multi-cabinet EMI separation:</strong> routes noisy VFD power away from 24 VDC and analog sensor runs across enclosures.</li>
+                <li><strong>2D backplate &amp; 3D cabinet cutouts:</strong> renders wall knockouts and enclosure cutouts directly in 2D and 3D views before CNC cutting.</li>
                 <li><strong>Drag-and-drop DIN rail layout:</strong> Ctrl+Drag rearrangement, auto-placement starting points with manual overrides, and step-by-step Undo/Redo timeline.</li>
               </ul>
             </article>
@@ -443,15 +444,15 @@
 
           <div class="feature-card-wrap">
             <article class="feature-card">
-              <span class="feature-kicker">05 · PDFs, Parts &amp; Bilingual Docs</span>
-              <h3>Review-ready packages in English and French.</h3>
+              <span class="feature-kicker">05 · PDFs, Parts &amp; Localization</span>
+              <h3>Review-ready packages in English, French, German, and Spanish.</h3>
               <p>Deliver clean drawing books and keep your shop component library under your own control.</p>
               <ul class="feature-list">
                 <li><strong>Hyperlinked vector PDF books:</strong> clickable cross-references, BOM, terminal plans, SCCR sheets, and thermal reports in one export.</li>
                 <li><strong>Production safety gate:</strong> blocks final shop-release exports when blocking errors exist (drafts watermark clearly if forced).</li>
                 <li><strong>Open vendor catalogs (<code>.ecad_cat</code>):</strong> import eCl@ss, EDZ, or manufacturer STEP + PDF datasheets instead of retyping 400 parts.</li>
                 <li><strong>2,400+ North American parts built in:</strong> offline catalog spanning 39 industrial brands ready to drop onto DIN rails with zero internet access.</li>
-                <li><strong>Bilingual EN / FR built in:</strong> switch the workspace and export drawings with multi-language technical dictionaries for Quebec and export jobs.</li>
+                <li><strong>EN / FR / DE / ES built in:</strong> switch the workspace and export drawings across English, French, German, and Spanish for North American and European jobs.</li>
               </ul>
             </article>
           </div>
@@ -612,8 +613,8 @@
               <li><span>+</span><span>Unlimited enclosures, sheets &amp; parts + Smart Mode Auto-Manage</span></li>
               <li><span>+</span><span>EMI crosstalk, airflow/fan sizing, creepage, safety, arc-flash &amp; labor quoting</span></li>
               <li><span>+</span><span>Komax, Perforex, ECLASS, RiTherm, label printers &amp; PLC sync</span></li>
-              <li><span>+</span><span>AI / MCP automation (75 tools): generate, wire &amp; audit cabinets from prompts or spreadsheets</span></li>
-              <li><span>+</span><span>Unlimited tablet Wireman Bench views + EN/FR PDF packs</span></li>
+              <li><span>+</span><span>AI / MCP automation (76 tools): generate, wire &amp; audit cabinets from prompts or spreadsheets</span></li>
+              <li><span>+</span><span>Unlimited tablet Wireman Bench views + EN/FR/DE/ES PDF packs</span></li>
             </ul>
             <a class="btn btn-primary" href="#buy-pro" data-checkout-sku="pro" data-checkout-test-label="Test Pro Shop Checkout ($399 USD)">Buy Pro Shop ($399 USD)</a>
           </article>
@@ -734,7 +735,7 @@
           <details>
             <summary>Which electrical standards does KlemCAD check?</summary>
             <div class="faq-body">
-              <p>KlemCAD checks UL 508A (Supplement SB SCCR and Table 28.1 ampacity), NFPA 79:2024 (wire colors, control ampacity, and duct fill), NEC 2023 conductor derating with CEC Rule 8-102 voltage-drop limits, CSA C22.2 No. 286 wire-color and PE-bonding hooks, and IEC 60890 enclosure thermal rise as you draw.</p>
+              <p>KlemCAD checks UL 508A (Supplement SB SCCR and Table 28.1 ampacity), NFPA 79:2024 (wire colors, control ampacity, and duct fill), NEC 2023 conductor derating with CEC Rule 8-102 voltage-drop limits, NEC Chapter 9 and CEC Table 8-9 field conduit fill, CSA C22.2 No. 286 wire-color and PE-bonding hooks, IEC 60204-1 / EN 60204-1 / DIN VDE 0113-1 §13.2 European wire colors, and IEC 60890 enclosure thermal rise as you draw.</p>
               <p>Missing catalog ratings such as watt loss, SCCR, or wire OD are flagged fail-closed (and unverified placeholder tables raise an explicit <code>RULE-001</code> reminder) instead of silently assuming zero. Always confirm final compliance and certification against the active CSA, UL, or CEC/NEC edition with your AHJ or certifying body.</p>
             </div>
           </details>
@@ -855,7 +856,7 @@
         <div class="lic-summary" style="margin-block: 0.9rem;">
           <div>
             <strong id="lic-summary-title">KlemCAD Pro Shop Perpetual License (Founding Launch)</strong>
-            <p id="lic-summary-desc">Founding Launch pricing ($100 off $499 v1.0 price). Unlimited multi-cabinet projects, sheets, and parts + Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, AI / MCP automation (75 tools), and 6 months of free upgrades.</p>
+            <p id="lic-summary-desc">Founding Launch pricing ($100 off $499 v1.0 price). Unlimited multi-cabinet projects, sheets, and parts + Smart Mode Auto-Manage, EMI crosstalk, airflow/fan sizing, creepage/safety/arc-flash/labor quoting, Komax/Perforex/ECLASS/PLC sync, AI / MCP automation (76 tools), and 6 months of free upgrades.</p>
           </div>
           <span id="lic-summary-price" class="lic-summary-price">$399 USD</span>
         </div>
