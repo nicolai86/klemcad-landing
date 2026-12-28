@@ -896,11 +896,26 @@
       const inset = pinR + Math.max(1.6, 0.9 * v.scale);
 
       // Measure left/right pin label widths so device tag/subtitle never collides
-      c.font = "600 " + pinFontPx.toFixed(1) + "px ui-monospace, monospace";
+      const cleanPinLabel = (p) => {
+        const lbl = p && typeof p.label === "string" ? p.label.trim() : "";
+        return lbl && lbl !== p.name ? lbl : "";
+      };
+      const pinGapPx = Math.max(3.0, pinFontPx * 0.55);
+      const pinSubFontPx = Math.max(3.6, pinFontPx * 0.90);
+      const pinBoldFont = "700 " + pinFontPx.toFixed(1) + "px ui-monospace, monospace";
+      const pinLabelFont = "500 " + pinSubFontPx.toFixed(1) + "px ui-monospace, monospace";
+      const pinLabelColor = printMode ? "#0369a1" : "#7dd3fc";
+      const pinIdColor = printMode ? "#0f172a" : "#e2e8f0";
       let maxLeftW = 0, maxRightW = 0, hasTopPins = false;
       for (const p of s.pins || []) {
         if (showPinText && p.name) {
-          const tw = c.measureText(p.name).width;
+          c.font = pinBoldFont;
+          let tw = c.measureText(p.name).width;
+          const lbl = cleanPinLabel(p);
+          if (lbl) {
+            c.font = pinLabelFont;
+            tw += pinGapPx + c.measureText(lbl).width;
+          }
           if (p.side === "left") maxLeftW = Math.max(maxLeftW, tw);
           else if (p.side === "right") maxRightW = Math.max(maxRightW, tw);
         }
@@ -916,19 +931,45 @@
         c.beginPath(); c.arc(px, py, pinR, 0, Math.PI * 2); c.fill(); c.stroke();
 
         if (showPinText && p.name) {
-          c.fillStyle = printMode ? "#1e293b" : "#cbd5e1";
+          const lbl = cleanPinLabel(p);
+          c.font = pinBoldFont;
+          c.fillStyle = pinIdColor;
           if (p.side === "left") {
+            const x0 = px + inset + (px - x < accentW ? accentW * 0.55 : 0);
             c.textAlign = "left"; c.textBaseline = "middle";
-            c.fillText(p.name, px + inset + (px - x < accentW ? accentW * 0.55 : 0), py);
+            c.fillText(p.name, x0, py);
+            if (lbl) {
+              const idW = c.measureText(p.name).width;
+              c.font = pinLabelFont;
+              c.fillStyle = pinLabelColor;
+              c.fillText(lbl, x0 + idW + pinGapPx, py);
+            }
           } else if (p.side === "right") {
+            const x0 = px - inset;
             c.textAlign = "right"; c.textBaseline = "middle";
-            c.fillText(p.name, px - inset, py);
+            c.fillText(p.name, x0, py);
+            if (lbl) {
+              const idW = c.measureText(p.name).width;
+              c.font = pinLabelFont;
+              c.fillStyle = pinLabelColor;
+              c.fillText(lbl, x0 - idW - pinGapPx, py);
+            }
           } else if (p.side === "top") {
             c.textAlign = "center"; c.textBaseline = "top";
             c.fillText(p.name, px, py + inset);
+            if (lbl) {
+              c.font = pinLabelFont;
+              c.fillStyle = pinLabelColor;
+              c.fillText(lbl, px, py + inset + pinFontPx + 1.2);
+            }
           } else if (p.side === "bottom") {
             c.textAlign = "center"; c.textBaseline = "bottom";
             c.fillText(p.name, px, py - inset);
+            if (lbl) {
+              c.font = pinLabelFont;
+              c.fillStyle = pinLabelColor;
+              c.fillText(lbl, px, py - inset - pinFontPx - 1.2);
+            }
           }
         }
       }

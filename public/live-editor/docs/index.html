@@ -819,10 +819,14 @@ place D24P    "24V+ PTFIX"       as dist_block(6)      on R_TOP @ +15
 place TB_IO   "Field I/O Strip"  as tb(8)              on R_MID @ +18
 place PE_STAR "Star Ground Bus"  as pe_bar(8)          on R_TOP @ +20
 
-# Wall penetrations (gland, bulkhead, AMP CPC)
+# Wall penetrations (gland, bulkhead, AMP CPC) with optional named pin labels
 place G_AC    "240V M20 Gland"   as gland(20)          on bottom at (80, 120)
 place J_ETH   "Panel RJ45"       as bulkhead(1, cutout=rect(24x24)) on bottom at (215, 125)
-place J_HYP   "Hypertherm CPC14" as cpc(14)            on bottom at (150, 115)
+place J_HYP   "Hypertherm CPC14" as cpc(14)            on bottom at (150, 115) {
+  P3  = "START_P",   P4  = "START_N"
+  P12 = "ARC_OK_P",  P14 = "ARC_OK_N"
+}
+# Wires can reference either J_HYP.P12 or its alias J_HYP.ARC_OK_P.
 
 # Inline custom part with door cutout and color
 place ESTOP   "Door E-Stop" 40x40x48 on door at (485, 600) cutout round(22.5) fla 0.1A color #dc2626 {

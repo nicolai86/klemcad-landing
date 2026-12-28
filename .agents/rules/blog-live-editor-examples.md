@@ -92,9 +92,12 @@ place TB1     "Field Strip"     as tb(8)            on R_MID @ 10    # pins: 1..
 bridge TB1[1..4]                                                     # comb jumper bar across slices 1..4
 place PE_STAR "Star Ground"     as pe_bar(8)        on R_TOP @ +20   # required on metallic enclosures
 
-# Direct backplate / wall / door placement:
+# Direct backplate / wall / door placement (optional named pin labels work in wires and schematics):
 place DRV1    "X Drive"         as MyDrive          on backplate at (340, 75)
-place J_X1    "X Motor CPC4"    as cpc(4)           on bottom    at (357, 125)
+place J_X1    "X Motor CPC4"    as cpc(4)           on bottom    at (357, 125) {
+  P1 = "A+", P2 = "A-", P3 = "B+", P4 = "B-"
+}
+# Wire endpoints accept either J_X1.P1 or J_X1.A+.
 place G_AC    "M20 Gland"       as gland(20)        on bottom    at (80, 120)
 place ESTOP   "Door E-Stop"     40x40x48            on door      at (485, 600) cutout round(22.5) fla 0.1A color #dc2626 {
   inward safety NC1_1, NC1_2, NC2_1, NC2_2
