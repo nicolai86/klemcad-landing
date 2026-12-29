@@ -740,11 +740,10 @@ test.describe('Landing & Tutorial Live UI E2E Screenshots', () => {
 
     await page.locator('#btn-file-menu').click();
     await page.locator('#btn-open-import-dialog').click();
-    await expect(page.locator('#import-dialog')).toBeVisible();
-    await page.locator('#btn-open-plc-sync').click();
-
-    const dlg = page.locator('#plc-sync-dialog');
+    const dlg = page.locator('#import-dialog');
     await expect(dlg).toBeVisible();
+    await page.locator('#btn-open-plc-sync').click();
+    await expect(page.locator('#import-panel-plc-sync')).toBeVisible();
     await dlg.locator('#plc-sync-file').setInputFiles(SAMPLE_TIA_AML);
     await waitForOobMutation(page, '/import/plc-sync/preview', async () => {
       await dlg.locator('#form-plc-sync-preview button[type="submit"]').click();
@@ -936,7 +935,7 @@ test.describe('Landing & Tutorial Live UI E2E Screenshots', () => {
     await page.locator('#btn-open-import-dialog').click();
     await expect(page.locator('#import-dialog')).toBeVisible();
     await page.locator('#btn-open-legacy-import').click();
-    await expect(page.locator('#legacy-import-dialog')).toBeVisible();
+    await expect(page.locator('#import-panel-legacy')).toBeVisible();
 
     await page.locator('#legacy-platform-select').selectOption('auto');
     await page.locator('#legacy-files-input').setInputFiles(ACADE_FILES);
@@ -954,7 +953,7 @@ test.describe('Landing & Tutorial Live UI E2E Screenshots', () => {
     await page.locator('#btn-open-import-dialog').click();
     await expect(page.locator('#import-dialog')).toBeVisible();
     await page.locator('#btn-open-import-cad').click();
-    await expect(page.locator('#cad-import-dialog')).toBeVisible();
+    await expect(page.locator('#import-panel-cad')).toBeVisible();
 
     await page.locator('#cad-file-input').setInputFiles(DWG_FIXTURE);
     await page.locator('#cad-surface-select').selectOption('backplate');
