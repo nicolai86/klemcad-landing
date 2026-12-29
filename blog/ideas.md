@@ -139,4 +139,21 @@ Editorial backlog derived from the v1.0 industrial control panel roadmap and wri
     - **Audience:** System integrators and water/oil-and-gas panel builders separating field cables from PLC racks.
     - **Angle:** How to size paired field (`XF`) and PLC (`XP`) marshalling rails with guaranteed spare terminal capacity, verify DIN rail space before ordering hardware, and print matched terminal strip schedules and wire labels directly from the enclosure model.
 
-    - **Angle:** Real 5-year seat cost math for a 3-engineer panel shop, why offline license keys and local Git-friendly `.ecad` files matter on air-gapped shop networks, and how the free single-cabinet browser builder runs locally via WebAssembly with zero uploads.
+---
+
+## Track 5: v1.2 Process Instrumentation (ISA-5.4) & Hazardous Locations (HazLoc)
+
+22. **4-20 mA Loop Voltage Budgets: Why Zener Diode Drops and Active Isolators Break Field Loops** *(Target: v1.2)*
+    - **Slug:** `4-20ma-loop-voltage-budgets-zener-diode-active-isolators`
+    - **Audience:** I&C engineers and panel shops building water, wastewater, and chemical process skids.
+    - **Angle:** Walk through the exact 21.5 mA NAMUR NE43 burnout math for 2-wire passive diode-return Zener barriers (like the MTL7787+ 0.9 V drop), active galvanic isolators (using loaded field output voltage, never open-circuit Uo), and 4-wire transmitters, plus HART 250 ohm minimums and single-ended shield grounding so loops commission on the first power-up.
+
+23. **Intrinsic Safety Entity Checks Without Spreadsheet Roulette (Including the 50% Simultaneous Limit)** *(Target: v1.2)*
+    - **Slug:** `intrinsic-safety-entity-checks-50mm-separation-light-blue`
+    - **Audience:** Controls engineers and inspectors signing off UL 698A, CSA C22.2 No. 213, and IEC 60079-14 panels.
+    - **Angle:** Show why verifying all five entity inequalities (Uo/Io/Po/Co/Lo vs. Ui/Ii/Pi/Ci/Li) is only half the job: cover the IEC 60079-14 section 16.2.4.2 simultaneous Ci/Li 50% rule, mandatory less-than-1-ohm passive Zener grounds (NEC 504.50), 50 mm 3D separation between IS and non-IS terminals, dedicated light-blue wire identification (NEC 504.80(C)), and why defaulting missing cable pF/m hides real ignition risk.
+
+24. **NFPA 496 Purge and Pressurization Cabinets: Avoiding Red-Tag Findings on Class I and II Panels** *(Target: v1.2)*
+    - **Slug:** `nfpa-496-purge-pressurization-type-x-y-z-enclosures`
+    - **Audience:** Panel builders quoting oil-and-gas, paint-booth, and grain/metal-dust enclosures.
+    - **Angle:** Explain Type Z vs. Type Y vs. Type X interlock rules in plain shop-floor terms, why the purge controller must always be rated for the unreduced outside area, why Class II Group E metal dust requires 125 Pa instead of 25 Pa, how to verify 4x gross internal volume exchange time before cutting steel, and how to export an engraved HazLoc nameplate DXF alongside 1-loop-per-page ISA-5.4 loop sheets.
