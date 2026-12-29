@@ -118,4 +118,25 @@ Editorial backlog derived from the v1.0 industrial control panel roadmap and wri
     - **Angle:** Why a single average cabinet temperature misses the hot plume rising from a VFD into a PLC or power supply. Cover intake/exhaust cutout placement, filter fouling, PSU high-temp/altitude derating, and capacitor service life.
 
 18. **Why We Charge One-Time Offline Licensing Instead of a $5,000/Year Seat Tax** *(Target: M6d + M7)*
+    - **Angle:** Break down what independent panel shops actually spend over five years on per-seat subscriptions vs. offline perpetual licensing with zero cloud lock-in.
+
+---
+
+## Track 4: v1.1 Industrial OT Networks, Bayed MCC Lineups & Marshalling Cabinets
+
+19. **Stop Tracking Panel IP Addresses, PoE Budgets, and RS-485 Termination in Three Different Spreadsheets** *(Target: v1.1)*
+    - **Slug:** `industrial-ot-network-ip-poe-iolink-rs485-panel-audit`
+    - **Audience:** Controls engineers and commissioning techs building EtherNet/IP, PROFINET, Modbus TCP/RTU, IO-Link, and BACnet MS/TP cabinets.
+    - **Angle:** Catch duplicate VLAN IPs, subnet/gateway typos, switch port over-subscription, IEEE 802.3af/at/bt PoE overloads, IO-Link Class A vs. Class B auxiliary power limits (20 m cap), and missing RS-485 120 ohm end-of-line resistors directly from your panel design, and export an OT topology diagram (SVG, DXF, PDF) plus a clean IP/port CSV for FAT handover.
+
+20. **Bayed Multi-Section MCC Lineups: Shared Busbars, Wall Cutouts, and IEC 60890 Thermal Reality** *(Target: v1.1)*
+    - **Slug:** `bayed-mcc-enclosures-ul508a-busbars-iec60890-thermal`
+    - **Audience:** Panel shops fabricating 2-bay to 6-bay industrial control suites and motor control centers.
+    - **Angle:** Why treating two bolted-together enclosures as standalone cabinets overstates passive cooling capacity under IEC 60890 (joined side walls dissipate zero heat), how UL 508A section 28.3.2 caps uninsulated copper busbars at 1,000 A/sq in (1.55 A/mm2), and how synchronized left/right wall pass-through cutouts stop CNC sheet-metal mismatches before cutting steel.
+
+21. **Marshalling Cabinets Without Tedious Terminal Math: Auto-Laying Out Field and PLC Strips With 20% Spare Capacity** *(Target: v1.1)*
+    - **Slug:** `marshalling-cabinet-field-plc-terminal-layout-spare-capacity`
+    - **Audience:** System integrators and water/oil-and-gas panel builders separating field cables from PLC racks.
+    - **Angle:** How to size paired field (`XF`) and PLC (`XP`) marshalling rails with guaranteed spare terminal capacity, verify DIN rail space before ordering hardware, and print matched terminal strip schedules and wire labels directly from the enclosure model.
+
     - **Angle:** Real 5-year seat cost math for a 3-engineer panel shop, why offline license keys and local Git-friendly `.ecad` files matter on air-gapped shop networks, and how the free single-cabinet browser builder runs locally via WebAssembly with zero uploads.

@@ -25,6 +25,7 @@ Lead with both **CSA C22.2 No. 14 / No. 286** and **UL 508A** (plus CEC/NEC and 
 
 - **Zero external CDNs, zero JS frameworks, zero bundlers, zero copyleft assets.** Everything under `public/` must load 100% locally on GitHub Pages + Cloudflare.
 - **No fake CAD renders.** Until real Playwright E2E screenshots are dropped into the documented `<!-- E2E_SCREENSHOT_SLOT: ... -->` markers, preview frames must stay clearly labeled as schematic previews.
+- **100% E2E-backed tutorials:** Every tutorial under `public/tutorial/` MUST be backed by a passing Playwright E2E test in `../apps/ecad-web/e2e/tests/` exercising every documented step end-to-end. Never add or extend a tutorial without updating and running its backing E2E spec.
 - **Follow modern web standards:** semantic HTML5 landmarks, single `<h1>`, `color-scheme: light dark`, WCAG AA contrast, responsive `@container` layouts, `clamp()` typography, and valid `SoftwareApplication` + `FAQPage` JSON-LD.
 - **Hard 2,000-line limit per file.**
 - **Publish only `public/`** via `.github/workflows/pages.yml`, keeping `public/CNAME` set to `klemcad.com`.

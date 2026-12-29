@@ -35,7 +35,9 @@
         "step": [
           { "@type": "HowToStep", "name": "Check full ducts and clearances in 3D", "text": "Use the Duct Fill, Airflow, EMI, and Thermal buttons in the 3D Cabinet header to check duct congestion, VFD heat clearances, and signal-to-power separation." },
           { "@type": "HowToStep", "name": "Inspect wire cut length, bend radius, and ampacity", "text": "Click any wire in 2D, 3D, or Panel Checks to view its exact routed cut length, minimum bend radius, design current, and derated ampacity." },
-          { "@type": "HowToStep", "name": "Lock overrides and click Auto-Size", "text": "Click the lock icon on wires you want kept fixed, then click Auto-Size to upgrade undersized conductors automatically." }
+          { "@type": "HowToStep", "name": "Lock overrides and click Auto-Size", "text": "Click the lock icon on wires you want kept fixed, then click Auto-Size to upgrade undersized conductors automatically." },
+          { "@type": "HowToStep", "name": "Draw, reroute, or delete individual wires", "text": "Press W to draw pin-to-pin wires, switch Routing mode in the Inspector to reroute between Front Duct, Rear Backplate, Auto Hybrid, or Tie-Mount Loom, or remove a wire without touching its components using the Wire List × button, Backspace/Delete, or Delete Wire in the Inspector." },
+          { "@type": "HowToStep", "name": "Edit rails, ducts, components, and PE bonds", "text": "Add, resize, lock, or remove TS35 DIN rails and wire ducts in Layout Manager, add, move, rotate, or delete components (removing connected wires with zero DUCT-003 leftovers), and re-bond W_PE_BP and W_PE_DOOR after moving MAIN_PE until ERC-005 clears." }
         ]
       }
     ]
@@ -93,7 +95,7 @@
           </ol>
         </nav>
 
-        <span class="eyebrow">Track A · Lesson 03 · 7 min</span>
+        <span class="eyebrow">Track A · Lesson 03 · 10 min</span>
         <h1>Catch Undersized Feeders, Tight Bends, and Full Ducts Before Wiring Starts.</h1>
         <p class="lead">
           Stop guessing wire cut lengths or failing FAT and CSA/UL inspection over an undersized VFD feeder. KlemCAD routes every conductor through real duct cross-sections, checks 8 and 10 AWG bend radii in 3D, and sizes gauges to CSA C22.2 No. 14 / No. 286, UL 508A, and CEC/NEC ampacity.
@@ -114,7 +116,10 @@
           <li><a href="#overlays">1. Spot full ducts &amp; hot spots in 3D</a></li>
           <li><a href="#ampacity">2. Spot undersized wires &amp; Auto-Size</a></li>
           <li><a href="#bend-radius">3. Check bend radius &amp; duct fill</a></li>
-          <li><a href="#wire-tool">4. Route wires directly in 2D</a></li>
+          <li><a href="#wire-tool">4. Draw, reroute &amp; delete wires</a></li>
+          <li><a href="#rails-and-ducts">5. Add, resize, lock &amp; remove rails/ducts</a></li>
+          <li><a href="#components-and-undo">6. Add, move, rotate &amp; delete parts</a></li>
+          <li><a href="#pe-bonding">7. Re-bond PE studs &amp; clear ERC-005</a></li>
         </ul>
 
         <div class="tut-sidebar-title">All 16 live lessons</div>
@@ -141,7 +146,7 @@
       <article class="tut-article">
         <div class="tut-outcome">
           <strong>What you walk away with</strong>
-          <p>A bench-ready wire cut list in mm, packed duct fill percentages that hold up during FAT, bend-radius clearances verified for heavy motor feeders, and CSA/UL/CEC/NEC ampacity-checked gauges across every wire in the enclosure.</p>
+          <p>A bench-ready wire cut list in mm, packed duct fill percentages that hold up during FAT, bend-radius clearances verified for heavy motor feeders, CSA/UL/CEC/NEC ampacity-checked gauges, and hands-on confidence adding, rerouting, deleting, and undoing rails, ducts, components, wire runs, and PE ground bonds.</p>
         </div>
 
         <section id="overlays" class="tut-section" tabindex="-1">
@@ -207,10 +212,115 @@
         </section>
 
         <section id="wire-tool" class="tut-section" tabindex="-1">
-          <h2>4. Route jumpers and control wires right on the 2D layout</h2>
+          <h2>4. Draw, reroute, and delete wires while keeping parts intact</h2>
           <p>
-            Need to add a jumper or control wire on the fly? Click <strong>Wire (W)</strong> in the 2D pane header (or press <kbd>W</kbd>), click the source terminal or device pin, then click the destination pin. KlemCAD routes the wire through the nearest valid ducts in 3D, calculates its cut length in mm, and adds it straight to the Wire List.
+            Day-to-day panel work means pulling new jumpers, changing how a noisy feeder routes past a PLC, and ripping out a bad wire run without disturbing either device. KlemCAD keeps your wire routing, labels, and delete tools right beside the 2D and 3D views.
           </p>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Draw a wire between two pins</strong>
+              <p>Click <strong>Wire (W)</strong> in the <strong>2D Backplate</strong> or <strong>2D Schematic</strong> header (or press <kbd>W</kbd>). Click the source terminal or device pin, then click the destination pin. KlemCAD routes the conductor through the nearest valid ducts in 3D, computes its cut length in mm, and adds the new row straight to the <strong>Wire List</strong>.</p>
+            </li>
+            <li>
+              <strong>Reroute a wire path or edit its gauge, color, and label</strong>
+              <p>Select any wire and open <strong>Routing mode</strong> in the right-hand <strong>Inspector</strong>. Choose <strong>Front Duct</strong>, <strong>Rear Backplate</strong>, <strong>Auto Hybrid</strong>, <strong>Tie-Mount Loom</strong>, or <strong>Inherit from net</strong>, then click <strong>Apply route</strong> to re-path it immediately (point-to-point <strong>Direct Free-Air</strong> runs are also supported for imported or custom ductless jumps). To change a wire's <strong>label</strong>, <strong>gauge</strong>, or <strong>color</strong>, edit those fields inline right on its row in the <strong>Wire List</strong>, and click the padlock icon whenever you want Auto-Size to hold that gauge.</p>
+            </li>
+            <li>
+              <strong>Delete or unroute a wire while keeping both components intact (3 ways)</strong>
+              <p>Removing a single conductor leaves both endpoint devices mounted and untouched. Use whichever method fits your hand:</p>
+              <ul>
+                <li>Click the inline <strong>&times;</strong> button directly on the wire's row in the <strong>Wire List</strong>.</li>
+                <li>Click to select the wire, then press <kbd>Backspace</kbd> or <kbd>Delete</kbd>.</li>
+                <li>Click <strong>Delete Wire</strong> at the top of the <strong>Inspector</strong>.</li>
+              </ul>
+              <p>Made a mistake? Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> (or <kbd>Cmd</kbd>+<kbd>Z</kbd> on macOS) to bring the wire back on its exact pins and route.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="rails-and-ducts" class="tut-section" tabindex="-1">
+          <h2>5. Add, resize, lock, and remove DIN rails and wire ducts</h2>
+          <p>
+            Start with clean steel and raceway geometry before you pack components onto the subpanel. You can manage every <code>TS35x7.5</code>, <code>TS35x15</code>, or <code>G32</code> DIN rail and every slotted wire duct from one place or directly on the canvas.
+          </p>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Add a TS35 DIN rail or slotted wire duct</strong>
+              <p>Open <strong>Parts &rarr; Layout Manager</strong> and switch to the <strong>Rails &amp; Ducts</strong> tab to add a new DIN rail or wire duct segment. Toggle <strong>EMI divider wall (Power + Signal)</strong> on partitioned ducts that carry 480V/600V power beside 24VDC control wiring.</p>
+            </li>
+            <li>
+              <strong>Resize or reposition on a 5 mm shop grid</strong>
+              <p>Drag any unlocked rail or duct directly in <strong>2D Backplate</strong> (or hold <kbd>Ctrl</kbd> and drag in <strong>3D</strong>) to nudge it in 5 mm increments. For exact measurements, select it and adjust <strong>Origin X/Y (mm)</strong> and <strong>Length (mm)</strong> on a rail (then click <strong>Apply rail</strong>), or <strong>Start X1/Y1 (mm)</strong>, <strong>End X2/Y2 (mm)</strong>, <strong>Width (mm)</strong>, and <strong>Depth (mm)</strong> on a duct (then click <strong>Apply duct</strong>).</p>
+            </li>
+            <li>
+              <strong>Lock finished rails so nobody shifts them by accident</strong>
+              <p>Select a rail and click <strong>Lock rail</strong> in the Inspector once its spacing is approved. Locking prevents accidental edits to SKU, profile, position, or length until you explicitly click <strong>Unlock rail</strong>.</p>
+            </li>
+            <li>
+              <strong>Remove a rail or duct and undo cleanly</strong>
+              <p>Click <strong>Remove rail</strong> or <strong>Remove duct</strong> in the Inspector (or select it and press <kbd>Backspace</kbd> / <kbd>Delete</kbd>). Every layout edit records in history, so <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Z</kbd> puts the rail or duct right back where it was.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="components-and-undo" class="tut-section" tabindex="-1">
+          <h2>6. Add, move, rotate, and delete components cleanly</h2>
+          <p>
+            Swapping out a contactor or pulling a spare relay should never leave orphaned wires floating in space and breaking duct routing checks.
+          </p>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Add a component onto a DIN rail</strong>
+              <p>Open <strong>Parts &rarr; Add Device to Cabinet...</strong> (or click <strong>+</strong> beside a part in the left panel) to pick a breaker, contactor, VFD, relay, or terminal block and drop it onto a DIN rail.</p>
+            </li>
+            <li>
+              <strong>Slide or rotate mounted hardware</strong>
+              <p>Drag the part in <strong>2D Backplate</strong> (or <kbd>Ctrl</kbd>+Drag along the rail in <strong>3D</strong>) to open clearance for adjacent feeders. Press <kbd>R</kbd> with the part selected to rotate it 90 degrees.</p>
+            </li>
+            <li>
+              <strong>Delete a wired component with zero stranded DUCT-003 errors</strong>
+              <p>Select the component and click <strong>Delete Device</strong> in the Inspector (or press <kbd>Backspace</kbd> / <kbd>Delete</kbd>). KlemCAD automatically deletes every wire connected to that component in the same step, so you never end up with stranded <code>DUCT-003</code> unroutable-wire errors left behind in Panel Checks.</p>
+            </li>
+            <li>
+              <strong>Restore both component and wires with Undo</strong>
+              <p>Press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Z</kbd> to undo the deletion. KlemCAD brings back the component at its exact rail offset <em>and</em> re-attaches all of its connected wires with their labels, gauges, and routed lengths intact.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="pe-bonding" class="tut-section" tabindex="-1">
+          <h2>7. Re-bond PE grounding studs when swapping MAIN_PE</h2>
+          <p>
+            CSA C22.2 No. 14 / No. 286 and UL 508A require continuous protective earth (PE) bonding from your main ground bar to every conductive metal surface, including the painted subpanel and hinged door. Practice this quick sequence whenever you relocate or swap <code>MAIN_PE</code>:
+          </p>
+
+          <ol class="tut-steps">
+            <li>
+              <strong>Unroute the existing grounding-stud bonds</strong>
+              <p>Delete or unroute <code>W_PE_BP</code> (main bar to backplate bonding stud) and <code>W_PE_DOOR</code> (main bar to hinged door stud) while leaving both bonding studs mounted on the steel.</p>
+            </li>
+            <li>
+              <strong>Swap or move MAIN_PE and watch ERC-005 trigger</strong>
+              <p>Move <code>MAIN_PE</code> to its new rail position or swap in a larger ground bar SKU. Panel Checks immediately flags <code>ERC-005</code> for each unbonded conductive surface so an ungrounded door or backplate can never slip past review.</p>
+            </li>
+            <li>
+              <strong>Re-terminate W_PE_BP and W_PE_DOOR to clear ERC-005</strong>
+              <p>Press <kbd>W</kbd> to run green/yellow PE bonding conductors from the new <code>MAIN_PE</code> terminals back to the backplate stud and door stud (check that the door strap routes cleanly with enough service slack across the hinge). As soon as continuity is restored, <code>ERC-005</code> clears automatically.</p>
+            </li>
+          </ol>
+
+          <div class="tut-callout is-check">
+            <span class="tut-callout-title">Quick panel-editing matrix: what gets kept and what Undo restores</span>
+            <ul>
+              <li><strong>Rails &amp; Ducts:</strong> Add in <strong>Layout Manager &rarr; Rails &amp; Ducts</strong>, resize in the Inspector or drag on a 5 mm grid, protect finished rails with <strong>Lock rail</strong>, delete with <strong>Remove rail</strong> / <strong>Remove duct</strong> or <kbd>Backspace</kbd> / <kbd>Delete</kbd>. <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Z</kbd> restores the exact geometry.</li>
+              <li><strong>Components:</strong> Add via <strong>Parts &rarr; Add Device to Cabinet...</strong>, slide with <kbd>Ctrl</kbd>+Drag in 3D, rotate with <kbd>R</kbd>, remove with <strong>Delete Device</strong>. Connected wires are cleaned up together (zero stranded <code>DUCT-003</code> errors), and Undo restores both part and wires.</li>
+              <li><strong>Wire Routes:</strong> Draw with <kbd>W</kbd>, reroute with <strong>Routing mode</strong> (<strong>Front Duct</strong>, <strong>Rear Backplate</strong>, <strong>Auto Hybrid</strong>, <strong>Tie-Mount Loom</strong>, or <strong>Inherit from net</strong>), edit label/gauge/color inline in the <strong>Wire List</strong>, or delete just the wire (keeping both parts mounted) via the inline <strong>&times;</strong> button, <kbd>Backspace</kbd> / <kbd>Delete</kbd>, or <strong>Delete Wire</strong>.</li>
+              <li><strong>PE Ground Bonds:</strong> Unrouting <code>W_PE_BP</code> / <code>W_PE_DOOR</code> triggers <code>ERC-005</code> immediately; re-terminating them to the relocated or swapped <code>MAIN_PE</code> bar clears <code>ERC-005</code> back to zero ground faults.</li>
+            </ul>
+          </div>
         </section>
 
         <nav class="tut-pager" aria-label="Lesson pagination">
