@@ -45,6 +45,17 @@
         ['Work locally in your browser tab. Close the KlemCAD launcher when done to stop all background helpers cleanly.'],
       ],
     },
+    windowsExe: {
+      label: 'Windows x64 (.exe installer)',
+      shortLabel: 'Windows',
+      buttonLabel: 'Download Windows Installer',
+      stepsHeading: 'Install on Windows in 3 steps',
+      steps: [
+        ['Double-click the signed ', '-Setup.exe', ' installer you just downloaded.'],
+        ['Follow the quick Setup wizard (installs per-user with no admin rights required, or all-users if preferred).'],
+        ['Launch ', 'KlemCAD', ' from the Start Menu. It opens locally in your browser with zero cloud uploads.'],
+      ],
+    },
     linux: {
       label: 'Linux x64 (.zip)',
       shortLabel: 'Linux',
@@ -61,7 +72,16 @@
   function normalizeOs(raw) {
     if (typeof raw !== 'string') return null;
     const key = raw.trim().toLowerCase();
-    return Object.prototype.hasOwnProperty.call(OS_INFO, key) ? key : null;
+    return (key === 'macos' || key === 'windows' || key === 'linux') ? key : null;
+  }
+
+  function getOsDisplayMeta(os, filename) {
+    const norm = normalizeOs(os);
+    if (!norm) return null;
+    if (norm === 'windows' && typeof filename === 'string' && filename.trim().toLowerCase().endsWith('.exe')) {
+      return OS_INFO.windowsExe;
+    }
+    return OS_INFO[norm];
   }
 
   function isValidTag(tag) {
@@ -136,6 +156,7 @@
       AUTO_DOWNLOAD_DELAY_MS,
       OS_INFO,
       normalizeOs,
+      getOsDisplayMeta,
       isValidTag,
       isValidFilename,
       buildReleasePath,
@@ -177,34 +198,38 @@
     return;
   }
 
-  const osMeta = OS_INFO[selectedOs];
+  let osMeta = getOsDisplayMeta(selectedOs, '');
   chooserSection.hidden = true;
   activeSection.hidden = false;
   document.title = `Downloading KlemCAD for ${osMeta.shortLabel} | KlemCAD`;
 
+  function renderOsMeta(meta) {
+    osMeta = meta;
+    if (osBadge) osBadge.textContent = meta.label;
+    if (stepsHeading) stepsHeading.textContent = meta.stepsHeading;
+    if (stepsList) {
+      stepsList.textContent = '';
+      for (const parts of meta.steps) {
+        const li = document.createElement('li');
+        parts.forEach((segment, idx) => {
+          if (idx % 2 === 1) {
+            const code = document.createElement('code');
+            code.textContent = segment;
+            li.appendChild(code);
+          } else if (segment) {
+            li.appendChild(document.createTextNode(segment));
+          }
+        });
+        stepsList.appendChild(li);
+      }
+    }
+  }
+
   if (leadEl) {
     leadEl.textContent = `Thanks for trying KlemCAD on ${osMeta.shortLabel}. Your download is hosted on klemcad.com and includes a 30-day Pro Shop trial.`;
   }
-  if (osBadge) osBadge.textContent = osMeta.label;
   if (activeHeading) activeHeading.textContent = `Preparing KlemCAD for ${osMeta.shortLabel}`;
-  if (stepsHeading) stepsHeading.textContent = osMeta.stepsHeading;
-
-  if (stepsList) {
-    stepsList.textContent = '';
-    for (const parts of osMeta.steps) {
-      const li = document.createElement('li');
-      parts.forEach((segment, idx) => {
-        if (idx % 2 === 1) {
-          const code = document.createElement('code');
-          code.textContent = segment;
-          li.appendChild(code);
-        } else if (segment) {
-          li.appendChild(document.createTextNode(segment));
-        }
-      });
-      stepsList.appendChild(li);
-    }
-  }
+  renderOsMeta(osMeta);
 
   for (const link of document.querySelectorAll('#dl-switch-links a[data-os]')) {
     if (link.getAttribute('data-os') === selectedOs) {
@@ -268,6 +293,8 @@
       if (!info) {
         throw new Error(`No valid ${osMeta.shortLabel} package was found in the latest release manifest.`);
       }
+
+      renderOsMeta(getOsDisplayMeta(selectedOs, info.filename));
 
       if (versionBadge) {
         versionBadge.textContent = info.name;
