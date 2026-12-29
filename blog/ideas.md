@@ -157,3 +157,27 @@ Editorial backlog derived from the v1.0 industrial control panel roadmap and wri
     - **Slug:** `nfpa-496-purge-pressurization-type-x-y-z-enclosures`
     - **Audience:** Panel builders quoting oil-and-gas, paint-booth, and grain/metal-dust enclosures.
     - **Angle:** Explain Type Z vs. Type Y vs. Type X interlock rules in plain shop-floor terms, why the purge controller must always be rated for the unreduced outside area, why Class II Group E metal dust requires 125 Pa instead of 25 Pa, how to verify 4x gross internal volume exchange time before cutting steel, and how to export an engraved HazLoc nameplate DXF alongside 1-loop-per-page ISA-5.4 loop sheets.
+
+---
+
+## Track 6: v1.3 Pneumatic & Fluid-Power Hybrid Panels
+
+25. **Hybrid Electro-Pneumatic Panels: Stopping Valve Islands and PLC I/O Lists From Drifting Apart** *(Target: v1.3)*
+    - **Slug:** `hybrid-electro-pneumatic-valve-islands-plc-io-sync`
+    - **Audience:** Controls engineers and packaging/machine builders integrating Festo, SMC, or Parker manifolds with PLC cabinets.
+    - **Angle:** Walk through tying every solenoid station, double-solenoid A/B coil, cylinder reed switch, and IO-Link master port directly to the panel wire list and coil voltage check, catching mismatched 24 VDC vs. 120 VAC coils, duplicate DO channels, and un-plugged spare stations before build day, and printing one ISO 1219 manifold sheet (SVG, DXF, PDF) plus schedule CSV from the same project file.
+
+26. **ISO 13849-1 Cat 3 Safe-Exhaust Dump Valves: Why Single-Channel Wiring Fails Safety Sign-Off** *(Target: v1.3)*
+    - **Slug:** `iso-13849-1-cat-3-safe-exhaust-dump-valve-edm-wiring`
+    - **Audience:** Machine safety engineers, packaging OEMs, and commissioning leads.
+    - **Angle:** Explain in plain bench language why a Cat 3 / PLd-e safe-exhaust dump valve needs dual independent safety-class output wires to separate terminals, a safety-rated EDM spool feedback device (not a standard PLC input), and real continuity verification before shipping a press, palletizer, or pick-and-place cell.
+
+27. **Bolted Bulkhead Air Manifolds: Keeping Push-to-Connect Tubing Clear of DIN Rails and CNC Cutouts** *(Target: v1.3)*
+    - **Slug:** `bolted-bulkhead-air-manifolds-cnc-cutouts-bend-radius`
+    - **Audience:** Mechanical/controls designers and sheet-metal fabrication leads cutting hybrid cabinets.
+    - **Angle:** Show why drilling individual tube ports in thin enclosure air fails on the shop floor compared to one bolted manifold plate (inset pass-through plus four M5 corner mounting holes), how a 4x tube OD inward keep-out prism stops kinked polyurethane bundles from crashing into DIN rails or ducts, and how blocking door-mounted bulkheads avoids hinge-fatigue leaks.
+
+28. **FRL Condensate Zones and Coil Heat Inside Sealed Cabinets** *(Target: v1.3)*
+    - **Slug:** `frl-condensate-splash-zones-solenoid-coil-thermal-budget`
+    - **Audience:** Automation builders sealing valve islands and air-prep units inside NEMA 12 or 4X enclosures.
+    - **Angle:** Cover why mounting a filter-regulator-lubricator directly above a VFD, power supply, or PLC creates avoidable moisture failures, how simultaneous energized solenoid coil wattage eats into sealed-cabinet thermal headroom (default 25 W budget warning), and how pressure-band plus diversity-factored air flow math prevents starved actuators on peak machine cycles.
