@@ -5,8 +5,18 @@
     <link>https://klemcad.com/blog/</link>
     <description>Control panel engineering notes for independent shops building to CSA C22.2 No. 14/286, UL 508A, NFPA 79, and IEC 60890.</description>
     <language>en-ca</language>
-    <lastBuildDate>Mon, 28 Dec 2026 13:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 13:00:00 +0000</lastBuildDate>
     <atom:link href="https://klemcad.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Auto-Sizing Panel Conductors Without Blindly Over-Gauging Everything</title>
+      <link>https://klemcad.com/blog/auto-sizing-panel-conductors-ampacity-voltage-drop/</link>
+      <guid isPermaLink="true">https://klemcad.com/blog/auto-sizing-panel-conductors-ampacity-voltage-drop/</guid>
+      <author>contact@klemcad.com (Raphael Randschau)</author>
+      <category>CSA &amp; UL 508A</category>
+      <pubDate>Wed, 30 Dec 2026 13:00:00 +0000</pubDate>
+      <description>Stop guessing wire gauges or failing inspection on undersized VFD feeders. Size panel wires by 125% continuous load, derated ampacity, and 3D cut-length V-drop.</description>
+      <enclosure url="https://klemcad.com/images/blog/auto-sizing-panel-conductors-explainer.jpg" length="660710" type="image/jpeg"/>
+    </item>
     <item>
       <title>NFPA 79 vs. CSA C22.2 No. 286 Wire Colors: Avoiding Rework on Cross-Border Builds</title>
       <link>https://klemcad.com/blog/nfpa-79-vs-csa-c22-2-no-286-wire-colors/</link>
