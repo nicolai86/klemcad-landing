@@ -4,7 +4,7 @@
 # Exact Rockwell 520-TD001 specs (86 W, 7.5 A in, 100 kA w/ 15 A Class J) populated: clears 10 kA target (0 errors).
 enclosure VERIFIED_SPECS 880x1020x300 nema 12 ambient 35C max_temp 55C sccr 10kA
 
-rail R_TOP at (235, 815) len 380 TS35x7.5
+rail R_TOP at (235, 790) len 380 TS35x7.5
 rail R_BOT at (80, 215) len 720 TS35x7.5
 
 duct D_TOP (35, 950) -> (845, 950) 50x80 divided
