@@ -1047,3 +1047,113 @@ test('Shared Stripe account isolation: KlemCAD webhook ignores RotaryCAM session
   }
   assert.equal(resendCalls.length, 0);
 });
+
+test('Fail-closed SKU resolution: unknown/missing SKU never falls back to Pro on /claim or webhook', async () => {
+  const { privateKeyHex, publicKeyHex } = await generateOfflineKeyPair();
+  const webhookSecret = 'whsec_test_fail_closed_sku';
+
+  const badSessions = [
+    {
+      id: 'cs_live_unmatched_amount',
+      livemode: true,
+      created: 1798243200,
+      payment_status: 'paid',
+      amount_subtotal: 500,
+      amount_total: 500,
+      customer_email: 'buyer@shop.ca',
+      success_url: 'https://klemcad.com/?claim_session_id={CHECKOUT_SESSION_ID}#pricing',
+      metadata: { product: 'klemcad' },
+    },
+    {
+      id: 'cs_live_bogus_sku',
+      livemode: true,
+      created: 1798243200,
+      payment_status: 'paid',
+      amount_subtotal: 39900,
+      amount_total: 39900,
+      customer_email: 'buyer@shop.ca',
+      success_url: 'https://klemcad.com/?claim_session_id={CHECKOUT_SESSION_ID}#pricing',
+      metadata: { product: 'klemcad', sku: 'free_pro_bypass' },
+    },
+  ];
+
+  for (const s of badSessions) {
+    await assert.rejects(
+      () => buildDeterministicLicensePayloadFromStripeSession(s),
+      /Unable to resolve a valid KlemCAD license SKU/
+    );
+  }
+
+  const resendCalls = [];
+  const sessionById = new Map(badSessions.map((s) => [s.id, s]));
+  const worker = createWorkerHandler({
+    nowSeconds: 1798243250,
+    fetchImpl: async (url) => {
+      if (url.startsWith('https://api.stripe.com/v1/checkout/sessions/')) {
+        const sid = url.split('/').pop();
+        return new Response(JSON.stringify(sessionById.get(sid)), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      if (url === 'https://api.resend.com/emails') {
+        resendCalls.push(url);
+        return new Response(JSON.stringify({ id: 'should_not_send' }), { status: 200 });
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    },
+  });
+
+  const env = {
+    KLEMCAD_OFFLINE_PRIVATE_KEY_HEX: privateKeyHex,
+    KLEMCAD_OFFLINE_PUBLIC_KEY_HEX: publicKeyHex,
+    STRIPE_SECRET_KEY: 'sk_test_mock',
+    STRIPE_WEBHOOK_SECRET: webhookSecret,
+    RESEND_API_KEY: 're_test_mock',
+  };
+
+  for (const s of badSessions) {
+    const claimRes = await worker.fetch(
+      new Request(`https://license.klemcad.com/claim?session_id=${s.id}`),
+      env
+    );
+    assert.equal(claimRes.status, 403);
+    const claimJson = await claimRes.json();
+    assert.equal(claimJson.ok, false);
+    assert.equal(claimJson.token, undefined);
+
+    const rawEvent = JSON.stringify({
+      id: `evt_${s.id}`,
+      type: 'checkout.session.completed',
+      data: { object: s },
+    });
+    const ts = 1798243250;
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(webhookSecret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign']
+    );
+    const sigHex = Buffer.from(
+      await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${ts}.${rawEvent}`))
+    ).toString('hex');
+
+    const whRes = await worker.fetch(
+      new Request('https://license.klemcad.com/webhook/stripe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Stripe-Signature': `t=${ts},v1=${sigHex}`,
+        },
+        body: rawEvent,
+      }),
+      env
+    );
+    assert.equal(whRes.status, 200);
+    const whJson = await whRes.json();
+    assert.equal(whJson.ignored, true);
+    assert.equal(whJson.reason, 'unknown_sku');
+  }
+  assert.equal(resendCalls.length, 0);
+});

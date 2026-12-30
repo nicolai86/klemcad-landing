@@ -469,6 +469,19 @@ async function handleClaim(request, url, env, fetchImpl) {
     );
   }
 
+  const skuDef = resolveSkuFromStripeSession(session);
+  if (!skuDef) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: 'Unable to determine a valid KlemCAD license SKU for this checkout session.',
+      },
+      403,
+      request,
+      env
+    );
+  }
+
   const allowPerpetualTestLicenses =
     String(env?.ALLOW_PERPETUAL_TEST_LICENSES || '').trim().toLowerCase() === 'true';
   const payload = await buildDeterministicLicensePayloadFromStripeSession(session, {
@@ -556,6 +569,19 @@ async function handleStripeWebhook(request, env, fetchImpl, options = {}) {
   }
 
   const skuDef = resolveSkuFromStripeSession(session);
+  if (!skuDef) {
+    return jsonResponse(
+      {
+        ok: true,
+        ignored: true,
+        reason: 'unknown_sku',
+        sku: String(session?.metadata?.sku || session?.metadata?.plan || ''),
+      },
+      200,
+      request,
+      env
+    );
+  }
   const allowPerpetualTestLicenses =
     String(env?.ALLOW_PERPETUAL_TEST_LICENSES || '').trim().toLowerCase() === 'true';
   const payload = await buildDeterministicLicensePayloadFromStripeSession(session, {

@@ -436,16 +436,18 @@ export function resolveSkuFromStripeSession(session) {
   const rawSku = String(session?.metadata?.sku || session?.metadata?.plan || '')
     .trim()
     .toLowerCase();
-  if (SKU_CATALOG[rawSku]) {
-    return SKU_CATALOG[rawSku];
+  if (rawSku) {
+    return SKU_CATALOG[rawSku] || null;
   }
   const amount = Number(session?.amount_subtotal ?? session?.amount_total ?? 0);
-  for (const def of Object.values(SKU_CATALOG)) {
-    if (def.amountCents === amount) {
-      return def;
+  if (Number.isFinite(amount) && amount > 0) {
+    for (const def of Object.values(SKU_CATALOG)) {
+      if (def.amountCents === amount) {
+        return def;
+      }
     }
   }
-  return SKU_CATALOG.pro;
+  return null;
 }
 
 export function isTestStripeSession(session) {
@@ -459,6 +461,9 @@ export async function buildDeterministicLicensePayloadFromStripeSession(
   { allowPerpetualTestLicenses = false } = {}
 ) {
   const skuDef = resolveSkuFromStripeSession(session);
+  if (!skuDef) {
+    throw new Error('Unable to resolve a valid KlemCAD license SKU from Stripe checkout session.');
+  }
 
   const createdSec = Number(session?.created);
   const issuedMs =
