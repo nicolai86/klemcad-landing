@@ -63,8 +63,17 @@
     { onSelect: (hit) => handleCanvasSelect(hit, "cabinet") }
   );
 
-  function showToast(msg) {
+  function showToast(msg, isError = false) {
     toastEl.textContent = msg;
+    if (isError) {
+      toastEl.setAttribute("role", "alert");
+      toastEl.setAttribute("aria-live", "assertive");
+      toastEl.classList.add("is-error");
+    } else {
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      toastEl.classList.remove("is-error");
+    }
     toastEl.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2800);
@@ -237,9 +246,17 @@
     }
   }
 
+  function sanitizeSlug(raw) {
+    return String(raw || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "_")
+      .replace(/^[_-]+|[_-]+$/g, "")
+      .slice(0, 64);
+  }
+
   function fileSlug() {
     const raw = (lastResult && lastResult.enclosure && lastResult.enclosure.id) || "klemcad_panel";
-    return String(raw).toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "klemcad_panel";
+    return sanitizeSlug(raw) || "klemcad_panel";
   }
 
   function applySplitPcts(leftPct, topPct) {
@@ -643,11 +660,11 @@
         showToast("Share link updated in address bar");
       }
     } catch (err) {
-      showToast("Share failed: " + (err && err.message ? err.message : "unknown error"));
+      showToast("Share failed: " + (err && err.message ? err.message : "unknown error"), true);
     }
   });
 
-  // 3 Export buttons
+  // Export buttons
   document.getElementById("btn-dl-schematic").addEventListener("click", () => {
     if (!lastResult) return;
     try {
@@ -655,7 +672,7 @@
       schRenderer.exportSvg(fname);
       showToast("Downloaded " + fname);
     } catch (err) {
-      showToast("SVG export failed: " + (err && err.message ? err.message : "error"));
+      showToast("SVG export failed: " + (err && err.message ? err.message : "error"), true);
     }
   });
 
@@ -666,7 +683,7 @@
       window.KlemBenchExport.downloadBenchHtml(lastResult, fname);
       showToast("Downloaded " + fname);
     } catch (err) {
-      showToast("Bench export failed: " + (err && err.message ? err.message : "error"));
+      showToast("Bench export failed: " + (err && err.message ? err.message : "error"), true);
     }
   });
 
@@ -685,7 +702,27 @@
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       showToast("Downloaded " + fname);
     } catch (err) {
-      showToast("STEP export failed: " + (err && err.message ? err.message : "error"));
+      showToast("STEP export failed: " + (err && err.message ? err.message : "error"), true);
+    }
+  });
+
+  document.getElementById("btn-dl-trace").addEventListener("click", () => {
+    try {
+      const trace = window.KlemWasm.exportIrTrace(editor.value);
+      const slug = sanitizeSlug(trace.enclosureId) || "klemcad_panel";
+      const fname = slug + "_ir_trace.json";
+      const blob = new Blob([trace.json], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("Downloaded " + fname);
+    } catch (err) {
+      showToast("IR trace export failed: " + (err && err.message ? err.message : "error"), true);
     }
   });
 
@@ -748,14 +785,14 @@
           editor.value = await window.KlemWasm.decompressFromUrl(zParam);
           markActiveSample("");
         } catch (err) {
-          showToast("Could not read shared link: " + (err && err.message ? err.message : "invalid"));
+          showToast("Could not read shared link: " + (err && err.message ? err.message : "invalid"), true);
           loadSample("cnc-plasma", true);
           loadingOverlay.hidden = true;
           return;
         }
       } else if (codeParam !== null) {
         if (codeParam.length > window.KlemWasm.MAX_URL_BYTES) {
-          showToast("URL code exceeds 64 KiB limit; loaded default sample.");
+          showToast("URL code exceeds 64 KiB limit; loaded default sample.", true);
           loadSample("cnc-plasma", true);
           loadingOverlay.hidden = true;
           return;

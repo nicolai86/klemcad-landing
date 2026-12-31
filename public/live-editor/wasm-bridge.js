@@ -145,6 +145,38 @@
     return json ? JSON.parse(json) : [];
   }
 
+  function exportIrTrace(source) {
+    if (!source || !source.trim()) {
+      throw new Error("Add at least an enclosure and component before exporting an IR trace.");
+    }
+    const ex = requireExports();
+    if (typeof ex.ecad_dsl_export_ir_trace !== "function") {
+      throw new Error("Live Editor engine is out of date. Reload the page to load the latest WebAssembly binary.");
+    }
+    const packed = withUtf8Input(source, (ptr, len) => ex.ecad_dsl_export_ir_trace(ptr, len));
+    const rawJson = readPackedString(packed);
+    if (!rawJson) {
+      throw new Error("IR trace export exceeded WebAssembly memory limits.");
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(rawJson);
+    } catch (_e) {
+      throw new Error("Invalid IR trace JSON returned by engine.");
+    }
+    if (parsed && typeof parsed.error === "string") {
+      throw new Error(parsed.error);
+    }
+    if (!parsed || parsed.schema !== "ecad.live_editor.ir_trace.v1") {
+      throw new Error("Unexpected IR trace payload from engine.");
+    }
+    return {
+      json: JSON.stringify(parsed, null, 2) + "\n",
+      data: parsed,
+      enclosureId: parsed.enclosure && parsed.enclosure.id ? String(parsed.enclosure.id) : "",
+    };
+  }
+
   function exportStep(source) {
     if (!source || !source.trim()) {
       throw new Error("Add at least an enclosure and component before exporting STEP.");
@@ -262,6 +294,7 @@
     listSamples,
     listCatalog,
     exportStep,
+    exportIrTrace,
     compressForUrl,
     decompressFromUrl,
   };

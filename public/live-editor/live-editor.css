@@ -1105,6 +1105,56 @@ html, body {
   display: none;
 }
 
+.toast.is-error {
+  border-color: var(--le-err);
+  background: #261418;
+  color: #fecaca;
+}
+
+@media (max-width: 1480px) {
+  .le-topbar {
+    gap: 0.35rem;
+    padding: 0.3rem 0.45rem;
+  }
+  .le-brand {
+    gap: 0.35rem;
+  }
+  .le-logo {
+    gap: 0.3rem;
+    font-size: 13.5px;
+  }
+  .le-title-tag {
+    font-size: 10px;
+    padding: 0.1rem 0.36rem;
+  }
+  .le-sample-picker {
+    gap: 0.25rem;
+  }
+  .le-sample-label {
+    font-size: 10px;
+  }
+  .le-sample-select {
+    font-size: 10.5px;
+    padding: 0.14rem 0.3rem;
+    max-width: 142px;
+  }
+  .le-stats {
+    gap: 0.22rem;
+  }
+  .stat-pill {
+    font-size: 10px;
+    padding: 0.14rem 0.34rem;
+  }
+  .le-actions {
+    gap: 0.22rem;
+  }
+  .le-actions .le-btn {
+    min-height: 27px;
+    padding: 0.2rem 0.42rem;
+    font-size: 10.5px;
+  }
+}
+
 @media (max-width: 860px) {
   .le-workspace {
     flex-direction: column;

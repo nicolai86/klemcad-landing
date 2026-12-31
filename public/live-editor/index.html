@@ -29,12 +29,12 @@
   <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
 
-  <link rel="stylesheet" href="live-editor.css?v=5">
-  <script src="wasm-bridge.js?v=1" defer></script>
+  <link rel="stylesheet" href="live-editor.css?v=6">
+  <script src="wasm-bridge.js?v=2" defer></script>
   <script src="renderer-schematic.js?v=3" defer></script>
   <script src="renderer-cabinet.js?v=1" defer></script>
   <script src="bench-export.js?v=2" defer></script>
-  <script src="live-editor.js?v=5" defer></script>
+  <script src="live-editor.js?v=6" defer></script>
 
   <script type="application/ld+json">
   {
@@ -114,9 +114,10 @@
 
       <div class="le-actions">
         <button type="button" id="btn-share" class="le-btn" title="Copy shareable link with panel text compressed in URL">Share</button>
-        <button type="button" id="btn-dl-schematic" class="le-btn" title="Download standalone vector schematic SVG">Download Schematic</button>
-        <button type="button" id="btn-dl-bench" class="le-btn" title="Download offline single-file Assembly Bench HTML checklist">Download Assembly Bench</button>
-        <button type="button" id="btn-dl-cabinet" class="le-btn le-btn-primary" title="Download 3D cabinet assembly STEP file">Download Cabinet</button>
+        <button type="button" id="btn-dl-schematic" class="le-btn" title="Download standalone vector schematic SVG">Schematic SVG</button>
+        <button type="button" id="btn-dl-bench" class="le-btn" title="Download offline single-file Assembly Bench HTML checklist">Bench HTML</button>
+        <button type="button" id="btn-dl-cabinet" class="le-btn le-btn-primary" title="Download 3D cabinet assembly STEP file">3D STEP</button>
+        <button type="button" id="btn-dl-trace" class="le-btn" title="Download deterministic IR and routed-wire trace JSON">IR Trace</button>
         <button type="button" id="btn-upgrade" class="le-btn" title="Compare Free Live Editor, Maker ($49 Founding Launch), and Pro Shop ($399 Founding Launch)">Upgrade</button>
       </div>
     </header>
