@@ -12,9 +12,9 @@
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://klemcad.com/download/thank-you.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="stylesheet" href="/styles.css?v=11">
   <script src="/site.js?v=3" defer></script>
-  <script src="/download/thank-you.js?v=7" defer></script>
+  <script src="/download/thank-you.js?v=9" defer></script>
 
   <style>
     @layer components {
@@ -56,7 +56,8 @@
 
       .ty-card[hidden],
       .ty-panel[hidden],
-      .ty-status[hidden] {
+      .ty-status[hidden],
+      .ty-progress-wrap[hidden] {
         display: none;
       }
 
@@ -314,7 +315,7 @@
           <a class="dl-os-card" href="/download/thank-you.html?os=windows">
             <span class="dl-os-tag">Windows · x64</span>
             <strong>Windows x64</strong>
-            <span class="dl-os-sub">Portable <code>.zip</code> with signed <code>KlemCAD.exe</code></span>
+            <span class="dl-os-sub">Signed <code>-Setup.exe</code> installer (no admin rights needed)</span>
             <span class="btn btn-primary dl-os-btn">Download for Windows</span>
           </a>
 
@@ -393,7 +394,7 @@
           <span class="ty-switch-label">Need another platform?</span>
           <ul class="ty-switch-links" id="dl-switch-links">
             <li><a href="/download/thank-you.html?os=macos" data-os="macos">macOS Apple Silicon (.dmg)</a></li>
-            <li><a href="/download/thank-you.html?os=windows" data-os="windows">Windows x64 (.zip)</a></li>
+            <li><a href="/download/thank-you.html?os=windows" data-os="windows">Windows x64 (.exe installer)</a></li>
             <li><a href="/download/thank-you.html?os=linux" data-os="linux">Linux x64 (.zip)</a></li>
           </ul>
         </div>
@@ -404,7 +405,7 @@
         <p>
           Compare your downloaded file against <code>SHA256SUMS.txt</code> from the same release before installing on shop computers:
           <code>shasum -a 256 KlemCAD-*.dmg</code> on macOS,
-          <code>Get-FileHash KlemCAD-*.zip -Algorithm SHA256</code> on Windows PowerShell, or
+          <code>Get-FileHash KlemCAD-*-Setup.exe -Algorithm SHA256</code> on Windows PowerShell, or
           <code>sha256sum KlemCAD-*.zip</code> on Linux.
         </p>
       </section>

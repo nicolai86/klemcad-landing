@@ -4,7 +4,7 @@
 (() => {
   const MANIFEST_URL = '/releases/latest.json';
   const AUTO_DOWNLOAD_DELAY_MS = 600;
-  const TAG_RE = /^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$/;
+  const TAG_RE = /^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/;
   const FILENAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
   // Verified live S3 release fallback used when /releases/latest.json 302-redirects to S3
@@ -35,17 +35,6 @@
       ],
     },
     windows: {
-      label: 'Windows x64 (.zip)',
-      shortLabel: 'Windows',
-      buttonLabel: 'Download for Windows',
-      stepsHeading: 'Install on Windows in 3 steps',
-      steps: [
-        ['Right-click the downloaded ', '.zip', ' archive and select Extract All.'],
-        ['Open the extracted folder and double-click ', 'KlemCAD.exe', '.'],
-        ['Work locally in your browser tab. Close the KlemCAD launcher when done to stop all background helpers cleanly.'],
-      ],
-    },
-    windowsExe: {
       label: 'Windows x64 (.exe installer)',
       shortLabel: 'Windows',
       buttonLabel: 'Download Windows Installer',
@@ -54,6 +43,18 @@
         ['Double-click the signed ', '-Setup.exe', ' installer you just downloaded.'],
         ['Follow the quick Setup wizard (installs per-user with no admin rights required, or all-users if preferred).'],
         ['Launch ', 'KlemCAD', ' from the Start Menu. It opens locally in your browser with zero cloud uploads.'],
+      ],
+    },
+    // Legacy pre-installer releases (v1.0.0-rc.3 and earlier) shipped a portable .zip.
+    windowsZip: {
+      label: 'Windows x64 (.zip)',
+      shortLabel: 'Windows',
+      buttonLabel: 'Download for Windows',
+      stepsHeading: 'Install on Windows in 3 steps',
+      steps: [
+        ['Right-click the downloaded ', '.zip', ' archive and select Extract All.'],
+        ['Open the extracted folder and double-click ', 'KlemCAD.exe', '.'],
+        ['Work locally in your browser tab. Close the KlemCAD launcher when done to stop all background helpers cleanly.'],
       ],
     },
     linux: {
@@ -78,14 +79,14 @@
   function getOsDisplayMeta(os, filename) {
     const norm = normalizeOs(os);
     if (!norm) return null;
-    if (norm === 'windows' && typeof filename === 'string' && filename.trim().toLowerCase().endsWith('.exe')) {
-      return OS_INFO.windowsExe;
+    if (norm === 'windows' && typeof filename === 'string' && filename.trim().toLowerCase().endsWith('.zip')) {
+      return OS_INFO.windowsZip;
     }
     return OS_INFO[norm];
   }
 
   function isValidTag(tag) {
-    return typeof tag === 'string' && TAG_RE.test(tag);
+    return typeof tag === 'string' && TAG_RE.test(tag) && !tag.includes('..');
   }
 
   function isValidFilename(name) {
@@ -154,6 +155,7 @@
     globalThis.__KLEMCAD_DOWNLOAD_HELPERS__ = {
       MANIFEST_URL,
       AUTO_DOWNLOAD_DELAY_MS,
+      FALLBACK_MANIFEST,
       OS_INFO,
       normalizeOs,
       getOsDisplayMeta,
@@ -291,7 +293,11 @@
         resolveReleaseDownload(manifest, selectedOs) ||
         resolveReleaseDownload(FALLBACK_MANIFEST, selectedOs);
       if (!info) {
-        throw new Error(`No valid ${osMeta.shortLabel} package was found in the latest release manifest.`);
+        const missingErr = new Error(
+          `No valid ${osMeta.shortLabel} package was found in the latest release manifest. Click Retry, choose another platform below, or open the Changelog page to check release status.`
+        );
+        missingErr.name = 'KlemcadManifestError';
+        throw missingErr;
       }
 
       renderOsMeta(getOsDisplayMeta(selectedOs, info.filename));
@@ -339,7 +345,10 @@
         triggerSameOriginDownload(info.downloadPath, info.filename);
       }, AUTO_DOWNLOAD_DELAY_MS);
     } catch (err) {
-      const msg = err && typeof err.message === 'string' && err.message ? err.message : 'Unable to reach release manifest.';
+      const msg =
+        err && err.name === 'KlemcadManifestError' && typeof err.message === 'string' && err.message
+          ? err.message
+          : 'Could not load the latest KlemCAD release manifest. Check your internet connection and click Retry, or open the Changelog page to check release status.';
       showError(msg);
     }
   }
