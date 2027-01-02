@@ -21,28 +21,22 @@
   async function instantiateWasm() {
     const imports = {};
     if (typeof WebAssembly.instantiateStreaming === "function") {
-      try {
-        const res = await fetch(WASM_URL, { cache: "no-store" });
-        if (!res.ok) {
-          throw actionableError("Could not download the KlemCAD WebAssembly engine (status " + res.status + "). Check your internet connection and reload the page.");
-        }
-        const ct = res.headers.get("content-type") || "";
-        if (ct.includes("application/wasm")) {
-          const out = await WebAssembly.instantiateStreaming(res, imports);
-          return out.instance.exports;
-        }
-        const buf = await res.arrayBuffer();
-        const out = await WebAssembly.instantiate(buf, imports);
-        return out.instance.exports;
-      } catch (_streamErr) {
-        const fallbackRes = await fetch(WASM_URL, { cache: "no-store" });
-        if (!fallbackRes.ok) {
-          throw actionableError("Could not download the KlemCAD WebAssembly engine (status " + fallbackRes.status + "). Check your internet connection and reload the page.");
-        }
-        const buf = await fallbackRes.arrayBuffer();
-        const out = await WebAssembly.instantiate(buf, imports);
-        return out.instance.exports;
+      const res = await fetch(WASM_URL, { cache: "no-store" });
+      if (!res.ok) {
+        throw actionableError("Could not download the KlemCAD WebAssembly engine (status " + res.status + "). Check your internet connection and reload the page.");
       }
+      const ct = res.headers.get("content-type") || "";
+      if (ct.includes("application/wasm")) {
+        try {
+          const out = await WebAssembly.instantiateStreaming(res.clone(), imports);
+          return out.instance.exports;
+        } catch (_streamErr) {
+          // Fall back to ArrayBuffer instantiation on the already-fetched response without re-fetching.
+        }
+      }
+      const buf = await res.arrayBuffer();
+      const out = await WebAssembly.instantiate(buf, imports);
+      return out.instance.exports;
     }
 
     const res = await fetch(WASM_URL, { cache: "no-store" });

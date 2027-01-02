@@ -739,7 +739,10 @@
 
   // Export buttons
   document.getElementById("btn-dl-schematic").addEventListener("click", () => {
-    if (!lastResult) return;
+    if (!lastResult) {
+      showToast("No schematic available to export yet. Wait for the script to compile or fix any syntax errors first.", true);
+      return;
+    }
     try {
       const fname = fileSlug() + "-schematic.svg";
       schRenderer.exportSvg(fname);
@@ -751,7 +754,10 @@
   });
 
   document.getElementById("btn-dl-bench").addEventListener("click", () => {
-    if (!lastResult) return;
+    if (!lastResult) {
+      showToast("No evaluated panel available to export yet. Wait for the script to compile or fix any syntax errors first.", true);
+      return;
+    }
     try {
       const fname = fileSlug() + "_assembly_bench.html";
       window.KlemBenchExport.downloadBenchHtml(lastResult, fname);
