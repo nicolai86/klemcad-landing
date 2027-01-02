@@ -10,14 +10,14 @@
   // Verified live S3 release fallback used when /releases/latest.json 302-redirects to S3
   // without CORS headers. Still triggers strict same-origin /releases/<tag>/<filename> navigation.
   const FALLBACK_MANIFEST = {
-    tag_name: 'v1.0.0-rc.5',
-    name: 'KlemCAD v1.0.0-rc.5',
-    published_at: '2026-12-30',
+    tag_name: 'v1.0.0-rc.6',
+    name: 'KlemCAD v1.0.0-rc.6',
+    published_at: '2027-01-02',
     prerelease: true,
     assets: [
-      { name: 'KlemCAD-macOS-v1.0.0-rc.5.dmg', os: 'macos', arch: 'arm64', size: 47267885 },
-      { name: 'KlemCAD-Windows-v1.0.0-rc.5-Setup.exe', os: 'windows', arch: 'x64', size: 37747992 },
-      { name: 'KlemCAD-Linux-v1.0.0-rc.5.zip', os: 'linux', arch: 'x64', size: 44465887 },
+      { name: 'KlemCAD-macOS-v1.0.0-rc.6.dmg', os: 'macos', arch: 'arm64', size: 47800813 },
+      { name: 'KlemCAD-Windows-v1.0.0-rc.6-Setup.exe', os: 'windows', arch: 'x64', size: 38134672 },
+      { name: 'KlemCAD-Linux-v1.0.0-rc.6.zip', os: 'linux', arch: 'x64', size: 45005038 },
       { name: 'SHA256SUMS.txt', os: 'checksums', size: 296 },
     ],
   };
