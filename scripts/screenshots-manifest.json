@@ -329,6 +329,390 @@
       "used_in": [
         "public/tutorial/16-fat-commissioning-and-modbus-bench/index.html"
       ]
+    },
+    {
+      "id": "tut-17-custom-meshes-3d-viewport",
+      "png": "public/images/tutorial/tut-17-custom-meshes-3d-viewport.png",
+      "webp": "public/images/tutorial/tut-17-custom-meshes-3d-viewport.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 17b: Custom 3D meshes on device, rail, duct & enclosure",
+      "fixture": "fixtures/reference-panel/sample.ecad + fixtures/v1_0_0-custom-3d-models/*",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/17-custom-3d-cad-models/index.html"
+      ]
+    },
+    {
+      "id": "tut-17-locked-duct-klemscript",
+      "png": "public/images/tutorial/tut-17-locked-duct-klemscript.png",
+      "webp": "public/images/tutorial/tut-17-locked-duct-klemscript.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 17d: Locked wire duct in Layout Manager",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/17-custom-3d-cad-models/index.html"
+      ]
+    },
+    {
+      "id": "tut-17-replace-3d-model-modal",
+      "png": "public/images/tutorial/tut-17-replace-3d-model-modal.png",
+      "webp": "public/images/tutorial/tut-17-replace-3d-model-modal.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 17a: Replace 3D Model modal with contactor.stl",
+      "fixture": "fixtures/reference-panel/sample.ecad + fixtures/v1_0_0-custom-3d-models/contactor.stl",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/17-custom-3d-cad-models/index.html"
+      ]
+    },
+    {
+      "id": "tut-17-terminal-pin-xyz-editor",
+      "png": "public/images/tutorial/tut-17-terminal-pin-xyz-editor.png",
+      "webp": "public/images/tutorial/tut-17-terminal-pin-xyz-editor.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 17c: Terminal Pin XYZ editor & Save to My Component Library",
+      "fixture": "fixtures/reference-panel/sample.ecad + fixtures/v1_0_0-custom-3d-models/contactor.stl",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/17-custom-3d-cad-models/index.html"
+      ]
+    },
+    {
+      "id": "tut-01-import-bom-csv",
+      "png": "public/images/tutorial/tut-01-import-bom-csv.png",
+      "webp": "public/images/tutorial/tut-01-import-bom-csv.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-01-import-bom-csv",
+      "fixture": "fixtures/m1-sidecar-import/pilot_panel_bom.csv + pilot_panel_wires.csv",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/01-import-bom-and-wire-list/index.html"
+      ]
+    },
+    {
+      "id": "tut-01-new-part-builder",
+      "png": "public/images/tutorial/tut-01-new-part-builder.png",
+      "webp": "public/images/tutorial/tut-01-new-part-builder.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-01-new-part-builder",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/01-import-bom-and-wire-list/index.html"
+      ]
+    },
+    {
+      "id": "tut-01-panel-checks-unverified",
+      "png": "public/images/tutorial/tut-01-panel-checks-unverified.png",
+      "webp": "public/images/tutorial/tut-01-panel-checks-unverified.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-01-panel-checks-unverified",
+      "fixture": "fixtures/m1-sidecar-import/pilot_panel_bom.csv + pilot_panel_wires.csv",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/01-import-bom-and-wire-list/index.html"
+      ]
+    },
+    {
+      "id": "tut-02-2d-backplate-rails",
+      "png": "public/images/tutorial/tut-02-2d-backplate-rails.png",
+      "webp": "public/images/tutorial/tut-02-2d-backplate-rails.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-02-2d-backplate-rails",
+      "fixture": "fixtures/m2-layout-dxf/clean_cutouts.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/02-layout-and-door-cutouts/index.html"
+      ]
+    },
+    {
+      "id": "tut-02-door-cutout-editor",
+      "png": "public/images/tutorial/tut-02-door-cutout-editor.png",
+      "webp": "public/images/tutorial/tut-02-door-cutout-editor.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-02-door-cutout-editor",
+      "fixture": "fixtures/m2-layout-dxf/clean_cutouts.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/02-layout-and-door-cutouts/index.html"
+      ]
+    },
+    {
+      "id": "tut-02-dxf-export-preview",
+      "png": "public/images/tutorial/tut-02-dxf-export-preview.png",
+      "webp": "public/images/tutorial/tut-02-dxf-export-preview.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-02-dxf-export-preview",
+      "fixture": "fixtures/m2-layout-dxf/clean_cutouts.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/02-layout-and-door-cutouts/index.html"
+      ]
+    },
+    {
+      "id": "tut-03-3d-routed-splines",
+      "png": "public/images/tutorial/tut-03-3d-routed-splines.png",
+      "webp": "public/images/tutorial/tut-03-3d-routed-splines.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-03-3d-routed-splines",
+      "fixture": "fixtures/m2b-3d-splines/clean_3d_harness.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/03-3d-routing-and-wire-sizing/index.html"
+      ]
+    },
+    {
+      "id": "tut-03-duct-fill-xray",
+      "png": "public/images/tutorial/tut-03-duct-fill-xray.png",
+      "webp": "public/images/tutorial/tut-03-duct-fill-xray.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-03-duct-fill-xray",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/03-3d-routing-and-wire-sizing/index.html"
+      ]
+    },
+    {
+      "id": "tut-03-wire-inspector-lock",
+      "png": "public/images/tutorial/tut-03-wire-inspector-lock.png",
+      "webp": "public/images/tutorial/tut-03-wire-inspector-lock.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-03-wire-inspector-lock",
+      "fixture": "fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/03-3d-routing-and-wire-sizing/index.html"
+      ]
+    },
+    {
+      "id": "tut-04-bench-wire-highlight",
+      "png": "public/images/tutorial/tut-04-bench-wire-highlight.png",
+      "webp": "public/images/tutorial/tut-04-bench-wire-highlight.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-04-bench-wire-highlight",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/bench",
+      "used_in": [
+        "public/tutorial/04-terminals-and-bench-mode/index.html"
+      ]
+    },
+    {
+      "id": "tut-04-terminal-jumper-bar",
+      "png": "public/images/tutorial/tut-04-terminal-jumper-bar.png",
+      "webp": "public/images/tutorial/tut-04-terminal-jumper-bar.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-04-terminal-jumper-bar",
+      "fixture": "fixtures/m3-terminal-strips/multi_level_tb.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/04-terminals-and-bench-mode/index.html"
+      ]
+    },
+    {
+      "id": "tut-05-emi-duct-segregation",
+      "png": "public/images/tutorial/tut-05-emi-duct-segregation.png",
+      "webp": "public/images/tutorial/tut-05-emi-duct-segregation.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-05-emi-duct-segregation",
+      "fixture": "fixtures/m3b-multi-panel/dual_cabinet_emi_violation.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/05-multi-cabinet-emi-routing/index.html"
+      ]
+    },
+    {
+      "id": "tut-05-enclosure-tabs",
+      "png": "public/images/tutorial/tut-05-enclosure-tabs.png",
+      "webp": "public/images/tutorial/tut-05-enclosure-tabs.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-05-enclosure-tabs",
+      "fixture": "fixtures/m3b-multi-panel/dual_cabinet_emi_isolated.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/05-multi-cabinet-emi-routing/index.html"
+      ]
+    },
+    {
+      "id": "tut-05-interpanel-pull-list",
+      "png": "public/images/tutorial/tut-05-interpanel-pull-list.png",
+      "webp": "public/images/tutorial/tut-05-interpanel-pull-list.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-05-interpanel-pull-list",
+      "fixture": "fixtures/m3b-multi-panel/dual_cabinet_emi_isolated.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/05-multi-cabinet-emi-routing/index.html"
+      ]
+    },
+    {
+      "id": "tut-06-cross-reference-jump",
+      "png": "public/images/tutorial/tut-06-cross-reference-jump.png",
+      "webp": "public/images/tutorial/tut-06-cross-reference-jump.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-06-cross-reference-jump",
+      "fixture": "fixtures/m4b-drafting-annotations/annotated_panel_4sheet.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/06-multi-sheet-schematics/index.html"
+      ]
+    },
+    {
+      "id": "tut-06-symbol-wire-drafting",
+      "png": "public/images/tutorial/tut-06-symbol-wire-drafting.png",
+      "webp": "public/images/tutorial/tut-06-symbol-wire-drafting.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-06-symbol-wire-drafting",
+      "fixture": "fixtures/m4b-drafting-annotations/annotated_panel_4sheet.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/06-multi-sheet-schematics/index.html"
+      ]
+    },
+    {
+      "id": "tut-07-error-gate-blocked",
+      "png": "public/images/tutorial/tut-07-error-gate-blocked.png",
+      "webp": "public/images/tutorial/tut-07-error-gate-blocked.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-07-error-gate-blocked",
+      "fixture": "fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/07-pdf-packages-and-safety-gate/index.html"
+      ]
+    },
+    {
+      "id": "tut-07-multilang-pdf-export",
+      "png": "public/images/tutorial/tut-07-multilang-pdf-export.png",
+      "webp": "public/images/tutorial/tut-07-multilang-pdf-export.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-07-multilang-pdf-export",
+      "fixture": "fixtures/m3c-ampacity-pdf/motor_sizing_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/07-pdf-packages-and-safety-gate/index.html"
+      ]
+    },
+    {
+      "id": "tut-07-sccr-weakest-link",
+      "png": "public/images/tutorial/tut-07-sccr-weakest-link.png",
+      "webp": "public/images/tutorial/tut-07-sccr-weakest-link.webp",
+      "test_file": "scripts/capture_e2e_screenshots_ab.spec.mjs",
+      "test_name": "tut-07-sccr-weakest-link",
+      "fixture": "fixtures/reference-panel/sample.ecad (missing_sccr demo fault)",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/07-pdf-packages-and-safety-gate/index.html"
+      ]
+    },
+    {
+      "id": "tut-08-macro-instantiate",
+      "png": "public/images/tutorial/tut-08-macro-instantiate.png",
+      "webp": "public/images/tutorial/tut-08-macro-instantiate.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 08: Macro Stamp instantiation on Split PLC panel",
+      "fixture": "fixtures/m5-macros-plc/split_plc_16pt.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/08-macros-part-swaps-plc-sync/index.html"
+      ]
+    },
+    {
+      "id": "tut-09-bulkhead-grommet-2d",
+      "png": "public/images/tutorial/tut-09-bulkhead-grommet-2d.png",
+      "webp": "public/images/tutorial/tut-09-bulkhead-grommet-2d.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 09: 2D Backplate bulkhead grommets & 3D rear cavity lens",
+      "fixture": "fixtures/m6a-rear-routing/hybrid_rear_routed_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/09-rear-routing-looms-bulkheads/index.html"
+      ]
+    },
+    {
+      "id": "tut-10-komax-perforex-exports",
+      "png": "public/images/tutorial/tut-10-komax-perforex-exports.png",
+      "webp": "public/images/tutorial/tut-10-komax-perforex-exports.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 10: Machines & PLC exports (Komax WPCS, Perforex NC, Nailboard)",
+      "fixture": "fixtures/m6-harness-revisions/panel_rev_a.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/10-revisions-harnesses-shop-exports/index.html"
+      ]
+    },
+    {
+      "id": "tut-11-thermal-heatmap-3d",
+      "png": "public/images/tutorial/tut-11-thermal-heatmap-3d.png",
+      "webp": "public/images/tutorial/tut-11-thermal-heatmap-3d.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 11: 3D Thermal Heatmap X-Ray lens",
+      "fixture": "fixtures/m6b-pro-physics/cnc_vfd_thermal_emi_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/11-pro-physics-emi-thermal-autolayout/index.html"
+      ]
+    },
+    {
+      "id": "tut-12-live-editor-lint-quickfix",
+      "png": "public/images/tutorial/tut-12-live-editor-lint-quickfix.png",
+      "webp": "public/images/tutorial/tut-12-live-editor-lint-quickfix.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 12: Browser Live Editor real-time lint & 1-click Quick Fix",
+      "fixture": "klemcad-landing/public/live-editor/ (safety-24v sample + pin typo)",
+      "route": "/live-editor/?sample=safety-24v",
+      "used_in": [
+        "public/tutorial/12-smart-mode-and-browser-live-editor/index.html"
+      ]
+    },
+    {
+      "id": "tut-13-legacy-import-result",
+      "png": "public/images/tutorial/tut-13-legacy-import-result.png",
+      "webp": "public/images/tutorial/tut-13-legacy-import-result.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 13: Legacy AutoCAD Electrical import committed into live panel",
+      "fixture": "fixtures/v1_0_0-legacy-importers/acade/*",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/13-dxf-dwg-and-legacy-ecad-import/index.html"
+      ]
+    },
+    {
+      "id": "tut-14-handover-qr-service-twin",
+      "png": "public/images/tutorial/tut-14-handover-qr-service-twin.png",
+      "webp": "public/images/tutorial/tut-14-handover-qr-service-twin.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 14: Handover QR, Service Twin & SPE-1000 export pack",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/14-shop-handover-lamacoids-spe1000/index.html"
+      ]
+    },
+    {
+      "id": "tut-15-wall-knockout-layout",
+      "png": "public/images/tutorial/tut-15-wall-knockout-layout.png",
+      "webp": "public/images/tutorial/tut-15-wall-knockout-layout.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 15: Field conduit wall knockout layout",
+      "fixture": "fixtures/v0_9_4-conduit-fill/conduit_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/15-conduit-fill-knockouts-and-standards/index.html"
+      ]
+    },
+    {
+      "id": "tut-16-fat-certificate-summary",
+      "png": "public/images/tutorial/tut-16-fat-certificate-summary.png",
+      "webp": "public/images/tutorial/tut-16-fat-certificate-summary.webp",
+      "test_file": "scripts/capture_e2e_screenshots_cd.spec.mjs",
+      "test_name": "Tutorial 16: Signed FAT Certificate Summary on /bench?mode=fat",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/bench?mode=fat",
+      "used_in": [
+        "public/tutorial/16-fat-commissioning-and-modbus-bench/index.html"
+      ]
     }
   ]
 }

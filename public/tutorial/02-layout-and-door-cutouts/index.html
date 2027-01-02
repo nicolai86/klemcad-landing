@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://klemcad.com/tutorial/02-layout-and-door-cutouts/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -117,7 +117,7 @@
           <li><a href="#export-dxf">4. Export 1:1 CNC DXFs</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/" aria-current="page">02. Layout &amp; Door DXFs</a></li>
@@ -135,6 +135,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -160,6 +161,35 @@
               <p>Hold <kbd>Ctrl</kbd> and drag any rail-mounted device right in the 3D cabinet view to slide it along the rail, or press <kbd>R</kbd> to rotate 90 degrees. Every move tracks in the edit history so <kbd>Ctrl</kbd>+<kbd>Z</kbd> steps cleanly back and forth.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>2D Backplate Rails &amp; 3D Cabinet Sync</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-02-2d-backplate-rails.png" target="_blank" rel="noopener" aria-label="Open full-size 2D Backplate Rails and 3D Cabinet screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-02-2d-backplate-rails.webp">
+                    <img src="/images/tutorial/tut-02-2d-backplate-rails.png" alt="KlemCAD split view with 1:1 2D Backplate 800 by 1000 mm showing DIN rails, wire ducts, Q1, FU1, VFD1, KM1, PS1, PLC1, PE_BAR, and TB_CTRL beside the live 3D cabinet with Duct Fill, Airflow, EMI, and Dimensions overlays active" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>One layout drives 2D and 3D together:</strong> Every DIN rail (including heavy-duty <code>G32</code>) and slotted wire duct aligns directly between the 1:1 backplate view and the 3D cabinet with live <code>0 Errors</code> checks.
+            </figcaption>
+          </figure>
+
+          <div class="tut-callout">
+            <span class="tut-callout-title">Placement Coordinates (Edges vs. Centerlines) &amp; Fixing 'No Valid Wire Way Route'</span>
+            <ul>
+              <li><strong>DIN rails use their outside corner:</strong> Rail coordinates mark the <strong>left-bottom-back outside corner</strong> (<code>X, Y, Z</code>), extending right by rail length and up by rail height (for example, 35 mm for <code>TS35</code>).</li>
+              <li><strong>Wire ducts use centerlines:</strong> Duct coordinates define <strong>centerline endpoints</strong> (<code>start</code> to <code>end</code>). Each duct expands symmetrically by half its width (<code>&plusmn;width/2</code>) across the backplate and projects outward by <code>depth</code>.</li>
+              <li><strong>Why "no valid wire way route" occurs:</strong> KlemCAD routes wires through a connected graph of wire duct segments. Horizontal and vertical ducts must <strong>share corner junction nodes</strong> to form a continuous path, and a duct channel must run alongside each DIN rail so devices can drop wires into the nearest duct.</li>
+            </ul>
+          </div>
         </section>
 
         <section id="autoplace" class="tut-section" tabindex="-1">
@@ -178,6 +208,26 @@
               <p>Auto-Place puts high-heat VFDs and power supplies in upper ventilated zones with full airflow clearance, keeps VFD heat away from PLCs and sensitive I/O, groups wired devices to shorten runs, and leaves every locked part untouched. Hit <kbd>Ctrl</kbd>+<kbd>Z</kbd> in one click if you want to adjust your locks and re-run.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Wall &amp; Door Cutout Editor</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-02-door-cutout-editor.png" target="_blank" rel="noopener" aria-label="Open full-size Wall and Door Cutout Editor screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-02-door-cutout-editor.webp">
+                    <img src="/images/tutorial/tut-02-door-cutout-editor.png" alt="KlemCAD Field Conduit Fill and Wall Knockouts dialog on the Wall and Door Cutouts tab listing HMI1 rectangle and PB1 round Greenlee cutouts plus the form to add a standalone 68 by 68 mm square DOOR_METER_1 cutout" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Device cutouts and standalone knockouts in one list:</strong> Device-owned openings (like <code>HMI1</code> and <code>PB1</code>) track automatically, while standalone openings (like <code>DOOR_METER_1</code>) let you specify exact shape, size, rotation, and center coordinates for door, wall, or backplate surfaces.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="door-clash" class="tut-section" tabindex="-1">
@@ -206,6 +256,35 @@
               <strong>Caught before fabrication:</strong> Clicking the <code>PHYS-006</code> error in Panel Checks zooms the 3D view directly onto the 20 mm depth overlap between door-mounted <code>HMI1</code> (180 mm internal protrusion) and backplate-mounted <code>VFD1</code>.
             </figcaption>
           </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Door Layout, 3D Split View &amp; PHYS-006 Check</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:11</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <!-- E2E_VIDEO_SOURCE: scripts/capture_e2e_videos_ab.spec.mjs :: "Video 02: Door Layout, 3D Split View & PHYS-006 Collision Check" :: fixtures/m2-layout-dxf/door_interference.ecad -->
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-02-layout-and-door-check.webp"
+                  aria-describedby="cap-tut-02-video"
+                >
+                  <source src="/videos/tutorial/tut-02-layout-and-door-check.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-02-layout-and-door-check.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-02-video">
+              <strong>Watch the workflow:</strong> Switch between the 2D Backplate and Door surfaces alongside the 3D cabinet view, then click the <code>PHYS-006</code> collision alert to highlight the overlap between <code>HMI1</code> and <code>VFD1</code>.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="export-dxf" class="tut-section" tabindex="-1">
@@ -213,6 +292,26 @@
           <p>
             Generate 1:1 CNC-ready DXF files straight for your laser, plasma, turret punch, or mill as soon as your clearances pass. Shift <code>HMI1</code> clear of <code>VFD1</code> using <strong>Door Cutout Origin X / Y</strong> in the Inspector until Panel Checks reads <code>0 Errors</code>, then select your enclosure and click <strong>Door DXF</strong> or <strong>Backplate DXF</strong>.
           </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Export Deliverables: CNC &amp; Labels</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-02-dxf-export-preview.png" target="_blank" rel="noopener" aria-label="Open full-size CNC and Labels export deliverables screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-02-dxf-export-preview.webp">
+                    <img src="/images/tutorial/tut-02-dxf-export-preview.png" alt="KlemCAD Export Deliverables modal on the CNC and Labels tab showing Shop Quick Pack buttons, Enclosure CNC Cutouts Door Cutout DXF selector, lamacoid schedule CSV and engraving DXF, HazLoc UL 698A nameplate DXF R12, and connector pinout stickers" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>One hub for shop-floor steel and engraving files:</strong> Download 1:1 Door or Backplate cutout DXFs alongside lamacoid schedules, engraving sheets, HazLoc nameplate DXFs, and connector pinout decals from the <strong>CNC &amp; Labels</strong> tab.
+            </figcaption>
+          </figure>
 
           <div class="tut-callout is-check">
             <span class="tut-callout-title">What is inside every exported DXF R12 file</span>

@@ -18,13 +18,19 @@
   <meta property="og:url" content="https://klemcad.com/tutorial/17-custom-3d-cad-models/">
   <meta property="og:title" content="Lesson 17: Custom 3D CAD Models, Terminal Pins &amp; Shop Library | KlemCAD">
   <meta property="og:description" content="Swap generic 3D boxes for real vendor STL and OBJ geometry on devices, rails, ducts, and enclosures. Align terminal pin XYZ coordinates, save to My Component Library, and reference local files from KlemScript.">
+  <meta property="og:image" content="https://klemcad.com/images/tutorial/tut-17-custom-meshes-3d-viewport.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="KlemCAD 3D Cabinet viewport displaying custom STL and OBJ meshes on contactor KM1, DIN rail RAIL_TOP_R, slotted wire duct DUCT_H_TOP_L, and translucent enclosure ENC1">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lesson 17: Custom 3D CAD Models, Terminal Pins &amp; Shop Library | KlemCAD">
   <meta name="twitter:description" content="Import STL and OBJ models on any cabinet entity, align wire entry pins to real screw terminals, lock wire ducts, and reuse saved parts across jobs.">
+  <meta name="twitter:image" content="https://klemcad.com/images/tutorial/tut-17-custom-meshes-3d-viewport.png">
+  <meta name="twitter:image:alt" content="KlemCAD 3D Cabinet viewport displaying custom STL and OBJ meshes on contactor KM1, DIN rail RAIL_TOP_R, slotted wire duct DUCT_H_TOP_L, and translucent enclosure ENC1">
 
   <link rel="stylesheet" href="/styles.css?v=10">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -182,6 +188,48 @@
             </li>
           </ol>
 
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Replace 3D Model Dialog (contactor.stl)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots_cd.spec.mjs :: "Tutorial 17a: Replace 3D Model modal with contactor.stl" :: fixtures/reference-panel/sample.ecad + fixtures/v1_0_0-custom-3d-models/contactor.stl -->
+                <a class="preview-zoom" href="/images/tutorial/tut-17-replace-3d-model-modal.png" target="_blank" rel="noopener" aria-label="Open full-size Replace 3D Model dialog screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-17-replace-3d-model-modal.webp">
+                    <img src="/images/tutorial/tut-17-replace-3d-model-modal.png" alt="KlemCAD 3D Model dialog for KM1 with contactor.stl uploaded, Envelope (aspect-preserving) fit mode, 100 percent scale factor, Z rotation 90 degrees, and collapsible Edit Terminal Pin Positions section" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Direct STL and OBJ import:</strong> Pick a single instance or all matching catalog specs, dial in fit mode, scale, 90-degree rotations, and offsets, then click <strong>Apply Model</strong>.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Custom 3D Meshes in the Cabinet Viewport</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots_cd.spec.mjs :: "Tutorial 17b: Custom 3D meshes on device, rail, duct & enclosure" :: fixtures/reference-panel/sample.ecad + fixtures/v1_0_0-custom-3d-models/* -->
+                <a class="preview-zoom" href="/images/tutorial/tut-17-custom-meshes-3d-viewport.png" target="_blank" rel="noopener" aria-label="Open full-size custom 3D meshes viewport screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-17-custom-meshes-3d-viewport.webp">
+                    <img src="/images/tutorial/tut-17-custom-meshes-3d-viewport.png" alt="KlemCAD 3D Cabinet viewport showing custom meshes applied to KM1, RAIL_TOP_R, DUCT_H_TOP_L, and translucent enclosure ENC1, with Inspector displaying Custom: contactor.stl and four Set 3D Model steps on the Timeline bar" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Every swap tracked on the Timeline:</strong> Contactor <code>KM1</code>, DIN rail <code>RAIL_TOP_R</code>, wire duct <code>DUCT_H_TOP_L</code>, and translucent shell <code>ENC1</code> each appear as their own undoable <strong>Set 3D Model</strong> step.
+            </figcaption>
+          </figure>
+
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Recommended fit modes by entity type</span>
             <ul>
@@ -213,6 +261,56 @@
               <p>Click <strong>Save Pin Positions</strong> to write your updated terminal coordinates and entry faces (or click <strong>Apply Model</strong> when replacing the STL/OBJ mesh and transform). The modal closes on its own and records the change atomically on the Timeline. Select the device in the 3D viewport to inspect the high-contrast pin markers sitting on the exact relocated spots with routed wires clamped directly onto them.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Terminal Pin XYZ Editor &amp; My Component Library</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots_cd.spec.mjs :: "Tutorial 17c: Terminal Pin XYZ editor & Save to My Component Library" :: fixtures/reference-panel/sample.ecad + fixtures/v1_0_0-custom-3d-models/contactor.stl -->
+                <a class="preview-zoom" href="/images/tutorial/tut-17-terminal-pin-xyz-editor.png" target="_blank" rel="noopener" aria-label="Open full-size Terminal Pin XYZ editor screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-17-terminal-pin-xyz-editor.webp">
+                    <img src="/images/tutorial/tut-17-terminal-pin-xyz-editor.png" alt="KlemCAD 3D Model dialog for KM1 with Save to My Component Library checked and Edit Terminal Pin Positions expanded showing pins A1, A2, L1, L2, L3, PE, and T1 with editable Entry Face and X, Y, Z millimeter fields" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Exact wire landings:</strong> Set each terminal's outward entry face and local <code>X, Y, Z</code> coordinates, and check <strong>Save to My Component Library</strong> so future panels reuse both the mesh and pin positions automatically.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Custom 3D Model, Pin XYZ &amp; Library Save</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:18</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <!-- E2E_VIDEO_SOURCE: scripts/capture_e2e_videos_cd.spec.mjs :: "Video 17: Custom 3D STL Model, Pin XYZ Alignment & Shop Library" :: fixtures/reference-panel/sample.ecad + fixtures/v1_0_0-custom-3d-models/contactor.stl -->
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-17-custom-3d-model-and-pins.webp"
+                  aria-describedby="cap-tut-17-video"
+                >
+                  <source src="/videos/tutorial/tut-17-custom-3d-model-and-pins.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-17-custom-3d-model-and-pins.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-17-video">
+              <strong>Watch the workflow:</strong> Select <code>KM1</code>, open <strong>Replace 3D Model...</strong>, upload <code>contactor.stl</code>, adjust terminal pin XYZ coordinates, check <strong>Save to My Component Library</strong>, and orbit the updated 3D cabinet.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="user-library" class="tut-section" tabindex="-1">
@@ -282,6 +380,27 @@ def Contactor3P {
               <p>Mistyping a fit mode (for example <code>fit=stretc</code>) triggers an instant <code>"did you mean"</code> Quick Fix chip, and referencing an unsupported extension or unsafe path surfaces a clear error banner rather than failing silently.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Locked Wire Duct in Layout Manager</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <!-- E2E_SOURCE: scripts/capture_e2e_screenshots_cd.spec.mjs :: "Tutorial 17d: Locked wire duct in Layout Manager" :: fixtures/reference-panel/sample.ecad -->
+                <a class="preview-zoom" href="/images/tutorial/tut-17-locked-duct-klemscript.png" target="_blank" rel="noopener" aria-label="Open full-size locked wire duct in Layout Manager screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-17-locked-duct-klemscript.webp">
+                    <img src="/images/tutorial/tut-17-locked-duct-klemscript.png" alt="KlemCAD Layout Manager open to the Wire Ducts tab showing DUCT_H_TOP_L toggled to Locked alongside unlocked ducts and the Add Wire Duct form with Start X/Y, End X/Y, Width, and Depth inputs" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Protect finished routing channels:</strong> Toggle <strong>Locked</strong> on any wire duct in <strong>Layout Manager</strong> (or add <code>locked</code> in KlemScript) so accidental edits and Auto-Place leave it untouched.
+            </figcaption>
+          </figure>
 
           <p class="tut-note">Want to try these exact four meshes right away? Grab the committed sample pack in <code>fixtures/v1_0_0-custom-3d-models/</code>, <a href="/download/thank-you.html">download KlemCAD</a>, or <a href="https://klemcad.com/#pricing">compare Maker and Pro Shop tiers</a>.</p>
         </section>

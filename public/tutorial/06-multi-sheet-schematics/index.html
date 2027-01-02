@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://klemcad.com/tutorial/06-multi-sheet-schematics/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -117,7 +117,7 @@
           <li><a href="#live-3d">4. Drag in 3D with live wires</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -135,6 +135,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -184,6 +185,26 @@
               <p>Use <strong>Text</strong> for torque and wiring notes (such as <code>TORQUE LUGS TO 2.5 N-m, 75C COPPER ONLY</code>), <strong>Dashed Box</strong> to mark off sub-assemblies or enclosure bays (<code>+MOTOR BAY</code>), <strong>Leader</strong> for callout arrows, and <strong>Rev Cloud</strong> to flag field changes. Full undo works with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Schematic Symbol &amp; Wire Drafting</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-06-symbol-wire-drafting.png" target="_blank" rel="noopener" aria-label="Open full-size schematic symbol and wire drafting screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-06-symbol-wire-drafting.webp">
+                    <img src="/images/tutorial/tut-06-symbol-wire-drafting.png" alt="KlemCAD focused multi-sheet schematic on sheet S1 with the Wire W tool active showing Incoming Disconnect and +MOTOR BAY VFD-1 Motor Feeder dashed boxes, off-page arrows 480V L1 to 203 and 480V L2 to 204, and torque note on the sheet" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Fast drafting with live cut-length updates:</strong> With <strong>Wire (W)</strong> active on sheet <code>S1</code>, every conductor you draw inside the dashed bay boxes updates the right-hand <strong>Wire List</strong> with labels, gauges, and cut lengths.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="autonumber" class="tut-section" tabindex="-1">
@@ -191,6 +212,26 @@
           <p>
             Choose <strong>NFPA / Rung</strong> (North American sheet-and-rung tags like <code>CR302</code>) or <strong>IEC 81346</strong> (<code>=P1-K1</code>) in the sheet bar and click <strong>Auto-Number</strong>. KlemCAD updates device tags, wire numbers, coil contact cross-reference tables, and source/destination off-page arrows (such as <code>480V L1 &rarr; 203</code>) across every sheet in one pass.
           </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Cross-Sheet Off-Page Links &amp; Outline Jump</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-06-cross-reference-jump.png" target="_blank" rel="noopener" aria-label="Open full-size cross-sheet off-page link jump screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-06-cross-reference-jump.webp">
+                    <img src="/images/tutorial/tut-06-cross-reference-jump.png" alt="KlemCAD split view on schematic sheet S2 showing the Outline tree with source and destination off-page links across sheets S1 to S3, fuse holder FU2 selected in both schematic and 3D cabinet, and Inspector details for Bussmann LP-CC-10" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Trace signals across sheets without losing context:</strong> Sheet <code>S2</code> shows incoming <code>480V L1</code> and <code>480V L2</code> links from <code>S1</code> and outgoing <code>+24VDC</code> and <code>0VDC</code> references to <code>S3</code>, while selecting <code>FU2</code> highlights it simultaneously in the Outline tree, schematic, and 3D cabinet.
+            </figcaption>
+          </figure>
 
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Schematic checks running live as you draw</span>
@@ -225,6 +266,35 @@
             </div>
             <figcaption>
               <strong>One model across every view:</strong> Selecting <code>KM1</code> in the schematic highlights its 3D body and routed wires, opens its Siemens <code>3RT2026-1BB40</code> specs, and keeps live SCCR, heat rise, and wireway fill checks green in the header.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Outline Navigation &amp; Schematic-to-3D Sync</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:09</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <!-- E2E_VIDEO_SOURCE: scripts/capture_e2e_videos_ab.spec.mjs :: "Video 06: Multi-Sheet Outline Navigation & Schematic-to-3D Cross-Probe" :: fixtures/m4b-drafting-annotations/annotated_panel_4sheet.ecad -->
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-06-schematic-to-3d-sync.webp"
+                  aria-describedby="cap-tut-06-schematic-to-3d-sync"
+                >
+                  <source src="/videos/tutorial/tut-06-schematic-to-3d-sync.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-06-schematic-to-3d-sync.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-06-schematic-to-3d-sync">
+              <strong>Watch the workflow:</strong> Open the <strong>Outline</strong> sidebar, jump between schematic sheets <code>S2</code> and <code>S3</code>, and click a device symbol to sync selection straight to the Inspector and 3D cabinet.
             </figcaption>
           </figure>
         </section>

@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD Field Conduit Fill and Wall Knockouts modal showing EMT, LFMC, and RMC conduit runs with fill percentages, nipple 60 percent limit, and matched knockout punches">
 
   <link rel="stylesheet" href="/styles.css?v=10">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
           <li><a href="#multilingual">4. EN / FR / DE / ES output</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -152,6 +152,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/" aria-current="page">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -204,6 +205,26 @@
               <p>Click <strong>Export Conduit CSV</strong> (or include the schedule in your multi-page PDF workbook) so the installing electrician sees every trade size, entry wall, conductor count, and fill percentage on site.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Wall &amp; Door Cutouts Tab (Synced Conduit Knockouts)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-15-wall-knockout-layout.png" target="_blank" rel="noopener" aria-label="Open full-size Wall and Door Cutouts tab screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-15-wall-knockout-layout.webp">
+                    <img src="/images/tutorial/tut-15-wall-knockout-layout.png" alt="KlemCAD Field Conduit Fill and Wall Knockouts modal switched to Wall and Door Cutouts (6) listing KO_CON-CTRL 22.5 mm, KO_CON-FEED 34.6 mm, and KO_CON-MTR1 28.3 mm on Bottom Wall, HMI1 and PB1 on Door, and KO_CON-NIP1 22.5 mm on Right Wall above the Add/Edit Standalone Panel Cutout form" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Every conduit hub and door cutout in one coordinate table:</strong> Conduit-owned punches (<code>KO_CON-CTRL</code>, <code>KO_CON-FEED</code>, <code>KO_CON-MTR1</code> on Bottom Wall; <code>KO_CON-NIP1</code> on Right Wall) sit right beside device cutouts (<code>HMI1</code>, <code>PB1</code>) with the standalone cutout editor underneath.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="regional-colors" class="tut-section" tabindex="-1">
@@ -247,6 +268,34 @@
           <p>
             Use the <strong>EN | FR | DE | ES</strong> switcher in the top header bar anytime to flip menus, diagnostics, terminal headers, and dialogs between English, French, German, and Spanish. When you export a Drawing Package PDF, pick the language matching your customer or AHJ while keeping identical checksums across every translated edition.
           </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Conduit Fill &amp; Live Language Switch</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:12</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-15-conduit-fill-and-lang-switch.webp"
+                  aria-describedby="cap-tut-15-conduit-fill-and-lang-switch"
+                >
+                  <source src="/videos/tutorial/tut-15-conduit-fill-and-lang-switch.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-15-conduit-fill-and-lang-switch.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-15-conduit-fill-and-lang-switch">
+              <strong>Watch the workflow:</strong> Review field conduit fill percentages and synced wall knockouts, then switch the live interface language and regional wire color standard.
+            </figcaption>
+          </figure>
         </section>
 
         <nav class="tut-pager" aria-label="Lesson pagination">

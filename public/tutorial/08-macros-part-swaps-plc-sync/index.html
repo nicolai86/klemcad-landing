@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD PLC Tag and Address Sync preview diff for Siemens TIA Portal AutomationML">
 
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
           <li><a href="#checks">4. What KlemCAD checks</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -152,6 +152,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -180,6 +181,26 @@
               <p>In <code>split_plc_16pt.ecad</code>, a 16-point PLC splits across Sheet 2 (power pins <code>24V+</code>, <code>0V</code>, <code>PE</code>), Sheet 4 (inputs <code>DI0..DI7</code>), and Sheet 5 (outputs <code>DO0..DO7</code>). KlemCAD tracks all three slices so no terminal gets forgotten or wired twice.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Insert Circuit Macro (480V VFD Motor Feeder, 5.5 kW)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-08-macro-instantiate.png" target="_blank" rel="noopener" aria-label="Open full-size Insert Circuit Macro modal screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-08-macro-instantiate.webp">
+                    <img src="/images/tutorial/tut-08-macro-instantiate.png" alt="KlemCAD Insert Circuit Macro modal on M5-Split-PLC-16Pt-5Sheet showing 480V VFD Motor Feeder with 5.5kW motor power, target Sheet 1, Tag Prefix M2, confirmation message Inserted 480V VFD Motor Feeder (3 devices), and 3 unplaced devices CB_M_1, KM_M_1, and VFD_M_1 ready in the left tray" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>One click stamps a complete sized feeder:</strong> Picking the <code>5.5kW</code> variant drops <code>CB_M_1</code>, <code>KM_M_1</code>, and <code>VFD_M_1</code> straight into the unplaced tray with pre-wired schematic connections and a single undoable <code>Insert macro vfd_feeder_480v</code> timeline step.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="plc-sync" class="tut-section" tabindex="-1">
@@ -256,6 +277,34 @@
               <p>Wired terminals show green <code>Exact match</code> or <code>Alias match</code> badges. Applying updates all 7 connected wires, the schematic symbol pins, the DIN-rail footprint, and the BOM in one undoable step.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Swap a Part &amp; Sync PLC Tags</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:09</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-08-part-swap-and-plc-sync.webp"
+                  aria-describedby="cap-tut-08-part-swap-and-plc-sync"
+                >
+                  <source src="/videos/tutorial/tut-08-part-swap-and-plc-sync.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-08-part-swap-and-plc-sync.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-08-part-swap-and-plc-sync">
+              <strong>Watch the workflow:</strong> Preview a replacement drive with pin remapping and rating deltas, then run a read-only PLC tag sync diff before applying updates in one undoable step.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="checks" class="tut-section" tabindex="-1">

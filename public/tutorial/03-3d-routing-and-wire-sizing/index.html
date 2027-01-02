@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://klemcad.com/tutorial/03-3d-routing-and-wire-sizing/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -122,7 +122,7 @@
           <li><a href="#pe-bonding">7. Re-bond PE studs &amp; clear ERC-005</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -140,6 +140,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -154,6 +155,26 @@
           <p>
             Before printing labels or cutting wire, check for choked raceways and noisy cable runs right on the backplate model. Use the <strong>Duct Fill</strong>, <strong>Airflow</strong>, <strong>EMI</strong>, and <strong>Thermal</strong> buttons in the <strong>3D Cabinet</strong> header to inspect duct congestion, VFD heat clearances, and signal-to-power separation. Press <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to switch between 2D, Split, and 3D views, or press <kbd>F</kbd> to fit the cabinet to the screen.
           </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>3D Routed Wire Splines &amp; Cut Lengths</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-03-3d-routed-splines.png" target="_blank" rel="noopener" aria-label="Open full-size 3D routed wire splines screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-03-3d-routed-splines.webp">
+                    <img src="/images/tutorial/tut-03-3d-routed-splines.png" alt="KlemCAD full 3D Cabinet view showing color-coded routed wire splines inside slotted green wire ducts with Duct Fill, Airflow, EMI, and Dimensions overlays active alongside the Wire List cut lengths in mm" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Real 3D harness paths drive the cut list:</strong> Every colored conductor routes through the slotted duct channels between components and door studs, updating the right-hand <strong>Wire List</strong> cut lengths (in mm) automatically.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="ampacity" class="tut-section" tabindex="-1">
@@ -193,6 +214,55 @@
               <p>KlemCAD resizes every unlocked undersized wire to the smallest conductor that satisfies ampacity, voltage drop, and terminal clamp limits. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> anytime to compare before and after.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Wire Inspector &amp; Locked Gauge Override</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-03-wire-inspector-lock.png" target="_blank" rel="noopener" aria-label="Open full-size Wire Inspector and locked gauge override screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-03-wire-inspector-lock.webp">
+                    <img src="/images/tutorial/tut-03-wire-inspector-lock.png" alt="KlemCAD Inspector showing wire W009 from VFD1:U to KM1:L1 with Unlock gauge button, 1466 mm cut length, 17.5 A design current vs 26.3 A derated ampacity, 0.04 percent voltage drop, Recommended Gauge 12 AWG Locked, 23.5 mm bend radius, ferrules, duct path, and routing mode selector" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Inspect every electrical and routing detail in one panel:</strong> Selecting <code>W009</code> highlights its path in 2D and 3D and shows its locked <code>12 AWG</code> override, derated ampacity, voltage drop, bend radius, ferrule callouts, and duct path.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Auto-Size Wires, Duct Fill &amp; Undo/Redo</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:10</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <!-- E2E_VIDEO_SOURCE: scripts/capture_e2e_videos_ab.spec.mjs :: "Video 03: Auto-Size Wires, AMP-002 Clear, Duct Fill X-Ray & Undo/Redo" :: fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad -->
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-03-route-and-autosize.webp"
+                  aria-describedby="cap-tut-03-route-and-autosize"
+                >
+                  <source src="/videos/tutorial/tut-03-route-and-autosize.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-03-route-and-autosize.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-03-route-and-autosize">
+              <strong>Watch the workflow:</strong> Open Panel Checks to review <code>AMP-002</code>, run <strong>Auto-Size</strong> to clear the fault while keeping locked gauges intact, toggle the 3D <strong>Duct Fill</strong> overlay, then step back and forth with Undo and Redo.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="bend-radius" class="tut-section" tabindex="-1">
@@ -200,6 +270,26 @@
           <p>
             Heavy 8 AWG and 10 AWG feeders cannot make sharp 90-degree turns out of a narrow finger-duct slot. Click any wire to check its achieved <strong>Bend Radius</strong> in the Inspector beside the minimum required radius (for example, <code>17.5 mm (min 17.5 mm)</code>), along with ferrule part numbers and the exact duct path.
           </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>3D Duct Fill &amp; Airflow Overlay</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-03-duct-fill-xray.png" target="_blank" rel="noopener" aria-label="Open full-size 3D duct fill and airflow overlay screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-03-duct-fill-xray.webp">
+                    <img src="/images/tutorial/tut-03-duct-fill-xray.png" alt="KlemCAD angled 3D Cabinet view showing Duct Fill 20.0 percent in the top status bar with Duct Fill, Airflow, EMI, and Dimensions overlays active around VFD1, FU1, PS1, PLC1, and slotted wire ducts" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Inspect raceway fill and airflow zones from any angle:</strong> Rotating the 3D cabinet with <strong>Duct Fill</strong>, <strong>Airflow</strong>, and <strong>EMI</strong> overlays enabled reveals duct congestion alongside VFD heat clearance volumes and door-stud bonding straps.
+            </figcaption>
+          </figure>
 
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Routing checks that catch shop rework early</span>

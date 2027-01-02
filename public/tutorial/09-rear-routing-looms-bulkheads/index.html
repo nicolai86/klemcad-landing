@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD 2D backplate layout showing grommet cutouts alongside 3D Rear Cavity wire routing view">
 
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
           <li><a href="#checks">4. What KlemCAD checks</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -152,6 +152,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -204,6 +205,26 @@
           <p>
             Machine builders use bulkhead plugs like TE Connectivity CPC (<code>TE-206061-1</code>), Harting Han, M12, and panel-mount RJ45 jacks instead of loose cables poking out of knockouts. Mount them on the bottom gland plate or enclosure sidewalls so KlemCAD exports each wall's exact aperture and flange bolt pattern to its own DXF file (for example <code>cutouts_bottom_wall.dxf</code>).
           </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>2D Backplate Grommet Layout &amp; 3D Rear Cavity View</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-09-bulkhead-grommet-2d.png" target="_blank" rel="noopener" aria-label="Open full-size 2D backplate grommet layout and 3D Rear Cavity screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-09-bulkhead-grommet-2d.webp">
+                    <img src="/images/tutorial/tut-09-bulkhead-grommet-2d.png" alt="KlemCAD split view on M6a-Hybrid-Rear-Routed-CNC-Plasma showing the 1:1 2D Backplate layout with PT-02 through PT-12 D25 GROMMET pass-through cutouts beside the 3D Cabinet with Rear Cavity and Dimensions enabled, 65.0 kA SCCR, and 0 Errors" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Pass-through cutouts stay synced with the 3D cavity:</strong> The 1:1 subpanel plan marks every auto-generated <code>D25 GROMMET</code> hole (<code>PT-02</code> to <code>PT-12</code>) next to the 3D <strong>Rear Cavity</strong> view, confirming <code>Duct Fill: 4.3%</code> and <code>0 Errors</code>.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="looms-flex" class="tut-section" tabindex="-1">
@@ -242,6 +263,34 @@
               <p>Pick the hinge edge (<code>Left</code> or <code>Right</code>), loom mode (<code>Planar U-Loop</code>), max open angle (<code>135°</code>), and free length (<code>240.0 mm</code>). Click <strong>Save Hinge Flex</strong> so wires crossing to door-mounted HMIs get realistic bend allowance.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Rear Cavity Routing &amp; Door-Hinge Flex</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:15</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-09-rear-cavity-and-hinge-sim.webp"
+                  aria-describedby="cap-tut-09-rear-cavity-and-hinge-sim"
+                >
+                  <source src="/videos/tutorial/tut-09-rear-cavity-and-hinge-sim.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-09-rear-cavity-and-hinge-sim.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-09-rear-cavity-and-hinge-sim">
+              <strong>Watch the workflow:</strong> Inspect wires running behind the steel subpanel in the 3D Rear Cavity view, then review ductless cable-tie anchors and door-hinge flex loop settings.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="checks" class="tut-section" tabindex="-1">

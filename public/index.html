@@ -130,6 +130,30 @@
               "@type": "Answer",
               "text": "Desktop KlemCAD runs natively on macOS (Apple Silicon and Intel), Windows, and Linux. Exports connect directly to common panel-shop tools: Brady, Phoenix Contact, and Weidmüller label printers, Komax and Schleuniger wire processors, Rittal Perforex NC centers, Phoenix PROJECT complete, Rittal RiTherm, and standard CNC plasma, laser, or punch machines via 1:1 DXF."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I create custom parts, custom wire duct sizes, or non-catalog PLCs (like Sigmatek)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in both Maker Desktop and Pro Shop. Use Parts -> New Part to build any missing device from its datasheet with exact dimensions, terminal pins, wire gauge ranges, and contacts, including custom PLCs such as Sigmatek, Beckhoff, or Keyence. You can also enter custom W x H wire duct and DIN rail dimensions directly, import bulk CSV, vendor eCl@ss XML, or .edz files, attach custom STL or OBJ 3D models with adjusted terminal pin XYZ positions, and save everything to My Component Library for reuse across jobs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the exact difference between Maker Desktop and Pro Shop, and how do upgrades work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both Maker Desktop and Pro Shop include native offline .ecad projects, custom parts/ducts/PLCs, 2D/3D drag-and-drop layout, core CSA/UL/NFPA/IEC verification, cutout and schematic DXFs, BOM/wire CSVs, and shop drawings. Maker is scoped to 1 enclosure, 1 schematic sheet, and up to 60 components. Pro Shop removes those limits and adds multi-cabinet baying, Auto-Place and macros, EMI/airflow/creepage/arc-flash analysis, Smart Mode Auto-Manage fixes, SAF-STOP-003..005, labor quoting, harness nailboards, Komax/Perforex NC files, two-way PLC sync, signed FAT PDFs, live Modbus TCP Stage-6 FAT, and AI/MCP automation (80+ tools). To upgrade later, you only pay the $350 USD difference and keep all your existing projects."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is KlemCAD priced so much lower than legacy ECAD suites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three reasons. First, KlemCAD is local-first software with plain .ecad text files on your own drive, so we do not carry cloud server fleets, SQL database infrastructure, or per-seat license-server overhead. Second, Founding Launch pricing ($49 Maker vs. $99, $399 Pro Shop vs. $499) gives early panel builders a lower entry price before v1.0 ships. Third, we build in the open with frequent releases driven directly by shop-floor feedback, and every perpetual license keeps running offline forever with zero lockout and zero forced subscriptions."
+            }
           }
         ]
       }
@@ -561,7 +585,7 @@
           <a class="dl-os-card" href="/download/thank-you.html?os=windows">
             <span class="dl-os-tag">Windows · x64</span>
             <strong>Windows x64</strong>
-            <span class="dl-os-sub">Portable <code>.zip</code> with signed <code>KlemCAD.exe</code></span>
+            <span class="dl-os-sub">Signed <code>-Setup.exe</code> installer (no admin rights needed)</span>
             <span class="btn btn-primary dl-os-btn">Download for Windows</span>
           </a>
 
@@ -649,13 +673,224 @@
           </article>
         </div>
 
+        <p style="text-align: center; margin-block-start: 1.15rem; font-size: 0.95rem;">
+          <a href="#maker-vs-pro" style="font-weight: 600; text-decoration: underline; text-underline-offset: 3px;">See full Maker vs. Pro Shop feature matrix &darr;</a>
+        </p>
+
         <div id="pricing-checkout-subactions" class="pricing-subactions" hidden>
           <span>Already own a KlemCAD license?</span>
           <a href="#buy-upgrade" data-checkout-sku="upgrade_pro">Upgrade Maker to Pro Shop ($350 USD)</a>
           <a href="#pricing" data-checkout-sku="renew_pro">Extend Upgrades +6 Months ($49 USD Maker / $299 USD Pro Shop)</a>
         </div>
 
-        <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+        <div id="maker-vs-pro" tabindex="0" role="region" aria-labelledby="maker-vs-pro-caption" class="table-wrapper" style="margin-block-start: 2rem;">
+          <table class="cmp-table">
+            <caption id="maker-vs-pro-caption">Complete feature comparison: Maker Desktop vs. Pro Shop</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Maker Desktop ($49 USD)</th>
+                <th scope="col" class="col-highlight">Pro Shop ($399 USD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: var(--surface-alt);">
+                <th colspan="3" scope="colgroup" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-block: 0.55rem;">Project scale</th>
+              </tr>
+              <tr>
+                <th scope="row">Enclosures</th>
+                <td>1 enclosure</td>
+                <td class="col-highlight">Unlimited + multi-cabinet baying &amp; inter-panel links</td>
+              </tr>
+              <tr>
+                <th scope="row">Schematic sheets</th>
+                <td>1 sheet</td>
+                <td class="col-highlight">Unlimited sheets</td>
+              </tr>
+              <tr>
+                <th scope="row">Components (devices)</th>
+                <td>Up to 60 components</td>
+                <td class="col-highlight">Unlimited components</td>
+              </tr>
+
+              <tr style="background: var(--surface-alt);">
+                <th colspan="3" scope="colgroup" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-block: 0.55rem;">Custom parts, ducts &amp; PLCs</th>
+              </tr>
+              <tr>
+                <th scope="row">New Part Builder (from datasheet)</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Custom-dimension wire ducts &amp; DIN rails (any W &times; H &times; D)</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Custom PLCs (Sigmatek, Beckhoff, Keyence, or any non-catalog unit)</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Bulk CSV, vendor eCl@ss XML &amp; <code>.edz</code> imports</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Custom STL/OBJ 3D models, pin XYZ alignment &amp; My Component Library</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+
+              <tr style="background: var(--surface-alt);">
+                <th colspan="3" scope="colgroup" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-block: 0.55rem;">Core layout &amp; verification</th>
+              </tr>
+              <tr>
+                <th scope="row">2D/3D drag-and-drop &amp; closed-door collision (<code>PHYS-006</code>)</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">UL 508A, CSA C22.2 No. 14/286, NFPA 79, CEC/NEC &amp; IEC 60204-1 checks</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">IEC 60890 thermal rise, SCCR weakest-link, duct fill, ampacity &amp; voltage drop</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Single-enclosure conduit fill, wall knockouts &amp; Timeline Undo/Redo</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Core Smart Mode checks (terminals, glands, looms/flex, maintenance, <code>SAF-STOP-001..002</code>)</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+
+              <tr style="background: var(--surface-alt);">
+                <th colspan="3" scope="colgroup" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-block: 0.55rem;">Pro physics, automation &amp; compliance</th>
+              </tr>
+              <tr>
+                <th scope="row">Auto-Place layout optimizer &amp; reusable Layout Macros</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">EMI crosstalk &amp; pigtail analysis, airflow/fan sizing advisor</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Creepage &amp; clearance, arc-flash &amp; power quality harmonics</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Full safety stop categories (<code>SAF-STOP-003..005</code>) &amp; VDMA safety import</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Smart Mode <code>Auto-Manage</code> 1-click fixes</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Labor &amp; quoting CSV export</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+
+              <tr style="background: var(--surface-alt);">
+                <th colspan="3" scope="colgroup" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-block: 0.55rem;">Shop-floor exports &amp; machine bridges</th>
+              </tr>
+              <tr>
+                <th scope="row">BOM CSV, wire cut list CSV &amp; 1:1 CNC Cutout DXFs (door, backplate, walls)</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Schematic DXF (R12), SLD DXF, lamacoid DXF/CSV &amp; torque/conduit schedules</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">PDF shop drawings (EN/FR/DE/ES) &amp; 1:1 connector pinout stickers (PDF/SVG/PNG)</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Brady, Phoenix Contact &amp; Weidmüller label CSVs, Phoenix PROJECT complete, Rittal RiTherm &amp; ECLASS XML</th>
+                <td>Included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Legacy ECAD import (ACADE, EPLAN, SkyCAD, SOLIDWORKS Electrical)</th>
+                <td>Included (up to 60 parts)</td>
+                <td class="col-highlight">Included (unlimited + extra platforms)</td>
+              </tr>
+              <tr>
+                <th scope="row">Harness nailboard PDF &amp; DXF, CNC pinout export</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Komax / Schleuniger WPCS &amp; Rittal Perforex NC machine files</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">PLC I/O rack editing &amp; two-way sync (AutomationML, Rockwell L5X, Click, Do-more, Productivity, PLCopen XML)</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+
+              <tr style="background: var(--surface-alt);">
+                <th colspan="3" scope="colgroup" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-block: 0.55rem;">Bench mode &amp; commissioning</th>
+              </tr>
+              <tr>
+                <th scope="row">Wireman Bench Mode, basic FAT checklist, handover QR SVG &amp; offline Service Twin HTML</th>
+                <td>Included (single cabinet)</td>
+                <td class="col-highlight">Included (unlimited cabinets)</td>
+              </tr>
+              <tr>
+                <th scope="row">Signed FAT commissioning PDF report</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Live Modbus TCP Stage-6 FAT loop-check (emergency all-off always available)</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+
+              <tr style="background: var(--surface-alt);">
+                <th colspan="3" scope="colgroup" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-block: 0.55rem;">Automation &amp; licensing</th>
+              </tr>
+              <tr>
+                <th scope="row">AI / MCP server integration (80+ tools)</th>
+                <td>Not included</td>
+                <td class="col-highlight">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Perpetual offline license + 6 months free upgrades (optional pass anytime)</th>
+                <td>Included (+$49 USD / 6 mo optional)</td>
+                <td class="col-highlight">Included (+$299 USD / 6 mo optional)</td>
+              </tr>
+              <tr>
+                <th scope="row">Upgrade path from Maker to Pro Shop</th>
+                <td>Pay the $350 USD difference anytime</td>
+                <td class="col-highlight">Already unlocked</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper" style="margin-block-start: 2rem;">
           <table class="cmp-table">
             <caption id="compare-caption">KlemCAD vs. typical legacy ECAD licensing (<a href="/compare/">see all 8 head-to-head comparisons</a>)</caption>
             <thead>
@@ -754,6 +989,30 @@
             <div class="faq-body">
               <p>Desktop KlemCAD runs natively on macOS (Apple Silicon and Intel), Windows, and Linux.</p>
               <p>Exports support Brady, Phoenix Contact, and Weidmüller label printers, Komax and Schleuniger wire processors, Rittal Perforex NC centers, Phoenix PROJECT complete, Rittal RiTherm, and standard CNC plasma, laser, mill, or punch machines via 1:1 DXF.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Can I create custom parts, custom wire duct sizes, or non-catalog PLCs (like Sigmatek)?</summary>
+            <div class="faq-body">
+              <p>Yes, in both Maker Desktop and Pro Shop. Open <strong>Parts &rarr; New Part</strong> to enter manufacturer, MPN, dimensions, mounting type, terminal pins, wire gauge ranges, and contacts straight from the datasheet. Custom PLCs (such as Sigmatek, Beckhoff, or Keyence) use the same workflow with your own I/O pinouts.</p>
+              <p>You can also define wire ducts and DIN rails at any custom W &times; H &times; D dimension, import bulk CSV, vendor eCl@ss XML, or <code>.edz</code> files, and swap in custom STL or OBJ 3D models with adjusted terminal pin XYZ positions saved to My Component Library for reuse across projects. See <a href="/tutorial/01-import-bom-and-wire-list/">Tutorial 01: BOM, Wire CSV &amp; Custom Parts</a> and <a href="/tutorial/17-custom-3d-cad-models/">Tutorial 17: Custom 3D CAD Models</a>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What is the exact difference between Maker Desktop and Pro Shop, and how do upgrades work?</summary>
+            <div class="faq-body">
+              <p>See the full side-by-side breakdown in the <a href="#maker-vs-pro">Maker Desktop vs. Pro Shop feature matrix</a> above. Both editions include the full offline desktop app, custom parts/ducts/PLCs, 2D/3D layout, core CSA/UL/NFPA/IEC checks, cutout and schematic DXFs, BOM/wire CSVs, and shop drawings.</p>
+              <p>Maker is sized for single-cabinet builds (1 enclosure, 1 sheet, up to 60 components). Pro Shop removes all limits and adds multi-cabinet baying, Auto-Place and macros, advanced physics/compliance (EMI, airflow, creepage, arc-flash, <code>SAF-STOP-003..005</code>, Smart Mode <code>Auto-Manage</code>), labor quoting, harness nailboards, Komax/Perforex NC files, two-way PLC sync, signed FAT PDFs, live Modbus TCP Stage-6 FAT, and AI / MCP automation (80+ tools). Whenever you outgrow Maker, you only pay the $350 USD difference to upgrade to Pro Shop and keep every existing <code>.ecad</code> project.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Why is KlemCAD priced so much lower than legacy ECAD suites?</summary>
+            <div class="faq-body">
+              <p>KlemCAD is local-first software that runs on your own CPU with plain <code>.ecad</code> text files on your drive. We do not operate cloud server fleets, SQL database clusters, or per-seat license-server infrastructure, so we do not have to pass those costs onto panel shops.</p>
+              <p>We are also in Founding Launch ahead of v1.0 ($49 USD vs. $99 for Maker, $399 USD vs. $499 for Pro Shop), with active, frequent releases shaped directly by shop-floor feedback. Most importantly, your license is perpetual and offline forever: even if you never purchase another 6-month upgrade pass, the version you bought keeps running with no lockout and no forced subscription.</p>
             </div>
           </details>
         </div>
@@ -935,7 +1194,7 @@
             <strong>Download KlemCAD Desktop</strong>
             <div class="btn-row">
               <a class="btn btn-secondary" href="/download/thank-you.html?os=macos">macOS (.dmg)</a>
-              <a class="btn btn-secondary" href="/download/thank-you.html?os=windows">Windows (.zip)</a>
+              <a class="btn btn-secondary" href="/download/thank-you.html?os=windows">Windows (.exe installer)</a>
               <a class="btn btn-secondary" href="/download/thank-you.html?os=linux">Linux (.zip)</a>
             </div>
           </div>

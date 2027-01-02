@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD swipeable FAT Commissioning Deck at /bench?mode=fat showing per-step green pass pills and PE continuity mOhm recording">
 
   <link rel="stylesheet" href="/styles.css?v=10">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
           <li><a href="#sign-off">4. Sign-off &amp; FAT Certificate</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -152,6 +152,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/" aria-current="page">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -226,6 +227,34 @@
               <strong>Live PLC proof with hard safety interlocks:</strong> <code>X001</code> (<code>START_PB</code>) reads <code>ON (1)</code> and analog register <code>DF1</code> (<code>PRESSURE_AI</code>) displays <code>65436 (signed -100, 0xFF9C)</code>, while <code>ESTOP_OK</code> and <code>STO_CMD</code> show hard <code>SAFETY BLOCKED</code> locks with no pulse button so the bench tool can never force Safe Torque Off or safety inputs/outputs.
             </figcaption>
           </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: FAT Deck &amp; Live Modbus I/O Check</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:08</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-16-fat-swipe-and-modbus.webp"
+                  aria-describedby="cap-tut-16-fat-swipe-and-modbus"
+                >
+                  <source src="/videos/tutorial/tut-16-fat-swipe-and-modbus.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-16-fat-swipe-and-modbus.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-16-fat-swipe-and-modbus">
+              <strong>Watch the workflow:</strong> Step through the swipeable FAT commissioning stages, record pass readings, and poll live Modbus TCP points with safety locks active on STO outputs.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="sign-off" class="tut-section" tabindex="-1">
@@ -240,6 +269,27 @@
               <p>Return to <strong>File &rarr; Export... &rarr; Drawings</strong> and click <strong>Signed FAT Certificate (PDF)</strong>. The exported report bundles every torque check, PE mΩ reading, star-ground OL result, safety sign-off, and Modbus TCP I/O test result alongside your matching project checksum.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Stage 5: FLIR IR Baseline &amp; Signed FAT Certificate</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-16-fat-certificate-summary.png" target="_blank" rel="noopener" aria-label="Open full-size signed FAT session summary screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-16-fat-certificate-summary.webp">
+                    <img src="/images/tutorial/tut-16-fat-certificate-summary.png" alt="KlemCAD Commissioning FAT and Star-Ground Proof deck showing SIGNED status banner FAT session signed and ready for PDF export, Stage 2 PE and Stage 5 FLIR and Sign green pills, FLIR spot VFD1 readings, technician signature /s/ Jordan Miller, and Download Signed FAT PDF button" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Signed off and ready to archive:</strong> Once Stage 5 captures the FLIR thermal baseline on <code>VFD1</code>, technician name, and signature (<code>/s/ Jordan Miller</code>), the green banner confirms <code>FAT session signed and ready for PDF export.</code> with a direct <strong>Download Signed FAT PDF</strong> button.
+            </figcaption>
+          </figure>
+
           <p class="tut-note">Ready to put KlemCAD on your own shop bench? <a href="/download/thank-you.html">Download KlemCAD</a>, try the <a href="/live-editor/">free browser Live Editor</a>, or <a href="https://klemcad.com/#pricing">compare Maker and Pro Shop tiers</a>.</p>
         </section>
 
@@ -248,9 +298,9 @@
             <span>Previous Lesson</span>
             <strong>&larr; 15. Conduit Fill &amp; Standards</strong>
           </a>
-          <a class="is-next" href="/tutorial/">
-            <span>Completed All 16 Lessons</span>
-            <strong>All 16 Tutorials &rarr;</strong>
+          <a class="is-next" href="/tutorial/17-custom-3d-cad-models/">
+            <span>Next Lesson</span>
+            <strong>17. Custom 3D CAD Models &rarr;</strong>
           </a>
         </nav>
       </article>

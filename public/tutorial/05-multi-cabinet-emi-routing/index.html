@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://klemcad.com/tutorial/05-multi-cabinet-emi-routing/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -117,7 +117,7 @@
           <li><a href="#pull-schedule">4. Export bay DXFs &amp; pull lists</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -135,6 +135,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -170,6 +171,26 @@
               <strong>Cross-cabinet route verified end to end:</strong> Analog reference wire <code>W_ANALOG_COM</code> leaves <code>PLC1:AO0_COM</code> in <code>CAB_CTRL</code>, crosses through the dedicated blue analog conduit bridge, and lands on <code>VFD1:AI1_COM</code> in <code>CAB_PWR</code> with exact 1008 mm cut length and 41.6 mm bend radius.
             </figcaption>
           </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Switch Between Independent Enclosures</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-05-enclosure-tabs.png" target="_blank" rel="noopener" aria-label="Open full-size dual enclosure switcher and CAB_CTRL inspector screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-05-enclosure-tabs.webp">
+                    <img src="/images/tutorial/tut-05-enclosure-tabs.png" alt="KlemCAD dual-enclosure workspace with secondary cabinet CAB_CTRL 500 by 800 mm selected in the Enclosures sidebar, 2D Backplate switcher, 3D Cabinet view, and Inspector displaying Thermal Margin +71.8 W, 33.0 W heat load, 37.9 C predicted internal temperature, and Door and Backplate DXF buttons" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Separate thermal budgets and DXFs per bay:</strong> Selecting <code>CAB_CTRL</code> isolates its <code>500 × 800 mm</code> backplate, highlights the secondary cabinet in 3D, and reports its own thermal margin (<code>+71.8 W</code>) and predicted internal temperature (<code>37.9 °C</code>).
+            </figcaption>
+          </figure>
         </section>
 
         <section id="interconnects" class="tut-section" tabindex="-1">
@@ -177,6 +198,26 @@
           <p>
             One mixed nipple between a drive bay and a PLC cabinet causes phantom 4-20 mA or 0-10V signal trips during FAT and forces field crews to repull cable. Open <strong>Parts &rarr; Layout Manager</strong> and select the <strong>Interconnects</strong> tab to set the usable bore area, run length, and allowed signal classes on each conduit, shielded tray, or bulkhead gland (such as <code>CONDUIT_CTRL_24V</code> for 24VDC control and <code>CONDUIT_ANALOG</code> for shielded low-voltage I/O).
           </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>EMI Segregation Violation Caught (DUCT-002)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-05-emi-duct-segregation.png" target="_blank" rel="noopener" aria-label="Open full-size EMI segregation violation screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-05-emi-duct-segregation.webp">
+                    <img src="/images/tutorial/tut-05-emi-duct-segregation.png" alt="KlemCAD dual-cabinet EMI violation showing the red highlighted inter-panel conduit in 3D and Panel Checks reporting two DUCT-002 errors for wire W_SPEED_REF AnalogLow and CONDUIT_CTRL_24V carrying disallowed ControlDC, AnalogLow, and PE signal classes" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Mixed signal classes stop release before pulling wire:</strong> When <code>W_SPEED_REF</code> (AnalogLow) shares a disallowed channel on <code>CONDUIT_CTRL_24V</code>, KlemCAD highlights the conduit in red and raises <code>DUCT-002</code> in Panel Checks.
+            </figcaption>
+          </figure>
 
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Cross-cabinet checks enforced before release</span>
@@ -186,6 +227,35 @@
               <li><strong>Conduit fill (<code>DUCT-001</code>):</strong> Totals the real outer insulation diameter of every cross-cabinet conductor against CEC/NEC fill limits so nipples and glands do not jam on the shop floor.</li>
             </ul>
           </div>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Switch Cabinets &amp; Inspect 3D EMI Overlay</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:16</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <!-- E2E_VIDEO_SOURCE: scripts/capture_e2e_videos_ab.spec.mjs :: "Video 05: Multi-Cabinet Enclosure Switching & 3D EMI X-Ray Lens" :: fixtures/m3b-multi-panel/dual_cabinet_emi_isolated.ecad -->
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-05-multipanel-emi-lens.webp"
+                  aria-describedby="cap-tut-05-multipanel-emi-lens"
+                >
+                  <source src="/videos/tutorial/tut-05-multipanel-emi-lens.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-05-multipanel-emi-lens.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-05-multipanel-emi-lens">
+              <strong>Watch the workflow:</strong> Select secondary cabinet <code>CAB_CTRL</code> in Backplate mode, fit both bays inside the 3D view, toggle the <strong>EMI</strong> overlay, and orbit around the segregated conduit bridges.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="thermal-dxf" class="tut-section" tabindex="-1">
@@ -207,6 +277,26 @@
               <p>Export the inter-panel pull list under <strong>File</strong> so shop wiremen and site electricians get every cross-cabinet conductor with its assigned conduit, exact cut length, gauge, color, and from/to terminal numbers.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Inter-Panel Interconnects &amp; Fill Check</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-05-interpanel-pull-list.png" target="_blank" rel="noopener" aria-label="Open full-size Inter-Panel Interconnects dialog screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-05-interpanel-pull-list.webp">
+                    <img src="/images/tutorial/tut-05-interpanel-pull-list.png" alt="KlemCAD Enclosures, Rails and Wire Ducts modal on the Interconnects tab listing CONDUIT_ANALOG Shielded Tray at 7.0 percent fill with 2 wires, CONDUIT_CTRL_24V Conduit at 6.0 percent with 3 wires, and CONDUIT_PWR_480V Conduit at 3.9 percent with 2 wires" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Track every cross-cabinet conduit and fill ratio:</strong> Each link between <code>CAB_PWR</code> and <code>CAB_CTRL</code> displays its raceway type, duct endpoints, live fill percentage, and wire count so field pull lists stay balanced and segregated.
+            </figcaption>
+          </figure>
         </section>
 
         <nav class="tut-pager" aria-label="Lesson pagination">

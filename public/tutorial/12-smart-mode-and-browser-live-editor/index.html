@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD free browser Live Editor displaying a 24-part 4-axis CNC plasma cabinet with 0 errors, 2D schematic, and 3D cabinet preview">
 
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
           <li><a href="#next-steps">4. Choose your tier</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -152,6 +152,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -184,6 +185,34 @@
             </div>
             <figcaption>
               <strong>Real engineering proposals with clear payoffs:</strong> Upgrade <code>PLC1</code> for a 200 kHz pulse train (<code>SIG-BW-001</code>), replace tinned wire on <code>W_TIN</code> with a ferrule (<code>TERM-REL-001</code>), swap <code>CB1</code> to an electronic breaker (<code>COORD-24V-001</code>), add <code>DA-284-M12</code> breather-drains (<code>-12166 Pa</code>), and optimize <code>J1</code> pinout (<code>+4.4 dB</code> crosstalk, <code>+8 mm</code> clearance).
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Apply a Smart Mode Fix</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:05</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-12-smart-mode-fix.webp"
+                  aria-describedby="cap-tut-12-smart-mode-fix"
+                >
+                  <source src="/videos/tutorial/tut-12-smart-mode-fix.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-12-smart-mode-fix.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-12-smart-mode-fix">
+              <strong>Watch the workflow:</strong> Open Smart Mode, review a hardware reliability proposal with affected parts and payoff, and apply the fix in one undoable step.
             </figcaption>
           </figure>
         </section>
@@ -231,6 +260,54 @@
               <p>Click <strong>Share</strong> for a self-contained link, <strong>Download Schematic</strong> for a crisp vector SVG schematic, <strong>Download Assembly Bench</strong> for an offline single-file HTML checklist on your tablet, or <strong>Download Cabinet</strong> for a 3D STEP assembly.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Browser Live Editor: Real-Time Lint &amp; 1-Click Quick Fix</strong>
+                <span class="blueprint-tag is-live">Live Browser Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-12-live-editor-lint-quickfix.png" target="_blank" rel="noopener" aria-label="Open full-size Browser Live Editor lint and quick fix screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-12-live-editor-lint-quickfix.webp">
+                    <img src="/images/tutorial/tut-12-live-editor-lint-quickfix.png" alt="KlemCAD Live Editor showing a real-time check DSL-E205 on line 113 for unknown pin +25V on device PS1 asking did you mean +24V with a 1-click Fix: replace with +24V button alongside the live 2D schematic and 3D safety box preview" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Typos get caught while you type:</strong> Referencing <code>+25V</code> on <code>PS1</code> immediately raises <code>DSL-E205</code> at <code>L113:5</code> with the suggestion <em>&quot;did you mean '+24V'?&quot;</em> and a 1-click <strong>Fix: replace with +24V</strong> button right below the editor.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Edit KlemScript in the Browser Live Editor</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:07</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-12-live-editor-klemscript.webp"
+                  aria-describedby="cap-tut-12-live-editor-klemscript"
+                >
+                  <source src="/videos/tutorial/tut-12-live-editor-klemscript.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-12-live-editor-klemscript.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-12-live-editor-klemscript">
+              <strong>Watch the workflow:</strong> Edit panel text right in the browser with real-time typo checks, 1-click Quick Fix suggestions, and live 2D schematic and 3D cabinet updates.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="next-steps" class="tut-section" tabindex="-1">

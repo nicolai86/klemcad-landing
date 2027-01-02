@@ -1297,6 +1297,10 @@ def verify_outputs(posts: list[Post]) -> list[str]:
             except ET.ParseError as exc:
                 errors.append(f"{xml_path}: invalid XML ({exc})")
 
+    import verify_tutorials
+
+    errors.extend(verify_tutorials.verify_all(PUBLIC_DIR))
+
     return errors
 
 

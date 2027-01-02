@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD Import Legacy Electrical CAD Project modal previewing an AutoCAD Electrical bundle with 4 files, 6 devices, 5 catalog matches, 1 unverified stub, 8 wires, and 2 cutouts">
 
   <link rel="stylesheet" href="/styles.css?v=10">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
           <li><a href="#safety-undo">4. Read-only preview &amp; Undo</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -152,6 +152,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -184,6 +185,26 @@
             </div>
             <figcaption>
               <strong>Zero blind imports:</strong> Here KlemCAD auto-detects <code>AutoCAD Electrical</code> across 4 files (<code>pump_starter.wdp</code>, <code>pump_panel.dxf</code>, <code>pump_bom.csv</code>, <code>pump_wires.csv</code>), matches 5 of 6 devices to catalog specs, flags 1 part as <code>Unverified Stubs: 1</code> instead of inventing wattage or SCCR, and previews 8 wires and 2 cutouts before you click <strong>Commit Import</strong>.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>After Commit: Imported Devices, Cutouts &amp; Flagged Part Stub</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-13-legacy-import-result.png" target="_blank" rel="noopener" aria-label="Open full-size committed legacy AutoCAD Electrical import result screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-13-legacy-import-result.webp">
+                    <img src="/images/tutorial/tut-13-legacy-import-result.png" alt="KlemCAD workspace after committing the AutoCAD Electrical bundle showing 6 unplaced devices in the left tray, CAD-CUT-001 and CAD-CUT-002 cutouts on the 2D Backplate, 8 imported wires in the right Wire List, timeline step Import AutoCAD Electrical (6 devices, 8 wires), confirmation toast, and CAT-001 errors flagging missing conductor limits on PUMP1" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Everything lands visibly in one undoable step:</strong> All 6 devices appear in the unplaced tray, 8 wires populate the Wire List, cutouts <code>CAD-CUT-001</code> and <code>CAD-CUT-002</code> draw on the Backplate, and <code>CAT-001</code> flags missing specs on the unverified <code>PUMP1</code> stub instead of silently guessing values.
             </figcaption>
           </figure>
         </section>
@@ -240,6 +261,34 @@
               <p>Pick <strong>Backplate</strong>, <strong>Door</strong>, or cabinet wall surfaces, uncheck any shape you do not want punched, and click <strong>Import Selected Cutouts</strong>. Every imported bore and rectangle renders immediately on both the 2D layout and 3D cabinet model.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Binary DWG &amp; Legacy Project Import</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:13</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-13-dwg-and-legacy-import.webp"
+                  aria-describedby="cap-tut-13-dwg-and-legacy-import"
+                >
+                  <source src="/videos/tutorial/tut-13-dwg-and-legacy-import.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-13-dwg-and-legacy-import.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-13-dwg-and-legacy-import">
+              <strong>Watch the workflow:</strong> Preview a multi-file legacy project bundle, open a local binary DWG drawing with automatic origin shifting, and import cutouts onto the backplate.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="safety-undo" class="tut-section" tabindex="-1">

@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://klemcad.com/tutorial/07-pdf-packages-and-safety-gate/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -117,7 +117,7 @@
           <li><a href="#bilingual">4. Switch EN / FR in one click</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -135,6 +135,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -184,6 +185,26 @@
               <li><strong>Traceable compliance workbooks:</strong> Weakest-link SCCR trace, IEC 60890 enclosure thermal budget, duct/conduit fill table, CSA C22.2 No. 14 / No. 286 and UL 508A nameplate summary, and pre-inspection checklist for engineer and AHJ review.</li>
             </ul>
           </div>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Weakest-Link SCCR Check (SCCR-001)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-07-sccr-weakest-link.png" target="_blank" rel="noopener" aria-label="Open full-size weakest-link SCCR error screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-07-sccr-weakest-link.webp">
+                    <img src="/images/tutorial/tut-07-sccr-weakest-link.png" alt="KlemCAD showing top status bar with 1 Error and SCCR N/A, disconnect Q1 rated 65.0 kA in the Inspector, and Panel Checks flagging SCCR-001 because contactor KM1 3RT2026-1BB40 on node BRANCH_VFD is missing a verified SCCR rating" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>One unrated device blocks the whole panel SCCR:</strong> Even with main disconnect <code>Q1</code> rated <code>65.0 kA</code>, an unverified SCCR on downstream contactor <code>KM1</code> sets the header pill to <code>SCCR: N/A</code> and raises <code>SCCR-001</code> before PDF release.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="safety-gate" class="tut-section" tabindex="-1">
@@ -198,6 +219,55 @@
               <p>Need to send a work-in-progress package to a customer, engineer, or shop lead before final sign-off? Use the draft export override: KlemCAD stamps a diagonal <code>DRAFT / NOT FOR PRODUCTION</code> watermark across every PDF page and adds a <code>DRAFT_WATERMARK</code> layer to DXFs so review prints never get mixed up with issued-for-build releases.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Production Release Gate Blocked on Error</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-07-error-gate-blocked.png" target="_blank" rel="noopener" aria-label="Open full-size production export blocked by error gate screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-07-error-gate-blocked.webp">
+                    <img src="/images/tutorial/tut-07-error-gate-blocked.png" alt="KlemCAD Export Deliverables modal displaying a red error banner blocking production export while 1 error diagnostic AMP-002 remains active, with a checkbox to allow draft export when errors exist" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Fail-closed release lock:</strong> Clicking Download while <code>AMP-002</code> is still active blocks the clean production PDF and clearly explains how to fix the error or opt into a watermarked draft export.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: French PDF Selector &amp; Safety Gate</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:09</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <!-- E2E_VIDEO_SOURCE: scripts/capture_e2e_videos_ab.spec.mjs :: "Video 07: Fail-Closed Safety Gate & Multilingual PDF Package Selector" :: fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad -->
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-07-compliance-gate-and-pdf.webp"
+                  aria-describedby="cap-tut-07-compliance-gate-and-pdf"
+                >
+                  <source src="/videos/tutorial/tut-07-compliance-gate-and-pdf.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-07-compliance-gate-and-pdf.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-07-compliance-gate-and-pdf">
+              <strong>Watch the workflow:</strong> Open <strong>File &rarr; Export</strong>, filter to <strong>Drawings</strong>, switch the package language to <code>PDF (FR)</code>, and attempt a clean download while <code>AMP-002</code> is active to trigger the blocking alert.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="bilingual" class="tut-section" tabindex="-1">
@@ -205,6 +275,26 @@
           <p>
             Building panels for Quebec, bilingual Canadian plants, or export jobs? Design the panel in English, then click <strong>FR</strong> in the top-right header to switch the workspace, error checks, Bench Mode (<code>Mode établi câbleur</code>), and exported PDF workbook headings into plain shop-floor French without redrawing a single sheet.
           </p>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Export Drawing Package in French (PDF FR)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-07-multilang-pdf-export.png" target="_blank" rel="noopener" aria-label="Open full-size French PDF export option screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-07-multilang-pdf-export.webp">
+                    <img src="/images/tutorial/tut-07-multilang-pdf-export.png" alt="KlemCAD Export Deliverables modal on the Drawings tab showing the Drawing Package selector set to PDF (FR) for exporting a complete French vector build, schematic, single-line diagram, and compliance PDF package" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Pick the deliverable language right at export:</strong> Choose <code>PDF (FR)</code> on the <strong>Drawings</strong> tab to generate the full vector schematic, single-line diagram, layout, and compliance workbook in French from the same panel file.
+            </figcaption>
+          </figure>
           <div class="tut-callout">
             <span class="tut-callout-title">Related engineering note</span>
             <p>Read the deeper compliance breakdown: <a href="/blog/weakest-link-sccr-ul-508a-csa-c22-2-no-286/">The Weakest-Link SCCR Trap in UL 508A and CSA C22.2 No. 286 Panels</a>.</p>

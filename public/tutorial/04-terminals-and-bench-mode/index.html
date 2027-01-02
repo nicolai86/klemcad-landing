@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://klemcad.com/tutorial/04-terminals-and-bench-mode/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -117,7 +117,7 @@
           <li><a href="#bench-mode">4. Build faster in Bench Mode</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -135,6 +135,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -181,6 +182,26 @@
               <p>Click <strong>Add Jumper</strong>, pick start and end positions, level, side (<code>Internal</code>, <code>External</code>, or <code>Common</code>), and bridge part number. On fuse holders, an internal jumper bridges only the line side without shorting across the fuse.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Add Comb Jumper Bridge</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-04-terminal-jumper-bar.png" target="_blank" rel="noopener" aria-label="Open full-size Add Jumper Bridge dialog screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-04-terminal-jumper-bar.webp">
+                    <img src="/images/tutorial/tut-04-terminal-jumper-bar.png" alt="KlemCAD Add Jumper Bridge dialog for terminal strip TB_CTRL selecting positions 1 to 2, Level 1, Bridge Side External, and Phoenix FBS 3-5 plug-in jumper bridge bar above the Terminals inspector tab" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Bridge terminals accurately on the strip:</strong> Pick the target strip, start and end positions, level, side, and plug-in jumper SKU (<code>FBS 3-5</code>) right from the <strong>Terminals</strong> tab without turning bridge bars into fake cut wires.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="standards" class="tut-section" tabindex="-1">
@@ -228,6 +249,55 @@
             </div>
             <figcaption>
               <strong>Built for gloved hands and FAT checkoffs:</strong> Tap any wire card to see its exact cut length, ferrule callouts, duct routing, and green Start to blue End path on the <strong>Wire Route Map</strong>, then check it off. Landed counts (<code>2 / 36 landed</code>) sync live across shop screens, with dark/light themes and one-click English/French switching.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Bench Mode Wire Highlight &amp; Route Map</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-04-bench-wire-highlight.png" target="_blank" rel="noopener" aria-label="Open full-size Bench Mode wire highlight and route map screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-04-bench-wire-highlight.webp">
+                    <img src="/images/tutorial/tut-04-bench-wire-highlight.png" alt="KlemCAD Wireman Bench Mode with active wire W001 L1-01 highlighted showing 544 mm cut length, ferrule callouts, duct path DUCT_VL_TOP:MAIN, and the right-hand Wire Route Map tracing green FROM Q1:T1 to blue TO FU1:L1" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Tap a wire to trace it across the backplate:</strong> Selecting <code>W001</code> highlights its card, displays its <code>544 mm</code> cut length and ferrules, and traces the exact route from <code>Q1:T1</code> (green) to <code>FU1:L1</code> (blue) on the sticky <strong>Wire Route Map</strong>.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Bench Mode Wire Highlight &amp; Checkoff</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:07</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <!-- E2E_VIDEO_SOURCE: scripts/capture_e2e_videos_ab.spec.mjs :: "Video 04: Wireman Bench Mode Wire Highlight & Checkoff Progress" :: fixtures/reference-panel/sample.ecad -->
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-04-bench-checkoff.webp"
+                  aria-describedby="cap-tut-04-bench-checkoff"
+                >
+                  <source src="/videos/tutorial/tut-04-bench-checkoff.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-04-bench-checkoff.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-04-bench-checkoff">
+              <strong>Watch the workflow:</strong> Tap through three wires in <code>/bench</code> to trace each route on the <strong>Wire Route Map</strong>, check them off in sequence, and watch the live landed counter advance from <code>1 / 36</code> to <code>3 / 36</code>.
             </figcaption>
           </figure>
           <div class="tut-callout">

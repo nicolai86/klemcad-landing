@@ -1,0 +1,367 @@
+{
+  "generator": "scripts/recapture-videos.sh",
+  "capture_viewport": "1440x900@1x -> 1280x800@24fps (BT.709, -an)",
+  "total_bytes": 30801030,
+  "videos": [
+    {
+      "id": "tut-01-catalog-and-custom-part",
+      "mp4": "public/videos/tutorial/tut-01-catalog-and-custom-part.mp4",
+      "webm": "public/videos/tutorial/tut-01-catalog-and-custom-part.webm",
+      "poster": "public/videos/tutorial/tut-01-catalog-and-custom-part.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 15.92,
+      "mp4_bytes": 1044986,
+      "webm_bytes": 1012351,
+      "poster_bytes": 97312,
+      "test_file": "scripts/capture_e2e_videos_ab.spec.mjs",
+      "test_name": "Video 01: Ctrl+K Catalog Search & New Custom Part Builder",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/01-import-bom-and-wire-list/index.html"
+      ]
+    },
+    {
+      "id": "tut-02-layout-and-door-check",
+      "mp4": "public/videos/tutorial/tut-02-layout-and-door-check.mp4",
+      "webm": "public/videos/tutorial/tut-02-layout-and-door-check.webm",
+      "poster": "public/videos/tutorial/tut-02-layout-and-door-check.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 11.33,
+      "mp4_bytes": 1005202,
+      "webm_bytes": 950047,
+      "poster_bytes": 100474,
+      "test_file": "scripts/capture_e2e_videos_ab.spec.mjs",
+      "test_name": "Video 02: Door Layout, 3D Split View & PHYS-006 Collision Check",
+      "fixture": "fixtures/m2-layout-dxf/door_interference.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/02-layout-and-door-cutouts/index.html"
+      ]
+    },
+    {
+      "id": "tut-03-route-and-autosize",
+      "mp4": "public/videos/tutorial/tut-03-route-and-autosize.mp4",
+      "webm": "public/videos/tutorial/tut-03-route-and-autosize.webm",
+      "poster": "public/videos/tutorial/tut-03-route-and-autosize.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 10.29,
+      "mp4_bytes": 842687,
+      "webm_bytes": 741089,
+      "poster_bytes": 102214,
+      "test_file": "scripts/capture_e2e_videos_ab.spec.mjs",
+      "test_name": "Video 03: Auto-Size Wires, AMP-002 Clear, Duct Fill X-Ray & Undo/Redo",
+      "fixture": "fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/03-3d-routing-and-wire-sizing/index.html"
+      ]
+    },
+    {
+      "id": "tut-04-bench-checkoff",
+      "mp4": "public/videos/tutorial/tut-04-bench-checkoff.mp4",
+      "webm": "public/videos/tutorial/tut-04-bench-checkoff.webm",
+      "poster": "public/videos/tutorial/tut-04-bench-checkoff.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 6.79,
+      "mp4_bytes": 419960,
+      "webm_bytes": 403839,
+      "poster_bytes": 86688,
+      "test_file": "scripts/capture_e2e_videos_ab.spec.mjs",
+      "test_name": "Video 04: Wireman Bench Mode Wire Highlight & Checkoff Progress",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/bench",
+      "used_in": [
+        "public/tutorial/04-terminals-and-bench-mode/index.html"
+      ]
+    },
+    {
+      "id": "tut-05-multipanel-emi-lens",
+      "mp4": "public/videos/tutorial/tut-05-multipanel-emi-lens.mp4",
+      "webm": "public/videos/tutorial/tut-05-multipanel-emi-lens.webm",
+      "poster": "public/videos/tutorial/tut-05-multipanel-emi-lens.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 16.46,
+      "mp4_bytes": 1319487,
+      "webm_bytes": 1280701,
+      "poster_bytes": 91528,
+      "test_file": "scripts/capture_e2e_videos_ab.spec.mjs",
+      "test_name": "Video 05: Multi-Cabinet Enclosure Switching & 3D EMI X-Ray Lens",
+      "fixture": "fixtures/m3b-multi-panel/dual_cabinet_emi_isolated.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/05-multi-cabinet-emi-routing/index.html"
+      ]
+    },
+    {
+      "id": "tut-06-schematic-to-3d-sync",
+      "mp4": "public/videos/tutorial/tut-06-schematic-to-3d-sync.mp4",
+      "webm": "public/videos/tutorial/tut-06-schematic-to-3d-sync.webm",
+      "poster": "public/videos/tutorial/tut-06-schematic-to-3d-sync.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 9.42,
+      "mp4_bytes": 663050,
+      "webm_bytes": 618780,
+      "poster_bytes": 104062,
+      "test_file": "scripts/capture_e2e_videos_ab.spec.mjs",
+      "test_name": "Video 06: Multi-Sheet Outline Navigation & Schematic-to-3D Cross-Probe",
+      "fixture": "fixtures/m4b-drafting-annotations/annotated_panel_4sheet.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/06-multi-sheet-schematics/index.html"
+      ]
+    },
+    {
+      "id": "tut-07-compliance-gate-and-pdf",
+      "mp4": "public/videos/tutorial/tut-07-compliance-gate-and-pdf.mp4",
+      "webm": "public/videos/tutorial/tut-07-compliance-gate-and-pdf.webm",
+      "poster": "public/videos/tutorial/tut-07-compliance-gate-and-pdf.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 8.75,
+      "mp4_bytes": 653220,
+      "webm_bytes": 696565,
+      "poster_bytes": 107240,
+      "test_file": "scripts/capture_e2e_videos_ab.spec.mjs",
+      "test_name": "Video 07: Fail-Closed Safety Gate & Multilingual PDF Package Selector",
+      "fixture": "fixtures/m3c-ampacity-pdf/undersized_wire_fault.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/07-pdf-packages-and-safety-gate/index.html"
+      ]
+    },
+    {
+      "id": "tut-08-part-swap-and-plc-sync",
+      "mp4": "public/videos/tutorial/tut-08-part-swap-and-plc-sync.mp4",
+      "webm": "public/videos/tutorial/tut-08-part-swap-and-plc-sync.webm",
+      "poster": "public/videos/tutorial/tut-08-part-swap-and-plc-sync.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 8.5,
+      "mp4_bytes": 628302,
+      "webm_bytes": 671517,
+      "poster_bytes": 94904,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 08: Guided Part Swap & Pin Reassignment",
+      "fixture": "fixtures/m5b-part-swap/vfd_swap_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/08-macros-part-swaps-plc-sync/index.html"
+      ]
+    },
+    {
+      "id": "tut-09-rear-cavity-and-hinge-sim",
+      "mp4": "public/videos/tutorial/tut-09-rear-cavity-and-hinge-sim.mp4",
+      "webm": "public/videos/tutorial/tut-09-rear-cavity-and-hinge-sim.webm",
+      "poster": "public/videos/tutorial/tut-09-rear-cavity-and-hinge-sim.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 14.79,
+      "mp4_bytes": 702618,
+      "webm_bytes": 662127,
+      "poster_bytes": 48418,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 09: Rear Cavity Lens & Door-Hinge Loom Flex",
+      "fixture": "fixtures/m8b-loom-flex/ductless_cnc_hinge_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/09-rear-routing-looms-bulkheads/index.html"
+      ]
+    },
+    {
+      "id": "tut-10-revision-diff-and-harness",
+      "mp4": "public/videos/tutorial/tut-10-revision-diff-and-harness.mp4",
+      "webm": "public/videos/tutorial/tut-10-revision-diff-and-harness.webm",
+      "poster": "public/videos/tutorial/tut-10-revision-diff-and-harness.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 11.58,
+      "mp4_bytes": 737716,
+      "webm_bytes": 711488,
+      "poster_bytes": 88494,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 10: Revision Semantic Diff & Cables Manager",
+      "fixture": "fixtures/m6-harness-revisions/panel_rev_a.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/10-revisions-harnesses-shop-exports/index.html"
+      ]
+    },
+    {
+      "id": "tut-11-pro-physics-thermal-emi",
+      "mp4": "public/videos/tutorial/tut-11-pro-physics-thermal-emi.mp4",
+      "webm": "public/videos/tutorial/tut-11-pro-physics-thermal-emi.webm",
+      "poster": "public/videos/tutorial/tut-11-pro-physics-thermal-emi.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 14.38,
+      "mp4_bytes": 1103049,
+      "webm_bytes": 1149066,
+      "poster_bytes": 87592,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 11: Pro Physics EMI, Thermal & 3D Heatmap Lens",
+      "fixture": "fixtures/m6b-pro-physics/cnc_vfd_thermal_emi_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/11-pro-physics-emi-thermal-autolayout/index.html"
+      ]
+    },
+    {
+      "id": "tut-12-live-editor-klemscript",
+      "mp4": "public/videos/tutorial/tut-12-live-editor-klemscript.mp4",
+      "webm": "public/videos/tutorial/tut-12-live-editor-klemscript.webm",
+      "poster": "public/videos/tutorial/tut-12-live-editor-klemscript.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 6.54,
+      "mp4_bytes": 675908,
+      "webm_bytes": 617339,
+      "poster_bytes": 127666,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 12b: Browser Live Editor KlemScript Lint & Quick Fix",
+      "fixture": "klemcad-landing/public/live-editor/ (safety-24v sample)",
+      "route": "http://127.0.0.1:56627/live-editor/?sample=safety-24v",
+      "used_in": [
+        "public/tutorial/12-smart-mode-and-browser-live-editor/index.html"
+      ]
+    },
+    {
+      "id": "tut-12-smart-mode-fix",
+      "mp4": "public/videos/tutorial/tut-12-smart-mode-fix.mp4",
+      "webm": "public/videos/tutorial/tut-12-smart-mode-fix.webm",
+      "poster": "public/videos/tutorial/tut-12-smart-mode-fix.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 5.21,
+      "mp4_bytes": 405215,
+      "webm_bytes": 393290,
+      "poster_bytes": 89788,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 12a: Smart Mode Assistant 1-Click Fix",
+      "fixture": "fixtures/m8a-smart-mode/pro_smart_multipanel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/12-smart-mode-and-browser-live-editor/index.html"
+      ]
+    },
+    {
+      "id": "tut-13-dwg-and-legacy-import",
+      "mp4": "public/videos/tutorial/tut-13-dwg-and-legacy-import.mp4",
+      "webm": "public/videos/tutorial/tut-13-dwg-and-legacy-import.webm",
+      "poster": "public/videos/tutorial/tut-13-dwg-and-legacy-import.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 13.21,
+      "mp4_bytes": 1130809,
+      "webm_bytes": 1028396,
+      "poster_bytes": 113046,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 13: Binary DWG Cutout Preview & Commit to Backplate",
+      "fixture": "fixtures/reference-panel/sample.ecad + fixtures/v0_9_3-dwg-dxf/control_panel_r2018.dwg",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/13-dxf-dwg-and-legacy-ecad-import/index.html"
+      ]
+    },
+    {
+      "id": "tut-14-handover-export-pack",
+      "mp4": "public/videos/tutorial/tut-14-handover-export-pack.mp4",
+      "webm": "public/videos/tutorial/tut-14-handover-export-pack.webm",
+      "poster": "public/videos/tutorial/tut-14-handover-export-pack.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 12.83,
+      "mp4_bytes": 880147,
+      "webm_bytes": 787326,
+      "poster_bytes": 95918,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 14: Unified Export Modal & Handover Pack Filters",
+      "fixture": "fixtures/reference-panel/sample.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/14-shop-handover-lamacoids-spe1000/index.html"
+      ]
+    },
+    {
+      "id": "tut-15-conduit-fill-and-lang-switch",
+      "mp4": "public/videos/tutorial/tut-15-conduit-fill-and-lang-switch.mp4",
+      "webm": "public/videos/tutorial/tut-15-conduit-fill-and-lang-switch.webm",
+      "poster": "public/videos/tutorial/tut-15-conduit-fill-and-lang-switch.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 11.75,
+      "mp4_bytes": 925342,
+      "webm_bytes": 855096,
+      "poster_bytes": 94654,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 15: Field Conduit Fill, Wall Knockouts & Live DE Switch",
+      "fixture": "fixtures/v0_9_4-conduit-fill/conduit_panel.ecad",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/15-conduit-fill-knockouts-and-standards/index.html"
+      ]
+    },
+    {
+      "id": "tut-16-fat-swipe-and-modbus",
+      "mp4": "public/videos/tutorial/tut-16-fat-swipe-and-modbus.mp4",
+      "webm": "public/videos/tutorial/tut-16-fat-swipe-and-modbus.webm",
+      "poster": "public/videos/tutorial/tut-16-fat-swipe-and-modbus.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 8.21,
+      "mp4_bytes": 438353,
+      "webm_bytes": 438729,
+      "poster_bytes": 30272,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 16: FAT Commissioning Deck & Stage 6 Live Modbus TCP",
+      "fixture": "fixtures/v0_9_2-modbus-fat/brx_modbus_fat_skid.ecad",
+      "route": "/bench?mode=fat",
+      "used_in": [
+        "public/tutorial/16-fat-commissioning-and-modbus-bench/index.html"
+      ]
+    },
+    {
+      "id": "tut-17-custom-3d-model-and-pins",
+      "mp4": "public/videos/tutorial/tut-17-custom-3d-model-and-pins.mp4",
+      "webm": "public/videos/tutorial/tut-17-custom-3d-model-and-pins.webm",
+      "poster": "public/videos/tutorial/tut-17-custom-3d-model-and-pins.webp",
+      "width": 1280,
+      "height": 800,
+      "fps": 24,
+      "duration_sec": 18.17,
+      "mp4_bytes": 1215065,
+      "webm_bytes": 1373252,
+      "poster_bytes": 58646,
+      "test_file": "scripts/capture_e2e_videos_cd.spec.mjs",
+      "test_name": "Video 17: Custom 3D STL Model, Pin XYZ Alignment & Shop Library",
+      "fixture": "fixtures/reference-panel/sample.ecad + fixtures/v1_0_0-custom-3d-models/contactor.stl",
+      "route": "/",
+      "used_in": [
+        "public/tutorial/17-custom-3d-cad-models/index.html"
+      ]
+    }
+  ]
+}

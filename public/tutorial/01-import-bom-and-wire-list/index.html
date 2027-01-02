@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://klemcad.com/tutorial/01-import-bom-and-wire-list/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -117,7 +117,7 @@
           <li><a href="#checks">4. What KlemCAD checks</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/" aria-current="page">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -135,6 +135,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -203,6 +204,26 @@
               <p>Unplaced cabinet parts appear in the Unplaced Tray ready for Lesson 02, while missing watt-loss or SCCR ratings are listed in Panel Checks so nothing slips through unchecked.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Import BOM &amp; Wire List CSV</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-01-import-bom-csv.png" target="_blank" rel="noopener" aria-label="Open full-size Import BOM and Wire List CSV screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-01-import-bom-csv.webp">
+                    <img src="/images/tutorial/tut-01-import-bom-csv.png" alt="KlemCAD Import Project Data modal on the BOM and Wires tab showing pilot_panel_bom.csv and pilot_panel_wires.csv uploaded with 6 matched parts, 2 unverified parts, 1 field device, and 10 wires imported" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Immediate sidecar import summary:</strong> Uploading <code>pilot_panel_bom.csv</code> and <code>pilot_panel_wires.csv</code> matches 6 known parts, keeps 1 field device out of cabinet totals, and creates 2 flagged placeholder parts (<code>CUSTOM-VFD-999</code>, <code>GENERIC-MOTOR-3PH</code>) so nothing is silently skipped.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="part-builder" class="tut-section" tabindex="-1">
@@ -225,10 +246,90 @@
               <p>Click <strong>Parts &rarr; Import Vendor Package</strong> to load manufacturer eCl@ss XML or <code>.edz</code> archives. Imported parts show up in <kbd>Ctrl</kbd>+<kbd>K</kbd> search right away and stay flagged for engineering review until you verify the ratings against the datasheet.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>New Component Part Builder</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-01-new-part-builder.png" target="_blank" rel="noopener" aria-label="Open full-size New Component Part Builder screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-01-new-part-builder.webp">
+                    <img src="/images/tutorial/tut-01-new-part-builder.png" alt="KlemCAD New Component Part dialog defining a custom Sigmatek DIAS-CP102 PLC CPU with 45 by 90 by 80 mm dimensions, TS35x7.5 DIN rail mounting, Unknown SCCR rating type, and terminal pin rows" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Define specialty hardware from the datasheet:</strong> Enter dimensions, DIN rail profile, electrical ratings, SCCR type, and one terminal per line (ID, role, wire gauge range, max wires, and face). Unknown SCCR stays marked <code>Unknown (blocks export)</code> until verified.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Search Catalog &amp; Add a Custom Part</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:16</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <!-- E2E_VIDEO_SOURCE: scripts/capture_e2e_videos_ab.spec.mjs :: "Video 01: Ctrl+K Catalog Search & New Custom Part Builder" :: fixtures/reference-panel/sample.ecad -->
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-01-catalog-and-custom-part.webp"
+                  aria-describedby="cap-tut-01-video"
+                >
+                  <source src="/videos/tutorial/tut-01-catalog-and-custom-part.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-01-catalog-and-custom-part.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-01-video">
+              <strong>Watch the workflow:</strong> Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search for <code>QUINT4</code>, add the power supply to your project, then open <strong>Parts &rarr; New Part</strong> to define a custom device with ratings and terminal pins.
+            </figcaption>
+          </figure>
+
+          <div class="tut-callout">
+            <span class="tut-callout-title">Custom PLCs (Sigmatek, Beckhoff, Keyence) &amp; Non-Catalog Wire Duct Sizes</span>
+            <p>
+              Both <strong>Maker Desktop</strong> and <strong>Pro Shop</strong> let you model hardware that is not in the built-in 2,445-part catalog without waiting for a library update:
+            </p>
+            <ul>
+              <li><strong>Custom PLCs &amp; specialty devices:</strong> Open <strong>Parts &rarr; New Part</strong> to define any Sigmatek, Beckhoff, Keyence, or custom OEM module with exact width, height, depth, mounting style, terminal pins, I/O roles, watt loss, and SCCR ratings.</li>
+              <li><strong>Non-catalog wire duct sizes:</strong> Enter any custom duct width and depth directly in <strong>Layout Manager &rarr; Wire Ducts</strong> or in KlemScript rather than picking only from preset duct sizes.</li>
+              <li><strong>Custom 3D CAD geometry:</strong> Attach vendor <code>.stl</code> or <code>.obj</code> models to your custom parts, align their terminal pins, and save them to <strong>My Component Library</strong> for future jobs. See <a href="/tutorial/17-custom-3d-cad-models/">Lesson 17: Custom 3D CAD Models</a>.</li>
+            </ul>
+          </div>
         </section>
 
         <section id="checks" class="tut-section" tabindex="-1">
           <h2>4. What KlemCAD checks automatically</h2>
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Panel Checks: Missing Catalog Ratings (CAT-001)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-01-panel-checks-unverified.png" target="_blank" rel="noopener" aria-label="Open full-size Panel Checks showing unverified imported parts">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-01-panel-checks-unverified.webp">
+                    <img src="/images/tutorial/tut-01-panel-checks-unverified.png" alt="KlemCAD Sidecar Pilot Panel workspace showing 7 unplaced devices, SCCR N/A warning pill, and Panel Checks listing CAT-001 errors for missing conductor limits and wire gauge ranges on placeholder parts STUB-GENERIC-MOTOR-3PH and STUB-CUSTOM-VFD-999" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Unverified parts stay visible until resolved:</strong> Panel Checks flags every missing clamp limit and wire-gauge range (<code>CAT-001</code>) on imported placeholder parts, keeps <code>SCCR: N/A</code> in red, and lists the 7 unplaced cabinet devices ready for layout.
+            </figcaption>
+          </figure>
           <div class="tut-callout is-check">
             <span class="tut-callout-title">Built-in checks in this workflow</span>
             <ul>

@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD Revisions and Semantic Diff modal showing REV-B compared to current working state with added shielded cable CBL_SENS_1">
 
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
           <li><a href="#checks">4. What KlemCAD checks</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -152,6 +152,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -213,6 +214,34 @@
               <strong>Plain-English change lists for ECO reviews:</strong> Instead of squinting at overlapping PDF lines, KlemCAD lists every added, removed, or changed device, wire, and cable. Here <code>REV-B &rarr; current</code> flags <code>CBL_SENS_1</code> as <code>Added (od=6.4mm shield=true cores=2)</code>.
             </figcaption>
           </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Revision Diff &amp; Shielded Harnesses</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:12</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-10-revision-diff-and-harness.webp"
+                  aria-describedby="cap-tut-10-revision-diff-and-harness"
+                >
+                  <source src="/videos/tutorial/tut-10-revision-diff-and-harness.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-10-revision-diff-and-harness.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-10-revision-diff-and-harness">
+              <strong>Watch the workflow:</strong> Manage multi-conductor shielded cables, freeze a named revision snapshot, and compare working changes against the baseline with a clear diff list.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="machine-exports" class="tut-section" tabindex="-1">
@@ -226,6 +255,26 @@
               <li><strong>Multi-language PDF packages (<code>EN / FR / DE / ES</code>):</strong> Export identical drawings and revision blocks across English, French, German, and Spanish without changing a single wire or part.</li>
             </ul>
           </div>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Machines &amp; PLC Export Tab (Nailboard, Komax WPCS &amp; ISO CNC)</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-10-komax-perforex-exports.png" target="_blank" rel="noopener" aria-label="Open full-size Machines and PLC export modal screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-10-komax-perforex-exports.webp">
+                    <img src="/images/tutorial/tut-10-komax-perforex-exports.png" alt="KlemCAD Export Deliverables modal on M6-Harness-Revisions-Panel with Machines and PLC tab active showing Export Nailboard DXF (1:1), Export Nailboard PDF, Export Komax WPCS (.wpcs), Export ISO 6983 CNC (.nc), AutomationML (.aml), Studio 5000 (.L5X), Phoenix PROJECT complete (CSV), and Rittal RiTherm Heat Load (CSV)" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>One tab feeds wire processors, CNC mills, and PLC tools:</strong> Download 1:1 Harness Nailboards, <code>Komax WPCS (.wpcs)</code> wire lists, <code>ISO 6983 CNC (.nc)</code> backplate code, AutomationML/L5X tags, and Phoenix or Rittal vendor bridge CSVs from one checked panel (<code>0 Errors</code>).
+            </figcaption>
+          </figure>
         </section>
 
         <section id="checks" class="tut-section" tabindex="-1">

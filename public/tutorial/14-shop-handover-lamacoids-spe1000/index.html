@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD unified Export Deliverables modal organized into Drawings, Wires and BOM, CNC and Labels, Handover, and Machines and PLC categories">
 
   <link rel="stylesheet" href="/styles.css?v=10">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
           <li><a href="#cnc-gcode">4. ISO 3-axis CNC G-code</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -152,6 +152,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/" aria-current="page">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -239,6 +240,54 @@
               <p>Hand over a single self-contained HTML file with no cloud dependency, no logins, and no external CDNs. Technicians on a plant laptop or tablet get searchable device specs, wire lists, terminal maps, and schematic sheets offline inside the enclosure.</p>
             </li>
           </ol>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Export Deliverables: Handover Tab</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-14-handover-qr-service-twin.png" target="_blank" rel="noopener" aria-label="Open full-size Export Deliverables Handover tab screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-14-handover-qr-service-twin.webp">
+                    <img src="/images/tutorial/tut-14-handover-qr-service-twin.png" alt="KlemCAD Export Deliverables modal on RefPanel-480V-VFD-PLC with the Handover tab active listing Offline Service Digital Twin (HTML), Handover QR Door Sticker (SVG) 100x60 mm, CSA SPE-1000 Readiness Matrix (CSV), and IR Trace JSON download buttons" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Complete customer handover in four clicks:</strong> Download the self-contained <strong>Offline Service Digital Twin (HTML)</strong>, the <code>100×60 mm</code> <strong>Handover QR Door Sticker (SVG)</strong>, the <strong>CSA SPE-1000 Readiness Matrix (CSV)</strong>, and the deterministic <strong>IR Trace JSON</strong> from one clean tab.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Export the Shop Handover Pack</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:13</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-14-handover-export-pack.webp"
+                  aria-describedby="cap-tut-14-handover-export-pack"
+                >
+                  <source src="/videos/tutorial/tut-14-handover-export-pack.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-14-handover-export-pack.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-14-handover-export-pack">
+              <strong>Watch the workflow:</strong> Browse the categorized Export modal to download lamacoid sheets, the CSA SPE-1000 readiness matrix, QR door stickers, and the offline service twin.
+            </figcaption>
+          </figure>
         </section>
 
         <section id="cnc-gcode" class="tut-section" tabindex="-1">

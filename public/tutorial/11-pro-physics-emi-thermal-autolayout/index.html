@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="KlemCAD Pro Physics Thermal and Fan Advisor showing 3-zone vertical temperatures and recommended Left Wall intake fan and Right Wall exhaust louver cutouts">
 
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/tutorial/tutorial.css?v=1">
+  <link rel="stylesheet" href="/tutorial/tutorial.css?v=2">
   <script src="/site.js?v=3" defer></script>
 
   <script type="application/ld+json">
@@ -135,7 +135,7 @@
           <li><a href="#checks">4. What KlemCAD checks</a></li>
         </ul>
 
-        <div class="tut-sidebar-title">All 16 live lessons</div>
+        <div class="tut-sidebar-title">All 17 live lessons</div>
         <ul class="tut-lesson-nav">
           <li><a href="/tutorial/01-import-bom-and-wire-list/">01. BOM, Wire CSV &amp; Parts</a></li>
           <li><a href="/tutorial/02-layout-and-door-cutouts/">02. Layout &amp; Door DXFs</a></li>
@@ -153,6 +153,7 @@
           <li><a href="/tutorial/14-shop-handover-lamacoids-spe1000/">14. Shop Handover &amp; SPE-1000</a></li>
           <li><a href="/tutorial/15-conduit-fill-knockouts-and-standards/">15. Conduit Fill &amp; Standards</a></li>
           <li><a href="/tutorial/16-fat-commissioning-and-modbus-bench/">16. FAT Deck &amp; Live Modbus</a></li>
+          <li><a href="/tutorial/17-custom-3d-cad-models/">17. Custom 3D CAD Models</a></li>
         </ul>
       </aside>
 
@@ -212,6 +213,54 @@
             </div>
             <figcaption>
               <strong>Concrete hole positions for the sheet metal crew:</strong> The advisor calculates <code>Lower 48.7 °C / Middle 51.6 °C / Upper 54.6 °C</code>, recommends 1 <code>Positive-Pressure Filter Fan</code> (<code>42.0</code> clean CFM, <code>36.9</code> dirty CFM), and places Ø92 mm cutouts at <code>FAN_IN_1 (Left Wall)</code> and <code>LOUVER_EX_1 (Right Wall)</code>.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>3D Cabinet Thermal Lens Overlay</strong>
+                <span class="blueprint-tag is-live">Live UI Capture</span>
+              </div>
+              <div class="blueprint-canvas is-capture">
+                <a class="preview-zoom" href="/images/tutorial/tut-11-thermal-heatmap-3d.png" target="_blank" rel="noopener" aria-label="Open full-size 3D Cabinet Thermal lens overlay screenshot">
+                  <picture>
+                    <source type="image/webp" srcset="/images/tutorial/tut-11-thermal-heatmap-3d.webp">
+                    <img src="/images/tutorial/tut-11-thermal-heatmap-3d.png" alt="KlemCAD 3D Cabinet full-viewport view of M6b-CNC-VFD-Thermal-EMI-Panel with Thermal and Dimensions lenses active, highlighting the red VFD heat source, amber and orange power supplies and drives, cool blue and gray PLC and disconnect inside green wire ducts, and 0 Errors with +15.5 W thermal margin" width="1600" height="1000" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+              </div>
+            </div>
+            <figcaption>
+              <strong>See hot spots directly on the subpanel:</strong> Toggle the <strong>Thermal</strong> lens in the 3D Cabinet toolbar to color-code components by heat dissipation, making it easy to spot the red VFD drive and amber power supplies next to cooler control hardware.
+            </figcaption>
+          </figure>
+
+          <figure class="tut-figure">
+            <div class="blueprint-frame">
+              <div class="blueprint-chrome">
+                <strong>Interactive Walkthrough: Pro Physics Thermal &amp; EMI Check</strong>
+                <span class="blueprint-tag is-video">Silent Demo · 0:14</span>
+              </div>
+              <div class="blueprint-canvas is-capture is-video">
+                <video
+                  class="tut-video"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1280"
+                  height="800"
+                  poster="/videos/tutorial/tut-11-pro-physics-thermal-emi.webp"
+                  aria-describedby="cap-tut-11-pro-physics-thermal-emi"
+                >
+                  <source src="/videos/tutorial/tut-11-pro-physics-thermal-emi.webm" type="video/webm">
+                  <source src="/videos/tutorial/tut-11-pro-physics-thermal-emi.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption id="cap-tut-11-pro-physics-thermal-emi">
+              <strong>Watch the workflow:</strong> Open Pro Physics to review co-routed EMI crosstalk pairs, check 3-zone cabinet temperatures and fan cutout suggestions, and toggle the 3D Thermal lens.
             </figcaption>
           </figure>
         </section>
