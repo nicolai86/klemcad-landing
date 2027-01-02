@@ -77,11 +77,30 @@ test('Verify landing #maker-vs-pro and all 17 tutorials (images, posters, video 
       }
     });
 
-    // 1. Verify landing page pricing comparison & FAQs
+    // 1. Verify landing page pricing comparison, zero overlap with pricing-subactions, & FAQs
     await page.goto(`${url}/`, { waitUntil: 'networkidle' });
     await expect(page.locator('#maker-vs-pro')).toBeVisible();
     await expect(page.locator('#maker-vs-pro')).toContainText('Sigmatek');
     await expect(page.locator('#faq')).toContainText('Sigmatek');
+    // Force #pricing-checkout-subactions visible (as site.js does when Stripe checkout is live) and assert 0 overlap
+    const overlapCheck = await page.evaluate(() => {
+      const sub = document.getElementById('pricing-checkout-subactions');
+      const jump = document.getElementById('maker-vs-pro-jump');
+      const tbl = document.getElementById('maker-vs-pro');
+      if (!sub || !jump || !tbl) return { ok: false, reason: 'missing elements' };
+      sub.hidden = false;
+      const rs = sub.getBoundingClientRect();
+      const rj = jump.getBoundingClientRect();
+      const rt = tbl.getBoundingClientRect();
+      return {
+        ok: rs.bottom <= rj.top + 0.5 && rj.bottom <= rt.top + 0.5,
+        subBottom: rs.bottom,
+        jumpTop: rj.top,
+        jumpBottom: rj.bottom,
+        tblTop: rt.top,
+      };
+    });
+    expect(overlapCheck.ok, `Pricing subactions overlap detected: ${JSON.stringify(overlapCheck)}`).toBe(true);
 
     // 2. Verify all 17 tutorials load cleanly with every img & video valid
     const lessons = fs
