@@ -12,13 +12,19 @@
   let wasmExports = null;
   let initPromise = null;
 
+  function actionableError(message) {
+    const err = new Error(message);
+    err.userMessage = message;
+    return err;
+  }
+
   async function instantiateWasm() {
     const imports = {};
     if (typeof WebAssembly.instantiateStreaming === "function") {
       try {
         const res = await fetch(WASM_URL, { cache: "no-store" });
         if (!res.ok) {
-          throw new Error("Failed to fetch WebAssembly binary: HTTP " + res.status);
+          throw actionableError("Could not download the KlemCAD WebAssembly engine (status " + res.status + "). Check your internet connection and reload the page.");
         }
         const ct = res.headers.get("content-type") || "";
         if (ct.includes("application/wasm")) {
@@ -31,7 +37,7 @@
       } catch (_streamErr) {
         const fallbackRes = await fetch(WASM_URL, { cache: "no-store" });
         if (!fallbackRes.ok) {
-          throw new Error("Failed to fetch WebAssembly binary: HTTP " + fallbackRes.status);
+          throw actionableError("Could not download the KlemCAD WebAssembly engine (status " + fallbackRes.status + "). Check your internet connection and reload the page.");
         }
         const buf = await fallbackRes.arrayBuffer();
         const out = await WebAssembly.instantiate(buf, imports);
@@ -41,7 +47,7 @@
 
     const res = await fetch(WASM_URL, { cache: "no-store" });
     if (!res.ok) {
-      throw new Error("Failed to fetch WebAssembly binary: HTTP " + res.status);
+      throw actionableError("Could not download the KlemCAD WebAssembly engine (status " + res.status + "). Check your internet connection and reload the page.");
     }
     const buf = await res.arrayBuffer();
     const out = await WebAssembly.instantiate(buf, imports);
@@ -60,7 +66,7 @@
 
   function requireExports() {
     if (!wasmExports) {
-      throw new Error("WebAssembly engine is not initialized yet.");
+      throw actionableError("The WebAssembly engine is still starting. Wait a moment or reload the page and try again.");
     }
     return wasmExports;
   }
@@ -73,7 +79,7 @@
     }
     const ptr = ex.ecad_alloc(bytes.byteLength);
     if (!ptr) {
-      throw new Error("WebAssembly memory allocation failed.");
+      throw actionableError("Browser WebAssembly memory allocation failed. Reduce panel size or reload the page to free memory.");
     }
     try {
       new Uint8Array(ex.memory.buffer, ptr, bytes.byteLength).set(bytes);
@@ -97,7 +103,7 @@
     try {
       const mem = new Uint8Array(ex.memory.buffer);
       if (ptr + len > mem.byteLength) {
-        throw new Error("WebAssembly response pointer exceeded memory bounds.");
+        throw actionableError("WebAssembly engine returned an out-of-bounds buffer. Reload the page to reset the browser engine.");
       }
       const copy = mem.slice(ptr, ptr + len);
       return decoder.decode(copy);
@@ -114,7 +120,7 @@
         fingerprint_hex: "0000000000000000",
         stats: {
           components: 0, max_components: 48, wires: 0, nets: 0, cables: 0,
-          errors: 1, warnings: 0, total_watts: 0, thermal_margin_w: 0,
+          errors: 1, warnings: 0, info: 0, total_watts: 0, thermal_margin_w: 0,
           internal_temp_c: 25, panel_sccr_ka: 0, max_duct_fill_pct: 0,
         },
         diagnostics: [{
@@ -130,7 +136,7 @@
     const packed = withUtf8Input(source, (ptr, len) => requireExports().ecad_dsl_eval(ptr, len));
     const json = readPackedString(packed);
     if (!json) {
-      throw new Error("Empty response from evaluation engine.");
+      throw actionableError("The evaluation engine returned an empty response. Reload the page to reset the WebAssembly engine.");
     }
     return JSON.parse(json);
   }
@@ -147,28 +153,28 @@
 
   function exportIrTrace(source) {
     if (!source || !source.trim()) {
-      throw new Error("Add at least an enclosure and component before exporting an IR trace.");
+      throw actionableError("Editor is empty. Add an enclosure and at least one component before exporting an IR trace.");
     }
     const ex = requireExports();
     if (typeof ex.ecad_dsl_export_ir_trace !== "function") {
-      throw new Error("Live Editor engine is out of date. Reload the page to load the latest WebAssembly binary.");
+      throw actionableError("Live Editor engine is out of date. Hard-reload the page to load the latest WebAssembly binary.");
     }
     const packed = withUtf8Input(source, (ptr, len) => ex.ecad_dsl_export_ir_trace(ptr, len));
     const rawJson = readPackedString(packed);
     if (!rawJson) {
-      throw new Error("IR trace export exceeded WebAssembly memory limits.");
+      throw actionableError("IR trace export exceeded browser WebAssembly memory limits. Reduce the number of parts or reload the page and retry.");
     }
     let parsed;
     try {
       parsed = JSON.parse(rawJson);
     } catch (_e) {
-      throw new Error("Invalid IR trace JSON returned by engine.");
+      throw actionableError("Could not parse the IR trace returned by the engine. Reload the page and try exporting again.");
     }
     if (parsed && typeof parsed.error === "string") {
-      throw new Error(parsed.error);
+      throw actionableError("IR trace export failed: " + parsed.error + ". Fix the reported panel issue and click IR Trace again.");
     }
     if (!parsed || parsed.schema !== "ecad.live_editor.ir_trace.v1") {
-      throw new Error("Unexpected IR trace payload from engine.");
+      throw actionableError("Unexpected IR trace payload from the browser engine. Hard-reload the page and try again.");
     }
     return {
       json: JSON.stringify(parsed, null, 2) + "\n",
@@ -179,12 +185,12 @@
 
   function exportStep(source) {
     if (!source || !source.trim()) {
-      throw new Error("Add at least an enclosure and component before exporting STEP.");
+      throw actionableError("Editor is empty. Add an enclosure and at least one component before exporting 3D STEP.");
     }
     const packed = withUtf8Input(source, (ptr, len) => requireExports().ecad_dsl_export_step(ptr, len));
     const stepText = readPackedString(packed);
     if (!stepText || !stepText.startsWith("ISO-10303-21;")) {
-      throw new Error("Could not generate a 3D STEP file for this panel.");
+      throw actionableError("Could not generate a 3D STEP file for this panel. Fix any syntax or enclosure errors in Checks and click 3D STEP again.");
     }
     return stepText;
   }
@@ -201,11 +207,11 @@
   function base64UrlToBytes(b64url) {
     const raw = String(b64url || "").trim();
     if (!raw || raw.length > MAX_B64URL_LEN) {
-      throw new Error("Shared link payload exceeds safety limit.");
+      throw actionableError("Shared link payload exceeds the 64 KiB URL safety limit. Copy the .klem text directly instead of using a share URL.");
     }
     const norm = raw.replace(/-/g, "+").replace(/_/g, "/");
     if (!/^[A-Za-z0-9+/]*={0,2}$/.test(norm)) {
-      throw new Error("Invalid shared link encoding.");
+      throw actionableError("Shared link encoding is malformed or truncated. Copy the full URL again from the sender.");
     }
     const padLen = (4 - (norm.length % 4)) % 4;
     const padded = norm + "=".repeat(padLen);
@@ -220,7 +226,7 @@
   async function compressForUrl(text) {
     const raw = encoder.encode(text);
     if (raw.byteLength > MAX_URL_BYTES) {
-      throw new Error("Panel text exceeds the 64 KiB share link limit.");
+      throw actionableError("Panel text exceeds the 64 KiB share link limit. Trim comments or share the .klem file directly.");
     }
     if (typeof CompressionStream === "undefined") {
       return { param: "code", value: text };
@@ -249,14 +255,14 @@
 
   async function decompressFromUrl(b64url) {
     if (typeof DecompressionStream === "undefined") {
-      throw new Error("This browser cannot decompress ?z= links.");
+      throw actionableError("This browser does not support DecompressionStream for ?z= links. Open the link in a modern Chromium, Firefox, or Safari browser.");
     }
     if (String(b64url || "").trim().length > MAX_B64URL_LEN) {
-      throw new Error("Shared link payload is too large.");
+      throw actionableError("Shared link payload exceeds the 64 KiB safety limit. Ask the sender for the plain .klem text file instead.");
     }
     const compressed = base64UrlToBytes(b64url);
     if (compressed.byteLength > MAX_URL_BYTES) {
-      throw new Error("Shared link payload is too large.");
+      throw actionableError("Shared link payload exceeds the 64 KiB safety limit. Ask the sender for the plain .klem text file instead.");
     }
     const ds = new DecompressionStream("deflate-raw");
     const writer = ds.writable.getWriter();
@@ -271,7 +277,7 @@
         total += value.byteLength;
         if (total > MAX_URL_BYTES) {
           await reader.cancel();
-          throw new Error("Decompressed panel exceeds the 64 KiB safety limit.");
+          throw actionableError("Decompressed panel exceeds the 64 KiB safety limit. Open the .klem file in KlemCAD Desktop instead.");
         }
         chunks.push(value);
       }

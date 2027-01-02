@@ -29,12 +29,12 @@
   <meta name="twitter:image" content="https://klemcad.com/images/preview-studio-split-2d-3d.png">
   <meta name="twitter:image:alt" content="KlemCAD split 2D schematic and 3D control cabinet preview">
 
-  <link rel="stylesheet" href="live-editor.css?v=6">
-  <script src="wasm-bridge.js?v=2" defer></script>
+  <link rel="stylesheet" href="live-editor.css?v=7">
+  <script src="wasm-bridge.js?v=3" defer></script>
   <script src="renderer-schematic.js?v=3" defer></script>
   <script src="renderer-cabinet.js?v=1" defer></script>
   <script src="bench-export.js?v=2" defer></script>
-  <script src="live-editor.js?v=6" defer></script>
+  <script src="live-editor.js?v=7" defer></script>
 
   <script type="application/ld+json">
   {
@@ -107,6 +107,7 @@
         <span id="stat-parts" class="stat-pill">0 parts</span>
         <span id="stat-errors" class="stat-pill is-ok">0 errors</span>
         <span id="stat-warns" class="stat-pill">0 warnings</span>
+        <span id="stat-info" class="stat-pill is-info" hidden>0 info</span>
         <span id="stat-heat" class="stat-pill">0 W</span>
         <span id="stat-sccr" class="stat-pill">SCCR 0 kA</span>
         <span id="stat-duct" class="stat-pill">Duct 0%</span>
@@ -149,6 +150,12 @@
               <div class="diag-drawer" aria-label="Diagnostics">
                 <div class="diag-head">
                   <span id="diag-summary">Checks</span>
+                  <div id="diag-filters" class="diag-filters" role="toolbar" aria-label="Filter diagnostics by severity" hidden>
+                    <button type="button" class="diag-filter-btn active" data-sev-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="diag-filter-btn" data-sev-filter="error" aria-pressed="false">Errors</button>
+                    <button type="button" class="diag-filter-btn" data-sev-filter="warning" aria-pressed="false">Warnings</button>
+                    <button type="button" class="diag-filter-btn" data-sev-filter="info" aria-pressed="false">Info</button>
+                  </div>
                   <span class="mono" style="font-weight:400;">Click item to jump to line</span>
                 </div>
                 <div id="diag-list" class="diag-list">
@@ -197,12 +204,13 @@ bridge TB1[1..4]
 place ESTOP "E-Stop" 40x40x48 on door at (485, 600) cutout round(22.5) color #dc2626 {
   inward safety NC1_1, NC1_2
 }</pre>
-              <p>Built-ins: <code>breaker</code>, <code>psu</code>, <code>tb</code>, <code>dist_block</code>, <code>pe_bar</code>, <code>cpc</code>, <code>gland</code>, <code>bulkhead</code>, and <code>mpn:KEY</code>. Use the <strong>Catalog</strong> tab to insert parts at your cursor.</p>
+              <p>Built-ins: <code>breaker</code>, <code>psu</code>, <code>tb</code>, <code>fuse_tb</code>, <code>component_tb</code>, <code>dist_block</code>, <code>pe_bar</code>, <code>cpc</code>, <code>gland</code>, <code>bulkhead</code>, and <code>mpn:KEY</code>. Use the <strong>Catalog</strong> tab to insert parts at your cursor.</p>
 
-              <h3>4. Nets, Bundles &amp; Shielded Cables</h3>
+              <h3>4. Nets, PELV Bonds &amp; Shielded Cables</h3>
               <pre class="docs-code">net V24_P 24VDC 3A control 16AWG thhn blue
 net ETH_NET 5VDC 0.1A comm 24AWG stp blue direct
 PS24.+24V -&gt; TB1.1 -&gt; CSMIO.+24V : V24_P
+pelv_bond D24N.9 -&gt; PE_STAR.PE7
 cable CBL_X1 "X1 Motor" od 10.5 bend 20 double_shield clamp360 -&gt; PE_STAR {
   DRV_X1.{A+, A-, B+, B-} -&gt; J_X1.P[1..4] : MOT_DRV.*
 }</pre>

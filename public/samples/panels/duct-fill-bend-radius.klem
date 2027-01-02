@@ -63,8 +63,8 @@ def CellPlc {
   meta { mpn = "6ES7214-1AG40-0XB0", vendor = "Siemens" }
   ports {
     top    power_in +24V!, 0V! @x=8..24
-    top    io       IN[0..5] @x=32..78
-    top    analog   AIN0, AGND @x=86..102
+    top    io       sinking IN[0..5] @x=32..78
+    top    analog   0_10V AIN0, AGND @x=86..102
   }
 }
 

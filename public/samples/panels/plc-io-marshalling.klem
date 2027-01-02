@@ -41,8 +41,8 @@ def CellPlc {
   color #1e40af
   meta { mpn = "S7-1200-1214C", vendor = "Siemens" }
   ports {
-    top    io       IN[0..5], OUT[0..1] @x=10..76
-    top    analog   AIN0, AGND @x=88..102
+    top    io       sinking IN[0..5], OUT[0..1] @x=10..76
+    top    analog   0_10V AIN0, AGND @x=88..102
     bottom power_in +24V!, 0V! @x=65..86
     bottom comm     ETH @x=100
   }

@@ -105,11 +105,11 @@ def SafetyRelayEsam4 {
   }
 }
 
-place Q1     "UL98 60A Class J"    as MainDiscOs60          on backplate at (85, 790)
+place Q1     "UL98 60A Class J"    as MainDiscOs60          on backplate at (85, 815)
 place FU_VFD "30A Class J VFD"     as breaker(3, 30A, 10kA) on R_TOP @ 15
 place FU_PRI "2A Class CC CPT"     as breaker(2, 2A, 10kA)  on R_TOP @ +28
 place CB_120 "4A 120V Sec OCPD"    as breaker(1, 4A, 10kA)  on R_TOP @ +24
-place T1     "480/120V 350VA CPT"  as ControlXfmr           on backplate at (120, 555)
+place T1     "480/120V 350VA CPT"  as ControlXfmr           on backplate at (280, 555)
 place VFD1   "4.0kW PF525 Frame B" as Pf525FrameB           on backplate at (585, 575)
 place PS24   "120V->24VDC PSU"     as Psu24v120In           on R_BOT @ 15
 place SR1    "STO Safety Relay"    as SafetyRelayEsam4      on R_BOT @ +25

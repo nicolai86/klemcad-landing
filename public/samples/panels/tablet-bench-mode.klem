@@ -54,7 +54,7 @@ def CompactPlc {
   color #1e40af
   meta { mpn = "6ES7212-1AE40-0XB0", vendor = "Siemens" }
   ports {
-    top    io       IN[0..3] @x=12..60
+    top    io       sinking IN[0..3] @x=12..60
     bottom power_in +24V!, 0V! @x=62..80
   }
 }

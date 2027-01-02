@@ -20,6 +20,8 @@
   const statParts = document.getElementById("stat-parts");
   const statErrors = document.getElementById("stat-errors");
   const statWarns = document.getElementById("stat-warns");
+  const statInfo = document.getElementById("stat-info");
+  const diagFilters = document.getElementById("diag-filters");
   const statHeat = document.getElementById("stat-heat");
   const statSccr = document.getElementById("stat-sccr");
   const statDuct = document.getElementById("stat-duct");
@@ -50,6 +52,15 @@
   let evalGen = 0;
   let lastLineCount = 0;
   let isApplyingFix = false;
+  let diagSevFilter = "all";
+  let lastDiagnostics = [];
+
+  function actionableMessage(err, fallback) {
+    if (err && typeof err.userMessage === "string" && err.userMessage.trim()) {
+      return err.userMessage.trim();
+    }
+    return fallback;
+  }
 
   const schRenderer = window.KlemSchematicRenderer.create(
     document.getElementById("schematic-canvas"),
@@ -139,29 +150,31 @@
     const rows = gutter.children;
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
-      if (row.classList.contains("has-err") || row.classList.contains("has-warn")) {
-        row.classList.remove("has-err", "has-warn");
+      if (row.classList.contains("has-err") || row.classList.contains("has-warn") || row.classList.contains("has-info")) {
+        row.classList.remove("has-err", "has-warn", "has-info");
         row.removeAttribute("title");
       }
     }
     if (!Array.isArray(diags) || diags.length === 0) return;
 
+    const sevRank = (sev) => (sev === "error" ? 3 : (sev === "warning" ? 2 : 1));
     const byLine = new Map();
     for (const d of diags) {
       const line = Number(d && d.line);
       if (!Number.isInteger(line) || line < 1 || line > rows.length) continue;
-      const isErr = d.severity === "error";
+      const sev = d.severity === "error" ? "error" : (d.severity === "info" ? "info" : "warning");
+      const rank = sevRank(sev);
       const msg = ((d.code ? d.code + " " : "") + (d.title || "") + (d.detail ? ": " + d.detail : "")).trim();
       const prev = byLine.get(line);
-      if (!prev || (isErr && !prev.isErr)) {
-        byLine.set(line, { isErr, title: msg });
+      if (!prev || rank > prev.rank) {
+        byLine.set(line, { sev, rank, title: msg });
       }
     }
 
     for (const [line, info] of byLine.entries()) {
       const row = rows[line - 1];
       if (!row) continue;
-      row.classList.add(info.isErr ? "has-err" : "has-warn");
+      row.classList.add(info.sev === "error" ? "has-err" : (info.sev === "info" ? "has-info" : "has-warn"));
       if (info.title) row.title = info.title;
     }
   }
@@ -459,20 +472,67 @@
     const parts = st.components || 0;
     const errs = st.errors || 0;
     const warns = st.warnings || 0;
+    const infos = st.info || 0;
     statParts.textContent = parts + " parts";
     statErrors.textContent = errs + (errs === 1 ? " error" : " errors");
     statErrors.className = "stat-pill " + (errs > 0 ? "is-err" : "is-ok");
     statWarns.textContent = warns + (warns === 1 ? " warning" : " warnings");
     statWarns.className = "stat-pill " + (warns > 0 ? "is-warn" : "");
+    if (statInfo) {
+      statInfo.textContent = infos + " info";
+      statInfo.hidden = infos === 0;
+    }
     statHeat.textContent = (st.total_watts || 0) + " W";
     statSccr.textContent = "SCCR " + (st.panel_sccr_ka || 0) + " kA";
     statDuct.textContent = "Duct " + Number(st.max_duct_fill_pct || 0).toFixed(0) + "%";
   }
 
+  function diagSevKind(d) {
+    if (d && d.severity === "error") return "error";
+    if (d && d.severity === "info") return "info";
+    return "warning";
+  }
+
   function renderDiagnostics(diags) {
     const list = Array.isArray(diags) ? diags : [];
+    lastDiagnostics = list;
     updateGutterDiagnostics(list);
     while (diagList.firstChild) diagList.removeChild(diagList.firstChild);
+
+    let errCnt = 0;
+    let warnCnt = 0;
+    let infoCnt = 0;
+    for (const d of list) {
+      const k = diagSevKind(d);
+      if (k === "error") errCnt++;
+      else if (k === "info") infoCnt++;
+      else warnCnt++;
+    }
+
+    if (diagFilters) {
+      diagFilters.hidden = list.length === 0;
+      for (const btn of diagFilters.querySelectorAll(".diag-filter-btn")) {
+        const f = btn.dataset.sevFilter;
+        if (f === "all") btn.textContent = "All (" + list.length + ")";
+        else if (f === "error") { btn.textContent = "Errors (" + errCnt + ")"; btn.hidden = errCnt === 0; }
+        else if (f === "warning") { btn.textContent = "Warnings (" + warnCnt + ")"; btn.hidden = warnCnt === 0; }
+        else if (f === "info") { btn.textContent = "Info (" + infoCnt + ")"; btn.hidden = infoCnt === 0; }
+        const active = f === diagSevFilter;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      }
+      if ((diagSevFilter === "error" && errCnt === 0) ||
+          (diagSevFilter === "warning" && warnCnt === 0) ||
+          (diagSevFilter === "info" && infoCnt === 0)) {
+        diagSevFilter = "all";
+        for (const btn of diagFilters.querySelectorAll(".diag-filter-btn")) {
+          const active = btn.dataset.sevFilter === "all";
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      }
+    }
+
     diagSummary.textContent = list.length === 0 ? "Checks: All clear" : "Checks (" + list.length + ")";
     if (list.length === 0) {
       const ok = document.createElement("div");
@@ -482,13 +542,15 @@
       return;
     }
 
-    for (const d of list) {
+    const visible = diagSevFilter === "all" ? list : list.filter((d) => diagSevKind(d) === diagSevFilter);
+    for (const d of visible) {
+      const sevKind = diagSevKind(d);
       const row = document.createElement("div");
       row.className = "diag-row";
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "diag-item " + (d.severity === "error" ? "is-error" : "is-warning");
+      btn.className = "diag-item " + (sevKind === "error" ? "is-error" : (sevKind === "info" ? "is-info" : "is-warning"));
       btn.addEventListener("click", () => {
         jumpToLineCol(d.line, d.col);
         if (d.device_tags && d.device_tags.length > 0) {
@@ -528,6 +590,15 @@
     }
   }
 
+  if (diagFilters) {
+    diagFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".diag-filter-btn");
+      if (!btn || !btn.dataset.sevFilter) return;
+      diagSevFilter = btn.dataset.sevFilter;
+      renderDiagnostics(lastDiagnostics);
+    });
+  }
+
   function runEval() {
     evalGen = editGen;
     try {
@@ -539,9 +610,10 @@
       cabRenderer.setData(res, isFirstEval);
       isFirstEval = false;
     } catch (err) {
+      console.error("Live Editor evaluation failed:", err);
       renderDiagnostics([{
         code: "ENGINE", severity: "error",
-        title: err && err.message ? err.message : "Evaluation failed",
+        title: actionableMessage(err, "Could not evaluate the panel script. Check recent syntax edits or reload the page to reset the WebAssembly engine."),
         detail: "", line: 1, col: 1, device_tags: [],
       }]);
     }
@@ -660,7 +732,8 @@
         showToast("Share link updated in address bar");
       }
     } catch (err) {
-      showToast("Share failed: " + (err && err.message ? err.message : "unknown error"), true);
+      console.error("Share link creation failed:", err);
+      showToast(actionableMessage(err, "Could not create a share link. Shorten the panel text under 64 KiB or copy it manually from the editor."), true);
     }
   });
 
@@ -672,7 +745,8 @@
       schRenderer.exportSvg(fname);
       showToast("Downloaded " + fname);
     } catch (err) {
-      showToast("SVG export failed: " + (err && err.message ? err.message : "error"), true);
+      console.error("SVG export failed:", err);
+      showToast(actionableMessage(err, "Could not export the schematic SVG. Fix any syntax errors so the schematic renders, then click Schematic SVG again."), true);
     }
   });
 
@@ -683,7 +757,8 @@
       window.KlemBenchExport.downloadBenchHtml(lastResult, fname);
       showToast("Downloaded " + fname);
     } catch (err) {
-      showToast("Bench export failed: " + (err && err.message ? err.message : "error"), true);
+      console.error("Bench export failed:", err);
+      showToast(actionableMessage(err, "Could not export the Assembly Bench HTML. Fix any script errors so the panel evaluates cleanly, then try again."), true);
     }
   });
 
@@ -702,7 +777,8 @@
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       showToast("Downloaded " + fname);
     } catch (err) {
-      showToast("STEP export failed: " + (err && err.message ? err.message : "error"), true);
+      console.error("STEP export failed:", err);
+      showToast(actionableMessage(err, "Could not export the 3D STEP assembly. Define an enclosure with at least one placed component and try again."), true);
     }
   });
 
@@ -722,7 +798,8 @@
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       showToast("Downloaded " + fname);
     } catch (err) {
-      showToast("IR trace export failed: " + (err && err.message ? err.message : "error"), true);
+      console.error("IR trace export failed:", err);
+      showToast(actionableMessage(err, "Could not export the IR trace JSON. Define a valid enclosure and component, then click IR Trace again."), true);
     }
   });
 
@@ -785,7 +862,8 @@
           editor.value = await window.KlemWasm.decompressFromUrl(zParam);
           markActiveSample("");
         } catch (err) {
-          showToast("Could not read shared link: " + (err && err.message ? err.message : "invalid"), true);
+          console.error("Shared link decompression failed:", err);
+          showToast(actionableMessage(err, "Could not open the shared link because the URL payload is truncated or invalid. Ask the sender for a fresh Share link; loaded the default sample instead."), true);
           loadSample("cnc-plasma", true);
           loadingOverlay.hidden = true;
           return;
@@ -815,7 +893,8 @@
       runEval();
       loadingOverlay.hidden = true;
     } catch (err) {
-      loadingOverlay.textContent = "Failed to load KlemCAD Live Editor: " + (err && err.message ? err.message : String(err));
+      console.error("Live Editor boot failed:", err);
+      loadingOverlay.textContent = actionableMessage(err, "Failed to load the KlemCAD Live Editor engine. Check your network connection, disable strict WebAssembly blockers, and reload the page.");
     }
   }
 

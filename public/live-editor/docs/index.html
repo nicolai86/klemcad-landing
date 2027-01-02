@@ -727,11 +727,11 @@ duct D_R   (565, 280) -&gt; (565, 725) 50x80 divided</code></pre>
   color #1e40af
   meta { mpn = "CSMIO/IP-M", vendor = "CS-Lab" }
   ports {
-    top    io       STEP[0..3]{+,-}, DIR[0..3]{+,-}, OUT[0..1] @x=10..92
-    top    analog   AIN0, AGND @x=112..134
-    bottom io       IN[0..7] @x=12..84
-    bottom power_in +24V!, 0V! @x=100..118
-    bottom comm     ETH @x=134
+    top    io sourcing STEP[0..3]{+,-}, DIR[0..3]{+,-}, OUT[0..1] @x=10..92
+    top    analog 0_10V AIN0, AGND @x=112..134
+    bottom io sinking  IN[0..7] @x=12..84
+    bottom power_in    +24V!, 0V! @x=100..118
+    bottom comm        ETH @x=134
   }
 }
 
@@ -758,7 +758,13 @@ def MeanWellRsp750 {
               <li><strong><code>category</code>:</strong> <code>psu</code>, <code>breaker</code> (or <code>ocpd</code>), <code>disconnect</code>, <code>contactor</code>, <code>starter</code>, <code>relay</code>, <code>plc</code>, <code>vfd</code>, <code>drive</code>, <code>filter</code>, <code>tb</code>, <code>hmi</code>, <code>pb</code>, <code>fan</code>, <code>heater</code>, <code>pe_bar</code>, or <code>generic</code>.</li>
               <li><strong>Ratings &amp; clearances:</strong> <code>watts</code> (e.g. <code>60W</code>), <code>volts</code> (<code>VAC</code>, <code>VDC</code>, or <code>V</code>), <code>fla</code> (e.g. <code>10A</code>), <code>sccr</code> (e.g. <code>5kA</code> or <code>exempt</code>), <code>pe required</code> (or <code>pe none</code>), and <code>clearance top 20 bottom 20 left 10 right 10 front 30</code>.</li>
               <li><strong>Display &amp; notes:</strong> <code>color #1e40af</code> sets the preview tint, and <code>meta { key = "value" }</code> stores part numbers, vendor names, or revisions.</li>
-              <li><strong>Port face &amp; role:</strong> <code>ports { face role pins [@x=a..b | @y=a..b | @(x,y)] }</code> where <code>face</code> is <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, <code>front</code>, or <code>inward</code> (door/wall parts facing into the cabinet) and <code>role</code> is <code>power</code>, <code>power_in</code>, <code>power_out</code>, <code>io</code>, <code>analog</code>, <code>safety</code>, <code>comm</code>, or <code>pe</code>.</li>
+              <li><strong>Port face, role &amp; PLC signal modifiers:</strong> <code>ports { face role [modifier] pins [@x=a..b | @y=a..b | @(x,y)] }</code> where <code>face</code> is <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, <code>front</code>, or <code>inward</code> (door/wall parts facing into the cabinet) and <code>role</code> is <code>power</code>, <code>power_in</code>, <code>power_out</code>, <code>io</code>, <code>analog</code>, <code>safety</code>, <code>comm</code>, or <code>pe</code>.
+                <ul>
+                  <li>Optional <code>io</code> polarity modifiers: <code>sourcing</code> (PNP), <code>sinking</code> (NPN), <code>bipolar</code>, or <code>dry_contact</code> (validated by PLC I/O checks).</li>
+                  <li>Optional <code>analog</code> signal modifiers: <code>0_10V</code>, <code>4_20mA_2wire</code>, <code>4_20mA_4wire</code>, <code>-10_10V</code>, <code>pt100</code>, or <code>thermocouple</code>.</li>
+                  <li>Axis &amp; bounds validation: use <code>@x=</code> on <code>top</code>/<code>bottom</code> faces and <code>@y=</code> on <code>left</code>/<code>right</code> faces; coordinates must stay inside the part's <code>WxHxD</code> bounds.</li>
+                </ul>
+              </li>
             </ul>
 
             <h3>Port Shorthand Rules</h3>
@@ -825,7 +831,10 @@ place J_ETH   "Panel RJ45"       as bulkhead(1, cutout=rect(24x24)) on bottom at
 place J_HYP   "Hypertherm CPC14" as cpc(14)            on bottom at (150, 115) {
   P3  = "START_P",   P4  = "START_N"
   P12 = "ARC_OK_P",  P14 = "ARC_OK_N"
+  P1  = pe "GND"
 }
+# Display aliases ({ P1 = "Label" }) never override electrical polarity;
+# add an explicit role keyword (e.g. P1 = pe "GND") when changing a pin's electrical role.
 # Wires can reference either J_HYP.P12 or its alias J_HYP.ARC_OK_P.
 
 # Inline custom part with door cutout and color
@@ -862,8 +871,18 @@ place ESTOP   "Door E-Stop" 40x40x48 on door at (485, 600) cutout round(22.5) fl
                     <td data-col="Default Pins"><code>1T..NT</code>, <code>1B..NB</code> (or bare <code>1..N</code>)</td>
                   </tr>
                   <tr>
+                    <th scope="row"><code>fuse_tb(N, amps[, pitch=6.2])</code></th>
+                    <td data-col="Description">DIN fuse-carrier terminal block (isolated top/bottom across fuse)</td>
+                    <td data-col="Default Pins"><code>1T..NT</code>, <code>1B..NB</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>component_tb(N[, value][, pitch=6.2])</code></th>
+                    <td data-col="Description">Passive component-carrier DIN block (e.g. <code>component_tb(4, "2k 1/4W")</code> for series resistors/diodes)</td>
+                    <td data-col="Default Pins"><code>1T..NT</code>, <code>1B..NB</code></td>
+                  </tr>
+                  <tr>
                     <th scope="row"><code>dist_block(N[, pitch=5.2])</code></th>
-                    <td data-col="Description">Commoned PTFIX-style distribution block</td>
+                    <td data-col="Description">Commoned PTFIX-style distribution block (1 wire per clamp)</td>
                     <td data-col="Default Pins"><code>1..N</code> (internally bridged)</td>
                   </tr>
                   <tr>
@@ -959,9 +978,13 @@ CSMIO.{STEP0+, STEP0-, DIR0+, DIR0-} -&gt; DRV_X1.{PUL+, PUL-, DIR+, DIR-} : SIG
 PS24.+24V -&gt; TB1.4 -&gt; HMI1.+24V : V24_P
 
 # Per-wire override in brackets
-CSMIO.ETH -&gt; J_ETH.P1 : ETH_NET [direct]</code></pre>
+CSMIO.ETH -&gt; J_ETH.P1 : ETH_NET [direct]
+
+# Single-point PELV 0V-to-PE reference bond (at most one per isolated DC domain)
+pelv_bond D24N.9 -&gt; PE_STAR.PE7
+pelv_bond PS24.0V -&gt; PE_STAR.PE2 14AWG green_yellow</code></pre>
             </div>
-            <p>Using <code>.*</code> after a net name increments a unique counter for every wire in the statement so separate signal pairs never accidentally merge into one net.</p>
+            <p>Using <code>.*</code> after a net name increments a unique counter for every wire in the statement so separate signal pairs never accidentally merge into one net. Use <code>pelv_bond &lt;0v_pin&gt; -&gt; &lt;pe_pin&gt; [gauge color]</code> to establish one code-compliant single-point PELV ground bond per isolated DC 0V domain; adding a second bond on the same DC domain is flagged as a ground loop.</p>
           </section>
 
           <section id="cables" class="docs-section">

@@ -161,6 +161,12 @@ html, body {
   color: var(--le-err);
 }
 
+.stat-pill.is-info {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--le-cyan);
+}
+
 .le-actions {
   display: inline-flex;
   align-items: center;
@@ -416,6 +422,15 @@ html, body {
   background: #f59e0b;
 }
 
+.gutter-line.has-info {
+  color: #38bdf8;
+}
+
+.gutter-line.has-info .gutter-dot {
+  visibility: visible;
+  background: #38bdf8;
+}
+
 .dsl-textarea {
   flex: 1 1 auto;
   min-width: 0;
@@ -451,6 +466,8 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
   padding: 0.3rem 0.65rem;
   font-size: 11px;
   font-weight: 700;
@@ -459,6 +476,39 @@ html, body {
   position: sticky;
   top: 0;
   background: #0e1420;
+}
+
+.diag-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.diag-filters[hidden] {
+  display: none;
+}
+
+.diag-filter-btn {
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--le-border-strong);
+  background: var(--le-surface-2);
+  color: var(--le-muted);
+  font-family: var(--le-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.diag-filter-btn:hover {
+  border-color: var(--le-cyan);
+  color: var(--le-ink);
+}
+
+.diag-filter-btn.active {
+  border-color: var(--le-cyan);
+  background: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
 }
 
 .diag-list {
@@ -543,6 +593,28 @@ html, body {
 .diag-item.is-warning .diag-badge {
   color: #fde68a;
   background: rgba(217, 119, 6, 0.28);
+}
+
+.diag-item.is-info .diag-badge {
+  color: #bae6fd;
+  background: rgba(14, 165, 233, 0.24);
+}
+
+@media (prefers-color-scheme: light) {
+  .stat-pill.is-info {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .diag-item.is-info .diag-badge {
+    color: #075985;
+    background: #e0f2fe;
+  }
+  .diag-filter-btn.active {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #075985;
+  }
 }
 
 .diag-loc {
