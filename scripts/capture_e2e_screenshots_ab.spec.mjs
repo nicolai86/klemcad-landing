@@ -136,9 +136,28 @@ test.describe('TrackAB Tutorial Screenshots', () => {
     const dlg = page.locator('#part-builder-dialog');
     const form = page.locator('#form-part-builder');
     await expect(dlg).toBeVisible();
-    await form.locator('input[name="manufacturer"]').fill('Sigmatek');
     await form.locator('input[name="mpn"]').fill('DIAS-CP102');
-    await form.locator('input[name="description"]').fill('Custom PLC CPU');
+    await form.locator('input[name="manufacturer"]').fill('Sigmatek');
+    await form.locator('select[name="category"]').selectOption('plc');
+    await form.locator('input[name="description"]').fill('Sigmatek DIAS PLC CPU (24VDC, 8DI/4DO)');
+    await form.locator('input[name="width_mm"]').fill('85');
+    await form.locator('input[name="height_mm"]').fill('110');
+    await form.locator('input[name="depth_mm"]').fill('95');
+    await form.locator('select[name="mounting"]').selectOption('din_rail');
+    await form.locator('select[name="rail_profile"]').selectOption('TS35x7.5');
+    await form.locator('input[name="rated_v"]').fill('24');
+    await form.locator('input[name="fla_a"]').fill('0.5');
+    await form.locator('input[name="watts"]').fill('6');
+    await form.locator('select[name="sccr_mode"]').selectOption('tested');
+    await form.locator('input[name="sccr_ka"]').fill('5');
+    await form.locator('input[name="requires_pe"]').check();
+    const termBox = form.locator('textarea[name="terminals"]');
+    await termBox.fill(
+      '+24V,power_dc_pos,Awg24,Awg14,1,true,24V+,top\n0V,power_dc_neg,Awg24,Awg14,1,true,0V,top\nPE,PE,Awg24,Awg14,1,true,PE,bottom\nDI0,DIO,Awg24,Awg14,1,,,bottom\nDO0,DIO,Awg24,Awg14,1,,,bottom',
+    );
+    await form.locator('input[name="save_to_library"]').check();
+    await termBox.evaluate((el) => { el.scrollTop = 0; });
+    await form.evaluate((el) => { el.scrollTop = 0; });
 
     await saveShot(page, {
       id: 'tut-01-new-part-builder',

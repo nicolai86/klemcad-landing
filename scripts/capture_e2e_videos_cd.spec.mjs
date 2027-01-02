@@ -330,6 +330,13 @@ test.describe('Tutorial Silent Videos — Tracks C & D (Lessons 08–16)', () =>
         });
         await expect(dlg).toBeHidden();
         await expect(page.locator('#inspector-content')).toContainText('CIMR-VU4A0007BAA');
+        await smoothClick(page, page.locator('[data-canvas-action="fit-3d"]'), { durationMs: 180, dwellAfterMs: 180 });
+        const box = await page.locator('#canvas-3d').boundingBox();
+        if (box) {
+          const cx = box.x + box.width * 0.5;
+          const cy = box.y + box.height * 0.5;
+          await smoothDrag(page, cx, cy, cx - 105, cy - 28, 650);
+        }
       },
     );
   });
@@ -617,9 +624,16 @@ test.describe('Tutorial Silent Videos — Tracks C & D (Lessons 08–16)', () =>
         await expect(page.locator('#cad-cutouts-table')).toBeVisible();
         await dwell(page, 700);
 
-        await smoothClick(page, page.locator('#btn-cad-commit'), { durationMs: 280, dwellAfterMs: 450 });
+        await smoothClick(page, page.locator('#btn-cad-commit'), { durationMs: 220, dwellAfterMs: 320 });
         await expect(dlg).toBeHidden();
-        await smoothClick(page, page.locator('[data-canvas-action="fit-2d"]'), { durationMs: 240, dwellAfterMs: 250 });
+        await smoothClick(page, page.locator('[data-canvas-action="fit-2d"]'), { durationMs: 180, dwellAfterMs: 180 });
+        await smoothClick(page, page.locator('[data-canvas-action="fit-3d"]'), { durationMs: 180, dwellAfterMs: 180 });
+        const box = await page.locator('#canvas-3d').boundingBox();
+        if (box) {
+          const cx = box.x + box.width * 0.52;
+          const cy = box.y + box.height * 0.5;
+          await smoothDrag(page, cx, cy, cx - 115, cy - 32, 700);
+        }
       },
     );
   });
@@ -629,7 +643,7 @@ test.describe('Tutorial Silent Videos — Tracks C & D (Lessons 08–16)', () =>
       browser,
       {
         id: 'tut-14-handover-export-pack',
-        title: 'Video 14: Unified Export Modal & Handover Pack Filters',
+        title: 'Video 14: Configure White-Label Shop Branding & Handover Export Pack',
         testFile: TEST_FILE,
         fixture: 'fixtures/reference-panel/sample.ecad',
         route: '/',
@@ -641,29 +655,39 @@ test.describe('Tutorial Silent Videos — Tracks C & D (Lessons 08–16)', () =>
         await resetAndLoadFixture(setupPage, setupRequest, FIXTURES.reference, 'RefPanel-480V-VFD-PLC');
       },
       async (page) => {
-        await smoothClick(page, page.locator('#btn-topbar-export'), { durationMs: 280, dwellAfterMs: 450 });
+        // 1. Select enclosure ENC1 and open Nameplate & Shop Branding in Inspector.
+        const encItem = page.locator('.enclosure-item').first();
+        const selResp = page.waitForResponse((r) => r.url().includes('/select') && r.status() === 200);
+        await smoothClick(page, encItem, { durationMs: 180, dwellAfterMs: 120 });
+        await selResp;
+
+        const details = page.locator('.nameplate-details');
+        await expect(details).toBeVisible();
+        if (!(await details.evaluate((el) => el.hasAttribute('open')))) {
+          await smoothClick(page, details.locator('> summary'), { durationMs: 180, dwellAfterMs: 140 });
+        }
+        const npForm = page.locator('.nameplate-form');
+        await npForm.scrollIntoViewIfNeeded();
+        await smoothFill(page, npForm.locator('input[name="shop_name"]'), 'Northern Star Controls', { delayMs: 14, durationMs: 120 });
+        await smoothFill(page, npForm.locator('input[name="shop_contact"]'), 'service@northernstar.ca', { delayMs: 12, durationMs: 120 });
+        await smoothFill(page, npForm.locator('input[name="handover_base_url"]'), 'https://northernstar.ca/p', { delayMs: 12, durationMs: 120 });
+        await waitForOobMutation(page, '/cmd/nameplate/update', () =>
+          smoothClick(page, npForm.locator('button[type="submit"]'), { durationMs: 180, dwellAfterMs: 260 }),
+        );
+        await expect(npForm.locator('input[name="shop_name"]')).toHaveValue('Northern Star Controls');
+
+        // 2. Open Export -> Handover tab showing the branded handover deliverables ready to ship.
+        await smoothClick(page, page.locator('#btn-topbar-export'), { durationMs: 180, dwellAfterMs: 240 });
         const dlg = page.locator('#export-dialog');
         await expect(dlg).toBeVisible();
 
         await smoothClick(page, dlg.locator('.export-cat-pill[data-export-cat-filter="handover"]'), {
-          durationMs: 280,
-          dwellAfterMs: 900,
+          durationMs: 200,
+          dwellAfterMs: 550,
         });
         await expect(dlg.locator('#menu-export-service-twin')).toBeVisible();
         await expect(dlg.locator('#menu-export-handover-qr-svg')).toBeVisible();
-
-        await smoothClick(page, dlg.locator('.export-cat-pill[data-export-cat-filter="cnc_labels"]'), {
-          durationMs: 280,
-          dwellAfterMs: 850,
-        });
-        await expect(dlg.locator('#menu-export-lamacoid-dxf')).toBeVisible();
-
-        await smoothClick(page, dlg.locator('.export-cat-pill[data-export-cat-filter="all"]'), {
-          durationMs: 260,
-          dwellAfterMs: 450,
-        });
-        await smoothClick(page, dlg.locator('#export-allow-unverified'), { durationMs: 260, dwellAfterMs: 450 });
-        await smoothClick(page, dlg.locator('#export-allow-unverified'), { durationMs: 220, dwellAfterMs: 300 });
+        await expect(dlg.locator('#menu-export-spe1000-csv')).toBeVisible();
       },
     );
   });
@@ -673,7 +697,7 @@ test.describe('Tutorial Silent Videos — Tracks C & D (Lessons 08–16)', () =>
       browser,
       {
         id: 'tut-15-conduit-fill-and-lang-switch',
-        title: 'Video 15: Field Conduit Fill, Wall Knockouts & Live DE Switch',
+        title: 'Video 15: Resize Conduit Run, Sync Wall Knockouts & Live DE Switch',
         testFile: TEST_FILE,
         fixture: 'fixtures/v0_9_4-conduit-fill/conduit_panel.ecad',
         route: '/',
@@ -685,22 +709,39 @@ test.describe('Tutorial Silent Videos — Tracks C & D (Lessons 08–16)', () =>
         await resetAndLoadFixture(setupPage, setupRequest, CONDUIT_FIXTURE, 'ConduitPanel-480V-v094');
       },
       async (page) => {
-        await smoothClick(page, page.locator('#btn-panel-menu'), { durationMs: 260, dwellAfterMs: 180 });
-        await smoothClick(page, page.locator('#btn-open-conduit-modal'), { durationMs: 260, dwellAfterMs: 420 });
+        await smoothClick(page, page.locator('#btn-panel-menu'), { durationMs: 180, dwellAfterMs: 120 });
+        await smoothClick(page, page.locator('#btn-open-conduit-modal'), { durationMs: 180, dwellAfterMs: 280 });
         const dlg = page.locator('#conduit-modal');
         await expect(dlg).toBeVisible();
         await expect(page.locator('#conduit-row-CON-FEED')).toBeVisible();
-        await dwell(page, 650);
+        await dwell(page, 380);
 
-        await smoothClick(page, page.locator('#conduit-tab-cutouts'), { durationMs: 280, dwellAfterMs: 850 });
+        // Edit CON-FEED and resize trade size (or apply recommended chip) so fill % & knockout recalculate live.
+        const applyChip = page.locator('#conduit-row-CON-FEED [data-apply-upsize="CON-FEED"]');
+        if (await applyChip.isVisible().catch(() => false)) {
+          await smoothClick(page, applyChip, { durationMs: 200, dwellAfterMs: 380 });
+        } else {
+          await smoothClick(page, page.locator('#conduit-row-CON-FEED [data-edit-conduit="CON-FEED"]'), {
+            durationMs: 180,
+            dwellAfterMs: 220,
+          });
+          await page.locator('#conduit-trade-size-select').selectOption('ONE_AND_QUARTER_INCH');
+          await smoothClick(page, page.locator('#btn-conduit-save'), { durationMs: 180, dwellAfterMs: 350 });
+        }
+        await expect(page.locator('#conduit-row-CON-FEED')).toBeVisible();
+        await dwell(page, 350);
+
+        // Switch to Wall & Door Cutouts tab to verify synced knockout update.
+        await smoothClick(page, page.locator('#conduit-tab-cutouts'), { durationMs: 200, dwellAfterMs: 550 });
         await expect(page.locator('#conduit-panel-cutouts')).toBeVisible();
-        await smoothClick(page, dlg.locator('[data-close-dialog="conduit-modal"]'), { durationMs: 240, dwellAfterMs: 240 });
+        await smoothClick(page, dlg.locator('[data-close-dialog="conduit-modal"]'), { durationMs: 180, dwellAfterMs: 220 });
         await expect(dlg).toBeHidden();
 
-        await smoothClick(page, page.locator('#btn-lang-menu'), { durationMs: 260, dwellAfterMs: 200 });
+        // Switch live UI language to DE.
+        await smoothClick(page, page.locator('#btn-lang-menu'), { durationMs: 180, dwellAfterMs: 150 });
         await Promise.all([
           page.waitForURL(/lang=de/),
-          smoothClick(page, page.locator('#lang-switch-de'), { durationMs: 260, dwellAfterMs: 0 }),
+          smoothClick(page, page.locator('#lang-switch-de'), { durationMs: 180, dwellAfterMs: 0 }),
         ]);
         await expect(page.locator('#lang-switch-de')).toHaveAttribute('aria-current', 'true');
       },
